@@ -10,9 +10,11 @@ OFFICIAL_RANK_URL = f"{OFFICIAL_SITE_ORIGIN}/rank"
 OFFICIAL_HERO_URL = f"{OFFICIAL_SITE_ORIGIN}/hero"
 OFFICIAL_HERO_DETAIL_URL = f"{OFFICIAL_SITE_ORIGIN}/hero/detail?heroid=1"
 OFFICIAL_GMS_HOST = "https://api.gms.moontontech.com"
+OFFICIAL_BASEV4_URL = f"{OFFICIAL_GMS_HOST}/api/act/basev4"
+DEFAULT_APP_ID = "2669606"
+DEFAULT_ACT_ID = "2669607"
 
-# Canonical rank brackets exposed by Moonton's official hero ranking filter.
-# Values map canonical rank names to official numeric rank IDs used by GMS filters.
+# Fallback rank brackets (live values are dynamically discovered from Moonton CMS).
 RANK_TIERS: dict[str, int] = {
     "all": 101,
     "epic": 5,
@@ -22,7 +24,7 @@ RANK_TIERS: dict[str, int] = {
     "glory": 9,
 }
 
-# Native sliding day windows supported by official hero rank filters.
+# Fallback sliding day windows (live values are dynamically discovered from Moonton CMS).
 TIMEFRAME_DAYS: tuple[int, ...] = (1, 3, 7, 15, 30)
 
 # Canonical lane names mapped from common official road_sort / lane labels or IDs.
@@ -108,8 +110,20 @@ class ProjectPaths:
         return self.raw_dir / "matchups"
 
     @property
+    def image_manifest_file(self) -> Path:
+        return self.raw_static_dir / "image_manifest.json"
+
+    @property
     def processed_dir(self) -> Path:
         return self.root / "data" / "processed"
+
+    @property
+    def processed_meta_file(self) -> Path:
+        return self.processed_dir / "meta.json"
+
+    @property
+    def analytics_dir(self) -> Path:
+        return self.root / "data" / "analytics"
 
     @property
     def staging_dir(self) -> Path:
@@ -120,13 +134,14 @@ class ProjectPaths:
         return self.root / "assets" / "heroes"
 
     def ensure_base_dirs(self) -> None:
-        """Create standard directories required by Phase 1."""
+        """Create standard directories required by Phase 1 & Phase 2."""
         for path in (
             self.cache_dir,
             self.raw_static_dir,
             self.raw_daily_dir,
             self.raw_matchups_dir,
             self.processed_dir,
+            self.analytics_dir,
             self.assets_heroes_dir,
         ):
             path.mkdir(parents=True, exist_ok=True)

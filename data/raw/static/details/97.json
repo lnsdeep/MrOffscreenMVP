@@ -1,0 +1,615 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 97
+    }
+  ],
+  "fetched_at": "2026-11-28T17:21:34.878820+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "65f2e280fd1bb8e47d25e07f",
+      "caption": "097贝拉妮塔",
+      "configId": 144237,
+      "createdAt": 1710416512453,
+      "createdUser": "nickjin",
+      "dynamic": null,
+      "id": 2678833,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1726805352355,
+      "updatedUser": "nickjin",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_542baf36c1ea32bb1bf64c65451537c8.png",
+      "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2153076135c5ea537f796c4352dd9800.jpg",
+      "hero": {
+        "_createdAt": 1724837697935,
+        "_id": "66ceef41af5771f18c5009e4",
+        "_updatedAt": 1794376498347,
+        "data": {
+          "abilityshow": [
+            "60",
+            "50",
+            "20",
+            "80"
+          ],
+          "difficulty": "80",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png",
+          "heroid": 97,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "Hold the <font color=\"a6aafb\">Basic Attack</font> button to enter the <font color=\"a6aafb\">Swordout</font> state and charge Sword Intent. Once fully charged, release it to perform a Swordout Slash in <font color=\"a6aafb\">the direction she's facing</font> and dash forward, dealing <font color=\"fba51f\"> (+215% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies on the path (counts as basic attack damage and is reduced to 50% against minions and creeps).\n\nBenedetta can only cast Swordout Slash when her Sword Intent is full and she is in the <font color=\"a6aafb\">Swordout</font> state.\n\nBenedetta also gains Sword Intent by dealing damage with her Basic Attacks and skills.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dec94d48625abe29337a7dc247ae4089.png",
+                  "skillid": 9740,
+                  "skillname": "Elapsed Daytime",
+                  "skilltag": [
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    },
+                    {
+                      "tagid": 33,
+                      "tagname": "Damage",
+                      "tagrgb": "199,121,85"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 10   Mana Cost: 55",
+                  "skilldesc": "Benedetta withdraws swiftly and leaves a shadow in front. After a short delay, her shadow slashes forward in a fan-shaped area, dealing 200<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing the enemies by 60% for 0.5s.\n\nMeanwhile, Benedetta dashes forward to slash, dealing 75<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. (If the target is hit by her shadow, damage caused by Benedetta herself will increase to 200%.)",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ae06e5db054c1b94fcc70b2158828fc6.png",
+                  "skillid": 9710,
+                  "skillname": "Phantom Slash",
+                  "skilltag": [
+                    {
+                      "tagid": 32,
+                      "tagname": "AOE",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 15   Mana Cost: 100",
+                  "skilldesc": "Benedetta raises her weapon to defend, gaining Control Immunity and blocking damage from any source for 0.8s. After this, she stabs in the designated direction, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nIf Benedetta successfully fends off any damage while defending, she will gain full <font color=\"a6aafb\">Sword Intent</font>. If she fends off any control effects, her subsequent stab stuns the target for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_22cec07aed8f5e783996cfc99fbbcaf3.png",
+                  "skillid": 9720,
+                  "skillname": "An Eye for An Eye",
+                  "skilltag": [
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    },
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 45   Mana Cost: 110",
+                  "skilldesc": "Benedetta clenches Alecto, dashes forward (Benedetta is untargetable during the dash), and performs a slash after a short delay, detonating the Sword Intent along the path. For 2.5s, the Sword Intent deals up to a total of 1560<font color=\"fba51f\"> (+1105% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and slows them by 50%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9d895c9df7f13247a57660597045267.png",
+                  "skillid": 9730,
+                  "skillname": "Alecto: Final Blow",
+                  "skilltag": [
+                    {
+                      "tagid": 31,
+                      "tagname": "Burst",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    }
+                  ],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "971"
+            }
+          ],
+          "heroskin": null,
+          "name": "Benedetta",
+          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_11bf645722b931631c3a63d5be7da068.png",
+          "recommendlevel": [
+            "3",
+            "1",
+            "2"
+          ],
+          "recommendlevellabel": "3-1-2",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "6685424caa8e7f6ec4703d97",
+              "caption": "经验路",
+              "configId": 144237,
+              "createdAt": 1720009292257,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+                "road_sort_id": "1",
+                "road_sort_title": "Exp Lane"
+              },
+              "dynamic": null,
+              "id": 2732085,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022932111,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon2": "",
+          "roadsortlabel": [
+            "Exp Lane",
+            ""
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eceefa7ba07f093d71a30852f0051b7a.png",
+          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "sortid": [
+            {
+              "_id": "6698bffd613093b976b4a970",
+              "caption": "3刺客",
+              "configId": 144237,
+              "createdAt": 1721286653803,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+                "sort_id": "3",
+                "sort_title": "assassin"
+              },
+              "dynamic": null,
+              "id": 2740661,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023131050,
+              "updatedUser": "nickjin"
+            },
+            {
+              "_id": "6698bfe8613093b976b4a96c",
+              "caption": "2战士",
+              "configId": 144237,
+              "createdAt": 1721286632237,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+                "sort_id": "2",
+                "sort_title": "fighter"
+              },
+              "dynamic": null,
+              "id": 2740659,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023133206,
+              "updatedUser": "nickjin"
+            }
+          ],
+          "sortlabel": [
+            "Assassin",
+            "Fighter"
+          ],
+          "speciality": [
+            "Chase",
+            "Burst"
+          ],
+          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_299a32ea6c9287501faff530532617b5.jpg",
+          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2153076135c5ea537f796c4352dd9800.jpg",
+          "story": "Female warrior defending the Barren Lands against demon invasion.",
+          "tale": ""
+        },
+        "id": 100468,
+        "sourceId": 2756563
+      },
+      "hero_id": 97,
+      "relation": {
+        "assist": {
+          "desc": "Benedetta works well with strong CC initiators, like Johnson and Gatotkaca, because they allow her to maximize the effects of her Ultimate.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85ff988c6660b4d04f8dd3d40df988bb.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            32,
+            41,
+            0
+          ]
+        },
+        "strong": {
+          "desc": "Benedetta's 2nd Skill can effectively block enemy CC, making her a great counter to heroes with predictable CC skills, such as Jawhead and Guinevere.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
+              }
+            },
+            0,
+            0
+          ],
+          "target_hero_id": [
+            54,
+            80,
+            0,
+            0
+          ]
+        },
+        "weak": {
+          "desc": "Benedetta is countered by heroes with skills that shutdown mobility skills, such as Minsitthar and Phoveus, since all of Benedetta's skills are considered mobility.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+              }
+            },
+            0,
+            0
+          ],
+          "target_hero_id": [
+            74,
+            106,
+            0,
+            0
+          ]
+        }
+      },
+      "url": "https://play.mobilelegends.com/lore/hero/Benedetta"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "65f2e280fd1bb8e47d25e07f",
+            "caption": "097贝拉妮塔",
+            "configId": 144237,
+            "createdAt": 1710416512453,
+            "createdUser": "nickjin",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_542baf36c1ea32bb1bf64c65451537c8.png",
+              "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2153076135c5ea537f796c4352dd9800.jpg",
+              "hero": {
+                "_createdAt": 1724837697935,
+                "_id": "66ceef41af5771f18c5009e4",
+                "_updatedAt": 1794376498347,
+                "data": {
+                  "abilityshow": [
+                    "60",
+                    "50",
+                    "20",
+                    "80"
+                  ],
+                  "difficulty": "80",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png",
+                  "heroid": 97,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "Hold the <font color=\"a6aafb\">Basic Attack</font> button to enter the <font color=\"a6aafb\">Swordout</font> state and charge Sword Intent. Once fully charged, release it to perform a Swordout Slash in <font color=\"a6aafb\">the direction she's facing</font> and dash forward, dealing <font color=\"fba51f\"> (+215% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies on the path (counts as basic attack damage and is reduced to 50% against minions and creeps).\n\nBenedetta can only cast Swordout Slash when her Sword Intent is full and she is in the <font color=\"a6aafb\">Swordout</font> state.\n\nBenedetta also gains Sword Intent by dealing damage with her Basic Attacks and skills.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dec94d48625abe29337a7dc247ae4089.png",
+                          "skillid": 9740,
+                          "skillname": "Elapsed Daytime",
+                          "skilltag": [
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            },
+                            {
+                              "tagid": 33,
+                              "tagname": "Damage",
+                              "tagrgb": "199,121,85"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 10   Mana Cost: 55",
+                          "skilldesc": "Benedetta withdraws swiftly and leaves a shadow in front. After a short delay, her shadow slashes forward in a fan-shaped area, dealing 200<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing the enemies by 60% for 0.5s.\n\nMeanwhile, Benedetta dashes forward to slash, dealing 75<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. (If the target is hit by her shadow, damage caused by Benedetta herself will increase to 200%.)",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ae06e5db054c1b94fcc70b2158828fc6.png",
+                          "skillid": 9710,
+                          "skillname": "Phantom Slash",
+                          "skilltag": [
+                            {
+                              "tagid": 32,
+                              "tagname": "AOE",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 15   Mana Cost: 100",
+                          "skilldesc": "Benedetta raises her weapon to defend, gaining Control Immunity and blocking damage from any source for 0.8s. After this, she stabs in the designated direction, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nIf Benedetta successfully fends off any damage while defending, she will gain full <font color=\"a6aafb\">Sword Intent</font>. If she fends off any control effects, her subsequent stab stuns the target for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_22cec07aed8f5e783996cfc99fbbcaf3.png",
+                          "skillid": 9720,
+                          "skillname": "An Eye for An Eye",
+                          "skilltag": [
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            },
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 45   Mana Cost: 110",
+                          "skilldesc": "Benedetta clenches Alecto, dashes forward (Benedetta is untargetable during the dash), and performs a slash after a short delay, detonating the Sword Intent along the path. For 2.5s, the Sword Intent deals up to a total of 1560<font color=\"fba51f\"> (+1105% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and slows them by 50%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9d895c9df7f13247a57660597045267.png",
+                          "skillid": 9730,
+                          "skillname": "Alecto: Final Blow",
+                          "skilltag": [
+                            {
+                              "tagid": 31,
+                              "tagname": "Burst",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            }
+                          ],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "971"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Benedetta",
+                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_11bf645722b931631c3a63d5be7da068.png",
+                  "recommendlevel": [
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "recommendlevellabel": "3-1-2",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "6685424caa8e7f6ec4703d97",
+                      "caption": "经验路",
+                      "configId": 144237,
+                      "createdAt": 1720009292257,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+                        "road_sort_id": "1",
+                        "road_sort_title": "Exp Lane"
+                      },
+                      "dynamic": null,
+                      "id": 2732085,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022932111,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon2": "",
+                  "roadsortlabel": [
+                    "Exp Lane",
+                    ""
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eceefa7ba07f093d71a30852f0051b7a.png",
+                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "sortid": [
+                    {
+                      "_id": "6698bffd613093b976b4a970",
+                      "caption": "3刺客",
+                      "configId": 144237,
+                      "createdAt": 1721286653803,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+                        "sort_id": "3",
+                        "sort_title": "assassin"
+                      },
+                      "dynamic": null,
+                      "id": 2740661,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023131050,
+                      "updatedUser": "nickjin"
+                    },
+                    {
+                      "_id": "6698bfe8613093b976b4a96c",
+                      "caption": "2战士",
+                      "configId": 144237,
+                      "createdAt": 1721286632237,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+                        "sort_id": "2",
+                        "sort_title": "fighter"
+                      },
+                      "dynamic": null,
+                      "id": 2740659,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023133206,
+                      "updatedUser": "nickjin"
+                    }
+                  ],
+                  "sortlabel": [
+                    "Assassin",
+                    "Fighter"
+                  ],
+                  "speciality": [
+                    "Chase",
+                    "Burst"
+                  ],
+                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_299a32ea6c9287501faff530532617b5.jpg",
+                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2153076135c5ea537f796c4352dd9800.jpg",
+                  "story": "Female warrior defending the Barren Lands against demon invasion.",
+                  "tale": ""
+                },
+                "id": 100468,
+                "sourceId": 2756563
+              },
+              "hero_id": 97,
+              "relation": {
+                "assist": {
+                  "desc": "Benedetta works well with strong CC initiators, like Johnson and Gatotkaca, because they allow her to maximize the effects of her Ultimate.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85ff988c6660b4d04f8dd3d40df988bb.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    32,
+                    41,
+                    0
+                  ]
+                },
+                "strong": {
+                  "desc": "Benedetta's 2nd Skill can effectively block enemy CC, making her a great counter to heroes with predictable CC skills, such as Jawhead and Guinevere.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
+                      }
+                    },
+                    0,
+                    0
+                  ],
+                  "target_hero_id": [
+                    54,
+                    80,
+                    0,
+                    0
+                  ]
+                },
+                "weak": {
+                  "desc": "Benedetta is countered by heroes with skills that shutdown mobility skills, such as Minsitthar and Phoveus, since all of Benedetta's skills are considered mobility.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+                      }
+                    },
+                    0,
+                    0
+                  ],
+                  "target_hero_id": [
+                    74,
+                    106,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "url": "https://play.mobilelegends.com/lore/hero/Benedetta"
+            },
+            "dynamic": null,
+            "id": 2678833,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1726805352355,
+            "updatedUser": "nickjin"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 97
+}

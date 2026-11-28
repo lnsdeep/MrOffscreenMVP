@@ -1,0 +1,576 @@
+{
+  "endpoint": "hero_counter",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756569",
+  "filters": [
+    {
+      "field": "main_heroid",
+      "operator": "eq",
+      "value": 54
+    },
+    {
+      "field": "bigrank",
+      "operator": "eq",
+      "value": "9"
+    },
+    {
+      "field": "match_type",
+      "operator": "eq",
+      "value": 0
+    }
+  ],
+  "fetched_at": "2026-11-28T17:55:01.573598+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_createdAt": 1724837698334,
+      "_id": "66ceef43af5771f18c501426",
+      "_updatedAt": 1795810267815,
+      "id": 103587,
+      "sourceId": 2756569,
+      "bigrank": "9",
+      "camp_type": "0",
+      "main_hero": {
+        "data": {
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
+          "name": "Jawhead"
+        }
+      },
+      "main_hero_appearance_rate": 0.002534,
+      "main_hero_ban_rate": 0.001374,
+      "main_hero_channel": {
+        "id": 2678790
+      },
+      "main_hero_win_rate": 0.475578,
+      "main_heroid": 54,
+      "match_type": "0",
+      "sub_hero": [
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+            }
+          },
+          "hero_appearance_rate": 0.003227,
+          "hero_channel": {
+            "id": 2678752
+          },
+          "hero_index": 1,
+          "hero_win_rate": 0.447792,
+          "heroid": 16,
+          "increase_win_rate": 0.028403,
+          "min_win_rate10_12": 0.612993,
+          "min_win_rate12_14": 0.581099,
+          "min_win_rate14_16": 0.550895,
+          "min_win_rate16_18": 0.559714,
+          "min_win_rate18_20": 0.512195,
+          "min_win_rate20": 0.505341,
+          "min_win_rate6": 0.4,
+          "min_win_rate6_8": 0.641026,
+          "min_win_rate8_10": 0.610329
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f666faa5ec6be5353f10dcd1d8997a42.png"
+            }
+          },
+          "hero_appearance_rate": 0.006549,
+          "hero_channel": {
+            "id": 2678856
+          },
+          "hero_index": 2,
+          "hero_win_rate": 0.480584,
+          "heroid": 120,
+          "increase_win_rate": 0.02314,
+          "min_win_rate10_12": 0.522851,
+          "min_win_rate12_14": 0.512807,
+          "min_win_rate14_16": 0.517483,
+          "min_win_rate16_18": 0.52716,
+          "min_win_rate18_20": 0.514509,
+          "min_win_rate20": 0.523259,
+          "min_win_rate6": 0,
+          "min_win_rate6_8": 0.504425,
+          "min_win_rate8_10": 0.453581
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png"
+            }
+          },
+          "hero_appearance_rate": 0.024438,
+          "hero_channel": {
+            "id": 2678858
+          },
+          "hero_index": 3,
+          "hero_win_rate": 0.505226,
+          "heroid": 122,
+          "increase_win_rate": 0.01966,
+          "min_win_rate10_12": 0.428265,
+          "min_win_rate12_14": 0.485844,
+          "min_win_rate14_16": 0.509363,
+          "min_win_rate16_18": 0.516201,
+          "min_win_rate18_20": 0.505457,
+          "min_win_rate20": 0.495031,
+          "min_win_rate6": 0.03125,
+          "min_win_rate6_8": 0.325137,
+          "min_win_rate8_10": 0.364157
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+            }
+          },
+          "hero_appearance_rate": 0.008765,
+          "hero_channel": {
+            "id": 2667595
+          },
+          "hero_index": 4,
+          "hero_win_rate": 0.536914,
+          "heroid": 3,
+          "increase_win_rate": 0.0184,
+          "min_win_rate10_12": 0.409544,
+          "min_win_rate12_14": 0.444167,
+          "min_win_rate14_16": 0.472316,
+          "min_win_rate16_18": 0.472403,
+          "min_win_rate18_20": 0.467918,
+          "min_win_rate20": 0.474979,
+          "min_win_rate6": 0.25,
+          "min_win_rate6_8": 0.442529,
+          "min_win_rate8_10": 0.359756
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8ec13b59871b2862d773beac2d69fa3e.png"
+            }
+          },
+          "hero_appearance_rate": 0.011004,
+          "hero_channel": {
+            "id": 2678821
+          },
+          "hero_index": 5,
+          "hero_win_rate": 0.513813,
+          "heroid": 85,
+          "increase_win_rate": 0.016579,
+          "min_win_rate10_12": 0.452679,
+          "min_win_rate12_14": 0.469836,
+          "min_win_rate14_16": 0.480148,
+          "min_win_rate16_18": 0.487398,
+          "min_win_rate18_20": 0.482992,
+          "min_win_rate20": 0.495146,
+          "min_win_rate6": 0.6,
+          "min_win_rate6_8": 0.523622,
+          "min_win_rate8_10": 0.477889
+        }
+      ],
+      "sub_hero_last": [
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+            }
+          },
+          "hero_appearance_rate": 0.014924,
+          "hero_channel": {
+            "id": 2678763
+          },
+          "hero_index": 1,
+          "hero_win_rate": 0.530526,
+          "heroid": 27,
+          "increase_win_rate": -0.043345,
+          "min_win_rate10_12": 0.392387,
+          "min_win_rate12_14": 0.402851,
+          "min_win_rate14_16": 0.411316,
+          "min_win_rate16_18": 0.406562,
+          "min_win_rate18_20": 0.388496,
+          "min_win_rate20": 0.410834,
+          "min_win_rate6": 0.1,
+          "min_win_rate6_8": 0.343137,
+          "min_win_rate8_10": 0.332041
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4661a64a2c6b724e7b67032fcbface27.png"
+            }
+          },
+          "hero_appearance_rate": 0.009089,
+          "hero_channel": {
+            "id": 2678817
+          },
+          "hero_index": 2,
+          "hero_win_rate": 0.466027,
+          "heroid": 81,
+          "increase_win_rate": -0.038253,
+          "min_win_rate10_12": 0.415132,
+          "min_win_rate12_14": 0.458471,
+          "min_win_rate14_16": 0.476291,
+          "min_win_rate16_18": 0.494991,
+          "min_win_rate18_20": 0.494037,
+          "min_win_rate20": 0.50609,
+          "min_win_rate6": 0,
+          "min_win_rate6_8": 0.393701,
+          "min_win_rate8_10": 0.375465
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+            }
+          },
+          "hero_appearance_rate": 0.003035,
+          "hero_channel": {
+            "id": 2678830
+          },
+          "hero_index": 3,
+          "hero_win_rate": 0.48879,
+          "heroid": 94,
+          "increase_win_rate": -0.030206,
+          "min_win_rate10_12": 0.41662,
+          "min_win_rate12_14": 0.454243,
+          "min_win_rate14_16": 0.490594,
+          "min_win_rate16_18": 0.484494,
+          "min_win_rate18_20": 0.442215,
+          "min_win_rate20": 0.440248,
+          "min_win_rate6": 0.285714,
+          "min_win_rate6_8": 0.540984,
+          "min_win_rate8_10": 0.340102
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_79224d297f14377ad2eda8543432330d.png"
+            }
+          },
+          "hero_appearance_rate": 0.000543,
+          "hero_channel": {
+            "id": 2692209
+          },
+          "hero_index": 4,
+          "hero_win_rate": 0.481328,
+          "heroid": 124,
+          "increase_win_rate": -0.029803,
+          "min_win_rate10_12": 0.428571,
+          "min_win_rate12_14": 0.439206,
+          "min_win_rate14_16": 0.484848,
+          "min_win_rate16_18": 0.501805,
+          "min_win_rate18_20": 0.513661,
+          "min_win_rate20": 0.43913,
+          "min_win_rate6": 0,
+          "min_win_rate6_8": 0.727273,
+          "min_win_rate8_10": 0.324324
+        },
+        {
+          "hero": {
+            "data": {
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+            }
+          },
+          "hero_appearance_rate": 0.007382,
+          "hero_channel": {
+            "id": 2678840
+          },
+          "hero_index": 5,
+          "hero_win_rate": 0.500615,
+          "heroid": 104,
+          "increase_win_rate": -0.029684,
+          "min_win_rate10_12": 0.415632,
+          "min_win_rate12_14": 0.440044,
+          "min_win_rate14_16": 0.442816,
+          "min_win_rate16_18": 0.454091,
+          "min_win_rate18_20": 0.450214,
+          "min_win_rate20": 0.466895,
+          "min_win_rate6": 0,
+          "min_win_rate6_8": 0.307692,
+          "min_win_rate8_10": 0.388158
+        }
+      ]
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_createdAt": 1724837698334,
+            "_id": "66ceef43af5771f18c501426",
+            "_updatedAt": 1795810267815,
+            "data": {
+              "bigrank": "9",
+              "camp_type": "0",
+              "main_hero": {
+                "data": {
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
+                  "name": "Jawhead"
+                }
+              },
+              "main_hero_appearance_rate": 0.002534,
+              "main_hero_ban_rate": 0.001374,
+              "main_hero_channel": {
+                "id": 2678790
+              },
+              "main_hero_win_rate": 0.475578,
+              "main_heroid": 54,
+              "match_type": "0",
+              "sub_hero": [
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.003227,
+                  "hero_channel": {
+                    "id": 2678752
+                  },
+                  "hero_index": 1,
+                  "hero_win_rate": 0.447792,
+                  "heroid": 16,
+                  "increase_win_rate": 0.028403,
+                  "min_win_rate10_12": 0.612993,
+                  "min_win_rate12_14": 0.581099,
+                  "min_win_rate14_16": 0.550895,
+                  "min_win_rate16_18": 0.559714,
+                  "min_win_rate18_20": 0.512195,
+                  "min_win_rate20": 0.505341,
+                  "min_win_rate6": 0.4,
+                  "min_win_rate6_8": 0.641026,
+                  "min_win_rate8_10": 0.610329
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f666faa5ec6be5353f10dcd1d8997a42.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.006549,
+                  "hero_channel": {
+                    "id": 2678856
+                  },
+                  "hero_index": 2,
+                  "hero_win_rate": 0.480584,
+                  "heroid": 120,
+                  "increase_win_rate": 0.02314,
+                  "min_win_rate10_12": 0.522851,
+                  "min_win_rate12_14": 0.512807,
+                  "min_win_rate14_16": 0.517483,
+                  "min_win_rate16_18": 0.52716,
+                  "min_win_rate18_20": 0.514509,
+                  "min_win_rate20": 0.523259,
+                  "min_win_rate6": 0,
+                  "min_win_rate6_8": 0.504425,
+                  "min_win_rate8_10": 0.453581
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.024438,
+                  "hero_channel": {
+                    "id": 2678858
+                  },
+                  "hero_index": 3,
+                  "hero_win_rate": 0.505226,
+                  "heroid": 122,
+                  "increase_win_rate": 0.01966,
+                  "min_win_rate10_12": 0.428265,
+                  "min_win_rate12_14": 0.485844,
+                  "min_win_rate14_16": 0.509363,
+                  "min_win_rate16_18": 0.516201,
+                  "min_win_rate18_20": 0.505457,
+                  "min_win_rate20": 0.495031,
+                  "min_win_rate6": 0.03125,
+                  "min_win_rate6_8": 0.325137,
+                  "min_win_rate8_10": 0.364157
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.008765,
+                  "hero_channel": {
+                    "id": 2667595
+                  },
+                  "hero_index": 4,
+                  "hero_win_rate": 0.536914,
+                  "heroid": 3,
+                  "increase_win_rate": 0.0184,
+                  "min_win_rate10_12": 0.409544,
+                  "min_win_rate12_14": 0.444167,
+                  "min_win_rate14_16": 0.472316,
+                  "min_win_rate16_18": 0.472403,
+                  "min_win_rate18_20": 0.467918,
+                  "min_win_rate20": 0.474979,
+                  "min_win_rate6": 0.25,
+                  "min_win_rate6_8": 0.442529,
+                  "min_win_rate8_10": 0.359756
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8ec13b59871b2862d773beac2d69fa3e.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.011004,
+                  "hero_channel": {
+                    "id": 2678821
+                  },
+                  "hero_index": 5,
+                  "hero_win_rate": 0.513813,
+                  "heroid": 85,
+                  "increase_win_rate": 0.016579,
+                  "min_win_rate10_12": 0.452679,
+                  "min_win_rate12_14": 0.469836,
+                  "min_win_rate14_16": 0.480148,
+                  "min_win_rate16_18": 0.487398,
+                  "min_win_rate18_20": 0.482992,
+                  "min_win_rate20": 0.495146,
+                  "min_win_rate6": 0.6,
+                  "min_win_rate6_8": 0.523622,
+                  "min_win_rate8_10": 0.477889
+                }
+              ],
+              "sub_hero_last": [
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.014924,
+                  "hero_channel": {
+                    "id": 2678763
+                  },
+                  "hero_index": 1,
+                  "hero_win_rate": 0.530526,
+                  "heroid": 27,
+                  "increase_win_rate": -0.043345,
+                  "min_win_rate10_12": 0.392387,
+                  "min_win_rate12_14": 0.402851,
+                  "min_win_rate14_16": 0.411316,
+                  "min_win_rate16_18": 0.406562,
+                  "min_win_rate18_20": 0.388496,
+                  "min_win_rate20": 0.410834,
+                  "min_win_rate6": 0.1,
+                  "min_win_rate6_8": 0.343137,
+                  "min_win_rate8_10": 0.332041
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4661a64a2c6b724e7b67032fcbface27.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.009089,
+                  "hero_channel": {
+                    "id": 2678817
+                  },
+                  "hero_index": 2,
+                  "hero_win_rate": 0.466027,
+                  "heroid": 81,
+                  "increase_win_rate": -0.038253,
+                  "min_win_rate10_12": 0.415132,
+                  "min_win_rate12_14": 0.458471,
+                  "min_win_rate14_16": 0.476291,
+                  "min_win_rate16_18": 0.494991,
+                  "min_win_rate18_20": 0.494037,
+                  "min_win_rate20": 0.50609,
+                  "min_win_rate6": 0,
+                  "min_win_rate6_8": 0.393701,
+                  "min_win_rate8_10": 0.375465
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.003035,
+                  "hero_channel": {
+                    "id": 2678830
+                  },
+                  "hero_index": 3,
+                  "hero_win_rate": 0.48879,
+                  "heroid": 94,
+                  "increase_win_rate": -0.030206,
+                  "min_win_rate10_12": 0.41662,
+                  "min_win_rate12_14": 0.454243,
+                  "min_win_rate14_16": 0.490594,
+                  "min_win_rate16_18": 0.484494,
+                  "min_win_rate18_20": 0.442215,
+                  "min_win_rate20": 0.440248,
+                  "min_win_rate6": 0.285714,
+                  "min_win_rate6_8": 0.540984,
+                  "min_win_rate8_10": 0.340102
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_79224d297f14377ad2eda8543432330d.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.000543,
+                  "hero_channel": {
+                    "id": 2692209
+                  },
+                  "hero_index": 4,
+                  "hero_win_rate": 0.481328,
+                  "heroid": 124,
+                  "increase_win_rate": -0.029803,
+                  "min_win_rate10_12": 0.428571,
+                  "min_win_rate12_14": 0.439206,
+                  "min_win_rate14_16": 0.484848,
+                  "min_win_rate16_18": 0.501805,
+                  "min_win_rate18_20": 0.513661,
+                  "min_win_rate20": 0.43913,
+                  "min_win_rate6": 0,
+                  "min_win_rate6_8": 0.727273,
+                  "min_win_rate8_10": 0.324324
+                },
+                {
+                  "hero": {
+                    "data": {
+                      "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+                    }
+                  },
+                  "hero_appearance_rate": 0.007382,
+                  "hero_channel": {
+                    "id": 2678840
+                  },
+                  "hero_index": 5,
+                  "hero_win_rate": 0.500615,
+                  "heroid": 104,
+                  "increase_win_rate": -0.029684,
+                  "min_win_rate10_12": 0.415632,
+                  "min_win_rate12_14": 0.440044,
+                  "min_win_rate14_16": 0.442816,
+                  "min_win_rate16_18": 0.454091,
+                  "min_win_rate18_20": 0.450214,
+                  "min_win_rate20": 0.466895,
+                  "min_win_rate6": 0,
+                  "min_win_rate6_8": 0.307692,
+                  "min_win_rate8_10": 0.388158
+                }
+              ]
+            },
+            "id": 103587,
+            "sourceId": 2756569
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 54,
+  "rank": "glory",
+  "days": 7,
+  "snapshot_date": "2026-11-28"
+}

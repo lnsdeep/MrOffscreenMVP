@@ -1,0 +1,587 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 3
+    }
+  ],
+  "fetched_at": "2026-11-28T17:19:34.200112+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "65b1f89f26ca28031f8b6b7b",
+      "caption": "003剑锋",
+      "configId": 144237,
+      "createdAt": 1706162335066,
+      "createdUser": "nickjin",
+      "dynamic": null,
+      "id": 2667595,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1726805440128,
+      "updatedUser": "nickjin",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9642be6622ac24480431681f09ad7380.png",
+      "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_15e49c7cc5398ca2d903a485145c0702.jpg",
+      "hero": {
+        "_createdAt": 1724837697935,
+        "_id": "66ceef41af5771f18c500989",
+        "_updatedAt": 1794376498347,
+        "data": {
+          "abilityshow": [
+            "20",
+            "60",
+            "60",
+            "30"
+          ],
+          "difficulty": "30",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+          "heroid": 3,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\"><1060></font> by 3-8 for 5s (up to 5 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1ec282b532be7af31153ce75b206f112.png",
+                  "skillid": 340,
+                  "skillname": "Enemy's Bane",
+                  "skilltag": [
+                    {
+                      "tagid": 23,
+                      "tagname": "Debuff",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 10   Mana Cost: 60",
+                  "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+25% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
+                  "skillid": 310,
+                  "skillname": "Orbiting Swords",
+                  "skilltag": [
+                    {
+                      "tagid": 32,
+                      "tagname": "AOE",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 7   Mana Cost: 40",
+                  "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
+                  "skillid": 320,
+                  "skillname": "Charge",
+                  "skilltag": [
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 44   Mana Cost: 100",
+                  "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+160% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
+                  "skillid": 330,
+                  "skillname": "Triple Sweep",
+                  "skilltag": [
+                    {
+                      "tagid": 31,
+                      "tagname": "Burst",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 21,
+                      "tagname": "CC",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "31"
+            }
+          ],
+          "heroskin": null,
+          "name": "Saber",
+          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3171fbce7f67586df05233bfa1635c5.png",
+          "recommendlevel": [
+            "3",
+            "1",
+            "2"
+          ],
+          "recommendlevellabel": "3-1-2",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "668541caaa8e7f6ec4703d8a",
+              "caption": "打野",
+              "configId": 144237,
+              "createdAt": 1720009162509,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+                "road_sort_id": "4",
+                "road_sort_title": "Jungle"
+              },
+              "dynamic": null,
+              "id": 2732080,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022951463,
+              "updatedUser": "nickjin"
+            },
+            {
+              "_id": "66854202aa8e7f6ec4703d8f",
+              "caption": "辅助",
+              "configId": 144237,
+              "createdAt": 1720009218480,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+                "road_sort_id": "3",
+                "road_sort_title": "Roam"
+              },
+              "dynamic": null,
+              "id": 2732083,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022949109,
+              "updatedUser": "nickjin"
+            }
+          ],
+          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsortlabel": [
+            "Jungling",
+            "Roaming"
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5980d535886303ad116fba3463c76ce.png",
+          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "sorticon2": "",
+          "sortid": [
+            {
+              "_id": "6698bffd613093b976b4a970",
+              "caption": "3刺客",
+              "configId": 144237,
+              "createdAt": 1721286653803,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+                "sort_id": "3",
+                "sort_title": "assassin"
+              },
+              "dynamic": null,
+              "id": 2740661,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023131050,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "sortlabel": [
+            "Assassin",
+            ""
+          ],
+          "speciality": [
+            "Charge",
+            "Finisher"
+          ],
+          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a34d4efbc83556361b484f5d3d6cd463.jpg",
+          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_15e49c7cc5398ca2d903a485145c0702.jpg",
+          "story": "A swordsman in pursuit of invincibility, used by Laboratory 1718.",
+          "tale": ""
+        },
+        "id": 100377,
+        "sourceId": 2756563
+      },
+      "hero_id": 3,
+      "relation": {
+        "assist": {
+          "desc": "Saber works well with high-damage heroes who can help him burst down enemy heroes in teamfights, such as Kadita and Cyclops.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            75,
+            33,
+            0
+          ]
+        },
+        "strong": {
+          "desc": "Saber's deadly combo makes him strong against squishy heroes, such as Layla and Eudora.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            18,
+            15,
+            0
+          ]
+        },
+        "weak": {
+          "desc": "Saber is countered by Support heroes with Survivability buffs, like Estes and Faramis.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            34,
+            76,
+            0
+          ]
+        }
+      },
+      "url": "https://play.mobilelegends.com/lore/hero/Saber"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "65b1f89f26ca28031f8b6b7b",
+            "caption": "003剑锋",
+            "configId": 144237,
+            "createdAt": 1706162335066,
+            "createdUser": "nickjin",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9642be6622ac24480431681f09ad7380.png",
+              "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_15e49c7cc5398ca2d903a485145c0702.jpg",
+              "hero": {
+                "_createdAt": 1724837697935,
+                "_id": "66ceef41af5771f18c500989",
+                "_updatedAt": 1794376498347,
+                "data": {
+                  "abilityshow": [
+                    "20",
+                    "60",
+                    "60",
+                    "30"
+                  ],
+                  "difficulty": "30",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+                  "heroid": 3,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\"><1060></font> by 3-8 for 5s (up to 5 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1ec282b532be7af31153ce75b206f112.png",
+                          "skillid": 340,
+                          "skillname": "Enemy's Bane",
+                          "skilltag": [
+                            {
+                              "tagid": 23,
+                              "tagname": "Debuff",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 10   Mana Cost: 60",
+                          "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+25% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
+                          "skillid": 310,
+                          "skillname": "Orbiting Swords",
+                          "skilltag": [
+                            {
+                              "tagid": 32,
+                              "tagname": "AOE",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 7   Mana Cost: 40",
+                          "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
+                          "skillid": 320,
+                          "skillname": "Charge",
+                          "skilltag": [
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 44   Mana Cost: 100",
+                          "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+160% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
+                          "skillid": 330,
+                          "skillname": "Triple Sweep",
+                          "skilltag": [
+                            {
+                              "tagid": 31,
+                              "tagname": "Burst",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 21,
+                              "tagname": "CC",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "31"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Saber",
+                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3171fbce7f67586df05233bfa1635c5.png",
+                  "recommendlevel": [
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "recommendlevellabel": "3-1-2",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "668541caaa8e7f6ec4703d8a",
+                      "caption": "打野",
+                      "configId": 144237,
+                      "createdAt": 1720009162509,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+                        "road_sort_id": "4",
+                        "road_sort_title": "Jungle"
+                      },
+                      "dynamic": null,
+                      "id": 2732080,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022951463,
+                      "updatedUser": "nickjin"
+                    },
+                    {
+                      "_id": "66854202aa8e7f6ec4703d8f",
+                      "caption": "辅助",
+                      "configId": 144237,
+                      "createdAt": 1720009218480,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+                        "road_sort_id": "3",
+                        "road_sort_title": "Roam"
+                      },
+                      "dynamic": null,
+                      "id": 2732083,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022949109,
+                      "updatedUser": "nickjin"
+                    }
+                  ],
+                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsortlabel": [
+                    "Jungling",
+                    "Roaming"
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5980d535886303ad116fba3463c76ce.png",
+                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "sorticon2": "",
+                  "sortid": [
+                    {
+                      "_id": "6698bffd613093b976b4a970",
+                      "caption": "3刺客",
+                      "configId": 144237,
+                      "createdAt": 1721286653803,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+                        "sort_id": "3",
+                        "sort_title": "assassin"
+                      },
+                      "dynamic": null,
+                      "id": 2740661,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023131050,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "sortlabel": [
+                    "Assassin",
+                    ""
+                  ],
+                  "speciality": [
+                    "Charge",
+                    "Finisher"
+                  ],
+                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a34d4efbc83556361b484f5d3d6cd463.jpg",
+                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_15e49c7cc5398ca2d903a485145c0702.jpg",
+                  "story": "A swordsman in pursuit of invincibility, used by Laboratory 1718.",
+                  "tale": ""
+                },
+                "id": 100377,
+                "sourceId": 2756563
+              },
+              "hero_id": 3,
+              "relation": {
+                "assist": {
+                  "desc": "Saber works well with high-damage heroes who can help him burst down enemy heroes in teamfights, such as Kadita and Cyclops.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    75,
+                    33,
+                    0
+                  ]
+                },
+                "strong": {
+                  "desc": "Saber's deadly combo makes him strong against squishy heroes, such as Layla and Eudora.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    18,
+                    15,
+                    0
+                  ]
+                },
+                "weak": {
+                  "desc": "Saber is countered by Support heroes with Survivability buffs, like Estes and Faramis.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    34,
+                    76,
+                    0
+                  ]
+                }
+              },
+              "url": "https://play.mobilelegends.com/lore/hero/Saber"
+            },
+            "dynamic": null,
+            "id": 2667595,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1726805440128,
+            "updatedUser": "nickjin"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 3
+}

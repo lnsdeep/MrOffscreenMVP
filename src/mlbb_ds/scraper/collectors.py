@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import time
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -26,7 +27,14 @@ def write_json_atomic(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(f"{path.suffix}.tmp")
     tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp_path.replace(path)
+    for attempt in range(5):
+        try:
+            tmp_path.replace(path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.05 * (attempt + 1))
 
 
 def _positive_int(val: Any) -> int | None:
@@ -121,6 +129,28 @@ async def paginate_gms(
     }
 
 
+def resolve_rank_tiers(registry: EndpointRegistry) -> dict[str, int]:
+    """Return dynamic CMS rank tiers if discovered, else fallback constants."""
+    if registry.metadata and registry.metadata.ranks:
+        return dict(registry.metadata.ranks)
+    return dict(RANK_TIERS)
+
+
+def resolve_days_list(registry: EndpointRegistry) -> tuple[int, ...]:
+    """Return dynamic CMS day windows if discovered, else fallback constants."""
+    if registry.metadata and registry.metadata.timeframes:
+        return tuple(sorted(registry.metadata.timeframes.keys()))
+    discovered = sorted(
+        int(name.removeprefix("hero_rank_").removesuffix("d"))
+        for name in registry.endpoints
+        if name.startswith("hero_rank_") and name.endswith("d")
+        and name.removeprefix("hero_rank_").removesuffix("d").isdigit()
+    )
+    if discovered:
+        return tuple(discovered)
+    return TIMEFRAME_DAYS
+
+
 class CheckpointStore:
     """Persists completed and failed work keys so interrupted runs resume cleanly."""
 
@@ -131,9 +161,11 @@ class CheckpointStore:
     def _load(self, snapshot_date: str, kind: str) -> CheckpointState:
         if self.path.exists():
             try:
-                return CheckpointState.model_validate(
+                loaded = CheckpointState.model_validate(
                     json.loads(self.path.read_text(encoding="utf-8"))
                 )
+                if loaded.snapshot_date == snapshot_date and loaded.kind == kind:
+                    return loaded
             except (OSError, ValueError):
                 pass
         return CheckpointState(snapshot_date=snapshot_date, kind=kind)
@@ -141,14 +173,19 @@ class CheckpointStore:
     def is_done(self, key: str) -> bool:
         return key in self.state.completed_keys
 
-    def mark_done(self, key: str) -> None:
+    def mark_done(self, key: str, *, save: bool = True) -> None:
         if key not in self.state.completed_keys:
             self.state.completed_keys.append(key)
         self.state.failed_keys.pop(key, None)
-        self._save()
+        if save:
+            self._save()
 
-    def mark_failed(self, key: str, reason: str) -> None:
+    def mark_failed(self, key: str, reason: str, *, save: bool = True) -> None:
         self.state.failed_keys[key] = reason
+        if save:
+            self._save()
+
+    def save(self) -> None:
         self._save()
 
     def _save(self) -> None:
@@ -204,6 +241,7 @@ class StaticCollector:
         force: bool = False,
         download_images: bool = True,
         only_hero_ids: set[int] | None = None,
+        sync_combos: bool = False,
     ) -> SyncSummary:
         summary = SyncSummary(kind="static")
         self.paths.raw_static_dir.mkdir(parents=True, exist_ok=True)
@@ -244,27 +282,126 @@ class StaticCollector:
                     raw_detail["hero_id"] = hero_id
                     write_json_atomic(detail_file, raw_detail)
                     summary.completed += 1
-                except CircuitBreakerOpenError:
+                except CircuitBreakerOpenError as exc:
                     summary.aborted_by_circuit_breaker = True
+                    summary.last_error = str(exc)
                     return summary
-                except Exception:
+                except Exception as exc:
                     summary.failed += 1
+                    summary.last_error = str(exc)
+
+        combo_spec = registry.endpoints.get("hero_combos")
+        if sync_combos and combo_spec is not None:
+            combo_targets = sorted(candidate_ids or self.known_hero_ids())
+            for hero_id in combo_targets:
+                combo_file = self.paths.raw_static_dir / "combos" / f"{hero_id}.json"
+                if combo_file.exists() and not force:
+                    continue
+                try:
+                    raw_combo = await paginate_gms(
+                        client,
+                        "hero_combos",
+                        combo_spec,
+                        extra_filters=[{"field": "hero_id", "operator": "eq", "value": hero_id}],
+                        max_pages=2,
+                    )
+                    raw_combo["hero_id"] = hero_id
+                    write_json_atomic(combo_file, raw_combo)
+                except CircuitBreakerOpenError as exc:
+                    summary.aborted_by_circuit_breaker = True
+                    summary.last_error = str(exc)
+                    return summary
+                except Exception as exc:
+                    summary.failed += 1
+                    summary.last_error = str(exc)
 
         if download_images:
-            summary.images_downloaded = await self._sync_images(client, records)
+            img_summary = await ImageSyncCollector(self.paths, self.pacing).sync(
+                client, registry, refresh_catalog=False
+            )
+            summary.images_downloaded = img_summary.images_downloaded
 
         return summary
 
-    async def _sync_images(
+class ImageSyncCollector:
+    """Diff-only hero image collector: downloads only missing or URL-changed assets."""
+
+    def __init__(self, paths: ProjectPaths, pacing: PacingConfig | None = None) -> None:
+        self.paths = paths
+        self.pacing = pacing or PacingConfig()
+
+    def _load_manifest(self) -> dict[str, dict[str, str]]:
+        manifest_file = self.paths.image_manifest_file
+        if not manifest_file.exists():
+            return {}
+        try:
+            raw = json.loads(manifest_file.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("assets"), dict):
+                return dict(raw["assets"])
+            if isinstance(raw, dict):
+                return dict(raw)
+        except (OSError, ValueError):
+            pass
+        return {}
+
+    def _save_manifest(self, assets: dict[str, dict[str, str]]) -> None:
+        write_json_atomic(
+            self.paths.image_manifest_file,
+            {"updated_at": datetime.now(UTC).isoformat(), "assets": assets},
+        )
+
+    async def sync(
         self,
         client: PoliteGmsClient,
-        catalog_records: list[dict[str, Any]],
-    ) -> int:
-        downloaded = 0
-        image_targets: list[tuple[int, str, str]] = []
-        seen_urls: set[tuple[int, str]] = set()
+        registry: EndpointRegistry,
+        *,
+        force: bool = False,
+        refresh_catalog: bool = True,
+    ) -> SyncSummary:
+        summary = SyncSummary(kind="images")
+        self.paths.raw_static_dir.mkdir(parents=True, exist_ok=True)
+        catalog_path = self.paths.raw_static_dir / "heroes_catalog.json"
 
-        # Collect image URLs from both catalog records and saved detail files.
+        catalog_records: list[dict[str, Any]] = []
+        if refresh_catalog and "hero_list" in registry.endpoints:
+            catalog_data = await paginate_gms(
+                client, "hero_list", registry.endpoints["hero_list"]
+            )
+            write_json_atomic(catalog_path, catalog_data)
+            catalog_records = catalog_data["records"]
+        elif catalog_path.exists():
+            catalog_records = json.loads(catalog_path.read_text(encoding="utf-8")).get(
+                "records", []
+            )
+
+        manifest = self._load_manifest()
+
+        # Check lightweight rank table too if refreshing, to detect revamped head icons.
+        changed_hero_ids: set[int] = set()
+        if refresh_catalog and "hero_detail" in registry.endpoints:
+            known_details = StaticCollector(self.paths, self.pacing).existing_detail_ids()
+            for rec in catalog_records:
+                hid = extract_hero_id(rec)
+                if hid is None:
+                    continue
+                if hid not in known_details:
+                    changed_hero_ids.add(hid)
+                    continue
+                for asset_kind, url in _extract_image_urls(rec):
+                    prev = manifest.get(f"{hid}:{asset_kind}", {})
+                    if prev.get("url") and prev.get("url") != url:
+                        changed_hero_ids.add(hid)
+
+            if changed_hero_ids:
+                await StaticCollector(self.paths, self.pacing).sync(
+                    client,
+                    registry,
+                    force=True,
+                    download_images=False,
+                    only_hero_ids=changed_hero_ids,
+                )
+
+        # Gather all image URLs from catalog + local details.
         all_sources: list[tuple[int, dict[str, Any]]] = []
         for rec in catalog_records:
             if (hid := extract_hero_id(rec)) is not None:
@@ -280,23 +417,60 @@ class StaticCollector:
                 for rec in payload.get("records", []):
                     all_sources.append((hid, rec))
 
+        # Prefer detail records over catalog records when both provide the same kind.
+        desired: dict[tuple[int, str], str] = {}
         for hid, rec in all_sources:
             for asset_kind, url in _extract_image_urls(rec):
-                if (hid, asset_kind) not in seen_urls:
-                    seen_urls.add((hid, asset_kind))
-                    image_targets.append((hid, asset_kind, url))
+                desired[(hid, asset_kind)] = url
 
-        for hid, asset_kind, url in image_targets:
+        pending_downloads: list[tuple[str, str, Path, bool]] = []
+        for (hid, asset_kind), url in sorted(desired.items()):
+            key = f"{hid}:{asset_kind}"
             ext = Path(urlparse(url).path).suffix or ".png"
             dest = self.paths.assets_heroes_dir / str(hid) / f"{asset_kind}{ext}"
-            try:
-                if await client.download_file(url, dest):
-                    downloaded += 1
-            except CircuitBreakerOpenError:
-                break
-            except Exception:
+            prev_url = manifest.get(key, {}).get("url")
+            url_changed = prev_url is not None and prev_url != url
+            needs_download = (
+                force or not dest.exists() or dest.stat().st_size == 0 or url_changed
+            )
+            if not needs_download:
+                if prev_url is None:
+                    manifest[key] = {
+                        "url": url,
+                        "local_path": dest.relative_to(self.paths.root).as_posix(),
+                    }
+                summary.skipped += 1
                 continue
-        return downloaded
+            pending_downloads.append((key, url, dest, force or url_changed))
+
+        async def _fetch_one(key: str, url: str, dest: Path, overwrite: bool) -> None:
+            if summary.aborted_by_circuit_breaker:
+                return
+            try:
+                changed_on_disk = await client.download_file(url, dest, overwrite=overwrite)
+                if changed_on_disk:
+                    summary.images_downloaded += 1
+                summary.completed += 1
+                manifest[key] = {
+                    "url": url,
+                    "local_path": dest.relative_to(self.paths.root).as_posix(),
+                }
+            except CircuitBreakerOpenError:
+                summary.aborted_by_circuit_breaker = True
+            except Exception as exc:
+                summary.last_error = str(exc)
+                summary.failed += 1
+
+        for idx in range(0, len(pending_downloads), 40):
+            if summary.aborted_by_circuit_breaker:
+                break
+            batch = pending_downloads[idx : idx + 40]
+            await asyncio.gather(*(_fetch_one(*item) for item in batch))
+            self._save_manifest(manifest)
+
+        self._save_manifest(manifest)
+        summary.total_records = len(desired)
+        return summary
 
 
 def _extract_image_urls(record: dict[str, Any]) -> list[tuple[str, str]]:
@@ -318,6 +492,7 @@ def _extract_image_urls(record: dict[str, Any]) -> list[tuple[str, str]]:
             ("painting", "portrait"),
             ("squarehead", "squarehead"),
             ("squarehead_big", "squarehead_big"),
+            ("squareheadbig", "squarehead_big"),
         ):
             val = obj.get(field_name)
             if isinstance(val, str) and val.startswith(("http://", "https://")):
@@ -337,66 +512,98 @@ class RankTableCollector:
         client: PoliteGmsClient,
         registry: EndpointRegistry,
         *,
-        ranks: tuple[str, ...] = tuple(RANK_TIERS.keys()),
-        days_list: tuple[int, ...] = TIMEFRAME_DAYS,
+        ranks: tuple[str, ...] | None = None,
+        days_list: tuple[int, ...] | None = None,
         snapshot_date: str | None = None,
+        overwrite_latest: bool = True,
+        force: bool = False,
     ) -> tuple[SyncSummary, set[int]]:
-        snap = snapshot_date or date.today().isoformat()
-        day_dir = self.paths.raw_daily_dir / snap
+        rank_map = resolve_rank_tiers(registry)
+        resolved_ranks = ranks if ranks is not None else tuple(rank_map.keys())
+        resolved_days = days_list if days_list is not None else resolve_days_list(registry)
+
+        actual_date = snapshot_date or date.today().isoformat()
+        folder_name = "latest" if (snapshot_date is None and overwrite_latest) else actual_date
+        day_dir = self.paths.raw_daily_dir / folder_name
         day_dir.mkdir(parents=True, exist_ok=True)
-        checkpoint = CheckpointStore(day_dir / "checkpoint.json", snap, "daily_ranks")
+        checkpoint = CheckpointStore(day_dir / "checkpoint.json", actual_date, "daily_ranks")
         summary = SyncSummary(kind="daily_ranks")
         discovered_hero_ids: set[int] = set()
 
-        rank_spec = registry.endpoints.get("hero_rank")
-        if rank_spec is None:
+        base_rank_spec = registry.endpoints.get("hero_rank")
+        if base_rank_spec is None and not any(
+            f"hero_rank_{d}d" in registry.endpoints for d in resolved_days
+        ):
             raise RuntimeError(
                 "Missing 'hero_rank' endpoint. "
                 "Run `mlbb-ds discover` or configure `config/endpoints.override.json`."
             )
 
-        filter_mode: str | None = None
+        filter_mode_by_endpoint: dict[str, str] = {}
 
-        for rank_name in ranks:
-            if rank_name not in RANK_TIERS:
-                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(RANK_TIERS)}")
-            rank_code = RANK_TIERS[rank_name]
+        for rank_name in resolved_ranks:
+            if rank_name not in rank_map:
+                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(rank_map)}")
+            rank_code = rank_map[rank_name]
 
-            for days in days_list:
+            for days in resolved_days:
                 key = f"{rank_name}:{days}d"
                 out_file = day_dir / f"rank_{rank_name}_{days}d.json"
-                if checkpoint.is_done(key) and out_file.exists():
+                if not force and checkpoint.is_done(key) and out_file.exists():
                     summary.skipped += 1
                     discovered_hero_ids.update(_hero_ids_from_file(out_file))
                     continue
 
-                active_mode = filter_mode or "template"
+                day_endpoint_name = f"hero_rank_{days}d"
+                if day_endpoint_name in registry.endpoints:
+                    endpoint_name = day_endpoint_name
+                    rank_spec = registry.endpoints[day_endpoint_name]
+                    default_include_days = False
+                elif base_rank_spec is not None:
+                    endpoint_name = "hero_rank"
+                    rank_spec = base_rank_spec
+                    default_include_days = True
+                else:
+                    summary.failed += 1
+                    summary.last_error = f"Missing '{day_endpoint_name}' endpoint."
+                    continue
+
+                active_mode = filter_mode_by_endpoint.get(
+                    endpoint_name,
+                    "template" if default_include_days else "no_days",
+                )
                 filters = self._build_rank_filters(
                     rank_spec, rank_code=rank_code, days=days, mode=active_mode
                 )
                 try:
                     data = await paginate_gms(
-                        client, "hero_rank", rank_spec, extra_filters=filters
+                        client, endpoint_name, rank_spec, extra_filters=filters
                     )
-                    if not data["records"] and filter_mode is None:
+                    if not data["records"] and endpoint_name not in filter_mode_by_endpoint:
                         probed = await self._probe_filter_mode(
-                            client, rank_spec, rank_name, days
+                            client,
+                            rank_spec,
+                            rank_name,
+                            days,
+                            rank_map=rank_map,
+                            endpoint_name=endpoint_name,
+                            prefer_no_days=not default_include_days,
                         )
-                        filter_mode = probed
-                        if probed != "template":
+                        filter_mode_by_endpoint[endpoint_name] = probed
+                        if probed != active_mode:
                             filters = self._build_rank_filters(
                                 rank_spec, rank_code=rank_code, days=days, mode=probed
                             )
                             data = await paginate_gms(
-                                client, "hero_rank", rank_spec, extra_filters=filters
+                                client, endpoint_name, rank_spec, extra_filters=filters
                             )
-                    elif data["records"] and filter_mode is None:
-                        filter_mode = "template"
+                    elif data["records"] and endpoint_name not in filter_mode_by_endpoint:
+                        filter_mode_by_endpoint[endpoint_name] = active_mode
 
                     data["rank"] = rank_name
                     data["rank_code"] = rank_code
                     data["days"] = days
-                    data["snapshot_date"] = snap
+                    data["snapshot_date"] = actual_date
                     write_json_atomic(out_file, data)
                     checkpoint.mark_done(key)
                     summary.completed += 1
@@ -440,7 +647,7 @@ class RankTableCollector:
         ]
         by_field = {f.get("field"): f for f in template_filters if f.get("field")}
 
-        use_str = mode == "str" or (
+        use_str = mode in ("str", "no_days_str") or (
             "bigrank" in by_field and isinstance(by_field["bigrank"].get("value"), str)
         )
         rank_val: int | str = str(rank_code) if use_str else rank_code
@@ -448,13 +655,14 @@ class RankTableCollector:
 
         filters: list[dict[str, Any]] = [
             {"field": "bigrank", "operator": "eq", "value": rank_val},
-            {"field": "days", "operator": "eq", "value": days_val},
         ]
+        if mode not in ("no_days", "no_days_str"):
+            filters.append({"field": "days", "operator": "eq", "value": days_val})
         if mode == "match_type_0":
             filters.append({"field": "match_type", "operator": "eq", "value": 0})
         elif mode == "match_type_1":
             filters.append({"field": "match_type", "operator": "eq", "value": 1})
-        elif mode == "template" and "match_type" in by_field:
+        elif mode in ("template", "no_days", "no_days_str") and "match_type" in by_field:
             filters.append(copy.deepcopy(by_field["match_type"]))
         return filters
 
@@ -464,10 +672,26 @@ class RankTableCollector:
         spec: EndpointSpec,
         sample_rank: str,
         sample_days: int,
+        *,
+        rank_map: dict[str, int] | None = None,
+        endpoint_name: str = "hero_rank",
+        prefer_no_days: bool = False,
     ) -> str:
         """Auto-detect which rank filter shape returns records on the live endpoint."""
-        rank_code = RANK_TIERS.get(sample_rank, 101)
-        modes = ("template", "match_type_0", "match_type_1", "str", "none")
+        rank_code = (rank_map or RANK_TIERS).get(sample_rank, 101)
+        modes = (
+            ("no_days", "no_days_str", "template", "match_type_0", "match_type_1", "str", "none")
+            if prefer_no_days
+            else (
+                "template",
+                "match_type_0",
+                "match_type_1",
+                "str",
+                "no_days",
+                "no_days_str",
+                "none",
+            )
+        )
         for mode in modes:
             filters = self._build_rank_filters(
                 spec, rank_code=rank_code, days=sample_days, mode=mode
@@ -475,7 +699,7 @@ class RankTableCollector:
             payload = _build_gms_payload(spec.payload_template, page_index=1, extra_filters=filters)
             payload["pageSize"] = min(int(payload.get("pageSize", 20)), 20)
             try:
-                raw = await client.post_gms("hero_rank", spec, payload)
+                raw = await client.post_gms(endpoint_name, spec, payload)
             except CircuitBreakerOpenError:
                 raise
             except Exception:
@@ -483,7 +707,7 @@ class RankTableCollector:
             records, _ = extract_records(raw)
             if records:
                 return mode
-        return "template"
+        return "no_days" if prefer_no_days else "template"
 
 
 class MatchupCollector:
@@ -502,16 +726,23 @@ class MatchupCollector:
         ranks: tuple[str, ...] = ("glory",),
         days_list: tuple[int, ...] = (7,),
         snapshot_date: str | None = None,
+        overwrite_latest: bool = True,
+        types: tuple[str, ...] = ("counter", "synergy"),
+        force: bool = False,
     ) -> SyncSummary:
-        snap = snapshot_date or date.today().isoformat()
-        matchup_dir = self.paths.raw_matchups_dir / snap
+        actual_date = snapshot_date or date.today().isoformat()
+        folder_name = "latest" if (snapshot_date is None and overwrite_latest) else actual_date
+        matchup_dir = self.paths.raw_matchups_dir / folder_name
         matchup_dir.mkdir(parents=True, exist_ok=True)
-        checkpoint = CheckpointStore(matchup_dir / "checkpoint.json", snap, "matchups")
+        checkpoint = CheckpointStore(matchup_dir / "checkpoint.json", actual_date, "matchups")
         summary = SyncSummary(kind="matchups")
+        rank_map = resolve_rank_tiers(registry)
 
+        type_to_ep = {"counter": "hero_counter", "synergy": "hero_synergy"}
+        desired_eps = [type_to_ep[t] for t in types if t in type_to_ep]
         endpoint_specs = [
             (name, registry.endpoints[name])
-            for name in ("hero_counter", "hero_synergy")
+            for name in desired_eps
             if name in registry.endpoints
         ]
         if not endpoint_specs and "hero_detail" in registry.endpoints:
@@ -521,47 +752,115 @@ class MatchupCollector:
             raise RuntimeError(
                 "Missing 'hero_counter'/'hero_synergy'/'hero_detail' endpoints "
                 f"(discovered: {available}). "
-                "Run `mlbb-ds discover --use-browser` or configure overrides."
+                "Run `mlbb-ds discover` or configure overrides."
             )
 
         for rank_name in ranks:
-            if rank_name not in RANK_TIERS:
-                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(RANK_TIERS)}")
-            rank_code = RANK_TIERS[rank_name]
+            if rank_name not in rank_map:
+                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(rank_map)}")
 
+        pending_tasks: list[
+            tuple[str, Path, str, EndpointSpec, list[dict[str, Any]], int, str, int]
+        ] = []
+
+        for rank_name in ranks:
+            rank_code = rank_map[rank_name]
             for days in days_list:
+                day_rank_spec = registry.endpoints.get(f"hero_rank_{days}d")
                 for hero_id in sorted(hero_ids):
                     for endpoint_name, spec in endpoint_specs:
                         key = f"{endpoint_name}:{rank_name}:{days}d:{hero_id}"
                         filename = f"{endpoint_name}_{rank_name}_{days}d_{hero_id}.json"
                         out_file = matchup_dir / filename
-                        if checkpoint.is_done(key) and out_file.exists():
+                        if not force and checkpoint.is_done(key) and out_file.exists():
                             summary.skipped += 1
                             continue
 
                         hero_field = "hero_id" if endpoint_name == "hero_detail" else "main_heroid"
-                        filters = [
-                            {"field": hero_field, "operator": "eq", "value": hero_id},
-                            {"field": "bigrank", "operator": "eq", "value": rank_code},
-                            {"field": "days", "operator": "eq", "value": days},
-                        ]
-                        try:
-                            data = await paginate_gms(
-                                client, endpoint_name, spec, extra_filters=filters, max_pages=3
+                        if (
+                            endpoint_name in ("hero_counter", "hero_synergy")
+                            and day_rank_spec is not None
+                        ):
+                            active_spec = EndpointSpec(
+                                url=day_rank_spec.url,
+                                method=spec.method,
+                                headers=spec.headers or day_rank_spec.headers,
+                                payload_template=spec.payload_template,
                             )
-                            data["hero_id"] = hero_id
-                            data["rank"] = rank_name
-                            data["days"] = days
-                            data["snapshot_date"] = snap
-                            write_json_atomic(out_file, data)
-                            checkpoint.mark_done(key)
-                            summary.completed += 1
-                        except CircuitBreakerOpenError:
-                            summary.aborted_by_circuit_breaker = True
-                            return summary
-                        except Exception as exc:
-                            checkpoint.mark_failed(key, str(exc))
-                            summary.failed += 1
+                            filters = [
+                                {"field": hero_field, "operator": "eq", "value": hero_id},
+                                {"field": "bigrank", "operator": "eq", "value": str(rank_code)},
+                                {
+                                    "field": "match_type",
+                                    "operator": "eq",
+                                    "value": 1 if endpoint_name == "hero_synergy" else 0,
+                                },
+                            ]
+                        else:
+                            active_spec = spec
+                            filters = [
+                                {"field": hero_field, "operator": "eq", "value": hero_id},
+                                {"field": "bigrank", "operator": "eq", "value": rank_code},
+                                {"field": "days", "operator": "eq", "value": days},
+                            ]
+                        pending_tasks.append(
+                            (
+                                key,
+                                out_file,
+                                endpoint_name,
+                                active_spec,
+                                filters,
+                                hero_id,
+                                rank_name,
+                                days,
+                            )
+                        )
+
+        sem = asyncio.Semaphore(max(1, self.pacing.max_concurrency))
+        batch_size = max(10, self.pacing.max_concurrency * 5)
+
+        async def _fetch_one(
+            task: tuple[str, Path, str, EndpointSpec, list[dict[str, Any]], int, str, int],
+        ) -> bool:
+            key, out_file, endpoint_name, active_spec, filters, hero_id, rank_name, days = task
+            if summary.aborted_by_circuit_breaker:
+                return False
+            async with sem:
+                if summary.aborted_by_circuit_breaker:
+                    return False
+                try:
+                    data = await paginate_gms(
+                        client,
+                        endpoint_name,
+                        active_spec,
+                        extra_filters=filters,
+                        max_pages=3,
+                    )
+                    data["hero_id"] = hero_id
+                    data["rank"] = rank_name
+                    data["days"] = days
+                    data["snapshot_date"] = actual_date
+                    write_json_atomic(out_file, data)
+                    checkpoint.mark_done(key, save=False)
+                    summary.completed += 1
+                    return True
+                except CircuitBreakerOpenError as exc:
+                    summary.aborted_by_circuit_breaker = True
+                    summary.last_error = str(exc)
+                    return False
+                except Exception as exc:
+                    checkpoint.mark_failed(key, str(exc), save=False)
+                    summary.last_error = str(exc)
+                    summary.failed += 1
+                    return True
+
+        for idx in range(0, len(pending_tasks), batch_size):
+            batch = pending_tasks[idx : idx + batch_size]
+            results = await asyncio.gather(*(_fetch_one(task) for task in batch))
+            if any(results):
+                checkpoint.save()
+            if summary.aborted_by_circuit_breaker:
+                return summary
 
         return summary
 

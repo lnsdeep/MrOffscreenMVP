@@ -1,0 +1,187 @@
+# MrOffscreenMVP — Technical Architecture & Feature Split-Up Blueprint
+
+**Author**: Technical Architect  
+**Status**: Active Blueprint (Baseline Verified: 133 heroes, 3,990 rank rows, 782 hero images, `ruff` + 23 `pytest` passing)  
+**Target Delivery**:
+1. Optimized **Weekly Automated + Customized On-Demand** GitHub Actions data refresh & analytics pipeline.
+2. Fast, mobile-first **GitHub Pages Static Web Application** (`web/`) consuming compact web-optimized data bundles and `assets/heroes/`.
+3. **Independent QA Release Gate** (`.agents/team/QA_GATE.md`) enforced before any push to the repository.
+
+---
+
+## 1. End-to-End System Architecture
+
+The platform is structured as a decoupled 4-stage pipeline where each stage communicates strictly through versioned file contracts in the repository—requiring **zero backend servers** at runtime on GitHub Pages.
+
+```mermaid
+flowchart TD
+    CMS["Moonton CMS & GMS APIs"] --> P1["Phase 1: Data Collection & Builder (src/mlbb_ds/scraper, dataset)"]
+    P1 -->|"data/raw/ + data/processed/*.parquet,.csv + meta.json"| P2["Phase 2: Analytics & Web Exporter (src/mlbb_ds/analytics)"]
+    P1 -->|"assets/heroes/<id>/<kind>.<ext> + image_manifest.json"| Assets["Static Image Assets (assets/heroes/)"]
+    P2 -->|"data/analytics/*.parquet,.csv + model_metrics.json"| Analytics["Pre-Computed Analytics Store"]
+    P2 -->|"mlbb-ds export-web -> data/web/*.min.json"| WebData["Compact Web Bundle (data/web/)"]
+    WebData --> Build["Phase 3: Vite + TypeScript Build (web/)"]
+    Assets --> Build
+    Build -->|"dist/ ( ./ relative base )"| Pages["GitHub Pages Static App"]
+    P1 --> QA["Independent QA Gate (.agents/team/QA_GATE.md)"]
+    P2 --> QA
+    Build --> QA
+    QA -->|"APPROVED only"| Push["Git Push / Pages Deploy"]
+```
+
+### Stage Responsibilities & Invariants
+
+| Stage | Module / Location | Core Responsibility | Key Invariants |
+| :--- | :--- | :--- | :--- |
+| **Phase 1 — Collection & Normalization** | `src/mlbb_ds/scraper/`, `src/mlbb_ds/dataset/builder.py` | Polite CMS discovery (`basev4`), rank tables (`sync-ranks`), diff-only images (`sync-images`), static details/combos (`sync-static`), deep matchups (`sync-matchups`), Parquet/CSV normalization (`build`). | Polite pacing + circuit breaker; `--force` bypasses checkpoints; combo failures surface in `SyncSummary`; `hero_images.local_path` preserves actual CDN extensions (`.png`, `.jpg`, `.webp`). |
+| **Phase 2 — Analytics & Web Exporter** | `src/mlbb_ds/analytics/` (`tier_list.py`, `matchup_model.py`, `draft_engine.py`, `web_export.py`) | Empirical Bayes tier lists (`S+`–`D`), hybrid Kit-Ridge + ALS `N × N` counter/synergy matrices, 5v5 draft scoring, and compact JSON bundle generation (`export-web`). | Counter sign: `> 0` means `hero_id` counters `opponent_id`. Synergy sign: `> 0` means strong duo. CV evaluates strictly on raw observed edges (no mirrored/prior leakage). |
+| **Phase 3 — Static Web App** | `web/` (Vite + TypeScript + hash routing + `./` base path) | Mobile-first SPA with 4 core views: **Meta Tier List**, **5v5 Draft Room & Counter/Ban Advisor**, **Hero & Matchup Explorer**, and **Data/Model Freshness**. | Zero runtime Parquet/CSV parsing; consumes `data/web/*.min.json` + exact `local_path` images; works under any GitHub Pages subpath (`https://<user>.github.io/<repo>/`). |
+| **Stage 4 — CI/CD & Independent QA** | `.github/workflows/`, `.agents/team/QA_GATE.md` | Automated weekly refresh, customizable on-demand refresh, diff-only image sync, Pages build/deploy, and mandatory QA gate. | Concurrency-guarded workflows; `sync_images.yml` runs `build` + `export-web`; **no `git push` without QA `APPROVED`**. |
+
+---
+
+## 2. Audit Findings Addressed by This Architecture
+
+1. **Data Engineering Gaps**:
+   - `hero_combos.csv` / `hero_combos.parquet` currently have **0 rows** (39-byte header) because `sync-static --combos` has not populated raw combo JSONs and `StaticCollector.sync` (`src/mlbb_ds/scraper/collectors.py:287-307`) silently swallows `Exception` with `continue` instead of recording failures.
+   - `RankTableCollector.sync` (`collectors.py:510-545`) and `MatchupCollector.sync` (`collectors.py:710-760`) lack a `--force` flag to bypass `CheckpointStore` when re-running on the same UTC date.
+   - `MatchupCollector.sync` executes requests strictly sequentially across `(rank, days, hero_id, endpoint)` despite `PoliteGmsClient` already supporting bounded concurrency.
+   - `sync_images.yml` runs `mlbb-ds build` without `mlbb-ds analyze` / `export-web`; `daily_collect.yml` lacks a `concurrency` group and needs evolution into a **weekly automated + customizable on-demand** refresh architecture alongside a dedicated GitHub Pages deploy workflow.
+2. **Data Science & Modeling Gaps**:
+   - **CV Leakage / Contamination** (`matchup_model.py:183-209`, `_build_training_list` lines `265-295`): `val_pairs` is sliced from `pairs` *after* injecting mirrored directions (`-val * 0.85` / `val`) and `hero_relations` soft priors (`0.015` / `±0.018`), so CV RMSE/MAE/sign accuracy evaluate against synthetic targets rather than strictly held-out raw observed edges.
+   - **Unclipped Outliers** (`matchup_model.py:244-258`): Raw `increase_win_rate` spikes up to `+0.5996` (low-sample GMS edge noise) skew ridge/ALS residuals and `observed_lift` outputs.
+   - **Falsy `0.0` Bug** (`matchup_model.py:355`): `synergy_obs.get((i, j)) or synergy_obs.get((j, i))` treats an exact `0.0` observed synergy lift as missing and falls back to the opposite direction or `None`.
+   - **Scale Mismatch in `contest_rate`** (`tier_list.py:60`): `hero_rank_stats.csv` stores `pick_rate` as normalized hero share (~`0.002`–`0.02`, summing to ~1.0 across 133 heroes) while `ban_rate` is per-match ban rate (~`0.0`–`0.5+`). Adding `pick + ban` underweights pick presence by ~10× (since 10 heroes are picked per match).
+   - **Draft Composition Gaps** (`draft_engine.py:169-203`): `_composition_score()` checks duplicate `gold` lane and total `tank + support` / `cc`, but misses **double jungle**, **double mid**, and **physical/magic damage balance** checks.
+   - **Browser Payload Weight**: Raw `data/processed/*.csv` + `data/analytics/*.csv` total ~9.8 MB (with `hero_rank_subheroes.csv` at 3.27 MB and matrices/tier lists at 1.0–1.4 MB each), unsuitable for mobile browser startup.
+3. **Frontend & Domain Contract Gaps**:
+   - **Mixed Image Extensions**: `assets/heroes/<id>/` contains `.png`, `.jpg`, and `.webp` (e.g., `head.png`, `head_big.jpg`, `squarehead.jpg`, `portrait.png`), matching `builder.py:502-503` but contradicting `data/README.md:26` (`<kind>.png`).
+   - **Missing Web App**: No `web/` SPA or GitHub Pages deployment workflow exists yet.
+
+---
+
+## 3. Feature Split-Up Design (5 Cohesive Features)
+
+To enable parallel specialist execution with crisp integration boundaries, work is split into **5 Features**:
+
+| ID | Feature Name | Primary Owners | Rationale for Split | Upstream Dependencies |
+| :--- | :--- | :--- | :--- | :--- |
+| **F1** | **Pipeline Hardening & Weekly/Custom Refresh** | Data Engineer | Isolates all scraper reliability (`--force`, combo telemetry, bounded matchup concurrency) and GitHub Actions data-collection scheduling/concurrency from analytics math and UI. | None (first foundational layer) |
+| **F2** | **Analytics Calibration, Model Integrity & Draft Engine** | Data Science Developer (+ Domain Expert) | Fixes statistical/modeling bugs (`contest_rate`, CV leakage, outlier clipping, `0.0` falsy check, `_composition_score` rules + `ally_lanes`/`enemy_lanes` slot overrides) so all downstream tables, CLI, and web payloads are trustworthy. | F1 (benefits from populated `hero_combos` / reliable raw tables; code fixes can start immediately in parallel) |
+| **F3** | **Compact Web Data Contract & Asset Manifest Alignment** | Data Science Developer + Data Engineer | Decouples internal Parquet/CSV storage from browser-ready payloads via `mlbb-ds export-web` (`data/web/*.min.json`, including observed-edge bitsets) and resolves the `local_path` image-extension contract across `data/README.md`, `AGENTS.md`, and `README.md`. | F2 (for calibrated tier/matrix/draft outputs) |
+| **F4** | **GitHub Pages Interactive Web App (`web/`)** | Front-End Developer (+ UI/UX Designer, Domain Expert, BA) | Isolates the static Vite + TypeScript SPA (Meta Tier List, 5v5 Draft Room + Ban/Counter Advisor, Hero & Matchup Explorer, Data/Model Freshness) behind the F3 JSON schema contract and `UX_DESIGN.md` spec so UI development proceeds cleanly. | F3 (consumes `data/web/*.min.json` contract; scaffolding can start immediately against contract fixtures) |
+| **F5** | **CI/CD Pages Deployment & Independent QA Release Gate** | Data Engineer + Front-End Developer + Quality Assurance | Separates production build/deploy automation (`.github/workflows/deploy_pages.yml`, `ci.yml` web build check) and end-to-end independent verification (`QA_GATE.md`) from feature coding. | F1, F2, F3, F4 |
+
+### Feature Dependency Flow
+
+```mermaid
+flowchart LR
+    F1["F1: Pipeline Hardening & Weekly/Custom Refresh"] --> F3["F3: Compact Web Contract & Asset Fix"]
+    F2["F2: Analytics Calibration & Draft Engine"] --> F3
+    F3 --> F4["F4: GitHub Pages Interactive Web App"]
+    F1 --> F5["F5: CI/CD Pages Deploy & QA Release Gate"]
+    F4 --> F5
+```
+
+---
+
+## 4. Cross-Agent Task Division Matrix
+
+| Role | F1: Pipeline & Refresh | F2: Analytics & Draft | F3: Web Bundle & Docs | F4: GitHub Pages App | F5: CI/CD & QA Gate |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Technical Architect** | Reviews workflow triggers, concurrency groups, & `--force` CLI contract | Approves CV split methodology & `DraftEngine` slot-override parity | Defines `data/web/*.min.json` schema (incl. observed bitsets) & `./` asset path contract | Approves `UX_DESIGN.md` feasibility, SPA state architecture, routing, & bundle size budget | Reviews Pages workflow & coordinates QA defect triage |
+| **Business Analyst** | Decomposes F1 into Stories/Tasks in `BACKLOG.md` | Decomposes F2 into Stories/Tasks with metric AC | Decomposes F3 schema & doc-sync tasks | Decomposes F4 tabs/user flows & acceptance criteria aligned with `UX_DESIGN.md` | Tracks story statuses to `Done`; ensures zero unverified claims |
+| **Domain Expert** | Validates default weekly rank/window coverage (`glory`, `honor`, `mythic`, `all`) | Defines `contest_rate` 5v5 scaling, outlier bounds (`±0.15`), double jungle/mid & phys/magic damage rules | Validates hero lane/role/specialty tags, Match Presence vs Pick Share, & combo display metadata | Co-designs Meta Tier List defaults (`glory` 7d, rank-delta), 6/10 bans, flex-slot UX, & Hero Explorer | Audits live recommendations & tier list plausibility against MLBB meta |
+| **UI/UX Designer** (`ui-ux-designer`) | — | — | Defines provenance badge labels (`Official GMS` / `Kit Model Est.`), Match Presence formatting, & SVG lane/monogram fallbacks | Co-authors `.agents/team/UX_DESIGN.md` with Domain Expert (wireframes, dark MOBA tokens, WCAG AA contrast, `44px` touch targets, `<= 2`-tap draft flows) | Reviews rendered `web/` desktop/mobile UX, loading/empty states, & a11y parity before QA sign-off |
+| **Data Engineer** | Implements `--force` in `RankTableCollector`/`MatchupCollector`, surfaces `sync_combos` errors, adds bounded concurrency to `MatchupCollector`, refactors workflows (`weekly_refresh.yml`, `sync_images.yml`, `seasonal_static_sync.yml`) with concurrency guards | Ensures `hero_combos` & `hero_matchups` raw tables feed cleanly into `build` | Fixes `data/README.md` / `AGENTS.md` / `README.md` image extension docs; wires `export-web` into `build`/workflows | Copies/serves `assets/heroes/` & `data/web/` cleanly in build pipeline | Configures `deploy_pages.yml` & workflow permissions; fixes pipeline CI issues |
+| **Data Science Developer** | — | Fixes `matchup_model.py` (raw-only CV val set, outlier winsorizing/clipping, `is not None` for `0.0` synergy), `tier_list.py` (`contest_rate` pick×10 scaling), `draft_engine.py` (double jungle/mid, damage-type balance, optional `ally_lanes`/`enemy_lanes`) | Implements `src/mlbb_ds/analytics/web_export.py` + `mlbb-ds export-web` CLI command producing quantized matrices, `counter_observed_bits`/`synergy_observed_bits`, & compact JSONs | Provides exact TypeScript/JS reference formula for client-side 5v5 `DraftEngine` parity (log-odds + slot overrides + comp checks) | Updates/adds unit tests (`tests/`) verifying CV integrity, `0.0` synergy, comp penalties, & `export-web` determinism |
+| **Front-End Developer** | — | — | Validates JSON ergonomics & asset path resolution against `data/web/` fixtures | Builds `web/` per `UX_DESIGN.md` (Vite + TS, hash router, responsive mobile/desktop UI, 4 tabs, `DraftEngine` + Ban Advisor + SVG fallbacks) | Adds frontend typecheck/build verification (`npm run build`) & tests in `ci.yml` / `deploy_pages.yml` |
+| **Quality Assurance** | Independently tests CLI `--force`, combo error handling, & workflow YAML validity | Independently verifies `model_metrics.json`, tier/matrix invariants, & `pytest -v` | Independently checks `data/web/` schema parity, gzipped sizes, & broken image paths = 0 | Independently inspects rendered SPA (desktop + mobile), console errors = 0, & draft math parity | **Maintains `.agents/team/QA_GATE.md`; holds absolute push veto** |
+
+---
+
+## 5. Data, Asset & GitHub Pages Contracts
+
+### 5.1 Compact Web Bundle Contract (`data/web/`)
+
+Generated deterministically by `mlbb-ds export-web` (and invoked automatically at the end of `mlbb-ds analyze` or refresh workflows) into `data/web/`. Raw Parquet/CSV files remain the source of truth for Python/notebooks; **the browser exclusively fetches `data/web/*.min.json`**.
+
+| File | Load Strategy | Contents & Schema Contract | Size Budget |
+| :--- | :--- | :--- | :--- |
+| `data/web/manifest.min.json` | Eager (App boot) | `generated_at_utc`, `last_updated_utc`, `season_start_time_ms`, `season_start_iso`, `ranks`, `rank_labels`, `timeframes`, `roles`, `lanes`, `hero_count`, `model_metrics` (`counter_model`, `synergy_model`), and `files` (relative paths + row counts/hashes). | < 5 KB |
+| `data/web/heroes.min.json` | Eager (App boot) | Array/map keyed by `hero_id`: `{ id, name, roles: string[], lanes: string[], primary_lane, speciality: string[], difficulty, ability: [dur, off, ctrl, diff], skill_tags: string[], images: { head, head_big?, smallmap?, portrait?, squarehead?, squarehead_big? } }`. Every `images.*` value is the exact repo-relative `local_path` from `hero_images` (e.g. `assets/heroes/1/head_big.jpg`), **never** hardcoded `.png`. | < 60 KB |
+| `data/web/tier_lists.min.json` | Eager (App boot) | Compact columnar/grouped structure keyed by `"<rank_tier>:<days_window>"`: each row `[hero_id, win_rate, pick_rate, ban_rate, smoothed_win_rate, contest_rate, meta_score, tier, meta_rank]`, plus optional `lane_tiers` / `role_tiers` lookup (`hero_id -> { lane -> { meta_score, tier, meta_rank }, role -> ... }`). Note: `pick_rate` stays raw normalized share (`sum ≈ 1.0` across 133 heroes); UI computes **Match Presence** as `pick_rate * 10` (`sum ≈ 10.0`) matching `contest_rate = clip(pick_rate * 10 + ban_rate, 0, 1)` (`F2-S1`). | < 250 KB raw (~50 KB gz) |
+| `data/web/matrices.min.json` | Eager / Tab-cached | Ordered `hero_ids: number[]` (`N = 133`) + **Base Quantized Matrices**: `scale: 10000` (Int16 integers `round(score * 10000)`, `±3.2767` range) stored as flat row-major arrays `counter_base` & `synergy_base` of length `N * N`; **Provenance Bitsets**: `counter_observed_bits` & `synergy_observed_bits` (base64 bitsets, `ceil(N²/8) = 2,212 B` raw / `~1.5 KB` gz each, row-major `idx = a_idx * N + b_idx`, LSB-first bit `idx & 7` in byte `idx >> 3` = `1` iff `source == "observed"`); **plus** sparse `slice_overrides` keyed by `"<rank_tier>:<days_window>"` (`[a_idx, b_idx, int16_lift]` observed triples from `hero_rank_subheroes` & `hero_matchups`). | < 350 KB raw (~105 KB gz) |
+| `data/web/hero_details.min.json` | Lazy (Hero Explorer click) | Keyed by `hero_id`: `{ story, skills: [{ index, name, cd, cost, desc, icon_url, tags }], relations: { strong: [{ target_id, desc }], weak: [...], assist: [...] }, combos: [{ combo_id, title, desc, skill_ids }] }`. | < 450 KB raw (~120 KB gz) |
+
+**Total Initial Boot Download**: `< 200 KB` gzipped (down from ~9.8 MB raw CSVs).
+
+### 5.2 Image Path Resolution Contract (Fixing Mixed Extensions)
+
+- **Root Cause**: `DatasetBuilder._ingest_static_record` (`src/mlbb_ds/dataset/builder.py:502-503`) computes `ext = Path(urlparse(url).path).suffix or ".png"` and writes `local_path = assets/heroes/<hero_id>/<asset_kind><ext>`. Actual files on disk include `.png`, `.jpg`, and `.webp`.
+- **Contract**:
+  1. `data/README.md` (`hero_images` row) and `AGENTS.md` are updated from `<kind>.png` to `<kind>.<ext>`.
+  2. `heroes.min.json` embeds the exact verified `local_path` (only when `exists_locally == True`, falling back to `head` or CDN URL if an optional asset kind is missing).
+  3. Frontend (`web/`) configures Vite `base: "./"` and copies `data/web/` + `assets/heroes/` into `web/dist/` (via Vite `publicDir` or pre-build sync script `web/scripts/sync-static.mjs`) so all image `<img src="./assets/heroes/1/head_big.jpg" />` URLs resolve identically on `localhost`, PR previews, and `https://<owner>.github.io/<repo>/`.
+  4. **Lane Icons Decision**: Do **not** sync lane icons into `assets/lanes/` (avoids extra `StaticCollector` / `image_manifest.json` / `sync_images.yml` complexity). `web/` consumes `manifest.min.json` `lanes[id].icon` CDN URLs paired with 5 crisp inline `<svg>` fallbacks bundled directly in `web/`.
+
+### 5.3 GitHub Actions Refresh & Pages Deployment Contract
+
+| Workflow File | Triggers | Purpose & Steps | Concurrency & Permissions |
+| :--- | :--- | :--- | :--- |
+| `.github/workflows/ci.yml` | `push` / `pull_request` on `main` | Python 3.12 (`ruff check src tests`, `pytest -v`) + Node 20 (`npm ci`, `npm run typecheck`, `npm run build` in `web/`). | `concurrency: ci-${{ github.ref }}`, `cancel-in-progress: true` |
+| `.github/workflows/weekly_refresh.yml` *(evolves `daily_collect.yml`)* | Weekly cron (e.g., Sunday `01:30 UTC`) + rich `workflow_dispatch` inputs (`ranks`, `days`, `auto_static`, `sync_combos`, `sync_matchups`, `matchup_ranks`, `matchup_days`, `sync_images`, `force_refresh`) | Runs `discover --force --verify` (with Playwright fallback) → requested `sync-ranks` / `sync-images` / `sync-static` / `sync-matchups` (passing `--force` when `force_refresh=true`) → `mlbb-ds build` → `mlbb-ds analyze` → `mlbb-ds export-web` → commits `data/` + `assets/` if changed. | `concurrency: group: repo-data-write`, `cancel-in-progress: false`; `permissions: contents: write` |
+| `.github/workflows/sync_images.yml` | Weekly cron (`0 3 * * 0`) + `workflow_dispatch(force)` | `discover` → `sync-images` → `build` → `export-web` → commits `assets/heroes/`, `data/raw/static/`, `data/processed/`, `data/web/`. | `concurrency: group: repo-data-write`, `cancel-in-progress: false`; `permissions: contents: write` |
+| `.github/workflows/seasonal_static_sync.yml` | `workflow_dispatch` (season/patch full refresh) | `discover --verify` → `sync-static --force --combos` → `sync-matchups` → `build` → `analyze` → `export-web` → commits `data/`. | `concurrency: group: repo-data-write`, `cancel-in-progress: false`; `permissions: contents: write` |
+| `.github/workflows/deploy_pages.yml` | `push` to `main` touching `web/**`, `data/web/**`, `assets/heroes/**`, `.github/workflows/deploy_pages.yml`, + `workflow_dispatch` *(note: GitHub Actions bot pushes using `GITHUB_TOKEN` do not trigger downstream `push` workflows, so `weekly_refresh.yml` / `sync_images.yml` / `seasonal_static_sync.yml` either call a reusable `deploy_pages.yml` `workflow_call` job or trigger Pages directly)* | Stages `data/web/` + `assets/heroes/` into `web/`, runs `npm ci && npm run build`, uploads `web/dist` via `actions/upload-pages-artifact@v3`, deploys via `actions/deploy-pages@v4`. | `concurrency: group: pages`, `cancel-in-progress: false`; `permissions: pages: write, id-token: write, contents: read` |
+
+> [!IMPORTANT]
+> **GITHUB_TOKEN Push Chaining Rule**: Commits pushed by `github-actions[bot]` using default `GITHUB_TOKEN` do **not** trigger `on: push` workflows like `deploy_pages.yml`. Therefore, `deploy_pages.yml` **must** support `workflow_call` so `weekly_refresh.yml`, `sync_images.yml`, and `seasonal_static_sync.yml` automatically invoke the Pages build & deploy job whenever data or assets change.
+
+### 5.4 Web App Functional Surface Contract (`web/`)
+
+1. **Routing & Layout**: Hash routing (`#/tier-list`, `#/draft`, `#/heroes`, `#/status`) with sticky mobile bottom nav / desktop top nav and dark esports slate theme per `.agents/team/UX_DESIGN.md`.
+2. **Tab 1 — Meta Tier List**: Defaults to `rank_tier = "glory"` (Mythical Glory+) and `days_window = 7`; supports rank selector (`all`, `epic`, `legend`, `mythic`, `honor`, `glory`), timeframe (`1`, `3`, `7`, `15`, `30`), lane tabs (`All`, `exp`, `mid`, `roam`, `jungle`, `gold` using lane-normalized tables + CDN/SVG lane icons), role filter, search, sortable columns (`meta_score`, `smoothed_win_rate`, **Match Presence** `pick_rate * 10`, `ban_rate`, `contest_rate = clip(pick_rate * 10 + ban_rate, 0, 1)`), and **Rank Delta** comparison toggle (e.g., `glory` vs `epic` or `7d` vs `30d`).
+3. **Tab 2 — 5v5 Draft Room & Advisor**:
+   - Interactive 10-slot lane board (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold` for Blue + Red; flex picks allowed) + rank-aware Ban tray (auto-defaults `6` bans for `epic`/`legend` and `10` bans for `mythic`/`honor`/`glory`/`all`, with manual `6 | 10` override; only active `banLimit` slots exclude heroes).
+   - **Flex-Pick Parity**: Both Python `DraftEngine.predict_draft` (`F2-S3`) and TS `draftEngine.ts` (`F4-S3`) accept optional `ally_lanes` / `enemy_lanes` overrides (`primary_lane` fallback when omitted/unassigned), preserving exact `±2e-4` parity while avoiding false `Double Lane` warnings on valid flex picks.
+   - Live **Win Probability Gauge** + decomposed advantage breakdown (`meta_edge`, `counter_edge`, `synergy_edge`, `comp_edge`), **Lane-Filtered Counter-Pick Recommender** (`recommend_picks`), and lightweight client-side **Ban Priority Advisor** (`O(133)` threat scorer combining active `contest_rate`, `meta_score`, positive counter lift vs locked allies, and open enemy lane relevance). Edges carry `Official GMS` (`slice_overrides` or `*_observed_bits` bit = 1) vs `Kit Model Est.` badges.
+4. **Tab 3 — Hero & Matchup Explorer**: Searchable/filterable 133-hero grid; clicking a hero lazy-loads `hero_details.min.json` showing portrait, kit radar/bars (`ability`), skill descriptions/CDs, official `combos` (rendered only when `combos.length > 0`), `relations`, top 10 **Counters**, **Countered By**, and **Best Synergies** for the active rank/window with `Official GMS` vs `Kit Model Est.` provenance badges.
+5. **Tab 4 — Data & Model Freshness**: Displays `season_start_iso`, `last_updated_utc`, `generated_at_utc`, row counts, and `model_metrics.json` (`val_rmse`, `baseline_rmse`, `val_mae`, `sign_accuracy`, `observed_edges`) so players and maintainers have full transparency into data recency and model calibration.
+
+### 5.5 Frontend Stack & Anti-Fragility Rules (`web/`)
+
+To prevent fragile custom CSS, broken popups, and table/overflow regressions across mobile (`375px`) and desktop (`1280px+`) viewports, `web/` locks in a pre-built, battle-tested stack:
+
+- **Core Build & Testing**: `react`, `react-dom`, `typescript`, `vite`, `vitest`, `@testing-library/react`, `jsdom`.
+- **Styling & Deterministic Layout**: `tailwindcss` (`@tailwindcss/vite`) enforcing `min-w-0`, `truncate`, `aspect-square`, `tabular-nums`, and `>= 44px` touch targets on all interactive controls.
+- **Accessible Primitives (Zero Hand-Rolled Popups)**: `@radix-ui/react-dialog` (Hero Picker modal/bottom-sheet), `@radix-ui/react-tabs` (Navigation & Lane/Explorer tabs), `@radix-ui/react-popover`, and `@radix-ui/react-tooltip` (portaled, viewport collision-aware, focus-trapped, Escape-handled).
+- **Data Tables & Icons**: `@tanstack/react-table` for sortable Tier List desktop tables; `lucide-react` UI icons + 5 bundled inline `<svg>` lane fallbacks.
+- **Native HTML Semantics**: Prefer native `<select>` (Context Bar Rank/Timeframe, Role filter, Rank-Delta), `<button type="button">`, and `<table>` (`table-layout: fixed`) over custom JS dropdowns or nested clickable `<div>`s.
+- **Local Toolchain Prerequisite**: Python `.venv` is ready for Milestone 1 (`F1`–`F3`); **Node 20 LTS + `npm`** must be installed locally before executing Milestone 2 (`F4`–`F5`).
+
+---
+
+## 6. Independent QA Release Gate Protocol
+
+1. **No Push Without Gate**: Per `.agents/team/CHARTER.md` and `.agents/team/ROLES.md`, **Quality Assurance (`quality-assurance`)** holds an absolute release veto.
+2. **Mandatory Verification Checklist** (before `QA_GATE.md` can be marked `APPROVED`):
+   - `ruff check src tests` passes with 0 errors.
+   - `pytest -v` passes all existing + new tests (covering `--force`, combo error surfacing, CV non-leakage, `0.0` synergy, `contest_rate` scaling, `_composition_score`, and `export-web`).
+   - `mlbb-ds build && mlbb-ds analyze && mlbb-ds export-web` runs cleanly; `hero_combos` schema & `data/web/*.min.json` validate with 0 broken `assets/heroes/` paths.
+   - `web/` passes `npm run typecheck && npm run build` with `./` asset resolution and clean rendering across all 4 tabs on desktop and mobile viewports with zero console/404 errors.
+   - `README.md`, `data/README.md`, and `AGENTS.md` are synced with all CLI, schema, and workflow changes.
+
+---
+
+## 7. Delivery Velocity & 5-Batch Plan
+
+Execution is grouped into 5 sequential/parallel batches so specialist agents ship and verify cohesive slices without merge conflicts:
+
+| Batch | Scope (Stories) | Primary Focus |
+| :--- | :--- | :--- |
+| **Batch 1** | `F1-S1`, `F1-S2`, `F2-S1`, `F2-S2`, `F2-S3`, `F3-S2` | Parallel backend foundation: collector `--force` + combo telemetry + bounded matchup concurrency, calibrated `contest_rate`, raw-only CV & `0.0` synergy fix, `DraftEngine` comp/flex-lane rules, and `<kind>.<ext>` doc alignment. |
+| **Batch 2** | `F3-S1`, `F1-S3` | `mlbb-ds export-web` (`data/web/*.min.json` + observed bitsets) and `weekly_refresh.yml` / `sync_images.yml` / `seasonal_static_sync.yml` concurrency + pipeline wiring. |
+| **Batch 3** | `F4-S1`, `F4-S2` | `web/` scaffold (Vite + React + TS + Tailwind + Radix + TanStack Table), Context Bar, hash router, and Tab 1 Meta Tier List (Match Presence, lane tabs, Rank Delta). |
+| **Batch 4** | `F4-S3` | Tab 2 5v5 Draft Room (`6`/`10` Bans, flex-lane overrides), live Win Probability Gauge, Ban Priority Advisor, and Counter-Pick Recommender with Python parity tests. |
+| **Batch 5** | `F4-S4`, `F5-S1`, `F5-S2` | Tabs 3 & 4 (Hero Explorer + Data/Model Freshness), `deploy_pages.yml` (`workflow_call`) + `ci.yml` Node 20 checks, UI/UX a11y audit, and final independent QA Release Gate (`QA_GATE.md`). |

@@ -1,0 +1,571 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 10
+    }
+  ],
+  "fetched_at": "2026-11-28T17:19:42.704188+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "65f2e27efd1bb8e47d25df21",
+      "caption": "010佛朗哥",
+      "configId": 144237,
+      "createdAt": 1710416510877,
+      "createdUser": "nickjin",
+      "dynamic": null,
+      "id": 2678746,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1726805440128,
+      "updatedUser": "nickjin",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_64e00f9a9ce834e493c13f1e52e15f62.png",
+      "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ad018d324520174ab87b3a1098507fb6.jpg",
+      "hero": {
+        "_createdAt": 1724837697935,
+        "_id": "66ceef41af5771f18c500990",
+        "_updatedAt": 1794376498347,
+        "data": {
+          "abilityshow": [
+            "80",
+            "10",
+            "100",
+            "20"
+          ],
+          "difficulty": "20",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png",
+          "heroid": 10,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "If Franco takes no damage for 5s, he gains 10% Movement Speed, recovers 1% <font color=\"26e407\"><1005></font> per second, and begins gaining <font color=\"a6aafb\">Wasteland Force</font> (up to 10 stacks).\nFranco's next skill consumes all <font color=\"a6aafb\">Wasteland Force</font> stacks, increasing its damage by up to 150%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f28d9d7b5ae159997dc00f992cec8881.png",
+                  "skillid": 1040,
+                  "skillname": "Wasteland Force",
+                  "skilltag": [
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 15   Mana Cost: 135",
+                  "skilldesc": "Franco launches an <font color=\"a6aafb\">Iron Hook</font> in the target direction. The hook snags the first enemy unit hit, dealing 400<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and dragging them to him.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eb5032e0d6d264f97c30f95237cc2ed4.png",
+                  "skillid": 1010,
+                  "skillname": "Iron Hook",
+                  "skilltag": [
+                    {
+                      "tagid": 21,
+                      "tagname": "CC",
+                      "tagrgb": "205,93,109"
+                    },
+                    {
+                      "tagid": 33,
+                      "tagname": "Damage",
+                      "tagrgb": "199,121,85"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 7   Mana Cost: 40",
+                  "skilldesc": "Franco lashes out, dealing 300 (+ 4% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, slowing them by 70% for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4ed340f228f854d69477c6d492ab6046.png",
+                  "skillid": 1020,
+                  "skillname": "Fury Shock",
+                  "skilltag": [
+                    {
+                      "tagid": 22,
+                      "tagname": "Slow",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 62   Mana Cost: 110",
+                  "skilldesc": "Franco suppresses the target enemy hero for 1.8s and strikes them 6 times over the duration, each time dealing 50<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b19953d95c51bcb9292e743e84d71071.png",
+                  "skillid": 1030,
+                  "skillname": "Bloody Hunt",
+                  "skilltag": [
+                    {
+                      "tagid": 31,
+                      "tagname": "Burst",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 21,
+                      "tagname": "CC",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "101"
+            }
+          ],
+          "heroskin": null,
+          "name": "Franco",
+          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6e87e9b82ab7863cbcb678e544200e4.png",
+          "recommendlevel": [
+            "3",
+            "1",
+            "2"
+          ],
+          "recommendlevellabel": "3-1-2",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "66854202aa8e7f6ec4703d8f",
+              "caption": "辅助",
+              "configId": 144237,
+              "createdAt": 1720009218480,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+                "road_sort_id": "3",
+                "road_sort_title": "Roam"
+              },
+              "dynamic": null,
+              "id": 2732083,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022949109,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon2": "",
+          "roadsortlabel": [
+            "Roaming",
+            ""
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d21e5731e8bf993a9b3271767a3b3b97.png",
+          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "sorticon2": "",
+          "sortid": [
+            {
+              "_id": "6698bfbc613093b976b4a949",
+              "caption": "1坦克",
+              "configId": 144237,
+              "createdAt": 1721286588147,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+                "sort_id": "1",
+                "sort_title": "tank"
+              },
+              "dynamic": null,
+              "id": 2740657,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023135175,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "sortlabel": [
+            "Tank",
+            ""
+          ],
+          "speciality": [
+            "Initiator",
+            "Control"
+          ],
+          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_d02349fec3a4ebd4986743d32c95ca17.jpg",
+          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ad018d324520174ab87b3a1098507fb6.jpg",
+          "story": "Brave permafrost warrior, Bane's sworn enemy.",
+          "tale": ""
+        },
+        "id": 100384,
+        "sourceId": 2756563
+      },
+      "hero_id": 10,
+      "relation": {
+        "assist": {
+          "desc": "Heroes with high burst damage such as Vale, Karina and Brody to take advantage of his CC.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            66,
+            8,
+            100
+          ]
+        },
+        "strong": {
+          "desc": "Heroes with low mobility like Vale, Estes and Layla.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            66,
+            34,
+            18
+          ]
+        },
+        "weak": {
+          "desc": "Heroes with high mobility or Control Immunity such as Wanwan, Fanny and Badang.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            89,
+            17,
+            77
+          ]
+        }
+      },
+      "url": "https://play.mobilelegends.com/lore/hero/Franco"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "65f2e27efd1bb8e47d25df21",
+            "caption": "010佛朗哥",
+            "configId": 144237,
+            "createdAt": 1710416510877,
+            "createdUser": "nickjin",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_64e00f9a9ce834e493c13f1e52e15f62.png",
+              "head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ad018d324520174ab87b3a1098507fb6.jpg",
+              "hero": {
+                "_createdAt": 1724837697935,
+                "_id": "66ceef41af5771f18c500990",
+                "_updatedAt": 1794376498347,
+                "data": {
+                  "abilityshow": [
+                    "80",
+                    "10",
+                    "100",
+                    "20"
+                  ],
+                  "difficulty": "20",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png",
+                  "heroid": 10,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "If Franco takes no damage for 5s, he gains 10% Movement Speed, recovers 1% <font color=\"26e407\"><1005></font> per second, and begins gaining <font color=\"a6aafb\">Wasteland Force</font> (up to 10 stacks).\nFranco's next skill consumes all <font color=\"a6aafb\">Wasteland Force</font> stacks, increasing its damage by up to 150%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f28d9d7b5ae159997dc00f992cec8881.png",
+                          "skillid": 1040,
+                          "skillname": "Wasteland Force",
+                          "skilltag": [
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 15   Mana Cost: 135",
+                          "skilldesc": "Franco launches an <font color=\"a6aafb\">Iron Hook</font> in the target direction. The hook snags the first enemy unit hit, dealing 400<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and dragging them to him.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eb5032e0d6d264f97c30f95237cc2ed4.png",
+                          "skillid": 1010,
+                          "skillname": "Iron Hook",
+                          "skilltag": [
+                            {
+                              "tagid": 21,
+                              "tagname": "CC",
+                              "tagrgb": "205,93,109"
+                            },
+                            {
+                              "tagid": 33,
+                              "tagname": "Damage",
+                              "tagrgb": "199,121,85"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 7   Mana Cost: 40",
+                          "skilldesc": "Franco lashes out, dealing 300 (+ 4% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, slowing them by 70% for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4ed340f228f854d69477c6d492ab6046.png",
+                          "skillid": 1020,
+                          "skillname": "Fury Shock",
+                          "skilltag": [
+                            {
+                              "tagid": 22,
+                              "tagname": "Slow",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 62   Mana Cost: 110",
+                          "skilldesc": "Franco suppresses the target enemy hero for 1.8s and strikes them 6 times over the duration, each time dealing 50<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b19953d95c51bcb9292e743e84d71071.png",
+                          "skillid": 1030,
+                          "skillname": "Bloody Hunt",
+                          "skilltag": [
+                            {
+                              "tagid": 31,
+                              "tagname": "Burst",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 21,
+                              "tagname": "CC",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "101"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Franco",
+                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6e87e9b82ab7863cbcb678e544200e4.png",
+                  "recommendlevel": [
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "recommendlevellabel": "3-1-2",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "66854202aa8e7f6ec4703d8f",
+                      "caption": "辅助",
+                      "configId": 144237,
+                      "createdAt": 1720009218480,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+                        "road_sort_id": "3",
+                        "road_sort_title": "Roam"
+                      },
+                      "dynamic": null,
+                      "id": 2732083,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022949109,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon2": "",
+                  "roadsortlabel": [
+                    "Roaming",
+                    ""
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d21e5731e8bf993a9b3271767a3b3b97.png",
+                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "sorticon2": "",
+                  "sortid": [
+                    {
+                      "_id": "6698bfbc613093b976b4a949",
+                      "caption": "1坦克",
+                      "configId": 144237,
+                      "createdAt": 1721286588147,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+                        "sort_id": "1",
+                        "sort_title": "tank"
+                      },
+                      "dynamic": null,
+                      "id": 2740657,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023135175,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "sortlabel": [
+                    "Tank",
+                    ""
+                  ],
+                  "speciality": [
+                    "Initiator",
+                    "Control"
+                  ],
+                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_d02349fec3a4ebd4986743d32c95ca17.jpg",
+                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ad018d324520174ab87b3a1098507fb6.jpg",
+                  "story": "Brave permafrost warrior, Bane's sworn enemy.",
+                  "tale": ""
+                },
+                "id": 100384,
+                "sourceId": 2756563
+              },
+              "hero_id": 10,
+              "relation": {
+                "assist": {
+                  "desc": "Heroes with high burst damage such as Vale, Karina and Brody to take advantage of his CC.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    66,
+                    8,
+                    100
+                  ]
+                },
+                "strong": {
+                  "desc": "Heroes with low mobility like Vale, Estes and Layla.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    66,
+                    34,
+                    18
+                  ]
+                },
+                "weak": {
+                  "desc": "Heroes with high mobility or Control Immunity such as Wanwan, Fanny and Badang.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    89,
+                    17,
+                    77
+                  ]
+                }
+              },
+              "url": "https://play.mobilelegends.com/lore/hero/Franco"
+            },
+            "dynamic": null,
+            "id": 2678746,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1726805440128,
+            "updatedUser": "nickjin"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 10
+}

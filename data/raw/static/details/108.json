@@ -1,0 +1,603 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 108
+    }
+  ],
+  "fetched_at": "2026-11-28T17:21:48.215025+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "69e622cb3551b4a0f710bdc0",
+      "caption": "108翻新奥利",
+      "configId": 144237,
+      "createdAt": 1776689867877,
+      "createdUser": "v_zhu",
+      "dynamic": null,
+      "id": 3290566,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1776690013119,
+      "updatedUser": "v_zhu",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/gms/image/b48762283aac961dd0ef0792e021e1d4.jpg",
+      "head_big": "https://akmweb.youngjoygame.com/web/gms/image/df1df2053afbdda1167d647bbb8b3a81.jpg",
+      "hero": {
+        "_createdAt": 1724837697935,
+        "_id": "66ceef42af5771f18c5009f0",
+        "_updatedAt": 1794376498347,
+        "data": {
+          "abilityshow": [
+            "60",
+            "60",
+            "10",
+            "20"
+          ],
+          "difficulty": "20",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1366d775809e52ee6526b5b58d93cdff.png",
+          "heroid": 108,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_212853d016e25b580810f20925cca284.png",
+                  "skillid": 10840,
+                  "skillname": "Fighting Spirit",
+                  "skilltag": [
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 15",
+                  "skilldesc": "Aulus starts accumulating <font color=\"a6aafb\">Fighting Spirit</font>, removes all slow effects, and gains 30% extra Movement Speed for 5s.\n\nIf Aulus does not take high-level control effects within 2s, he will enter the <font color=\"a6aafb\">Enraged</font> state and gain Control Immunity.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e59b01cde830c737ad24c462840c73dd.png",
+                  "skillid": 10810,
+                  "skillname": "Aulus, Charge!",
+                  "skilltag": [
+                    {
+                      "tagid": 61,
+                      "tagname": "Speed Up",
+                      "tagrgb": "79,156,184"
+                    },
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 10",
+                  "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
+                  "skillid": 10820,
+                  "skillname": "The Power of Axe",
+                  "skilltag": [
+                    {
+                      "tagid": 21,
+                      "tagname": "CC",
+                      "tagrgb": "205,93,109"
+                    },
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 50",
+                  "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
+                  "skillid": 10830,
+                  "skillname": "Cleaving Axe",
+                  "skilltag": [
+                    {
+                      "tagid": 31,
+                      "tagname": "Burst",
+                      "tagrgb": "199,121,85"
+                    }
+                  ],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "1081"
+            }
+          ],
+          "heroskin": null,
+          "name": "Aulus",
+          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b18a4e09124187587ef09826dee69ec3.png",
+          "recommendlevel": [
+            "3",
+            "2",
+            "1"
+          ],
+          "recommendlevellabel": "3-2-1",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "668541caaa8e7f6ec4703d8a",
+              "caption": "打野",
+              "configId": 144237,
+              "createdAt": 1720009162509,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+                "road_sort_id": "4",
+                "road_sort_title": "Jungle"
+              },
+              "dynamic": null,
+              "id": 2732080,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022951463,
+              "updatedUser": "nickjin"
+            },
+            {
+              "_id": "6685424caa8e7f6ec4703d97",
+              "caption": "经验路",
+              "configId": 144237,
+              "createdAt": 1720009292257,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+                "road_sort_id": "1",
+                "road_sort_title": "Exp Lane"
+              },
+              "dynamic": null,
+              "id": 2732085,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022932111,
+              "updatedUser": "nickjin"
+            }
+          ],
+          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsortlabel": [
+            "Jungling",
+            "Exp Lane"
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
+          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "sorticon2": "",
+          "sortid": [
+            {
+              "_id": "6698bfe8613093b976b4a96c",
+              "caption": "2战士",
+              "configId": 144237,
+              "createdAt": 1721286632237,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+                "sort_id": "2",
+                "sort_title": "fighter"
+              },
+              "dynamic": null,
+              "id": 2740659,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023133206,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "sortlabel": [
+            "Fighter",
+            ""
+          ],
+          "speciality": [
+            "Damage",
+            "Charge"
+          ],
+          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4beb05b58c46e8c88d06e88a50cf67e2.jpg",
+          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_882d9e4fe4067e09acc97ab6be99f06b.jpg",
+          "story": "A Leonin warrior who inherited his predecessor's resolve, cleaving his own path with burning ferocity.",
+          "tale": ""
+        },
+        "id": 100480,
+        "sourceId": 2756563
+      },
+      "hero_id": 108,
+      "relation": {
+        "assist": {
+          "desc": "Aulus is a dive Fighter and he thrives with reliable ranged Support, such as Angela and Floryn.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            55,
+            112,
+            0
+          ]
+        },
+        "strong": {
+          "desc": "Aulus's strong engage and sustained combat capabilities, along with his Control Immunity, makes him a good counter to squishy, low-mobility heroes like Hanabi, Miya, and Gord.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            60,
+            1,
+            23
+          ]
+        },
+        "weak": {
+          "desc": "Since Aulus's damage relies on landing his enhanced Basic Attacks, heroes who can keep him at bay and avoid them are a tough matchup, such as Franco, Melissa, and Karina.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            10,
+            114,
+            8
+          ]
+        }
+      },
+      "url": "https://play.mobilelegends.com/lore/hero/Aulus"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "69e622cb3551b4a0f710bdc0",
+            "caption": "108翻新奥利",
+            "configId": 144237,
+            "createdAt": 1776689867877,
+            "createdUser": "v_zhu",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/gms/image/b48762283aac961dd0ef0792e021e1d4.jpg",
+              "head_big": "https://akmweb.youngjoygame.com/web/gms/image/df1df2053afbdda1167d647bbb8b3a81.jpg",
+              "hero": {
+                "_createdAt": 1724837697935,
+                "_id": "66ceef42af5771f18c5009f0",
+                "_updatedAt": 1794376498347,
+                "data": {
+                  "abilityshow": [
+                    "60",
+                    "60",
+                    "10",
+                    "20"
+                  ],
+                  "difficulty": "20",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1366d775809e52ee6526b5b58d93cdff.png",
+                  "heroid": 108,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_212853d016e25b580810f20925cca284.png",
+                          "skillid": 10840,
+                          "skillname": "Fighting Spirit",
+                          "skilltag": [
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 15",
+                          "skilldesc": "Aulus starts accumulating <font color=\"a6aafb\">Fighting Spirit</font>, removes all slow effects, and gains 30% extra Movement Speed for 5s.\n\nIf Aulus does not take high-level control effects within 2s, he will enter the <font color=\"a6aafb\">Enraged</font> state and gain Control Immunity.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e59b01cde830c737ad24c462840c73dd.png",
+                          "skillid": 10810,
+                          "skillname": "Aulus, Charge!",
+                          "skilltag": [
+                            {
+                              "tagid": 61,
+                              "tagname": "Speed Up",
+                              "tagrgb": "79,156,184"
+                            },
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 10",
+                          "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
+                          "skillid": 10820,
+                          "skillname": "The Power of Axe",
+                          "skilltag": [
+                            {
+                              "tagid": 21,
+                              "tagname": "CC",
+                              "tagrgb": "205,93,109"
+                            },
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 50",
+                          "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
+                          "skillid": 10830,
+                          "skillname": "Cleaving Axe",
+                          "skilltag": [
+                            {
+                              "tagid": 31,
+                              "tagname": "Burst",
+                              "tagrgb": "199,121,85"
+                            }
+                          ],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "1081"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Aulus",
+                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b18a4e09124187587ef09826dee69ec3.png",
+                  "recommendlevel": [
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "recommendlevellabel": "3-2-1",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "668541caaa8e7f6ec4703d8a",
+                      "caption": "打野",
+                      "configId": 144237,
+                      "createdAt": 1720009162509,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+                        "road_sort_id": "4",
+                        "road_sort_title": "Jungle"
+                      },
+                      "dynamic": null,
+                      "id": 2732080,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022951463,
+                      "updatedUser": "nickjin"
+                    },
+                    {
+                      "_id": "6685424caa8e7f6ec4703d97",
+                      "caption": "经验路",
+                      "configId": 144237,
+                      "createdAt": 1720009292257,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+                        "road_sort_id": "1",
+                        "road_sort_title": "Exp Lane"
+                      },
+                      "dynamic": null,
+                      "id": 2732085,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022932111,
+                      "updatedUser": "nickjin"
+                    }
+                  ],
+                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsortlabel": [
+                    "Jungling",
+                    "Exp Lane"
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
+                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "sorticon2": "",
+                  "sortid": [
+                    {
+                      "_id": "6698bfe8613093b976b4a96c",
+                      "caption": "2战士",
+                      "configId": 144237,
+                      "createdAt": 1721286632237,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+                        "sort_id": "2",
+                        "sort_title": "fighter"
+                      },
+                      "dynamic": null,
+                      "id": 2740659,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023133206,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "sortlabel": [
+                    "Fighter",
+                    ""
+                  ],
+                  "speciality": [
+                    "Damage",
+                    "Charge"
+                  ],
+                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4beb05b58c46e8c88d06e88a50cf67e2.jpg",
+                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_882d9e4fe4067e09acc97ab6be99f06b.jpg",
+                  "story": "A Leonin warrior who inherited his predecessor's resolve, cleaving his own path with burning ferocity.",
+                  "tale": ""
+                },
+                "id": 100480,
+                "sourceId": 2756563
+              },
+              "hero_id": 108,
+              "relation": {
+                "assist": {
+                  "desc": "Aulus is a dive Fighter and he thrives with reliable ranged Support, such as Angela and Floryn.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    55,
+                    112,
+                    0
+                  ]
+                },
+                "strong": {
+                  "desc": "Aulus's strong engage and sustained combat capabilities, along with his Control Immunity, makes him a good counter to squishy, low-mobility heroes like Hanabi, Miya, and Gord.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    60,
+                    1,
+                    23
+                  ]
+                },
+                "weak": {
+                  "desc": "Since Aulus's damage relies on landing his enhanced Basic Attacks, heroes who can keep him at bay and avoid them are a tough matchup, such as Franco, Melissa, and Karina.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    10,
+                    114,
+                    8
+                  ]
+                }
+              },
+              "url": "https://play.mobilelegends.com/lore/hero/Aulus"
+            },
+            "dynamic": null,
+            "id": 3290566,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1776690013119,
+            "updatedUser": "v_zhu"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 108
+}

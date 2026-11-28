@@ -1,0 +1,169 @@
+{
+  "last_updated_utc": "2026-11-28T19:30:45.119406+00:00",
+  "season_start_time_ms": 1789542000000,
+  "season_start_iso": "2026-09-16T07:00:00+00:00",
+  "ranks": {
+    "all": 101,
+    "epic": 5,
+    "glory": 9,
+    "honor": 8,
+    "legend": 6,
+    "mythic": 7
+  },
+  "rank_labels": {
+    "all": "ALL",
+    "epic": "Epic",
+    "glory": "Mythical Glory+",
+    "honor": "Mythical Honor",
+    "legend": "Legend",
+    "mythic": "Mythic"
+  },
+  "timeframes": {
+    "1": "Past 1 day",
+    "3": "Past 3 days",
+    "7": "Past 7 days",
+    "15": "Past 15 days",
+    "30": "Past 30 days"
+  },
+  "roles": {
+    "1": "Tank",
+    "2": "Fighter",
+    "3": "Assassin",
+    "4": "Mage",
+    "5": "Marksman",
+    "6": "Support"
+  },
+  "lanes": {
+    "1": {
+      "icon": "https://akmweb.youngjoygame.com/web/gms/image/b017826473ce4af5b5fa77fb8259e4b0.png",
+      "name": "EXP Lane"
+    },
+    "2": {
+      "icon": "https://akmweb.youngjoygame.com/web/gms/image/f139553d7ff5393fcb22561d11cd297e.png",
+      "name": "Mid Lane"
+    },
+    "3": {
+      "icon": "https://akmweb.youngjoygame.com/web/gms/image/d2b46441ef58d0ec33473bc8dd37ddc0.png",
+      "name": "Roam"
+    },
+    "4": {
+      "icon": "https://akmweb.youngjoygame.com/web/gms/image/aab66d2799da9c17f90958114bab3e0f.png",
+      "name": "Jungle"
+    },
+    "5": {
+      "icon": "https://akmweb.youngjoygame.com/web/gms/image/c5200766c27e8caae6e3c8398bf92480.png",
+      "name": "Gold Lane"
+    }
+  },
+  "tables": {
+    "heroes": {
+      "rows": 133,
+      "columns": {
+        "hero_id": "int64",
+        "name": "object",
+        "roles": "object",
+        "lanes": "object",
+        "primary_lane": "object",
+        "speciality": "object",
+        "difficulty": "int64",
+        "ability_durability": "int64",
+        "ability_offense": "int64",
+        "ability_control": "int64",
+        "ability_difficulty": "int64",
+        "recommend_level": "object",
+        "skill_tags": "object",
+        "head_url": "object",
+        "portrait_url": "object",
+        "story": "object",
+        "extra_sourceid": "int64"
+      }
+    },
+    "hero_images": {
+      "rows": 782,
+      "columns": {
+        "hero_id": "int64",
+        "asset_kind": "object",
+        "url": "object",
+        "local_path": "object",
+        "exists_locally": "bool"
+      }
+    },
+    "hero_skills": {
+      "rows": 622,
+      "columns": {
+        "hero_id": "int64",
+        "skill_index": "object",
+        "skill_name": "object",
+        "skill_cd": "object",
+        "skill_cost": "object",
+        "skill_desc": "object",
+        "skill_icon_url": "object",
+        "tags": "object"
+      }
+    },
+    "hero_relations": {
+      "rows": 846,
+      "columns": {
+        "hero_id": "int64",
+        "relation_type": "object",
+        "target_hero_id": "int64",
+        "description": "object"
+      }
+    },
+    "hero_combos": {
+      "rows": 0,
+      "columns": {
+        "hero_id": "object",
+        "combo_id": "object",
+        "title": "object",
+        "desc": "object",
+        "skill_ids": "object"
+      }
+    },
+    "hero_rank_stats": {
+      "rows": 3990,
+      "columns": {
+        "snapshot_date": "object",
+        "rank_tier": "object",
+        "days_window": "int64",
+        "hero_id": "int64",
+        "hero_name": "object",
+        "win_rate": "float64",
+        "pick_rate": "float64",
+        "ban_rate": "float64"
+      }
+    },
+    "hero_rank_subheroes": {
+      "rows": 19950,
+      "columns": {
+        "snapshot_date": "object",
+        "rank_tier": "object",
+        "days_window": "int64",
+        "hero_id": "int64",
+        "sub_hero_id": "int64",
+        "sub_hero_name": "object",
+        "sub_hero_head_url": "object",
+        "increase_win_rate": "float64",
+        "sub_win_rate": "object",
+        "sub_appearance_rate": "object",
+        "rank_order": "int64"
+      }
+    },
+    "hero_matchups": {
+      "rows": 2660,
+      "columns": {
+        "snapshot_date": "object",
+        "rank_tier": "object",
+        "days_window": "int64",
+        "relation_type": "object",
+        "rank_side": "object",
+        "rank_order": "int64",
+        "hero_id": "int64",
+        "target_hero_id": "int64",
+        "increase_win_rate": "float64",
+        "win_rate": "float64",
+        "appearance_rate": "float64"
+      }
+    }
+  }
+}

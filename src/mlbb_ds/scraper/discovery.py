@@ -11,15 +11,39 @@ from urllib.parse import urljoin
 import httpx
 
 from mlbb_ds.config import (
+    DEFAULT_ACT_ID,
+    DEFAULT_APP_ID,
     DEFAULT_BROWSER_HEADERS,
+    OFFICIAL_BASEV4_URL,
     OFFICIAL_GMS_HOST,
     OFFICIAL_HERO_DETAIL_URL,
     OFFICIAL_HERO_URL,
     OFFICIAL_RANK_URL,
     OFFICIAL_SITE_ORIGIN,
+    RANK_TIERS,
+    TIMEFRAME_DAYS,
     ProjectPaths,
 )
-from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec, extract_records
+from mlbb_ds.scraper.models import CmsMetadata, EndpointRegistry, EndpointSpec, extract_records
+
+_CANONICAL_RANK_NAMES: dict[str, str] = {
+    "all": "all",
+    "epic": "epic",
+    "legend": "legend",
+    "mythic": "mythic",
+    "mythical honor": "honor",
+    "honor": "honor",
+    "mythical glory+": "glory",
+    "mythical glory": "glory",
+    "glory": "glory",
+}
+
+_GMS_HEADERS = {
+    "x-appid": DEFAULT_APP_ID,
+    "x-actid": DEFAULT_ACT_ID,
+    "x-lang": "en",
+    "content-type": "application/json;charset=UTF-8",
+}
 
 _SCRIPT_SRC_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
 _PRELOAD_JS_RE = re.compile(
@@ -178,9 +202,11 @@ class EndpointDiscovery:
         if use_browser:
             registry = await self.discover_via_browser()
         else:
-            registry = await self.discover_from_js_bundles()
+            registry = await self.discover_from_cms()
             if not registry.endpoints:
-                # Fall back to browser XHR capture only if static JS scan yields nothing
+                registry = await self.discover_from_js_bundles()
+            if not registry.endpoints:
+                # Fall back to browser XHR capture only if CMS + JS scan yield nothing
                 # and Playwright is installed.
                 try:
                     registry = await self.discover_via_browser()
@@ -191,6 +217,325 @@ class EndpointDiscovery:
         if registry.endpoints:
             self.save_cache(registry)
         return registry
+
+    async def discover_from_cms(
+        self,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> EndpointRegistry:
+        """Discover live endpoints, ranks, timeframes, and season clock from Moonton CMS."""
+        now_iso = datetime.now(UTC).isoformat()
+        headers = {**DEFAULT_BROWSER_HEADERS, **_GMS_HEADERS}
+        try:
+            async with httpx.AsyncClient(
+                headers=headers,
+                timeout=20.0,
+                follow_redirects=True,
+                transport=transport,
+            ) as client:
+                base_resp = await client.get(OFFICIAL_BASEV4_URL)
+                if base_resp.status_code != 200:
+                    return EndpointRegistry(discovered_at=now_iso, source="moonton_cms")
+                base_json = base_resp.json()
+                client_cfg = (base_json.get("data") or {}).get("client") or {}
+                cdn_prefix = client_cfg.get("cdnPrefix")
+                cdn_lang = client_cfg.get("cdnPrefixLang")
+                if not cdn_prefix or not cdn_lang:
+                    return EndpointRegistry(discovered_at=now_iso, source="moonton_cms")
+
+                cfg_resp, lang_resp = (
+                    await client.get(f"{cdn_prefix}.json"),
+                    await client.get(f"{cdn_lang}_en.json"),
+                )
+                if cfg_resp.status_code != 200 or lang_resp.status_code != 200:
+                    return EndpointRegistry(discovered_at=now_iso, source="moonton_cms")
+                cfg_data = cfg_resp.json()
+                lang_data = lang_resp.json()
+        except (httpx.HTTPError, ValueError):
+            return EndpointRegistry(discovered_at=now_iso, source="moonton_cms")
+
+        metadata = self._parse_cms_metadata(lang_data, now_iso)
+        endpoints = self._parse_cms_endpoints(cfg_data, metadata)
+        return EndpointRegistry(
+            discovered_at=now_iso,
+            source="moonton_cms",
+            endpoints=endpoints,
+            metadata=metadata,
+        )
+
+    @staticmethod
+    def _canonical_rank_slug(label: str) -> str:
+        norm = label.strip().lower()
+        if norm in _CANONICAL_RANK_NAMES:
+            return _CANONICAL_RANK_NAMES[norm]
+        return re.sub(r"[^a-z0-9]+", "_", norm).strip("_") or "unknown"
+
+    def _parse_cms_metadata(self, lang_data: Any, now_iso: str) -> CmsMetadata:
+        season_ms: int | None = None
+        season_iso: str | None = None
+        ranks: dict[str, int] = {}
+        rank_labels: dict[str, str] = {}
+        best_timeframes: dict[int, str] = {}
+        roles: dict[int, str] = {}
+        lanes: dict[int, dict[str, str]] = {}
+
+        entries = lang_data if isinstance(lang_data, list) else []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            content = entry.get("content")
+            if not isinstance(content, dict):
+                continue
+
+            if "season_start_time" in content:
+                raw_ms = (content["season_start_time"] or {}).get("text")
+                if raw_ms and str(raw_ms).isdigit():
+                    season_ms = int(raw_ms)
+                    season_iso = datetime.fromtimestamp(season_ms / 1000, tz=UTC).isoformat()
+
+            if "段位下拉菜单" in content and isinstance(content["段位下拉菜单"], list):
+                parsed_ranks: dict[str, int] = {}
+                parsed_labels: dict[str, str] = {}
+                for item in content["段位下拉菜单"]:
+                    if not isinstance(item, dict):
+                        continue
+                    raw_id = (item.get("id") or {}).get("text")
+                    label = (item.get("名称") or {}).get("text")
+                    if raw_id and str(raw_id).isdigit() and label:
+                        slug = self._canonical_rank_slug(str(label))
+                        parsed_ranks[slug] = int(raw_id)
+                        parsed_labels[slug] = str(label)
+                if len(parsed_ranks) >= len(ranks):
+                    ranks = parsed_ranks
+                    rank_labels = parsed_labels
+
+            if "日期下拉菜单" in content and isinstance(content["日期下拉菜单"], list):
+                parsed_tf: dict[int, str] = {}
+                for item in content["日期下拉菜单"]:
+                    if not isinstance(item, dict):
+                        continue
+                    raw_id = (item.get("id") or {}).get("text")
+                    label = (item.get("名称") or {}).get("text")
+                    if raw_id and str(raw_id).isdigit():
+                        parsed_tf[int(raw_id)] = str(label or f"Past {raw_id} days")
+                if len(parsed_tf) > len(best_timeframes):
+                    best_timeframes = parsed_tf
+
+            if "英雄列表页频道页签" in content and isinstance(content["英雄列表页频道页签"], list):
+                for item in content["英雄列表页频道页签"]:
+                    if not isinstance(item, dict):
+                        continue
+                    raw_id = (item.get("id") or {}).get("text")
+                    label = (item.get("职业名称") or {}).get("text")
+                    if raw_id and str(raw_id).isdigit() and label:
+                        roles[int(raw_id)] = str(label)
+
+            if "分路下拉菜单" in content and isinstance(content["分路下拉菜单"], list):
+                for item in content["分路下拉菜单"]:
+                    if not isinstance(item, dict):
+                        continue
+                    raw_id = (item.get("roadid") or {}).get("text")
+                    label = (item.get("分路名称") or {}).get("text")
+                    icon = (item.get("分路icon") or {}).get("src") or ""
+                    if raw_id and str(raw_id).isdigit() and label:
+                        lanes[int(raw_id)] = {"name": str(label), "icon": str(icon)}
+
+        if not ranks:
+            ranks = dict(RANK_TIERS)
+        if not best_timeframes:
+            best_timeframes = {d: f"Past {d} days" for d in TIMEFRAME_DAYS}
+
+        return CmsMetadata(
+            discovered_at=now_iso,
+            source="moonton_cms",
+            season_start_time_ms=season_ms,
+            season_start_iso=season_iso,
+            ranks=ranks,
+            rank_labels=rank_labels,
+            timeframes=dict(sorted(best_timeframes.items())),
+            roles=dict(sorted(roles.items())),
+            lanes=dict(sorted(lanes.items())),
+        )
+
+    @staticmethod
+    def _parse_cms_endpoints(cfg_data: Any, metadata: CmsMetadata) -> dict[str, EndpointSpec]:
+        endpoints: dict[str, EndpointSpec] = {}
+        rank_days_sources: dict[int, str] = {}
+        seen_ids: dict[str, str] = {}
+
+        def _walk(node: Any) -> None:
+            if isinstance(node, dict):
+                ds = node.get("dataSource")
+                if isinstance(ds, dict) and isinstance(ds.get("source"), dict):
+                    src = ds["source"]
+                    sid = src.get("id")
+                    if sid is not None:
+                        sid_str = str(sid)
+                        caption = str(node.get("caption") or "")
+                        url_obj = ((src.get("data") or {}).get("data") or {}).get("url")
+                        url_str = json.dumps(url_obj) if url_obj else ""
+                        seen_ids.setdefault(sid_str, caption)
+
+                        m_pred = re.search(r"hero_predict_(\d+)\.json", url_str)
+                        m_cap = re.search(r"排行榜\((\d+)天\)", caption)
+                        days_match = m_pred or m_cap
+                        if days_match:
+                            rank_days_sources[int(days_match.group(1))] = sid_str
+                for val in node.values():
+                    _walk(val)
+            elif isinstance(node, list):
+                for item in node:
+                    _walk(item)
+
+        _walk(cfg_data)
+        base_headers = dict(_GMS_HEADERS)
+        rank_fields = [
+            "main_hero",
+            "main_hero_appearance_rate",
+            "main_hero_ban_rate",
+            "main_hero_channel",
+            "main_hero_win_rate",
+            "main_heroid",
+            "data.sub_hero.hero",
+            "data.sub_hero.hero_channel",
+            "data.sub_hero.increase_win_rate",
+            "data.sub_hero.heroid",
+        ]
+        rank_sorts = [
+            {"data": {"field": "main_hero_win_rate", "order": "desc"}, "type": "sequence"},
+            {"data": {"field": "main_heroid", "order": "desc"}, "type": "sequence"},
+        ]
+        default_rank_code = str(metadata.ranks.get("all", 101))
+
+        for days_val, sid in sorted(rank_days_sources.items()):
+            url = f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/{sid}"
+            spec = EndpointSpec(
+                url=url,
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 150,
+                    "pageIndex": 1,
+                    "filters": [
+                        {"field": "bigrank", "operator": "eq", "value": default_rank_code},
+                        {"field": "match_type", "operator": "eq", "value": 0},
+                    ],
+                    "sorts": rank_sorts,
+                    "fields": rank_fields,
+                },
+                description=f"Discovered from Moonton CMS ({days_val}d rank table)",
+            )
+            endpoints[f"hero_rank_{days_val}d"] = spec
+            if days_val == 1 or "hero_rank" not in endpoints:
+                endpoints["hero_rank"] = EndpointSpec.model_validate(spec.model_dump())
+
+        if rank_days_sources:
+            default_sid = rank_days_sources.get(1) or next(iter(rank_days_sources.values()))
+            matchup_url = f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/{default_sid}"
+            for ep_name, match_type in (("hero_counter", 0), ("hero_synergy", 1)):
+                endpoints[ep_name] = EndpointSpec(
+                    url=matchup_url,
+                    method="POST",
+                    headers=dict(base_headers),
+                    payload_template={
+                        "pageSize": 20,
+                        "pageIndex": 1,
+                        "filters": [
+                            {"field": "main_heroid", "operator": "eq", "value": 1},
+                            {"field": "bigrank", "operator": "eq", "value": default_rank_code},
+                            {"field": "match_type", "operator": "eq", "value": match_type},
+                        ],
+                        "sorts": [],
+                    },
+                    description=f"Discovered from Moonton CMS (match_type={match_type})",
+                )
+
+        if "2756564" in seen_ids:
+            hero_url = f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/2756564"
+            role_ids = sorted(metadata.roles.keys()) or [1, 2, 3, 4, 5, 6]
+            lane_ids = sorted(metadata.lanes.keys()) or [1, 2, 3, 4, 5]
+            endpoints["hero_list"] = EndpointSpec(
+                url=hero_url,
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 200,
+                    "pageIndex": 1,
+                    "fields": [
+                        "id",
+                        "hero_id",
+                        "hero.data.name",
+                        "hero.data.smallmap",
+                        "hero.data.sortid",
+                        "hero.data.roadsort",
+                    ],
+                    "filters": [
+                        {
+                            "field": "<hero.data.sortid>",
+                            "operator": "hasAnyOf",
+                            "value": role_ids,
+                        },
+                        {
+                            "field": "<hero.data.roadsort>",
+                            "operator": "hasAnyOf",
+                            "value": lane_ids,
+                        },
+                    ],
+                    "sorts": [
+                        {"data": {"field": "hero_id", "order": "desc"}, "type": "sequence"}
+                    ],
+                    "object": [],
+                },
+                description="Discovered from Moonton CMS (hero catalog)",
+            )
+            endpoints["hero_detail"] = EndpointSpec(
+                url=hero_url,
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 20,
+                    "pageIndex": 1,
+                    "filters": [{"field": "hero_id", "operator": "eq", "value": 1}],
+                    "sorts": [],
+                    "object": [],
+                },
+                description="Discovered from Moonton CMS (hero detail)",
+            )
+
+        if "2674711" in seen_ids:
+            endpoints["hero_combos"] = EndpointSpec(
+                url=f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/2674711",
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 20,
+                    "pageIndex": 1,
+                    "filters": [{"field": "hero_id", "operator": "eq", "value": 1}],
+                    "sorts": [],
+                    "object": [2684183],
+                },
+                description="Discovered from Moonton CMS (hero skill combos)",
+            )
+
+        if "2674709" in seen_ids:
+            endpoints["hero_rate_chart"] = EndpointSpec(
+                url=f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/2674709",
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 20,
+                    "pageIndex": 1,
+                    "filters": [
+                        {"field": "main_heroid", "operator": "eq", "value": 1},
+                        {"field": "bigrank", "operator": "eq", "value": default_rank_code},
+                        {"field": "match_type", "operator": "eq", "value": 1},
+                    ],
+                    "sorts": [],
+                },
+                description="Discovered from Moonton CMS (7-day daily rate chart)",
+            )
+
+        return endpoints
 
     async def discover_from_js_bundles(self) -> EndpointRegistry:
         """Scan official mobilelegends.com HTML and JS chunks for GMS endpoints."""
@@ -315,7 +660,8 @@ class EndpointDiscovery:
                 "and run `playwright install chromium` to use browser discovery."
             ) from exc
 
-        captured: list[tuple[str, str, dict[str, str], dict[str, Any], str, bool]] = []
+        captured: list[tuple[str, str, dict[str, str], dict[str, Any], str, bool, int | None]] = []
+        active_days: list[int | None] = [None]
 
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
@@ -350,43 +696,120 @@ class EndpointDiscovery:
                 except Exception:
                     pass
                 captured.append(
-                    (req.url, req.method, req_headers, body, resp_snippet, has_records)
+                    (
+                        req.url,
+                        req.method,
+                        req_headers,
+                        body,
+                        resp_snippet,
+                        has_records,
+                        active_days[0],
+                    )
                 )
 
             page.on("response", _on_response)
-            targets = [OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL]
-            for target_url in targets:
+            try:
+                active_days[0] = 1
+                await page.goto(OFFICIAL_RANK_URL, wait_until="networkidle", timeout=35000)
+                await page.wait_for_timeout(1500)
+                for days_val, label in (
+                    (3, "Past 3 days"),
+                    (7, "Past 7 days"),
+                    (15, "Past 15 days"),
+                    (30, "Past 30 days"),
+                ):
+                    active_days[0] = days_val
+                    try:
+                        await page.evaluate(
+                            """(lbl) => {
+                                const els = Array.from(
+                                    document.querySelectorAll('span,li,div,button')
+                                );
+                                const el = els.find(
+                                    e => e.textContent && e.textContent.trim() === lbl
+                                );
+                                if (el) el.click();
+                            }""",
+                            label,
+                        )
+                        await page.wait_for_timeout(1200)
+                    except Exception:
+                        continue
+            except Exception:
+                pass
+
+            active_days[0] = None
+            for target_url in (OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL):
                 try:
                     await page.goto(target_url, wait_until="networkidle", timeout=35000)
-                    await page.wait_for_timeout(2000)
+                    await page.wait_for_timeout(1500)
                 except Exception:
                     continue
             if not any(item[5] for item in captured):
                 try:
+                    active_days[0] = 1
                     await page.goto(
                         "https://m.mobilelegends.com/rank",
                         wait_until="networkidle",
                         timeout=35000,
                     )
-                    await page.wait_for_timeout(2000)
+                    await page.wait_for_timeout(1500)
                 except Exception:
                     pass
             await browser.close()
 
-        scored: list[tuple[int, int, str | None, str, str, dict[str, str], dict[str, Any]]] = []
-        for url, method, req_headers, body, resp_snippet, has_records in captured:
-            context_text = f"{url} {json.dumps(body)} {resp_snippet}".lower()
-            name, score = self._score_endpoint_match(context_text)
+        scored: list[
+            tuple[int, int, str | None, str, str, dict[str, str], dict[str, Any], int | None]
+        ] = []
+        for url, method, req_headers, body, resp_snippet, has_records, days_hint in captured:
+            filter_fields = {
+                f.get("field"): f.get("value")
+                for f in (body.get("filters") or [])
+                if isinstance(f, dict)
+            }
+            if "main_heroid" in filter_fields:
+                mt = filter_fields.get("match_type")
+                name, score = ("hero_synergy" if mt == 1 else "hero_counter"), 100
+            elif "hero_id" in filter_fields and not body.get("object"):
+                name, score = "hero_detail", 100
+            elif any("roadsort" in str(k) or "sortid" in str(k) for k in filter_fields):
+                name, score = "hero_list", 100
+            else:
+                context_text = f"{url} {json.dumps(body)} {resp_snippet}".lower()
+                name, score = self._score_endpoint_match(context_text)
             scored.append(
-                (1 if has_records else 0, score, name, url, method, req_headers, body)
+                (1 if has_records else 0, score, name, url, method, req_headers, body, days_hint)
             )
         scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
 
         endpoints: dict[str, EndpointSpec] = {}
-        for _, _, name, url, method, req_headers, body in scored:
+        for _, _, name, url, method, req_headers, body, days_hint in scored:
+            default_tpl = _DEFAULT_PAYLOADS.get(name or "", _DEFAULT_PAYLOADS["hero_rank"])
+            template = dict(body) if body else dict(default_tpl)
+            if name == "hero_rank":
+                template["pageSize"] = max(int(template.get("pageSize", 150)), 150)
+            if name == "hero_rank" and days_hint is not None:
+                day_key = f"hero_rank_{days_hint}d"
+                if day_key not in endpoints:
+                    endpoints[day_key] = EndpointSpec(
+                        url=url,
+                        method=method,
+                        headers=req_headers,
+                        payload_template=dict(template),
+                        description=f"Captured from official mobilelegends.com XHR ({days_hint}d)",
+                    )
+                if "hero_rank" not in endpoints and days_hint == 1:
+                    endpoints["hero_rank"] = EndpointSpec(
+                        url=url,
+                        method=method,
+                        headers=req_headers,
+                        payload_template=dict(template),
+                        description="Captured from official mobilelegends.com XHR",
+                    )
+                continue
+
             key = name if (name and name not in endpoints) else f"gms_{url.rsplit('/', 1)[-1]}"
             if key not in endpoints:
-                template = body or _DEFAULT_PAYLOADS.get(name or "", _DEFAULT_PAYLOADS["hero_rank"])
                 endpoints[key] = EndpointSpec(
                     url=url,
                     method=method,

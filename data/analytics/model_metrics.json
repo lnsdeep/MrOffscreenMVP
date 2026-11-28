@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-11-28T19:30:55.508092+00:00",
+  "hero_count": 133,
+  "total_directed_pairs": 17556,
+  "counter_model": {
+    "observed_edges": 4398.0,
+    "val_rmse": 0.039507,
+    "val_mae": 0.030386,
+    "baseline_rmse": 0.035572,
+    "sign_accuracy": 0.7759
+  },
+  "synergy_model": {
+    "observed_edges": 1330.0,
+    "val_rmse": 0.038583,
+    "val_mae": 0.031636,
+    "baseline_rmse": 0.055873,
+    "sign_accuracy": 0.6495
+  }
+}

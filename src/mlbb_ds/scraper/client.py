@@ -162,9 +162,9 @@ class PoliteGmsClient:
 
         raise RuntimeError(f"Exhausted retries calling {active_spec.url}")
 
-    async def download_file(self, url: str, dest: Path) -> bool:
-        """Download a binary asset atomically if it does not already exist on disk."""
-        if dest.exists() and dest.stat().st_size > 0:
+    async def download_file(self, url: str, dest: Path, *, overwrite: bool = False) -> bool:
+        """Download a binary asset atomically if missing or ``overwrite=True``."""
+        if not overwrite and dest.exists() and dest.stat().st_size > 0:
             return False
         if self._client is None:
             raise RuntimeError("PoliteGmsClient must be used inside an `async with` block.")

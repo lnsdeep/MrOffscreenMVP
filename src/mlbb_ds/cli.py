@@ -1,8 +1,9 @@
-"""Typer CLI for Phase 1 MLBB official data discovery, collection, and dataset export."""
+"""Typer CLI for MLBB official discovery, collection, dataset export, and draft analytics."""
 
 from __future__ import annotations
 
 import asyncio
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -10,15 +11,23 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from mlbb_ds.config import RANK_TIERS, TIMEFRAME_DAYS, PacingConfig, ProjectPaths
+from mlbb_ds.analytics.draft_engine import DraftEngine
+from mlbb_ds.analytics.matchup_model import build_matchup_matrices
+from mlbb_ds.analytics.tier_list import build_tier_lists
+from mlbb_ds.config import PacingConfig, ProjectPaths
 from mlbb_ds.dataset.builder import DatasetBuilder
 from mlbb_ds.scraper.client import PoliteGmsClient
-from mlbb_ds.scraper.collectors import MatchupCollector, RankTableCollector, StaticCollector
+from mlbb_ds.scraper.collectors import (
+    ImageSyncCollector,
+    MatchupCollector,
+    RankTableCollector,
+    StaticCollector,
+)
 from mlbb_ds.scraper.discovery import EndpointDiscovery
 
 app = typer.Typer(
     name="mlbb-ds",
-    help="Phase 1: Polite, self-healing official MLBB data collection and dataset pipeline.",
+    help="Official MLBB data collection, auto-evolving datasets, and draft analytics pipeline.",
     no_args_is_help=True,
 )
 console = Console()
@@ -59,7 +68,7 @@ def discover(
         bool,
         typer.Option(
             "--use-browser",
-            help="Use headless Playwright XHR capture instead of JS bundle scanning.",
+            help="Use headless Playwright XHR capture instead of CMS/JS discovery.",
         ),
     ] = False,
     require: Annotated[
@@ -78,7 +87,7 @@ def discover(
     ] = False,
     root: RootOpt = None,
 ) -> None:
-    """Discover and cache official Moonton GMS endpoints from mobilelegends.com."""
+    """Discover and cache official Moonton GMS endpoints and live CMS metadata."""
     paths = _resolve_paths(root)
     discovery = EndpointDiscovery(paths)
     registry = asyncio.run(discovery.resolve(force_refresh=force, use_browser=use_browser))
@@ -98,6 +107,14 @@ def discover(
     for name, spec in sorted(registry.endpoints.items()):
         table.add_row(name, spec.method, spec.url)
     console.print(table)
+
+    if registry.metadata:
+        meta = registry.metadata
+        console.print(
+            f"CMS Metadata — ranks={list(meta.ranks.keys())}, "
+            f"days={list(meta.timeframes.keys())}, "
+            f"season_start={meta.season_start_iso or 'unknown'}"
+        )
 
     required = _parse_csv_list(require)
     missing = [name for name in required if name not in registry.endpoints]
@@ -120,15 +137,19 @@ def discover(
 def sync_static(
     force: Annotated[
         bool,
-        typer.Option("--force", help="Re-fetch all hero details (e.g. after revamp)."),
+        typer.Option("--force", help="Re-fetch all hero details (e.g. after revamp or season)."),
     ] = False,
     images: Annotated[
         bool,
-        typer.Option("--images/--no-images", help="Download missing hero images."),
-    ] = True,
+        typer.Option("--images/--no-images", help="Run diff-only hero image sync too."),
+    ] = False,
+    combos: Annotated[
+        bool,
+        typer.Option("--combos/--no-combos", help="Also fetch official skill combo tips."),
+    ] = False,
     root: RootOpt = None,
 ) -> None:
-    """Tier 1 Sync: Hero catalog, skills, lore, lanes, and incremental image downloads."""
+    """Manual/Seasonal Sync: Hero catalog, skills, lore, lanes, relations, and combos."""
     paths = _resolve_paths(root)
     paths.ensure_base_dirs()
     discovery = EndpointDiscovery(paths)
@@ -138,13 +159,63 @@ def sync_static(
         refresher = await _make_stale_refresher(discovery)
         async with PoliteGmsClient(PacingConfig(), on_stale_endpoint=refresher) as client:
             summary = await StaticCollector(paths).sync(
-                client, registry, force=force, download_images=images
+                client,
+                registry,
+                force=force,
+                download_images=images,
+                sync_combos=combos,
             )
             console.print(
                 f"[green]Static sync done[/green] — completed={summary.completed}, "
                 f"skipped={summary.skipped}, failed={summary.failed}, "
                 f"images_downloaded={summary.images_downloaded}"
             )
+            if summary.last_error:
+                console.print(f"[red]Last static sync error: {summary.last_error}[/red]")
+            if summary.aborted_by_circuit_breaker:
+                console.print("[red]Circuit breaker tripped; static sync aborted.[/red]")
+                raise typer.Exit(code=2)
+
+    asyncio.run(_run())
+
+
+@app.command("sync-images")
+def sync_images(
+    force: Annotated[
+        bool,
+        typer.Option("--force", help="Re-download all hero images regardless of manifest."),
+    ] = False,
+    refresh_catalog: Annotated[
+        bool,
+        typer.Option(
+            "--refresh-catalog/--no-refresh-catalog",
+            help="Check live hero catalog for new heroes or revamped image URLs first.",
+        ),
+    ] = True,
+    root: RootOpt = None,
+) -> None:
+    """Diff-only Hero Image Sync: downloads only new or URL-changed assets into assets/heroes/."""
+    paths = _resolve_paths(root)
+    paths.ensure_base_dirs()
+    discovery = EndpointDiscovery(paths)
+
+    async def _run() -> None:
+        registry = await discovery.resolve()
+        refresher = await _make_stale_refresher(discovery)
+        async with PoliteGmsClient(PacingConfig(), on_stale_endpoint=refresher) as client:
+            summary = await ImageSyncCollector(paths).sync(
+                client,
+                registry,
+                force=force,
+                refresh_catalog=refresh_catalog,
+            )
+            console.print(
+                f"[green]Image sync done[/green] — downloaded={summary.images_downloaded}, "
+                f"skipped={summary.skipped}, failed={summary.failed}, "
+                f"tracked_assets={summary.total_records}"
+            )
+            if summary.aborted_by_circuit_breaker:
+                raise typer.Exit(code=2)
 
     asyncio.run(_run())
 
@@ -153,38 +224,56 @@ def sync_static(
 def sync_ranks(
     ranks: Annotated[
         str,
-        typer.Option("--ranks", help="Comma-separated rank tiers."),
-    ] = ",".join(RANK_TIERS.keys()),
+        typer.Option("--ranks", help="Comma-separated rank tiers (default: all discovered ranks)."),
+    ] = "",
     days: Annotated[
         str,
-        typer.Option("--days", help="Comma-separated day windows."),
-    ] = ",".join(str(d) for d in TIMEFRAME_DAYS),
+        typer.Option("--days", help="Comma-separated day windows (default: all discovered)."),
+    ] = "",
     snapshot_date: Annotated[
         str | None,
-        typer.Option("--date", help="Override YYYY-MM-DD snapshot date."),
+        typer.Option("--date", help="Archive under YYYY-MM-DD instead of overwriting latest/."),
     ] = None,
+    archive: Annotated[
+        bool,
+        typer.Option("--archive", help="Store under today's YYYY-MM-DD folder instead of latest/."),
+    ] = False,
     auto_static: Annotated[
         bool,
         typer.Option(
             "--auto-static/--no-auto-static",
-            help="Automatically fetch static details/images only if new hero IDs appear.",
+            help="Automatically fetch static details only if brand-new hero IDs appear.",
         ),
-    ] = True,
+    ] = False,
     static_images: Annotated[
         bool,
         typer.Option(
             "--static-images/--no-static-images",
             help="Download image binaries when auto-static triggers.",
         ),
+    ] = False,
+    static_combos: Annotated[
+        bool,
+        typer.Option(
+            "--static-combos/--no-static-combos",
+            help="Fetch official skill combos when auto-static triggers.",
+        ),
     ] = True,
+    force: Annotated[
+        bool,
+        typer.Option(
+            "--force",
+            help="Bypass same-day checkpoint and re-fetch all requested rank slices.",
+        ),
+    ] = False,
     root: RootOpt = None,
 ) -> None:
-    """Tier 2 Sync: Daily lightweight scrape of the official hero rank table (~30-60 requests)."""
+    """Daily Sync: Lightweight scrape of official hero rank tables (overwrites latest/)."""
     paths = _resolve_paths(root)
     paths.ensure_base_dirs()
     discovery = EndpointDiscovery(paths)
-    rank_tuple = _parse_csv_list(ranks)
-    days_tuple = _parse_days_list(days)
+    rank_tuple = _parse_csv_list(ranks) if ranks.strip() else None
+    days_tuple = _parse_days_list(days) if days.strip() else None
 
     async def _run() -> None:
         registry = await discovery.resolve()
@@ -196,6 +285,8 @@ def sync_ranks(
                 ranks=rank_tuple,
                 days_list=days_tuple,
                 snapshot_date=snapshot_date,
+                overwrite_latest=not archive,
+                force=force,
             )
             console.print(
                 f"[green]Rank table sync done[/green] — completed={summary.completed}, "
@@ -213,7 +304,7 @@ def sync_ranks(
             if not discovered_ids:
                 console.print(
                     "[red]Rank table sync returned 0 hero IDs. "
-                    "Re-run `mlbb-ds discover --force --use-browser --verify`.[/red]"
+                    "Re-run `mlbb-ds discover --force --verify`.[/red]"
                 )
                 raise typer.Exit(code=1)
 
@@ -230,11 +321,19 @@ def sync_ranks(
                         registry,
                         only_hero_ids=new_ids,
                         download_images=static_images,
+                        sync_combos=static_combos,
                     )
                     console.print(
                         f"[green]New hero static sync[/green] — completed={st_summary.completed}, "
-                        f"images={st_summary.images_downloaded}"
+                        f"failed={st_summary.failed}, images={st_summary.images_downloaded}"
                     )
+                    if st_summary.last_error:
+                        console.print(
+                            f"[red]Last auto-static sync error: {st_summary.last_error}[/red]"
+                        )
+                    if st_summary.aborted_by_circuit_breaker:
+                        console.print("[red]Circuit breaker tripped during auto-static sync.[/red]")
+                        raise typer.Exit(code=2)
 
     asyncio.run(_run())
 
@@ -249,18 +348,34 @@ def sync_matchups(
         str,
         typer.Option("--days", help="Comma-separated day windows to query."),
     ] = "7",
+    types: Annotated[
+        str,
+        typer.Option("--types", help="Comma-separated matchup types: counter,synergy."),
+    ] = "counter,synergy",
     snapshot_date: Annotated[
         str | None,
-        typer.Option("--date", help="Override YYYY-MM-DD snapshot date."),
+        typer.Option("--date", help="Archive under YYYY-MM-DD instead of overwriting latest/."),
     ] = None,
+    archive: Annotated[
+        bool,
+        typer.Option("--archive", help="Store under today's YYYY-MM-DD folder instead of latest/."),
+    ] = False,
+    force: Annotated[
+        bool,
+        typer.Option(
+            "--force",
+            help="Bypass same-day checkpoint and re-fetch all requested matchups.",
+        ),
+    ] = False,
     root: RootOpt = None,
 ) -> None:
-    """Tier 3 Sync: Separate/on-demand per-hero counter and synergy scrape."""
+    """Manual/Seasonal Sync: Deep per-hero counters (match_type=0) & synergies (match_type=1)."""
     paths = _resolve_paths(root)
     paths.ensure_base_dirs()
     discovery = EndpointDiscovery(paths)
     rank_tuple = _parse_csv_list(ranks)
     days_tuple = _parse_days_list(days)
+    type_tuple = _parse_csv_list(types)
 
     async def _run() -> None:
         registry = await discovery.resolve()
@@ -281,11 +396,16 @@ def sync_matchups(
                 ranks=rank_tuple,
                 days_list=days_tuple,
                 snapshot_date=snapshot_date,
+                overwrite_latest=not archive,
+                types=type_tuple,
+                force=force,
             )
             console.print(
                 f"[green]Matchup sync done[/green] — completed={summary.completed}, "
                 f"skipped={summary.skipped}, failed={summary.failed}"
             )
+            if summary.last_error:
+                console.print(f"[red]Last matchup sync error: {summary.last_error}[/red]")
             if summary.aborted_by_circuit_breaker:
                 console.print(
                     "[red]Circuit breaker tripped; checkpoint preserved for resume.[/red]"
@@ -296,12 +416,18 @@ def sync_matchups(
 
 
 @app.command()
-def build(root: RootOpt = None) -> None:
-    """Build normalized Parquet and CSV datasets from raw snapshots atomically."""
+def build(
+    include_history: Annotated[
+        bool,
+        typer.Option("--include-history", help="Include dated folders even when latest/ exists."),
+    ] = False,
+    root: RootOpt = None,
+) -> None:
+    """Build normalized Parquet, CSV, and meta.json datasets atomically."""
     paths = _resolve_paths(root)
-    report = DatasetBuilder(paths).build()
+    report = DatasetBuilder(paths).build(include_history=include_history)
 
-    table = Table(title="Processed Phase 1 Datasets")
+    table = Table(title="Processed Datasets (data/processed/)")
     table.add_column("Table", style="cyan")
     table.add_column("Rows", justify="right")
     for name, count in sorted(report.table_rows.items()):
@@ -310,10 +436,136 @@ def build(root: RootOpt = None) -> None:
 
 
 @app.command()
-def status(root: RootOpt = None) -> None:
-    """Show collected raw snapshot coverage and processed dataset row counts."""
+def analyze(root: RootOpt = None) -> None:
+    """Run Phase 2 Data Science pipeline: Tier Lists + 133x133 Counter/Synergy Matrices."""
     paths = _resolve_paths(root)
-    daily_dates = (
+    tier_report = build_tier_lists(paths)
+    matchup_report = build_matchup_matrices(paths)
+
+    table = Table(title="Phase 2 Analytics Outputs (data/analytics/)")
+    table.add_column("Artifact", style="cyan")
+    table.add_column("Details", justify="right")
+    table.add_row(
+        "tier_lists",
+        f"{tier_report.global_rows} rows ({tier_report.slices_count} rank x day slices)",
+    )
+    table.add_row("tier_lists_by_lane", f"{tier_report.lane_rows} rows")
+    table.add_row("tier_lists_by_role", f"{tier_report.role_rows} rows")
+    table.add_row(
+        "counter_matrix_base",
+        f"{matchup_report.hero_count * max(0, matchup_report.hero_count - 1)} pairs "
+        f"({matchup_report.counter_observed_edges} observed)",
+    )
+    table.add_row(
+        "synergy_matrix_base",
+        f"{matchup_report.hero_count * max(0, matchup_report.hero_count - 1)} pairs "
+        f"({matchup_report.synergy_observed_edges} observed)",
+    )
+    console.print(table)
+
+    if matchup_report.counter_metrics:
+        console.print(f"Counter CV metrics: {matchup_report.counter_metrics}")
+    if matchup_report.synergy_metrics:
+        console.print(f"Synergy CV metrics: {matchup_report.synergy_metrics}")
+
+
+@app.command("recommend")
+def recommend(
+    ally: Annotated[
+        str, typer.Option("--ally", help="Comma-separated ally hero names/IDs.")
+    ] = "",
+    enemy: Annotated[
+        str, typer.Option("--enemy", help="Comma-separated enemy hero names/IDs.")
+    ] = "",
+    banned: Annotated[
+        str, typer.Option("--banned", help="Comma-separated banned hero names/IDs.")
+    ] = "",
+    lane: Annotated[
+        str | None, typer.Option("--lane", help="Filter by lane (gold/mid/exp/roam/jungle).")
+    ] = None,
+    role: Annotated[
+        str | None, typer.Option("--role", help="Filter by role (Marksman/Mage/Tank/...).")
+    ] = None,
+    rank: Annotated[
+        str, typer.Option("--rank", help="Rank tier (all/epic/legend/mythic/honor/glory).")
+    ] = "glory",
+    days: Annotated[
+        int, typer.Option("--days", help="Timeframe window in days (1/3/7/15/30).")
+    ] = 7,
+    top: Annotated[int, typer.Option("--top", help="Number of recommendations to print.")] = 10,
+    root: RootOpt = None,
+) -> None:
+    """Recommend best counter/meta picks for the current draft state."""
+    paths = _resolve_paths(root)
+    engine = DraftEngine(paths)
+    ally_ids = engine.resolve_hero_ids(_parse_csv_list(ally))
+    enemy_ids = engine.resolve_hero_ids(_parse_csv_list(enemy))
+    banned_ids = engine.resolve_hero_ids(_parse_csv_list(banned))
+
+    recs = engine.recommend_picks(
+        ally_ids,
+        enemy_ids,
+        banned_ids=banned_ids,
+        lane=lane,
+        role=role,
+        rank_tier=rank,
+        days_window=days,
+        top_n=top,
+    )
+    if recs.empty:
+        console.print("[yellow]No matching candidates found.[/yellow]")
+        raise typer.Exit(code=1)
+
+    title = (
+        f"Recommended Picks ({rank}, {days}d, lane={lane or 'any'}, role={role or 'any'})"
+    )
+    table = Table(title=title)
+    table.add_column("Hero", style="cyan")
+    table.add_column("Tier")
+    table.add_column("Meta", justify="right")
+    table.add_column("Counter Lift", justify="right")
+    table.add_column("Synergy", justify="right")
+    table.add_column("Draft Win%", justify="right")
+    for row in recs.itertuples(index=False):
+        table.add_row(
+            str(row.hero_name),
+            str(row.tier),
+            f"{row.meta_score:.1f}",
+            f"{row.avg_counter_vs_enemies:+.2%}",
+            f"{row.avg_synergy_with_allies:+.2%}",
+            f"{row.draft_win_prob:.2%}",
+        )
+    console.print(table)
+
+
+@app.command("draft-eval")
+def draft_eval(
+    ally: Annotated[str, typer.Option("--ally", help="Comma-separated ally hero names/IDs.")],
+    enemy: Annotated[str, typer.Option("--enemy", help="Comma-separated enemy hero names/IDs.")],
+    rank: Annotated[str, typer.Option("--rank", help="Rank tier.")] = "glory",
+    days: Annotated[int, typer.Option("--days", help="Timeframe window in days.")] = 7,
+    root: RootOpt = None,
+) -> None:
+    """Evaluate 5v5 / partial draft win probability for both teams."""
+    paths = _resolve_paths(root)
+    engine = DraftEngine(paths)
+    ally_ids = engine.resolve_hero_ids(_parse_csv_list(ally))
+    enemy_ids = engine.resolve_hero_ids(_parse_csv_list(enemy))
+    res = engine.predict_draft(ally_ids, enemy_ids, rank_tier=rank, days_window=days)
+    console.print(
+        f"[bold]Draft Evaluation ({rank}, {days}d)[/bold]\n"
+        f"  Ally Win Prob : [green]{res.ally_win_prob:.2%}[/green]\n"
+        f"  Enemy Win Prob: [red]{res.enemy_win_prob:.2%}[/red]\n"
+        f"  Breakdown     : meta={res.meta_edge:+.3f}, counter={res.counter_edge:+.3f}, "
+        f"synergy={res.synergy_edge:+.3f}, comp={res.comp_edge:+.3f}"
+    )
+
+
+@app.command()
+def status(root: RootOpt = None) -> None:
+    """Show raw snapshot coverage, CMS metadata, processed tables, and analytics outputs."""
+    paths = _resolve_paths(root)
+    daily_dirs = (
         sorted(p.name for p in paths.raw_daily_dir.iterdir() if p.is_dir())
         if paths.raw_daily_dir.exists()
         else []
@@ -321,12 +573,24 @@ def status(root: RootOpt = None) -> None:
     static_count = len(StaticCollector(paths).existing_detail_ids())
     console.print(f"Repository root: [bold]{paths.root}[/bold]")
     console.print(f"Static hero details cached: [cyan]{static_count}[/cyan]")
-    console.print(f"Daily rank snapshots ({len(daily_dates)}): {', '.join(daily_dates) or 'none'}")
+    console.print(f"Daily rank snapshots ({len(daily_dirs)}): {', '.join(daily_dirs) or 'none'}")
 
-    if paths.processed_dir.exists():
-        for csv_path in sorted(paths.processed_dir.glob("*.csv")):
-            line_count = max(0, sum(1 for _ in csv_path.open(encoding="utf-8")) - 1)
-            console.print(f"  - {csv_path.name}: {line_count} rows")
+    if paths.processed_meta_file.exists():
+        meta = json.loads(paths.processed_meta_file.read_text(encoding="utf-8"))
+        console.print(
+            f"Season start: {meta.get('season_start_iso') or 'unknown'} | "
+            f"Ranks: {list((meta.get('ranks') or {}).keys())} | "
+            f"Windows: {list((meta.get('timeframes') or {}).keys())}"
+        )
+
+    for label, folder in (("Processed", paths.processed_dir), ("Analytics", paths.analytics_dir)):
+        if folder.exists():
+            console.print(f"[bold]{label} ({folder}):[/bold]")
+            for pq_path in sorted(folder.glob("*.parquet")):
+                import pandas as pd
+
+                df = pd.read_parquet(pq_path)
+                console.print(f"  - {pq_path.name}: {len(df)} rows x {len(df.columns)} cols")
 
 
 if __name__ == "__main__":

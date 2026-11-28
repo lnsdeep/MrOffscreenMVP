@@ -1,0 +1,565 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 100
+    }
+  ],
+  "fetched_at": "2026-11-28T17:21:38.867500+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "65f2e280fd1bb8e47d25e08b",
+      "caption": "100普罗迪",
+      "configId": 144237,
+      "createdAt": 1710416512491,
+      "createdUser": "nickjin",
+      "dynamic": null,
+      "id": 2678836,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1789376769110,
+      "updatedUser": "keiralin",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/gms/image/290e866a90f83c1183f9a010bbfd3347.jpg",
+      "head_big": "https://akmweb.youngjoygame.com/web/gms/image/2540bf91969577e919995bb30e9e255c.jpg",
+      "hero": {
+        "_createdAt": 1724837697935,
+        "_id": "66ceef41af5771f18c5009e5",
+        "_updatedAt": 1794376498347,
+        "data": {
+          "abilityshow": [
+            "40",
+            "70",
+            "50",
+            "50"
+          ],
+          "difficulty": "50",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
+          "heroid": 100,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b804cd33697728e8b26d29322ff6b559.png",
+                  "skillid": 10040,
+                  "skillname": "Abyss Corrosion",
+                  "skilltag": [
+                    {
+                      "tagid": 62,
+                      "tagname": "Buff",
+                      "tagrgb": "79,156,184"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 4   Mana Cost: 50",
+                  "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+170% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24cd29bfba887495edd4e396d974502f.png",
+                  "skillid": 10010,
+                  "skillname": "Abyss Impact",
+                  "skilltag": [
+                    {
+                      "tagid": 32,
+                      "tagname": "AOE",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 22,
+                      "tagname": "Slow",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 8   Mana Cost: 90",
+                  "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
+                  "skillid": 10020,
+                  "skillname": "Corrosive Strike",
+                  "skilltag": [
+                    {
+                      "tagid": 81,
+                      "tagname": "Mobility",
+                      "tagrgb": "162,105,198"
+                    },
+                    {
+                      "tagid": 21,
+                      "tagname": "CC",
+                      "tagrgb": "205,93,109"
+                    }
+                  ],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 32   Mana Cost: 120",
+                  "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+72% Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost <1997></font>) per stack.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_164e7e1000b258395f9350114636ddac.png",
+                  "skillid": 10030,
+                  "skillname": "Torn-Apart Memory",
+                  "skilltag": [
+                    {
+                      "tagid": 31,
+                      "tagname": "Burst",
+                      "tagrgb": "199,121,85"
+                    },
+                    {
+                      "tagid": 32,
+                      "tagname": "AOE",
+                      "tagrgb": "199,121,85"
+                    }
+                  ],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "1001"
+            }
+          ],
+          "heroskin": null,
+          "name": "Brody",
+          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0dd42d343fcd6298ca65eec2a65a6b77.png",
+          "recommendlevel": [
+            "3",
+            "1",
+            "2"
+          ],
+          "recommendlevellabel": "3-1-2",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "668541a2aa8e7f6ec4703d86",
+              "caption": "金币路",
+              "configId": 144237,
+              "createdAt": 1720009122589,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/91f817c656908a83c2e24eecb3b70986.svg",
+                "road_sort_id": "5",
+                "road_sort_title": "Gold Lane"
+              },
+              "dynamic": null,
+              "id": 2732079,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022953428,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon2": "",
+          "roadsortlabel": [
+            "Gold Lane",
+            ""
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
+          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "sorticon2": "",
+          "sortid": [
+            {
+              "_id": "6698c04f613093b976b4a978",
+              "caption": "5射手",
+              "configId": 144237,
+              "createdAt": 1721286735503,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+                "sort_id": "5",
+                "sort_title": "Marksman"
+              },
+              "dynamic": null,
+              "id": 2740665,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023126452,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "sortlabel": [
+            "Marksman",
+            ""
+          ],
+          "speciality": [
+            "Burst",
+            "Finisher"
+          ],
+          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59bbe13e82041e67c6b1797b8776a461.jpg",
+          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_9a3feb044b76ac87f886a0fdf4ef4f13.jpg",
+          "story": "A ranger of the frontier with a right arm seeped in darkness, he channels pain into arrows to strike down invaders; he is the \"Lone Star\" that pierces the nights of the Barren Lands.",
+          "tale": ""
+        },
+        "id": 100469,
+        "sourceId": 2756563
+      },
+      "hero_id": 100,
+      "relation": {
+        "assist": {
+          "desc": "Brody works best with heroes who can perform lock-on attacks or heroes with area CC abilities, as they can give Brody more room to deal damage and farm better. Such as Hylos and Minsitthar.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+              }
+            },
+            0
+          ],
+          "target_hero_id": [
+            49,
+            74,
+            0
+          ]
+        },
+        "strong": {
+          "desc": "Brody is strong against heroes with poor survivability in the early game and heroes without dash, because he can easily lock on them and attack beyond their reach. Like Aamon and Yin.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+              }
+            },
+            0,
+            0
+          ],
+          "target_hero_id": [
+            109,
+            113,
+            0,
+            0
+          ]
+        },
+        "weak": {
+          "desc": "Brody is countered by heroes with CC immunity and multiple movement abilities, because they can quickly close in on Brody, giving him no chance to stack the Abyss Mark. Such as Martis and Wanwan.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+              }
+            },
+            0,
+            0
+          ],
+          "target_hero_id": [
+            58,
+            89,
+            0,
+            0
+          ]
+        }
+      },
+      "url": "https://play.mobilelegends.com/lore/hero/Brody"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "65f2e280fd1bb8e47d25e08b",
+            "caption": "100普罗迪",
+            "configId": 144237,
+            "createdAt": 1710416512491,
+            "createdUser": "nickjin",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/gms/image/290e866a90f83c1183f9a010bbfd3347.jpg",
+              "head_big": "https://akmweb.youngjoygame.com/web/gms/image/2540bf91969577e919995bb30e9e255c.jpg",
+              "hero": {
+                "_createdAt": 1724837697935,
+                "_id": "66ceef41af5771f18c5009e5",
+                "_updatedAt": 1794376498347,
+                "data": {
+                  "abilityshow": [
+                    "40",
+                    "70",
+                    "50",
+                    "50"
+                  ],
+                  "difficulty": "50",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
+                  "heroid": 100,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b804cd33697728e8b26d29322ff6b559.png",
+                          "skillid": 10040,
+                          "skillname": "Abyss Corrosion",
+                          "skilltag": [
+                            {
+                              "tagid": 62,
+                              "tagname": "Buff",
+                              "tagrgb": "79,156,184"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 4   Mana Cost: 50",
+                          "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+170% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24cd29bfba887495edd4e396d974502f.png",
+                          "skillid": 10010,
+                          "skillname": "Abyss Impact",
+                          "skilltag": [
+                            {
+                              "tagid": 32,
+                              "tagname": "AOE",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 22,
+                              "tagname": "Slow",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 8   Mana Cost: 90",
+                          "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
+                          "skillid": 10020,
+                          "skillname": "Corrosive Strike",
+                          "skilltag": [
+                            {
+                              "tagid": 81,
+                              "tagname": "Mobility",
+                              "tagrgb": "162,105,198"
+                            },
+                            {
+                              "tagid": 21,
+                              "tagname": "CC",
+                              "tagrgb": "205,93,109"
+                            }
+                          ],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 32   Mana Cost: 120",
+                          "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+72% Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost <1997></font>) per stack.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_164e7e1000b258395f9350114636ddac.png",
+                          "skillid": 10030,
+                          "skillname": "Torn-Apart Memory",
+                          "skilltag": [
+                            {
+                              "tagid": 31,
+                              "tagname": "Burst",
+                              "tagrgb": "199,121,85"
+                            },
+                            {
+                              "tagid": 32,
+                              "tagname": "AOE",
+                              "tagrgb": "199,121,85"
+                            }
+                          ],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "1001"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Brody",
+                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0dd42d343fcd6298ca65eec2a65a6b77.png",
+                  "recommendlevel": [
+                    "3",
+                    "1",
+                    "2"
+                  ],
+                  "recommendlevellabel": "3-1-2",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "668541a2aa8e7f6ec4703d86",
+                      "caption": "金币路",
+                      "configId": 144237,
+                      "createdAt": 1720009122589,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/91f817c656908a83c2e24eecb3b70986.svg",
+                        "road_sort_id": "5",
+                        "road_sort_title": "Gold Lane"
+                      },
+                      "dynamic": null,
+                      "id": 2732079,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022953428,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon2": "",
+                  "roadsortlabel": [
+                    "Gold Lane",
+                    ""
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
+                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "sorticon2": "",
+                  "sortid": [
+                    {
+                      "_id": "6698c04f613093b976b4a978",
+                      "caption": "5射手",
+                      "configId": 144237,
+                      "createdAt": 1721286735503,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+                        "sort_id": "5",
+                        "sort_title": "Marksman"
+                      },
+                      "dynamic": null,
+                      "id": 2740665,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023126452,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "sortlabel": [
+                    "Marksman",
+                    ""
+                  ],
+                  "speciality": [
+                    "Burst",
+                    "Finisher"
+                  ],
+                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59bbe13e82041e67c6b1797b8776a461.jpg",
+                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_9a3feb044b76ac87f886a0fdf4ef4f13.jpg",
+                  "story": "A ranger of the frontier with a right arm seeped in darkness, he channels pain into arrows to strike down invaders; he is the \"Lone Star\" that pierces the nights of the Barren Lands.",
+                  "tale": ""
+                },
+                "id": 100469,
+                "sourceId": 2756563
+              },
+              "hero_id": 100,
+              "relation": {
+                "assist": {
+                  "desc": "Brody works best with heroes who can perform lock-on attacks or heroes with area CC abilities, as they can give Brody more room to deal damage and farm better. Such as Hylos and Minsitthar.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                      }
+                    },
+                    0
+                  ],
+                  "target_hero_id": [
+                    49,
+                    74,
+                    0
+                  ]
+                },
+                "strong": {
+                  "desc": "Brody is strong against heroes with poor survivability in the early game and heroes without dash, because he can easily lock on them and attack beyond their reach. Like Aamon and Yin.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+                      }
+                    },
+                    0,
+                    0
+                  ],
+                  "target_hero_id": [
+                    109,
+                    113,
+                    0,
+                    0
+                  ]
+                },
+                "weak": {
+                  "desc": "Brody is countered by heroes with CC immunity and multiple movement abilities, because they can quickly close in on Brody, giving him no chance to stack the Abyss Mark. Such as Martis and Wanwan.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                      }
+                    },
+                    0,
+                    0
+                  ],
+                  "target_hero_id": [
+                    58,
+                    89,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "url": "https://play.mobilelegends.com/lore/hero/Brody"
+            },
+            "dynamic": null,
+            "id": 2678836,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1789376769110,
+            "updatedUser": "keiralin"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 100
+}

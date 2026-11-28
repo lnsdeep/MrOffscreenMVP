@@ -128,3 +128,98 @@ async def test_verify_endpoint_checks_non_empty_records(tmp_path) -> None:
     ok_empty, msg = await discovery.verify_endpoint("hero_rank", spec, transport=empty_transport)
     assert ok_empty is False
     assert "0 records" in msg
+
+
+async def test_discover_from_cms_extracts_dynamic_ranks_windows_and_season(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    discovery = EndpointDiscovery(paths)
+
+    cfg_payload = {
+        "pages": [
+            {
+                "caption": "排行榜(1天)",
+                "dataSource": {
+                    "source": {
+                        "id": 2756567,
+                        "data": {
+                            "data": {
+                                "url": {
+                                    "en": "https://share.bi.moonton.net/web/hero_predict/latest/hero_predict_1.json"
+                                }
+                            }
+                        },
+                    }
+                },
+            },
+            {
+                "caption": "排行榜(7天)",
+                "dataSource": {
+                    "source": {
+                        "id": 2756569,
+                        "data": {
+                            "data": {
+                                "url": {
+                                    "en": "https://share.bi.moonton.net/web/hero_predict/latest/hero_predict_7.json"
+                                }
+                            }
+                        },
+                    }
+                },
+            },
+            {"caption": "ALL1", "dataSource": {"source": {"id": 2756564}}},
+            {"caption": "连招内容", "dataSource": {"source": {"id": 2674711}}},
+        ]
+    }
+    lang_payload = [
+        {"id": 2729807, "content": {"season_start_time": {"text": "1789542000000"}}},
+        {
+            "id": 2684890,
+            "content": {
+                "段位下拉菜单": [
+                    {"id": {"text": "101"}, "名称": {"text": "ALL"}},
+                    {"id": {"text": "9"}, "名称": {"text": "Mythical Glory+"}},
+                ]
+            },
+        },
+        {
+            "id": 2684828,
+            "content": {
+                "日期下拉菜单": [
+                    {"id": {"text": "1"}, "名称": {"text": "Past 1 day"}},
+                    {"id": {"text": "7"}, "名称": {"text": "Past 7 days"}},
+                ]
+            },
+        },
+    ]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "basev4" in str(request.url):
+            return httpx.Response(
+                200,
+                json={
+                    "code": 0,
+                    "data": {
+                        "client": {
+                            "cdnPrefix": "https://cdn.example.com/cfg",
+                            "cdnPrefixLang": "https://cdn.example.com/lang",
+                        }
+                    },
+                },
+            )
+        if str(request.url).endswith("/cfg.json"):
+            return httpx.Response(200, json=cfg_payload)
+        if str(request.url).endswith("/lang_en.json"):
+            return httpx.Response(200, json=lang_payload)
+        return httpx.Response(404)
+
+    reg = await discovery.discover_from_cms(transport=httpx.MockTransport(handler))
+    assert reg.source == "moonton_cms"
+    assert reg.metadata is not None
+    assert reg.metadata.season_start_time_ms == 1789542000000
+    assert reg.metadata.ranks == {"all": 101, "glory": 9}
+    assert reg.metadata.timeframes == {1: "Past 1 day", 7: "Past 7 days"}
+    assert "hero_rank_1d" in reg.endpoints
+    assert "hero_rank_7d" in reg.endpoints
+    assert "hero_counter" in reg.endpoints
+    assert "hero_synergy" in reg.endpoints
+    assert "hero_combos" in reg.endpoints

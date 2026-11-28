@@ -1,4 +1,4 @@
-name: Daily MLBB Official Data Sync
+name: Daily MLBB Official Stats & Analytics Sync
 
 on:
   schedule:
@@ -6,15 +6,10 @@ on:
     - cron: "15 1 * * *"
   workflow_dispatch:
     inputs:
-      sync_static:
-        description: "Force static hero & image metadata refresh"
+      auto_static:
+        description: "Fetch static details only if a brand-new hero ID appears"
         required: false
-        default: "false"
-        type: boolean
-      sync_matchups:
-        description: "Run optional per-hero matchup refresh (glory, 7d)"
-        required: false
-        default: "false"
+        default: "true"
         type: boolean
 
 permissions:
@@ -33,29 +28,30 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[parquet]"
-      - name: Discover endpoints (with browser fallback if JS scan fails verification)
+      - name: Discover live CMS metadata & GMS endpoints (browser fallback if needed)
         run: |
-          if ! mlbb-ds discover --require hero_rank --verify; then
+          if ! mlbb-ds discover --force --require hero_rank --verify; then
             pip install -e ".[browser]"
             playwright install chromium --with-deps
             mlbb-ds discover --force --use-browser --require hero_rank --verify
           fi
-      - name: Daily rank table sync (auto-syncs static metadata if new heroes appear)
-        run: mlbb-ds sync-ranks --auto-static --no-static-images
-      - name: Optional forced static sync
-        if: ${{ inputs.sync_static == true }}
-        run: mlbb-ds sync-static --force --no-images
-      - name: Optional matchup slice sync
-        if: ${{ inputs.sync_matchups == true }}
-        run: mlbb-ds sync-matchups --ranks glory --days 7
-      - name: Build normalized datasets
-        run: mlbb-ds build
-      - name: Commit updated data
+      - name: Daily rank table sync (overwrites latest/ across all live ranks & windows)
+        run: |
+          if [ "${{ inputs.auto_static }}" = "true" ]; then
+            mlbb-ds sync-ranks --auto-static --no-static-images
+          else
+            mlbb-ds sync-ranks --no-auto-static
+          fi
+      - name: Build normalized datasets & recompute Phase 2 analytics
+        run: |
+          mlbb-ds build
+          mlbb-ds analyze
+      - name: Commit updated daily data & analytics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           if ! git diff --cached --quiet; then
-            git commit -m "data: daily MLBB official snapshot $(date -u +%Y-%m-%d)"
+            git commit -m "data: daily MLBB stats & draft analytics $(date -u +%Y-%m-%d)"
             git push
           fi
