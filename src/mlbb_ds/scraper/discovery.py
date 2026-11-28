@@ -311,11 +311,23 @@ class EndpointDiscovery:
 
     @staticmethod
     def _extract_gms_contexts(text: str) -> list[tuple[str, str]]:
+        matches = list(_GMS_PATH_RE.finditer(text))
         results: list[tuple[str, str]] = []
-        for m in _GMS_PATH_RE.finditer(text):
+        for idx, m in enumerate(matches):
             path = m.group(1)
-            start = max(0, m.start() - 350)
-            end = min(len(text), m.end() + 350)
+            prev_end = matches[idx - 1].end() if idx > 0 else 0
+            next_start = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+
+            start = max(prev_end, m.start() - 160)
+            prefix = text[start : m.start()]
+            # Trim at statement boundaries so preceding call payloads do not bleed in.
+            for sep in (";", "\n"):
+                sep_idx = prefix.rfind(sep)
+                if sep_idx != -1:
+                    start = start + sep_idx + 1
+                    prefix = text[start : m.start()]
+
+            end = min(next_start, m.end() + 350)
             results.append((path, text[start:end].lower()))
         return results
 
