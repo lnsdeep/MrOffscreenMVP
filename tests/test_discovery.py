@@ -102,10 +102,25 @@ async def test_verify_endpoint_checks_non_empty_records(tmp_path) -> None:
     spec = EndpointSpec(url="https://api.gms.moontontech.com/api/gms/source/1/rank")
 
     ok_transport = httpx.MockTransport(
-        lambda req: httpx.Response(200, json={"code": 0, "data": {"records": [{"id": 1}]}})
+        lambda req: httpx.Response(
+            200,
+            json={
+                "code": 0,
+                "data": {"records": [{"main_heroid": 1, "main_hero_win_rate": 0.52}]},
+            },
+        )
     )
     ok, _ = await discovery.verify_endpoint("hero_rank", spec, transport=ok_transport)
     assert ok is True
+
+    wrong_schema_transport = httpx.MockTransport(
+        lambda req: httpx.Response(200, json={"code": 0, "data": {"records": [{"foo": "bar"}]}})
+    )
+    ok_schema, msg_schema = await discovery.verify_endpoint(
+        "hero_rank", spec, transport=wrong_schema_transport
+    )
+    assert ok_schema is False
+    assert "without rank fields" in msg_schema
 
     empty_transport = httpx.MockTransport(
         lambda req: httpx.Response(200, json={"code": 0, "data": {"records": []}})

@@ -29,22 +29,27 @@ def write_json_atomic(path: Path, data: Any) -> None:
     tmp_path.replace(path)
 
 
+def _positive_int(val: Any) -> int | None:
+    if isinstance(val, (int, float)) and int(val) > 0:
+        return int(val)
+    if isinstance(val, str) and val.isdigit() and int(val) > 0:
+        return int(val)
+    return None
+
+
 def extract_hero_id(record: dict[str, Any]) -> int | None:
     """Extract numeric hero_id uniformly across catalog, rank, and detail record shapes."""
-    for key in ("hero_id", "heroid", "main_heroid", "id"):
-        val = record.get(key)
-        if isinstance(val, (int, float)) and int(val) > 0:
-            return int(val)
-        if isinstance(val, str) and val.isdigit() and int(val) > 0:
-            return int(val)
-    main_hero = record.get("main_hero")
-    if isinstance(main_hero, dict):
-        nested = main_hero.get("data") if isinstance(main_hero.get("data"), dict) else main_hero
-        for key in ("heroid", "hero_id", "id"):
-            val = nested.get(key)
-            if isinstance(val, (int, float)) and int(val) > 0:
-                return int(val)
-    return None
+    for key in ("hero_id", "heroid", "main_heroid", "main_hero_id"):
+        if (hid := _positive_int(record.get(key))) is not None:
+            return hid
+    for container_key in ("main_hero", "hero"):
+        obj = record.get(container_key)
+        if isinstance(obj, dict):
+            nested = obj.get("data") if isinstance(obj.get("data"), dict) else obj
+            for key in ("heroid", "hero_id", "main_heroid", "id"):
+                if (hid := _positive_int(nested.get(key))) is not None:
+                    return hid
+    return _positive_int(record.get("id"))
 
 
 def _build_gms_payload(
@@ -163,6 +168,8 @@ class SyncSummary:
     new_hero_ids: tuple[int, ...] = ()
     aborted_by_circuit_breaker: bool = False
     last_error: str | None = None
+    total_records: int = 0
+    sample_record_keys: tuple[str, ...] = ()
 
 
 class StaticCollector:
@@ -348,6 +355,8 @@ class RankTableCollector:
                 "Run `mlbb-ds discover` or configure `config/endpoints.override.json`."
             )
 
+        filter_mode: str | None = None
+
         for rank_name in ranks:
             if rank_name not in RANK_TIERS:
                 raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(RANK_TIERS)}")
@@ -361,15 +370,29 @@ class RankTableCollector:
                     discovered_hero_ids.update(_hero_ids_from_file(out_file))
                     continue
 
-                filters = [
-                    {"field": "bigrank", "operator": "eq", "value": rank_code},
-                    {"field": "match_type", "operator": "eq", "value": 0},
-                    {"field": "days", "operator": "eq", "value": days},
-                ]
+                active_mode = filter_mode or "template"
+                filters = self._build_rank_filters(
+                    rank_spec, rank_code=rank_code, days=days, mode=active_mode
+                )
                 try:
                     data = await paginate_gms(
                         client, "hero_rank", rank_spec, extra_filters=filters
                     )
+                    if not data["records"] and filter_mode is None:
+                        probed = await self._probe_filter_mode(
+                            client, rank_spec, rank_name, days
+                        )
+                        filter_mode = probed
+                        if probed != "template":
+                            filters = self._build_rank_filters(
+                                rank_spec, rank_code=rank_code, days=days, mode=probed
+                            )
+                            data = await paginate_gms(
+                                client, "hero_rank", rank_spec, extra_filters=filters
+                            )
+                    elif data["records"] and filter_mode is None:
+                        filter_mode = "template"
+
                     data["rank"] = rank_name
                     data["rank_code"] = rank_code
                     data["days"] = days
@@ -377,7 +400,15 @@ class RankTableCollector:
                     write_json_atomic(out_file, data)
                     checkpoint.mark_done(key)
                     summary.completed += 1
-                    for rec in data["records"]:
+                    records = data["records"]
+                    summary.total_records += len(records)
+                    if (
+                        records
+                        and not summary.sample_record_keys
+                        and isinstance(records[0], dict)
+                    ):
+                        summary.sample_record_keys = tuple(sorted(records[0].keys())[:15])
+                    for rec in records:
                         if (hid := extract_hero_id(rec)) is not None:
                             discovered_hero_ids.add(hid)
                 except CircuitBreakerOpenError:
@@ -392,6 +423,67 @@ class RankTableCollector:
                 await asyncio.sleep(self.pacing.batch_pause_sec)
 
         return summary, discovered_hero_ids
+
+    @staticmethod
+    def _build_rank_filters(
+        spec: EndpointSpec,
+        *,
+        rank_code: int,
+        days: int,
+        mode: str,
+    ) -> list[dict[str, Any]]:
+        if mode == "none":
+            return []
+
+        template_filters = [
+            f for f in (spec.payload_template.get("filters") or []) if isinstance(f, dict)
+        ]
+        by_field = {f.get("field"): f for f in template_filters if f.get("field")}
+
+        use_str = mode == "str" or (
+            "bigrank" in by_field and isinstance(by_field["bigrank"].get("value"), str)
+        )
+        rank_val: int | str = str(rank_code) if use_str else rank_code
+        days_val: int | str = str(days) if use_str else days
+
+        filters: list[dict[str, Any]] = [
+            {"field": "bigrank", "operator": "eq", "value": rank_val},
+            {"field": "days", "operator": "eq", "value": days_val},
+        ]
+        if mode == "match_type_0":
+            filters.append({"field": "match_type", "operator": "eq", "value": 0})
+        elif mode == "match_type_1":
+            filters.append({"field": "match_type", "operator": "eq", "value": 1})
+        elif mode == "template" and "match_type" in by_field:
+            filters.append(copy.deepcopy(by_field["match_type"]))
+        return filters
+
+    async def _probe_filter_mode(
+        self,
+        client: PoliteGmsClient,
+        spec: EndpointSpec,
+        sample_rank: str,
+        sample_days: int,
+    ) -> str:
+        """Auto-detect which rank filter shape returns records on the live endpoint."""
+        rank_code = RANK_TIERS.get(sample_rank, 101)
+        modes = ("template", "match_type_0", "match_type_1", "str", "none")
+        for mode in modes:
+            filters = self._build_rank_filters(
+                spec, rank_code=rank_code, days=sample_days, mode=mode
+            )
+            payload = _build_gms_payload(spec.payload_template, page_index=1, extra_filters=filters)
+            payload["pageSize"] = min(int(payload.get("pageSize", 20)), 20)
+            try:
+                raw = await client.post_gms("hero_rank", spec, payload)
+            except CircuitBreakerOpenError:
+                raise
+            except Exception:
+                continue
+            records, _ = extract_records(raw)
+            if records:
+                return mode
+        return "template"
 
 
 class MatchupCollector:

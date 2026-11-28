@@ -283,7 +283,27 @@ class EndpointDiscovery:
         records, total = extract_records(data)
         if not records:
             return False, f"'{endpoint_name}' returned 0 records (total={total})"
-        return True, f"Verified '{endpoint_name}' ({len(records)} sample records, total={total})"
+        sample_keys = sorted(records[0].keys()) if isinstance(records[0], dict) else []
+        if endpoint_name == "hero_rank":
+            rank_markers = {
+                "main_hero_win_rate",
+                "main_hero_ban_rate",
+                "main_hero_appearance_rate",
+                "main_hero",
+                "main_heroid",
+                "win_rate",
+            }
+            if not any(k in rank_markers for k in sample_keys):
+                return (
+                    False,
+                    f"'{endpoint_name}' returned records without rank fields "
+                    f"(sample_keys={sample_keys[:12]})",
+                )
+        return (
+            True,
+            f"Verified '{endpoint_name}' ({len(records)} sample records, "
+            f"total={total}, keys={sample_keys[:10]})",
+        )
 
     async def discover_via_browser(self) -> EndpointRegistry:
         """Intercept live XHR calls from mobilelegends.com using Playwright (optional extra)."""

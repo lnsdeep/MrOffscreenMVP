@@ -200,8 +200,11 @@ def sync_ranks(
             console.print(
                 f"[green]Rank table sync done[/green] — completed={summary.completed}, "
                 f"skipped={summary.skipped}, failed={summary.failed}, "
-                f"heroes={len(discovered_ids)}, requests={client.request_count}"
+                f"records={summary.total_records}, heroes={len(discovered_ids)}, "
+                f"requests={client.request_count}"
             )
+            if summary.sample_record_keys:
+                console.print(f"Sample record keys: {list(summary.sample_record_keys)}")
             if summary.last_error:
                 console.print(f"[red]Last rank sync error: {summary.last_error}[/red]")
             if summary.aborted_by_circuit_breaker:

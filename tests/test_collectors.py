@@ -256,3 +256,29 @@ def test_build_gms_payload_upserts_filters_without_duplication() -> None:
     by_field = {f["field"]: f["value"] for f in payload["filters"]}
     assert len(payload["filters"]) == 3
     assert by_field == {"bigrank": 9, "days": 30, "match_type": 0}
+
+
+async def test_rank_collector_auto_probes_filter_mode_on_empty_template(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    registry = _make_registry()
+    pacing = PacingConfig(min_delay_sec=0.0, max_delay_sec=0.0, batch_pause_sec=0.0)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        by_field = {f["field"]: f["value"] for f in body.get("filters", [])}
+        # Simulate upstream requiring match_type=1 (rejecting default template with 0 records).
+        if by_field.get("match_type") == 1:
+            return httpx.Response(
+                200,
+                json={"code": 0, "data": {"total": 1, "records": [{"main_heroid": 17}]}},
+            )
+        return httpx.Response(200, json={"code": 0, "data": {"total": 0, "records": []}})
+
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        summary, hero_ids = await RankTableCollector(paths, pacing).sync(
+            client, registry, ranks=("glory",), days_list=(7,), snapshot_date="2026-11-28"
+        )
+
+    assert summary.completed == 1
+    assert hero_ids == {17}
