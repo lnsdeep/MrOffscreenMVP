@@ -6,7 +6,11 @@ import httpx
 import pytest
 
 from mlbb_ds.config import PacingConfig
-from mlbb_ds.scraper.client import CircuitBreakerOpenError, PoliteGmsClient
+from mlbb_ds.scraper.client import (
+    CircuitBreakerOpenError,
+    EndpointStaleError,
+    PoliteGmsClient,
+)
 from mlbb_ds.scraper.models import EndpointSpec
 
 
@@ -82,3 +86,15 @@ async def test_incremental_download_skips_existing_file(tmp_path) -> None:
     assert second is False
     assert requests_made == 1
     assert dest.read_bytes() == b"PNGDATA"
+
+
+async def test_nonzero_gms_code_raises_endpoint_stale_error() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"code": 40001, "message": "invalid params"})
+
+    pacing = PacingConfig(min_delay_sec=0.0, max_delay_sec=0.0)
+    spec = EndpointSpec(url="https://api.gms.moontontech.com/api/gms/source/1/bad")
+
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(EndpointStaleError, match="40001"):
+            await client.post_gms("hero_rank", spec, {"pageIndex": 1})

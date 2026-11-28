@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime, timedelta
 
+import httpx
+
 from mlbb_ds.config import ProjectPaths
 from mlbb_ds.scraper.discovery import EndpointDiscovery
 from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec
@@ -92,3 +94,22 @@ def test_highest_keyword_score_wins_canonical_endpoint_name(tmp_path) -> None:
     endpoints = discovery._classify_discovered_paths(matches, {})
     assert endpoints["hero_rank"].url.endswith("/1/strong")
     assert "gms_weak" in endpoints
+
+
+async def test_verify_endpoint_checks_non_empty_records(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    discovery = EndpointDiscovery(paths)
+    spec = EndpointSpec(url="https://api.gms.moontontech.com/api/gms/source/1/rank")
+
+    ok_transport = httpx.MockTransport(
+        lambda req: httpx.Response(200, json={"code": 0, "data": {"records": [{"id": 1}]}})
+    )
+    ok, _ = await discovery.verify_endpoint("hero_rank", spec, transport=ok_transport)
+    assert ok is True
+
+    empty_transport = httpx.MockTransport(
+        lambda req: httpx.Response(200, json={"code": 0, "data": {"records": []}})
+    )
+    ok_empty, msg = await discovery.verify_endpoint("hero_rank", spec, transport=empty_transport)
+    assert ok_empty is False
+    assert "0 records" in msg

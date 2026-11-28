@@ -33,12 +33,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[parquet]"
-      - name: Discover endpoints (with browser fallback if JS scan finds none)
+      - name: Discover endpoints (with browser fallback if JS scan fails verification)
         run: |
-          if ! mlbb-ds discover --require hero_rank; then
+          if ! mlbb-ds discover --require hero_rank --verify; then
             pip install -e ".[browser]"
             playwright install chromium --with-deps
-            mlbb-ds discover --force --use-browser --require hero_rank
+            mlbb-ds discover --force --use-browser --require hero_rank --verify
           fi
       - name: Daily rank table sync (auto-syncs static metadata if new heroes appear)
         run: mlbb-ds sync-ranks --auto-static --no-static-images

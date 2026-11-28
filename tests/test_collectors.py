@@ -8,7 +8,12 @@ import httpx
 
 from mlbb_ds.config import PacingConfig, ProjectPaths
 from mlbb_ds.scraper.client import PoliteGmsClient
-from mlbb_ds.scraper.collectors import MatchupCollector, RankTableCollector, StaticCollector
+from mlbb_ds.scraper.collectors import (
+    MatchupCollector,
+    RankTableCollector,
+    StaticCollector,
+    _build_gms_payload,
+)
 from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec
 
 
@@ -226,3 +231,28 @@ async def test_matchup_collector_falls_back_to_hero_detail(tmp_path) -> None:
 
     assert summary.completed == 1
     assert "hero_id" in seen_fields
+
+
+def test_build_gms_payload_upserts_filters_without_duplication() -> None:
+    template = {
+        "pageSize": 20,
+        "pageIndex": 1,
+        "filters": [
+            {"field": "bigrank", "operator": "eq", "value": 7},
+            {"field": "days", "operator": "eq", "value": 1},
+        ],
+    }
+    payload = _build_gms_payload(
+        template,
+        page_index=2,
+        extra_filters=[
+            {"field": "bigrank", "operator": "eq", "value": 9},
+            {"field": "days", "operator": "eq", "value": 30},
+            {"field": "match_type", "operator": "eq", "value": 0},
+        ],
+    )
+    assert payload["pageSize"] == 20
+    assert payload["pageIndex"] == 2
+    by_field = {f["field"]: f["value"] for f in payload["filters"]}
+    assert len(payload["filters"]) == 3
+    assert by_field == {"bigrank": 9, "days": 30, "match_type": 0}

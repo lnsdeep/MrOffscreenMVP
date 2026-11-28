@@ -69,6 +69,13 @@ def discover(
             help="Comma-separated endpoint names that must be discovered (exits 1 if missing).",
         ),
     ] = "",
+    verify: Annotated[
+        bool,
+        typer.Option(
+            "--verify",
+            help="Verify required/hero_rank endpoints return live records (exits 1 on failure).",
+        ),
+    ] = False,
     root: RootOpt = None,
 ) -> None:
     """Discover and cache official Moonton GMS endpoints from mobilelegends.com."""
@@ -97,6 +104,16 @@ def discover(
     if missing:
         console.print(f"[yellow]Missing required endpoint(s): {', '.join(missing)}[/yellow]")
         raise typer.Exit(code=1)
+
+    if verify:
+        targets = required or (("hero_rank",) if "hero_rank" in registry.endpoints else ())
+        for name in targets:
+            ok, msg = asyncio.run(discovery.verify_endpoint(name, registry.endpoints[name]))
+            if ok:
+                console.print(f"[green]{msg}[/green]")
+            else:
+                console.print(f"[red]Verification failed: {msg}[/red]")
+                raise typer.Exit(code=1)
 
 
 @app.command("sync-static")
@@ -185,15 +202,17 @@ def sync_ranks(
                 f"skipped={summary.skipped}, failed={summary.failed}, "
                 f"heroes={len(discovered_ids)}, requests={client.request_count}"
             )
-            if not discovered_ids:
-                console.print(
-                    "[yellow]Warning: 0 hero IDs returned by rank table queries. "
-                    "Check discovered `hero_rank` endpoint/payload or run "
-                    "`mlbb-ds discover --use-browser`.[/yellow]"
-                )
+            if summary.last_error:
+                console.print(f"[red]Last rank sync error: {summary.last_error}[/red]")
             if summary.aborted_by_circuit_breaker:
                 console.print("[red]Circuit breaker tripped; partial snapshot saved safely.[/red]")
                 raise typer.Exit(code=2)
+            if not discovered_ids:
+                console.print(
+                    "[red]Rank table sync returned 0 hero IDs. "
+                    "Re-run `mlbb-ds discover --force --use-browser --verify`.[/red]"
+                )
+                raise typer.Exit(code=1)
 
             if auto_static and discovered_ids:
                 static = StaticCollector(paths)

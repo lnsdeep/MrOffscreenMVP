@@ -148,12 +148,16 @@ class PoliteGmsClient:
             self._consecutive_blocks = 0
             raw_json = response.json()
             parsed = GmsResponse.model_validate(raw_json)
-            if parsed.code not in (None, 0) and not refreshed_once and self.on_stale_endpoint:
-                refreshed = await self.on_stale_endpoint(endpoint_name)
-                if refreshed is not None:
-                    active_spec = refreshed
-                    refreshed_once = True
-                    continue
+            if parsed.code not in (None, 0):
+                if not refreshed_once and self.on_stale_endpoint:
+                    refreshed = await self.on_stale_endpoint(endpoint_name)
+                    if refreshed is not None:
+                        active_spec = refreshed
+                        refreshed_once = True
+                        continue
+                raise EndpointStaleError(
+                    f"GMS error {parsed.code} on '{endpoint_name}': {parsed.message}"
+                )
             return raw_json
 
         raise RuntimeError(f"Exhausted retries calling {active_spec.url}")

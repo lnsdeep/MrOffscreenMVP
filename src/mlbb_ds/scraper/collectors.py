@@ -56,9 +56,20 @@ def _build_gms_payload(
     payload = copy.deepcopy(template) if template else {}
     payload.setdefault("pageSize", 150)
     payload["pageIndex"] = page_index
-    filters = list(payload.get("filters") or [])
+    filters = [copy.deepcopy(f) for f in (payload.get("filters") or []) if isinstance(f, dict)]
     if extra_filters:
-        filters.extend(extra_filters)
+        index_by_field = {
+            f["field"]: idx for idx, f in enumerate(filters) if isinstance(f.get("field"), str)
+        }
+        for item in extra_filters:
+            field_name = item.get("field")
+            if isinstance(field_name, str) and field_name in index_by_field:
+                filters[index_by_field[field_name]] = {
+                    **filters[index_by_field[field_name]],
+                    **item,
+                }
+            else:
+                filters.append(copy.deepcopy(item))
     payload["filters"] = filters
     payload.setdefault("sorts", [])
     payload.setdefault("object", [])
@@ -151,6 +162,7 @@ class SyncSummary:
     images_downloaded: int = 0
     new_hero_ids: tuple[int, ...] = ()
     aborted_by_circuit_breaker: bool = False
+    last_error: str | None = None
 
 
 class StaticCollector:
@@ -373,6 +385,7 @@ class RankTableCollector:
                     return summary, discovered_hero_ids
                 except Exception as exc:
                     checkpoint.mark_failed(key, str(exc))
+                    summary.last_error = str(exc)
                     summary.failed += 1
 
             if self.pacing.batch_pause_sec > 0:

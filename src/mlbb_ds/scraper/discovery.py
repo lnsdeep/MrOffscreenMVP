@@ -19,7 +19,7 @@ from mlbb_ds.config import (
     OFFICIAL_SITE_ORIGIN,
     ProjectPaths,
 )
-from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec
+from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec, extract_records
 
 _SCRIPT_SRC_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
 _PRELOAD_JS_RE = re.compile(
@@ -241,6 +241,50 @@ class EndpointDiscovery:
             endpoints=endpoints,
         )
 
+    async def verify_endpoint(
+        self,
+        endpoint_name: str,
+        spec: EndpointSpec,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> tuple[bool, str]:
+        """Verify an endpoint returns HTTP 200, GMS code 0, and at least 1 record."""
+        payload = dict(spec.payload_template) if spec.payload_template else {}
+        payload["pageIndex"] = 1
+        payload["pageSize"] = min(int(payload.get("pageSize", 20)), 20)
+        payload.setdefault("filters", [])
+        payload.setdefault("sorts", [])
+        payload.setdefault("object", [])
+        headers = {**DEFAULT_BROWSER_HEADERS, **spec.headers}
+
+        try:
+            async with httpx.AsyncClient(
+                headers=headers,
+                timeout=20.0,
+                follow_redirects=True,
+                transport=transport,
+            ) as client:
+                resp = await client.request(spec.method, spec.url, json=payload)
+        except httpx.HTTPError as exc:
+            return False, f"HTTP error on '{endpoint_name}': {exc}"
+
+        if resp.status_code != 200:
+            return False, f"'{endpoint_name}' returned HTTP {resp.status_code}"
+
+        try:
+            data = resp.json()
+        except ValueError:
+            return False, f"'{endpoint_name}' returned non-JSON response"
+
+        code = data.get("code")
+        if code not in (None, 0):
+            return False, f"'{endpoint_name}' returned GMS code {code}: {data.get('message')}"
+
+        records, total = extract_records(data)
+        if not records:
+            return False, f"'{endpoint_name}' returned 0 records (total={total})"
+        return True, f"Verified '{endpoint_name}' ({len(records)} sample records, total={total})"
+
     async def discover_via_browser(self) -> EndpointRegistry:
         """Intercept live XHR calls from mobilelegends.com using Playwright (optional extra)."""
         try:
@@ -251,46 +295,83 @@ class EndpointDiscovery:
                 "and run `playwright install chromium` to use browser discovery."
             ) from exc
 
-        captured: list[tuple[str, str, dict[str, str], dict[str, Any]]] = []
+        captured: list[tuple[str, str, dict[str, str], dict[str, Any], str, bool]] = []
 
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(user_agent=DEFAULT_BROWSER_HEADERS["User-Agent"])
             page = await context.new_page()
 
-            async def _on_request(request: Any) -> None:
-                if "api.gms.moontontech.com/api/gms/source/" in request.url:
-                    body: dict[str, Any] = {}
-                    if request.post_data:
-                        try:
-                            parsed = json.loads(request.post_data)
-                            if isinstance(parsed, dict):
-                                body = parsed
-                        except ValueError:
-                            pass
-                    req_headers = {
-                        k: v
-                        for k, v in request.headers.items()
-                        if k.lower().startswith("x-") or k.lower() == "content-type"
-                    }
-                    captured.append((request.url, request.method, req_headers, body))
+            async def _on_response(response: Any) -> None:
+                req = response.request
+                if "api.gms.moontontech.com/api/gms/source/" not in req.url:
+                    return
+                body: dict[str, Any] = {}
+                if req.post_data:
+                    try:
+                        parsed = json.loads(req.post_data)
+                        if isinstance(parsed, dict):
+                            body = parsed
+                    except ValueError:
+                        pass
+                req_headers = {
+                    k: v
+                    for k, v in req.headers.items()
+                    if k.lower().startswith("x-") or k.lower() == "content-type"
+                }
+                resp_snippet = ""
+                has_records = False
+                try:
+                    raw_text = await response.text()
+                    resp_snippet = raw_text[:4000]
+                    parsed_resp = json.loads(raw_text)
+                    recs, _ = extract_records(parsed_resp)
+                    has_records = parsed_resp.get("code") in (None, 0) and bool(recs)
+                except Exception:
+                    pass
+                captured.append(
+                    (req.url, req.method, req_headers, body, resp_snippet, has_records)
+                )
 
-            page.on("request", _on_request)
-            for target_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL):
-                await page.goto(target_url, wait_until="networkidle", timeout=35000)
-                await page.wait_for_timeout(1500)
+            page.on("response", _on_response)
+            targets = [OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL]
+            for target_url in targets:
+                try:
+                    await page.goto(target_url, wait_until="networkidle", timeout=35000)
+                    await page.wait_for_timeout(2000)
+                except Exception:
+                    continue
+            if not any(item[5] for item in captured):
+                try:
+                    await page.goto(
+                        "https://m.mobilelegends.com/rank",
+                        wait_until="networkidle",
+                        timeout=35000,
+                    )
+                    await page.wait_for_timeout(2000)
+                except Exception:
+                    pass
             await browser.close()
 
+        scored: list[tuple[int, int, str | None, str, str, dict[str, str], dict[str, Any]]] = []
+        for url, method, req_headers, body, resp_snippet, has_records in captured:
+            context_text = f"{url} {json.dumps(body)} {resp_snippet}".lower()
+            name, score = self._score_endpoint_match(context_text)
+            scored.append(
+                (1 if has_records else 0, score, name, url, method, req_headers, body)
+            )
+        scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
         endpoints: dict[str, EndpointSpec] = {}
-        for url, method, req_headers, body in captured:
-            context_text = f"{url} {json.dumps(body)}".lower()
-            name = self._score_endpoint_name(context_text) or f"gms_{url.rsplit('/', 1)[-1]}"
-            if name not in endpoints:
-                endpoints[name] = EndpointSpec(
+        for _, _, name, url, method, req_headers, body in scored:
+            key = name if (name and name not in endpoints) else f"gms_{url.rsplit('/', 1)[-1]}"
+            if key not in endpoints:
+                template = body or _DEFAULT_PAYLOADS.get(name or "", _DEFAULT_PAYLOADS["hero_rank"])
+                endpoints[key] = EndpointSpec(
                     url=url,
                     method=method,
                     headers=req_headers,
-                    payload_template=body or _DEFAULT_PAYLOADS.get(name, {}),
+                    payload_template=template,
                     description="Captured from official mobilelegends.com XHR",
                 )
 
