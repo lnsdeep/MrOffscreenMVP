@@ -42,7 +42,12 @@ def _extract_string_list(raw: Any) -> list[str]:
         items: list[str] = []
         for entry in raw:
             if isinstance(entry, dict):
-                label = entry.get("label") or entry.get("name") or entry.get("title") or entry.get("id")
+                label = (
+                    entry.get("label")
+                    or entry.get("name")
+                    or entry.get("title")
+                    or entry.get("id")
+                )
                 if label is not None and str(label).strip():
                     items.append(str(label).strip())
             elif entry is not None and str(entry).strip():
@@ -84,7 +89,15 @@ class DatasetBuilder:
                 rank_stats_df[["hero_id", "hero_name"]]
                 .drop_duplicates(subset=["hero_id"])
                 .rename(columns={"hero_name": "name"})
-                .assign(roles="", lanes="", primary_lane="", speciality="", head_url="", portrait_url="", story="")
+                .assign(
+                    roles="",
+                    lanes="",
+                    primary_lane="",
+                    speciality="",
+                    head_url="",
+                    portrait_url="",
+                    story="",
+                )
             )
 
         tables: dict[str, pd.DataFrame] = {
@@ -183,7 +196,9 @@ class DatasetBuilder:
             return
         hero_obj = _unwrap_nested(rec.get("hero")) or rec
 
-        roles = _extract_string_list(hero_obj.get("sortlabel") or hero_obj.get("roles") or rec.get("sortlabel"))
+        roles = _extract_string_list(
+            hero_obj.get("sortlabel") or hero_obj.get("roles") or rec.get("sortlabel")
+        )
         raw_lanes = _extract_string_list(
             hero_obj.get("roadsortlabel") or hero_obj.get("road_sort") or rec.get("roadsortlabel")
         )
@@ -236,7 +251,8 @@ class DatasetBuilder:
         if isinstance(skill_list, list):
             for idx, group in enumerate(skill_list):
                 group_dict = _unwrap_nested(group)
-                nested_skills = group_dict.get("skilllist") if isinstance(group_dict.get("skilllist"), list) else [group_dict]
+                raw_skills = group_dict.get("skilllist")
+                nested_skills = raw_skills if isinstance(raw_skills, list) else [group_dict]
                 for sub_idx, skill in enumerate(nested_skills):
                     if not isinstance(skill, dict):
                         continue
@@ -248,10 +264,14 @@ class DatasetBuilder:
                             "hero_id": hid,
                             "skill_index": f"{idx}.{sub_idx}",
                             "skill_name": skill_name,
-                            "skill_cd": str(skill.get("skillcd&cost") or skill.get("skillcd") or ""),
+                            "skill_cd": str(
+                                skill.get("skillcd&cost") or skill.get("skillcd") or ""
+                            ),
                             "skill_cost": str(skill.get("skillcost") or ""),
                             "skill_desc": str(skill.get("skilldesc") or skill.get("desc") or ""),
-                            "skill_icon_url": str(skill.get("skillicon") or skill.get("icon") or ""),
+                            "skill_icon_url": str(
+                                skill.get("skillicon") or skill.get("icon") or ""
+                            ),
                             "tags": "|".join(_extract_string_list(skill.get("skilltag"))),
                         }
                     )
@@ -286,13 +306,17 @@ class DatasetBuilder:
                             "days_window": days_window,
                             "hero_id": hid,
                             "hero_name": hero_name,
-                            "win_rate": _safe_float(rec.get("main_hero_win_rate") or rec.get("win_rate")),
+                            "win_rate": _safe_float(
+                                rec.get("main_hero_win_rate") or rec.get("win_rate")
+                            ),
                             "pick_rate": _safe_float(
                                 rec.get("main_hero_appearance_rate")
                                 or rec.get("appearance_rate")
                                 or rec.get("pick_rate")
                             ),
-                            "ban_rate": _safe_float(rec.get("main_hero_ban_rate") or rec.get("ban_rate")),
+                            "ban_rate": _safe_float(
+                                rec.get("main_hero_ban_rate") or rec.get("ban_rate")
+                            ),
                         }
                     )
 
@@ -304,6 +328,11 @@ class DatasetBuilder:
                             sub_id = extract_hero_id(sub_dict) or extract_hero_id(sub_hero_meta)
                             if sub_id is None:
                                 continue
+                            sub_name = (
+                                sub_hero_meta.get("name")
+                                or sub_dict.get("name")
+                                or f"hero_{sub_id}"
+                            )
                             subhero_rows.append(
                                 {
                                     "snapshot_date": snap_date,
@@ -311,13 +340,13 @@ class DatasetBuilder:
                                     "days_window": days_window,
                                     "hero_id": hid,
                                     "sub_hero_id": sub_id,
-                                    "sub_hero_name": str(
-                                        sub_hero_meta.get("name") or sub_dict.get("name") or f"hero_{sub_id}"
-                                    ),
+                                    "sub_hero_name": str(sub_name),
                                     "sub_hero_head_url": str(
                                         sub_hero_meta.get("head") or sub_dict.get("head") or ""
                                     ),
-                                    "increase_win_rate": _safe_float(sub_dict.get("increase_win_rate")),
+                                    "increase_win_rate": _safe_float(
+                                        sub_dict.get("increase_win_rate")
+                                    ),
                                     "sub_win_rate": _safe_float(sub_dict.get("hero_win_rate")),
                                     "sub_appearance_rate": _safe_float(
                                         sub_dict.get("hero_appearance_rate")

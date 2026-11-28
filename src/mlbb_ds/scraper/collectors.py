@@ -11,9 +11,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from mlbb_ds.config import PacingConfig, ProjectPaths, RANK_TIERS, TIMEFRAME_DAYS
+from mlbb_ds.config import RANK_TIERS, TIMEFRAME_DAYS, PacingConfig, ProjectPaths
 from mlbb_ds.scraper.client import CircuitBreakerOpenError, PoliteGmsClient
-from mlbb_ds.scraper.models import CheckpointState, EndpointRegistry, EndpointSpec, extract_records
+from mlbb_ds.scraper.models import (
+    CheckpointState,
+    EndpointRegistry,
+    EndpointSpec,
+    extract_records,
+)
 
 
 def write_json_atomic(path: Path, data: Any) -> None:
@@ -186,7 +191,8 @@ class StaticCollector:
         catalog_path = self.paths.raw_static_dir / "heroes_catalog.json"
 
         records: list[dict[str, Any]] = []
-        if "hero_list" in registry.endpoints and (force or not catalog_path.exists() or only_hero_ids):
+        should_fetch_catalog = force or not catalog_path.exists() or only_hero_ids
+        if "hero_list" in registry.endpoints and should_fetch_catalog:
             catalog_data = await paginate_gms(
                 client, "hero_list", registry.endpoints["hero_list"]
             )
@@ -278,7 +284,11 @@ def _extract_image_urls(record: dict[str, Any]) -> list[tuple[str, str]]:
     """Extract official hero image URLs (head icon, portrait, painting/banner) from a record."""
     urls: list[tuple[str, str]] = []
     hero_obj = record.get("hero")
-    nested = hero_obj.get("data") if isinstance(hero_obj, dict) and isinstance(hero_obj.get("data"), dict) else hero_obj
+    nested = (
+        hero_obj.get("data")
+        if isinstance(hero_obj, dict) and isinstance(hero_obj.get("data"), dict)
+        else hero_obj
+    )
     candidates = [record] + ([nested] if isinstance(nested, dict) else [])
 
     for obj in candidates:
@@ -322,7 +332,8 @@ class RankTableCollector:
         rank_spec = registry.endpoints.get("hero_rank")
         if rank_spec is None:
             raise RuntimeError(
-                "Missing 'hero_rank' endpoint. Run `mlbb-ds discover` or configure `config/endpoints.override.json`."
+                "Missing 'hero_rank' endpoint. "
+                "Run `mlbb-ds discover` or configure `config/endpoints.override.json`."
             )
 
         for rank_name in ranks:
@@ -404,7 +415,8 @@ class MatchupCollector:
             available = ", ".join(sorted(registry.endpoints)) or "none"
             raise RuntimeError(
                 "Missing 'hero_counter'/'hero_synergy'/'hero_detail' endpoints "
-                f"(discovered: {available}). Run `mlbb-ds discover --use-browser` or configure overrides."
+                f"(discovered: {available}). "
+                "Run `mlbb-ds discover --use-browser` or configure overrides."
             )
 
         for rank_name in ranks:
@@ -416,7 +428,8 @@ class MatchupCollector:
                 for hero_id in sorted(hero_ids):
                     for endpoint_name, spec in endpoint_specs:
                         key = f"{endpoint_name}:{rank_name}:{days}d:{hero_id}"
-                        out_file = matchup_dir / f"{endpoint_name}_{rank_name}_{days}d_{hero_id}.json"
+                        filename = f"{endpoint_name}_{rank_name}_{days}d_{hero_id}.json"
+                        out_file = matchup_dir / filename
                         if checkpoint.is_done(key) and out_file.exists():
                             summary.skipped += 1
                             continue

@@ -104,7 +104,10 @@ async def test_static_collector_only_fetches_new_heroes(tmp_path) -> None:
     # Pre-seed hero 17 detail so only hero 18 should be queried.
     details_dir = paths.raw_static_dir / "details"
     details_dir.mkdir(parents=True, exist_ok=True)
-    (details_dir / "17.json").write_text(json.dumps({"hero_id": 17, "records": []}), encoding="utf-8")
+    (details_dir / "17.json").write_text(
+        json.dumps({"hero_id": 17, "records": []}),
+        encoding="utf-8",
+    )
 
     detail_requests: list[int] = []
 

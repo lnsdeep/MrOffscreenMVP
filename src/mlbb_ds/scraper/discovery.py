@@ -202,7 +202,9 @@ class EndpointDiscovery:
         matches: list[tuple[str, str]] = []
         extra_headers: dict[str, str] = {}
 
-        async with httpx.AsyncClient(headers=headers, timeout=20.0, follow_redirects=True) as client:
+        async with httpx.AsyncClient(
+            headers=headers, timeout=20.0, follow_redirects=True
+        ) as client:
             script_urls: list[str] = []
             for page_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL):
                 try:
@@ -214,7 +216,10 @@ class EndpointDiscovery:
                     for pattern in (_SCRIPT_SRC_RE, _PRELOAD_JS_RE):
                         for src in pattern.findall(resp.text):
                             full_src = urljoin(page_url, src)
-                            if self._is_first_party_script(full_src) and full_src not in script_urls:
+                            if (
+                                self._is_first_party_script(full_src)
+                                and full_src not in script_urls
+                            ):
                                 script_urls.append(full_src)
                 except httpx.HTTPError:
                     continue
@@ -357,11 +362,12 @@ class EndpointDiscovery:
         for _, name, path in scored:
             full_url = f"{OFFICIAL_GMS_HOST}{path}"
             key = name if (name and name not in endpoints) else f"gms_{path.rsplit('/', 1)[-1]}"
+            template = _DEFAULT_PAYLOADS.get(name or "", _DEFAULT_PAYLOADS["hero_rank"])
             endpoints[key] = EndpointSpec(
                 url=full_url,
                 method="POST",
                 headers=dict(extra_headers),
-                payload_template=dict(_DEFAULT_PAYLOADS.get(name or "", _DEFAULT_PAYLOADS["hero_rank"])),
+                payload_template=dict(template),
                 description=f"Auto-discovered from official JS bundle ({path})",
             )
         return endpoints

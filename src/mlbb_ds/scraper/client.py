@@ -101,7 +101,9 @@ class PoliteGmsClient:
                     )
                 except httpx.HTTPError as exc:
                     if attempt >= self.pacing.max_retries:
-                        raise RuntimeError(f"Network error calling {active_spec.url}: {exc}") from exc
+                        raise RuntimeError(
+                            f"Network error calling {active_spec.url}: {exc}"
+                        ) from exc
                     await self._sleep_backoff(attempt)
                     continue
 
@@ -109,7 +111,11 @@ class PoliteGmsClient:
                 self._consecutive_blocks += 1
                 self._check_circuit_breaker()
                 retry_after = self._parse_retry_after(response.headers.get("Retry-After"))
-                wait_sec = retry_after if retry_after is not None else self.pacing.rate_limit_cooldown_sec
+                wait_sec = (
+                    retry_after
+                    if retry_after is not None
+                    else self.pacing.rate_limit_cooldown_sec
+                )
                 if attempt < self.pacing.max_retries:
                     await asyncio.sleep(wait_sec)
                     continue
@@ -117,14 +123,19 @@ class PoliteGmsClient:
                     f"Blocked with HTTP {response.status_code} on {active_spec.url}"
                 )
 
-            if response.status_code in (400, 404, 410) and not refreshed_once and self.on_stale_endpoint:
+            if (
+                response.status_code in (400, 404, 410)
+                and not refreshed_once
+                and self.on_stale_endpoint
+            ):
                 refreshed = await self.on_stale_endpoint(endpoint_name)
                 if refreshed is not None:
                     active_spec = refreshed
                     refreshed_once = True
                     continue
                 raise EndpointStaleError(
-                    f"Endpoint '{endpoint_name}' returned HTTP {response.status_code} and could not refresh."
+                    f"Endpoint '{endpoint_name}' returned HTTP {response.status_code} "
+                    "and could not refresh."
                 )
 
             if response.status_code >= 500:
