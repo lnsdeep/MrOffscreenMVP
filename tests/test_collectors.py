@@ -173,3 +173,53 @@ async def test_matchup_collector_preserves_checkpoint_on_circuit_breaker(tmp_pat
         (paths.raw_matchups_dir / "2026-11-28" / "checkpoint.json").read_text(encoding="utf-8")
     )
     assert checkpoint["completed_keys"] == ["hero_counter:glory:7d:17"]
+
+
+async def test_known_hero_ids_uses_daily_ranks_when_details_empty(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    day_dir = paths.raw_daily_dir / "2026-11-28"
+    day_dir.mkdir(parents=True, exist_ok=True)
+    (day_dir / "rank_glory_7d.json").write_text(
+        json.dumps({"records": [{"main_heroid": 17}, {"main_heroid": 18}]}),
+        encoding="utf-8",
+    )
+
+    static = StaticCollector(paths)
+    assert static.existing_detail_ids() == set()
+    assert static.known_hero_ids() == {17, 18}
+
+
+async def test_matchup_collector_falls_back_to_hero_detail(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    registry = EndpointRegistry(
+        discovered_at="2026-11-28T00:00:00+00:00",
+        source="test",
+        endpoints={
+            "hero_detail": EndpointSpec(
+                url="https://api.gms.moontontech.com/api/gms/source/1/detail",
+                payload_template={"pageSize": 10, "pageIndex": 1},
+            ),
+        },
+    )
+    pacing = PacingConfig(min_delay_sec=0.0, max_delay_sec=0.0)
+    seen_fields: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen_fields.extend(f["field"] for f in body["filters"])
+        return httpx.Response(200, json={"code": 0, "data": {"records": []}})
+
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        summary = await MatchupCollector(paths, pacing).sync(
+            client,
+            registry,
+            hero_ids=[17],
+            ranks=("glory",),
+            days_list=(7,),
+            snapshot_date="2026-11-28",
+        )
+
+    assert summary.completed == 1
+    assert "hero_id" in seen_fields

@@ -161,6 +161,17 @@ class StaticCollector:
             return set()
         return {int(p.stem) for p in details_dir.glob("*.json") if p.stem.isdigit()}
 
+    def known_hero_ids(self) -> set[int]:
+        """Collect known hero IDs across static details, catalog, and daily rank snapshots."""
+        hero_ids = self.existing_detail_ids()
+        catalog_path = self.paths.raw_static_dir / "heroes_catalog.json"
+        if catalog_path.exists():
+            hero_ids.update(_hero_ids_from_file(catalog_path))
+        if self.paths.raw_daily_dir.exists():
+            for rank_file in self.paths.raw_daily_dir.glob("*/rank_*.json"):
+                hero_ids.update(_hero_ids_from_file(rank_file))
+        return hero_ids
+
     async def sync(
         self,
         client: PoliteGmsClient,
@@ -387,9 +398,13 @@ class MatchupCollector:
             for name in ("hero_counter", "hero_synergy")
             if name in registry.endpoints
         ]
+        if not endpoint_specs and "hero_detail" in registry.endpoints:
+            endpoint_specs = [("hero_detail", registry.endpoints["hero_detail"])]
         if not endpoint_specs:
+            available = ", ".join(sorted(registry.endpoints)) or "none"
             raise RuntimeError(
-                "Missing 'hero_counter'/'hero_synergy' endpoints. Run `mlbb-ds discover` first."
+                "Missing 'hero_counter'/'hero_synergy'/'hero_detail' endpoints "
+                f"(discovered: {available}). Run `mlbb-ds discover --use-browser` or configure overrides."
             )
 
         for rank_name in ranks:
@@ -406,8 +421,9 @@ class MatchupCollector:
                             summary.skipped += 1
                             continue
 
+                        hero_field = "hero_id" if endpoint_name == "hero_detail" else "main_heroid"
                         filters = [
-                            {"field": "main_heroid", "operator": "eq", "value": hero_id},
+                            {"field": hero_field, "operator": "eq", "value": hero_id},
                             {"field": "bigrank", "operator": "eq", "value": rank_code},
                             {"field": "days", "operator": "eq", "value": days},
                         ]

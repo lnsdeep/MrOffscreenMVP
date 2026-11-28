@@ -8,6 +8,7 @@ from pathlib import Path
 OFFICIAL_SITE_ORIGIN = "https://www.mobilelegends.com"
 OFFICIAL_RANK_URL = f"{OFFICIAL_SITE_ORIGIN}/rank"
 OFFICIAL_HERO_URL = f"{OFFICIAL_SITE_ORIGIN}/hero"
+OFFICIAL_HERO_DETAIL_URL = f"{OFFICIAL_SITE_ORIGIN}/hero/detail?heroid=1"
 OFFICIAL_GMS_HOST = "https://api.gms.moontontech.com"
 
 # Canonical rank brackets exposed by Moonton's official hero ranking filter.

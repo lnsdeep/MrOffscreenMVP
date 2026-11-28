@@ -76,3 +76,19 @@ def test_cache_ttl_and_override_merge(tmp_path) -> None:
     )
     discovery.save_cache(expired_registry)
     assert discovery.load_cached() is None
+
+
+def test_highest_keyword_score_wins_canonical_endpoint_name(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    discovery = EndpointDiscovery(paths)
+
+    matches = [
+        ("/api/gms/source/1/weak", "win_rate"),
+        (
+            "/api/gms/source/1/strong",
+            "main_hero_win_rate main_hero_ban_rate main_hero_appearance_rate bigrank",
+        ),
+    ]
+    endpoints = discovery._classify_discovered_paths(matches, {})
+    assert endpoints["hero_rank"].url.endswith("/1/strong")
+    assert "gms_weak" in endpoints

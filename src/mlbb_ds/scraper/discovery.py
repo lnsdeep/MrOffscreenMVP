@@ -13,6 +13,7 @@ import httpx
 from mlbb_ds.config import (
     DEFAULT_BROWSER_HEADERS,
     OFFICIAL_GMS_HOST,
+    OFFICIAL_HERO_DETAIL_URL,
     OFFICIAL_HERO_URL,
     OFFICIAL_RANK_URL,
     OFFICIAL_SITE_ORIGIN,
@@ -21,6 +22,10 @@ from mlbb_ds.config import (
 from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec
 
 _SCRIPT_SRC_RE = re.compile(r'<script[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
+_PRELOAD_JS_RE = re.compile(
+    r'<link[^>]+href=["\']([^"\']+\.js(?:\?[^"\']*)?)["\']',
+    re.IGNORECASE,
+)
 _GMS_PATH_RE = re.compile(
     r'(?:https?://api\.gms\.moontontech\.com)?(/api/gms/source/(\d+)/(\d+))',
     re.IGNORECASE,
@@ -199,17 +204,18 @@ class EndpointDiscovery:
 
         async with httpx.AsyncClient(headers=headers, timeout=20.0, follow_redirects=True) as client:
             script_urls: list[str] = []
-            for page_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL):
+            for page_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL):
                 try:
                     resp = await client.get(page_url)
                     if resp.status_code != 200:
                         continue
                     matches.extend(self._extract_gms_contexts(resp.text))
                     self._extract_header_hints(resp.text, extra_headers)
-                    for src in _SCRIPT_SRC_RE.findall(resp.text):
-                        full_src = urljoin(page_url, src)
-                        if self._is_first_party_script(full_src) and full_src not in script_urls:
-                            script_urls.append(full_src)
+                    for pattern in (_SCRIPT_SRC_RE, _PRELOAD_JS_RE):
+                        for src in pattern.findall(resp.text):
+                            full_src = urljoin(page_url, src)
+                            if self._is_first_party_script(full_src) and full_src not in script_urls:
+                                script_urls.append(full_src)
                 except httpx.HTTPError:
                     continue
 
@@ -265,7 +271,7 @@ class EndpointDiscovery:
                     captured.append((request.url, request.method, req_headers, body))
 
             page.on("request", _on_request)
-            for target_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL):
+            for target_url in (OFFICIAL_RANK_URL, OFFICIAL_HERO_URL, OFFICIAL_HERO_DETAIL_URL):
                 await page.goto(target_url, wait_until="networkidle", timeout=35000)
                 await page.wait_for_timeout(1500)
             await browser.close()
@@ -316,7 +322,7 @@ class EndpointDiscovery:
             out.setdefault("X-ActId", m.group(1))
 
     @staticmethod
-    def _score_endpoint_name(context: str) -> str | None:
+    def _score_endpoint_match(context: str) -> tuple[str | None, int]:
         best_name: str | None = None
         best_score = 0
         for name, keywords in _ENDPOINT_KEYWORDS.items():
@@ -324,7 +330,11 @@ class EndpointDiscovery:
             if score > best_score:
                 best_score = score
                 best_name = name
-        return best_name
+        return best_name, best_score
+
+    @classmethod
+    def _score_endpoint_name(cls, context: str) -> str | None:
+        return cls._score_endpoint_match(context)[0]
 
     def _classify_discovered_paths(
         self,
@@ -335,10 +345,16 @@ class EndpointDiscovery:
         for path, context in matches:
             grouped.setdefault(path, []).append(context)
 
-        endpoints: dict[str, EndpointSpec] = {}
+        scored: list[tuple[int, str | None, str]] = []
         for path, contexts in grouped.items():
-            combined = " ".join(contexts)
-            name = self._score_endpoint_name(combined)
+            name, score = self._score_endpoint_match(" ".join(contexts))
+            scored.append((score, name, path))
+
+        # Assign canonical keys by highest keyword confidence first.
+        scored.sort(key=lambda item: item[0], reverse=True)
+
+        endpoints: dict[str, EndpointSpec] = {}
+        for _, name, path in scored:
             full_url = f"{OFFICIAL_GMS_HOST}{path}"
             key = name if (name and name not in endpoints) else f"gms_{path.rsplit('/', 1)[-1]}"
             endpoints[key] = EndpointSpec(

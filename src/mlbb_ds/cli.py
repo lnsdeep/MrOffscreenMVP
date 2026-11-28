@@ -47,6 +47,11 @@ def discover(
         "--use-browser",
         help="Use headless Playwright XHR capture instead of lightweight JS bundle scanning.",
     ),
+    require: str = typer.Option(
+        "",
+        "--require",
+        help="Comma-separated endpoint names that must be discovered (exits 1 if missing).",
+    ),
     root: Path = typer.Option(Path.cwd(), "--root", help="Repository root directory."),
 ) -> None:
     """Discover and cache official Moonton GMS endpoints from mobilelegends.com."""
@@ -68,6 +73,12 @@ def discover(
     for name, spec in sorted(registry.endpoints.items()):
         table.add_row(name, spec.method, spec.url)
     console.print(table)
+
+    required = _parse_csv_list(require)
+    missing = [name for name in required if name not in registry.endpoints]
+    if missing:
+        console.print(f"[yellow]Missing required endpoint(s): {', '.join(missing)}[/yellow]")
+        raise typer.Exit(code=1)
 
 
 @app.command("sync-static")
@@ -137,8 +148,13 @@ def sync_ranks(
             console.print(
                 f"[green]Rank table sync done[/green] — completed={summary.completed}, "
                 f"skipped={summary.skipped}, failed={summary.failed}, "
-                f"requests={client.request_count}"
+                f"heroes={len(discovered_ids)}, requests={client.request_count}"
             )
+            if not discovered_ids:
+                console.print(
+                    "[yellow]Warning: 0 hero IDs returned by rank table queries. "
+                    "Check discovered `hero_rank` endpoint/payload or run `mlbb-ds discover --use-browser`.[/yellow]"
+                )
             if summary.aborted_by_circuit_breaker:
                 console.print("[red]Circuit breaker tripped; partial snapshot saved safely.[/red]")
                 raise typer.Exit(code=2)
@@ -178,7 +194,7 @@ def sync_matchups(
 
     async def _run() -> None:
         registry = await discovery.resolve()
-        hero_ids = sorted(StaticCollector(paths).existing_detail_ids())
+        hero_ids = sorted(StaticCollector(paths).known_hero_ids())
         if not hero_ids:
             console.print("[yellow]No hero IDs cached yet. Run `mlbb-ds sync-ranks` or `sync-static` first.[/yellow]")
             raise typer.Exit(code=1)
