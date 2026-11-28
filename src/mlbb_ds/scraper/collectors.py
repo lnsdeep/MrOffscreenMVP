@@ -1,0 +1,444 @@
+"""Separated Phase 1 collectors: static metadata, daily rank tables, and optional matchups."""
+
+from __future__ import annotations
+
+import asyncio
+import copy
+import json
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+from mlbb_ds.config import PacingConfig, ProjectPaths, RANK_TIERS, TIMEFRAME_DAYS
+from mlbb_ds.scraper.client import CircuitBreakerOpenError, PoliteGmsClient
+from mlbb_ds.scraper.models import CheckpointState, EndpointRegistry, EndpointSpec, extract_records
+
+
+def write_json_atomic(path: Path, data: Any) -> None:
+    """Write JSON atomically via a sibling temporary file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(f"{path.suffix}.tmp")
+    tmp_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp_path.replace(path)
+
+
+def extract_hero_id(record: dict[str, Any]) -> int | None:
+    """Extract numeric hero_id uniformly across catalog, rank, and detail record shapes."""
+    for key in ("hero_id", "heroid", "main_heroid", "id"):
+        val = record.get(key)
+        if isinstance(val, (int, float)) and int(val) > 0:
+            return int(val)
+        if isinstance(val, str) and val.isdigit() and int(val) > 0:
+            return int(val)
+    main_hero = record.get("main_hero")
+    if isinstance(main_hero, dict):
+        nested = main_hero.get("data") if isinstance(main_hero.get("data"), dict) else main_hero
+        for key in ("heroid", "hero_id", "id"):
+            val = nested.get(key)
+            if isinstance(val, (int, float)) and int(val) > 0:
+                return int(val)
+    return None
+
+
+def _build_gms_payload(
+    template: dict[str, Any],
+    *,
+    page_index: int = 1,
+    extra_filters: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    payload = copy.deepcopy(template) if template else {}
+    payload.setdefault("pageSize", 150)
+    payload["pageIndex"] = page_index
+    filters = list(payload.get("filters") or [])
+    if extra_filters:
+        filters.extend(extra_filters)
+    payload["filters"] = filters
+    payload.setdefault("sorts", [])
+    payload.setdefault("object", [])
+    return payload
+
+
+async def paginate_gms(
+    client: PoliteGmsClient,
+    endpoint_name: str,
+    spec: EndpointSpec,
+    *,
+    extra_filters: list[dict[str, Any]] | None = None,
+    max_pages: int = 25,
+) -> dict[str, Any]:
+    """Fetch all pages for a GMS table endpoint and return consolidated raw payload."""
+    all_records: list[dict[str, Any]] = []
+    raw_pages: list[dict[str, Any]] = []
+    page_size = int(spec.payload_template.get("pageSize", 150))
+
+    for page_index in range(1, max_pages + 1):
+        payload = _build_gms_payload(
+            spec.payload_template,
+            page_index=page_index,
+            extra_filters=extra_filters,
+        )
+        raw = await client.post_gms(endpoint_name, spec, payload)
+        raw_pages.append(raw)
+        records, total = extract_records(raw)
+        all_records.extend(records)
+
+        if not records or len(records) < page_size:
+            break
+        if total is not None and len(all_records) >= total:
+            break
+
+    return {
+        "endpoint": endpoint_name,
+        "url": spec.url,
+        "filters": extra_filters or [],
+        "fetched_at": datetime.now(UTC).isoformat(),
+        "record_count": len(all_records),
+        "records": all_records,
+        "raw_pages": raw_pages,
+    }
+
+
+class CheckpointStore:
+    """Persists completed and failed work keys so interrupted runs resume cleanly."""
+
+    def __init__(self, path: Path, snapshot_date: str, kind: str) -> None:
+        self.path = path
+        self.state = self._load(snapshot_date, kind)
+
+    def _load(self, snapshot_date: str, kind: str) -> CheckpointState:
+        if self.path.exists():
+            try:
+                return CheckpointState.model_validate(
+                    json.loads(self.path.read_text(encoding="utf-8"))
+                )
+            except (OSError, ValueError):
+                pass
+        return CheckpointState(snapshot_date=snapshot_date, kind=kind)
+
+    def is_done(self, key: str) -> bool:
+        return key in self.state.completed_keys
+
+    def mark_done(self, key: str) -> None:
+        if key not in self.state.completed_keys:
+            self.state.completed_keys.append(key)
+        self.state.failed_keys.pop(key, None)
+        self._save()
+
+    def mark_failed(self, key: str, reason: str) -> None:
+        self.state.failed_keys[key] = reason
+        self._save()
+
+    def _save(self) -> None:
+        self.state.updated_at = datetime.now(UTC).isoformat()
+        write_json_atomic(self.path, self.state.model_dump())
+
+
+@dataclass(slots=True)
+class SyncSummary:
+    """Summary metrics emitted by each collector run."""
+
+    kind: str
+    completed: int = 0
+    skipped: int = 0
+    failed: int = 0
+    images_downloaded: int = 0
+    new_hero_ids: tuple[int, ...] = ()
+    aborted_by_circuit_breaker: bool = False
+
+
+class StaticCollector:
+    """Tier 1 Collector: hero catalog, skills, lore, lanes, and incremental images."""
+
+    def __init__(self, paths: ProjectPaths, pacing: PacingConfig | None = None) -> None:
+        self.paths = paths
+        self.pacing = pacing or PacingConfig()
+
+    def existing_detail_ids(self) -> set[int]:
+        details_dir = self.paths.raw_static_dir / "details"
+        if not details_dir.exists():
+            return set()
+        return {int(p.stem) for p in details_dir.glob("*.json") if p.stem.isdigit()}
+
+    async def sync(
+        self,
+        client: PoliteGmsClient,
+        registry: EndpointRegistry,
+        *,
+        force: bool = False,
+        download_images: bool = True,
+        only_hero_ids: set[int] | None = None,
+    ) -> SyncSummary:
+        summary = SyncSummary(kind="static")
+        self.paths.raw_static_dir.mkdir(parents=True, exist_ok=True)
+        catalog_path = self.paths.raw_static_dir / "heroes_catalog.json"
+
+        records: list[dict[str, Any]] = []
+        if "hero_list" in registry.endpoints and (force or not catalog_path.exists() or only_hero_ids):
+            catalog_data = await paginate_gms(
+                client, "hero_list", registry.endpoints["hero_list"]
+            )
+            write_json_atomic(catalog_path, catalog_data)
+            records = catalog_data["records"]
+        elif catalog_path.exists():
+            records = json.loads(catalog_path.read_text(encoding="utf-8")).get("records", [])
+
+        catalog_ids = {hid for rec in records if (hid := extract_hero_id(rec)) is not None}
+        candidate_ids = set(only_hero_ids) if only_hero_ids else catalog_ids
+        existing_ids = self.existing_detail_ids()
+        target_ids = sorted(candidate_ids if force else candidate_ids - existing_ids)
+        summary.new_hero_ids = tuple(sorted(candidate_ids - existing_ids))
+
+        detail_spec = registry.endpoints.get("hero_detail")
+        if detail_spec is not None:
+            for hero_id in target_ids:
+                detail_file = self.paths.raw_static_dir / "details" / f"{hero_id}.json"
+                if detail_file.exists() and not force:
+                    summary.skipped += 1
+                    continue
+                try:
+                    raw_detail = await paginate_gms(
+                        client,
+                        "hero_detail",
+                        detail_spec,
+                        extra_filters=[{"field": "hero_id", "operator": "eq", "value": hero_id}],
+                        max_pages=2,
+                    )
+                    raw_detail["hero_id"] = hero_id
+                    write_json_atomic(detail_file, raw_detail)
+                    summary.completed += 1
+                except CircuitBreakerOpenError:
+                    summary.aborted_by_circuit_breaker = True
+                    return summary
+                except Exception:
+                    summary.failed += 1
+
+        if download_images:
+            summary.images_downloaded = await self._sync_images(client, records)
+
+        return summary
+
+    async def _sync_images(
+        self,
+        client: PoliteGmsClient,
+        catalog_records: list[dict[str, Any]],
+    ) -> int:
+        downloaded = 0
+        image_targets: list[tuple[int, str, str]] = []
+        seen_urls: set[tuple[int, str]] = set()
+
+        # Collect image URLs from both catalog records and saved detail files.
+        all_sources: list[tuple[int, dict[str, Any]]] = []
+        for rec in catalog_records:
+            if (hid := extract_hero_id(rec)) is not None:
+                all_sources.append((hid, rec))
+
+        details_dir = self.paths.raw_static_dir / "details"
+        if details_dir.exists():
+            for path in sorted(details_dir.glob("*.json")):
+                if not path.stem.isdigit():
+                    continue
+                hid = int(path.stem)
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                for rec in payload.get("records", []):
+                    all_sources.append((hid, rec))
+
+        for hid, rec in all_sources:
+            for asset_kind, url in _extract_image_urls(rec):
+                if (hid, asset_kind) not in seen_urls:
+                    seen_urls.add((hid, asset_kind))
+                    image_targets.append((hid, asset_kind, url))
+
+        for hid, asset_kind, url in image_targets:
+            ext = Path(urlparse(url).path).suffix or ".png"
+            dest = self.paths.assets_heroes_dir / str(hid) / f"{asset_kind}{ext}"
+            try:
+                if await client.download_file(url, dest):
+                    downloaded += 1
+            except CircuitBreakerOpenError:
+                break
+            except Exception:
+                continue
+        return downloaded
+
+
+def _extract_image_urls(record: dict[str, Any]) -> list[tuple[str, str]]:
+    """Extract official hero image URLs (head icon, portrait, painting/banner) from a record."""
+    urls: list[tuple[str, str]] = []
+    hero_obj = record.get("hero")
+    nested = hero_obj.get("data") if isinstance(hero_obj, dict) and isinstance(hero_obj.get("data"), dict) else hero_obj
+    candidates = [record] + ([nested] if isinstance(nested, dict) else [])
+
+    for obj in candidates:
+        for field_name, asset_kind in (
+            ("head", "head"),
+            ("head_big", "head_big"),
+            ("smallmap", "smallmap"),
+            ("painting", "portrait"),
+            ("squarehead", "squarehead"),
+            ("squarehead_big", "squarehead_big"),
+        ):
+            val = obj.get(field_name)
+            if isinstance(val, str) and val.startswith(("http://", "https://")):
+                urls.append((asset_kind, val))
+    return urls
+
+
+class RankTableCollector:
+    """Tier 2 Collector: lightweight daily sync of the official hero rank table."""
+
+    def __init__(self, paths: ProjectPaths, pacing: PacingConfig | None = None) -> None:
+        self.paths = paths
+        self.pacing = pacing or PacingConfig()
+
+    async def sync(
+        self,
+        client: PoliteGmsClient,
+        registry: EndpointRegistry,
+        *,
+        ranks: tuple[str, ...] = tuple(RANK_TIERS.keys()),
+        days_list: tuple[int, ...] = TIMEFRAME_DAYS,
+        snapshot_date: str | None = None,
+    ) -> tuple[SyncSummary, set[int]]:
+        snap = snapshot_date or date.today().isoformat()
+        day_dir = self.paths.raw_daily_dir / snap
+        day_dir.mkdir(parents=True, exist_ok=True)
+        checkpoint = CheckpointStore(day_dir / "checkpoint.json", snap, "daily_ranks")
+        summary = SyncSummary(kind="daily_ranks")
+        discovered_hero_ids: set[int] = set()
+
+        rank_spec = registry.endpoints.get("hero_rank")
+        if rank_spec is None:
+            raise RuntimeError(
+                "Missing 'hero_rank' endpoint. Run `mlbb-ds discover` or configure `config/endpoints.override.json`."
+            )
+
+        for rank_name in ranks:
+            if rank_name not in RANK_TIERS:
+                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(RANK_TIERS)}")
+            rank_code = RANK_TIERS[rank_name]
+
+            for days in days_list:
+                key = f"{rank_name}:{days}d"
+                out_file = day_dir / f"rank_{rank_name}_{days}d.json"
+                if checkpoint.is_done(key) and out_file.exists():
+                    summary.skipped += 1
+                    discovered_hero_ids.update(_hero_ids_from_file(out_file))
+                    continue
+
+                filters = [
+                    {"field": "bigrank", "operator": "eq", "value": rank_code},
+                    {"field": "match_type", "operator": "eq", "value": 0},
+                    {"field": "days", "operator": "eq", "value": days},
+                ]
+                try:
+                    data = await paginate_gms(
+                        client, "hero_rank", rank_spec, extra_filters=filters
+                    )
+                    data["rank"] = rank_name
+                    data["rank_code"] = rank_code
+                    data["days"] = days
+                    data["snapshot_date"] = snap
+                    write_json_atomic(out_file, data)
+                    checkpoint.mark_done(key)
+                    summary.completed += 1
+                    for rec in data["records"]:
+                        if (hid := extract_hero_id(rec)) is not None:
+                            discovered_hero_ids.add(hid)
+                except CircuitBreakerOpenError:
+                    summary.aborted_by_circuit_breaker = True
+                    return summary, discovered_hero_ids
+                except Exception as exc:
+                    checkpoint.mark_failed(key, str(exc))
+                    summary.failed += 1
+
+            if self.pacing.batch_pause_sec > 0:
+                await asyncio.sleep(self.pacing.batch_pause_sec)
+
+        return summary, discovered_hero_ids
+
+
+class MatchupCollector:
+    """Tier 3 Collector: optional/on-demand per-hero counter and synergy refresh."""
+
+    def __init__(self, paths: ProjectPaths, pacing: PacingConfig | None = None) -> None:
+        self.paths = paths
+        self.pacing = pacing or PacingConfig()
+
+    async def sync(
+        self,
+        client: PoliteGmsClient,
+        registry: EndpointRegistry,
+        hero_ids: list[int],
+        *,
+        ranks: tuple[str, ...] = ("glory",),
+        days_list: tuple[int, ...] = (7,),
+        snapshot_date: str | None = None,
+    ) -> SyncSummary:
+        snap = snapshot_date or date.today().isoformat()
+        matchup_dir = self.paths.raw_matchups_dir / snap
+        matchup_dir.mkdir(parents=True, exist_ok=True)
+        checkpoint = CheckpointStore(matchup_dir / "checkpoint.json", snap, "matchups")
+        summary = SyncSummary(kind="matchups")
+
+        endpoint_specs = [
+            (name, registry.endpoints[name])
+            for name in ("hero_counter", "hero_synergy")
+            if name in registry.endpoints
+        ]
+        if not endpoint_specs:
+            raise RuntimeError(
+                "Missing 'hero_counter'/'hero_synergy' endpoints. Run `mlbb-ds discover` first."
+            )
+
+        for rank_name in ranks:
+            if rank_name not in RANK_TIERS:
+                raise ValueError(f"Unsupported rank '{rank_name}'. Valid: {list(RANK_TIERS)}")
+            rank_code = RANK_TIERS[rank_name]
+
+            for days in days_list:
+                for hero_id in sorted(hero_ids):
+                    for endpoint_name, spec in endpoint_specs:
+                        key = f"{endpoint_name}:{rank_name}:{days}d:{hero_id}"
+                        out_file = matchup_dir / f"{endpoint_name}_{rank_name}_{days}d_{hero_id}.json"
+                        if checkpoint.is_done(key) and out_file.exists():
+                            summary.skipped += 1
+                            continue
+
+                        filters = [
+                            {"field": "main_heroid", "operator": "eq", "value": hero_id},
+                            {"field": "bigrank", "operator": "eq", "value": rank_code},
+                            {"field": "days", "operator": "eq", "value": days},
+                        ]
+                        try:
+                            data = await paginate_gms(
+                                client, endpoint_name, spec, extra_filters=filters, max_pages=3
+                            )
+                            data["hero_id"] = hero_id
+                            data["rank"] = rank_name
+                            data["days"] = days
+                            data["snapshot_date"] = snap
+                            write_json_atomic(out_file, data)
+                            checkpoint.mark_done(key)
+                            summary.completed += 1
+                        except CircuitBreakerOpenError:
+                            summary.aborted_by_circuit_breaker = True
+                            return summary
+                        except Exception as exc:
+                            checkpoint.mark_failed(key, str(exc))
+                            summary.failed += 1
+
+        return summary
+
+
+def _hero_ids_from_file(path: Path) -> set[int]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            hid
+            for rec in data.get("records", [])
+            if (hid := extract_hero_id(rec)) is not None
+        }
+    except (OSError, ValueError):
+        return set()

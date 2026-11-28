@@ -1,0 +1,175 @@
+"""Unit tests for separated Phase 1 collectors and checkpoint resume behavior."""
+
+from __future__ import annotations
+
+import json
+
+import httpx
+
+from mlbb_ds.config import PacingConfig, ProjectPaths
+from mlbb_ds.scraper.client import PoliteGmsClient
+from mlbb_ds.scraper.collectors import MatchupCollector, RankTableCollector, StaticCollector
+from mlbb_ds.scraper.models import EndpointRegistry, EndpointSpec
+
+
+def _make_registry() -> EndpointRegistry:
+    return EndpointRegistry(
+        discovered_at="2026-11-28T00:00:00+00:00",
+        source="test",
+        endpoints={
+            "hero_list": EndpointSpec(
+                url="https://api.gms.moontontech.com/api/gms/source/1/list",
+                payload_template={"pageSize": 2, "pageIndex": 1},
+            ),
+            "hero_detail": EndpointSpec(
+                url="https://api.gms.moontontech.com/api/gms/source/1/detail",
+                payload_template={"pageSize": 10, "pageIndex": 1},
+            ),
+            "hero_rank": EndpointSpec(
+                url="https://api.gms.moontontech.com/api/gms/source/1/rank",
+                payload_template={"pageSize": 1, "pageIndex": 1},
+            ),
+            "hero_counter": EndpointSpec(
+                url="https://api.gms.moontontech.com/api/gms/source/1/counter",
+                payload_template={"pageSize": 10, "pageIndex": 1},
+            ),
+        },
+    )
+
+
+async def test_rank_table_pagination_and_checkpoint_resume(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    registry = _make_registry()
+    pacing = PacingConfig(min_delay_sec=0.0, max_delay_sec=0.0, batch_pause_sec=0.0)
+
+    calls: list[tuple[int, int]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        page = body["pageIndex"]
+        days = next(f["value"] for f in body["filters"] if f["field"] == "days")
+        calls.append((days, page))
+        if page == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "code": 0,
+                    "data": {
+                        "total": 2,
+                        "records": [
+                            {"data": {"main_heroid": 17, "main_hero_win_rate": 0.54}}
+                        ],
+                    },
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "code": 0,
+                "data": {
+                    "total": 2,
+                    "records": [
+                        {"data": {"main_heroid": 18, "main_hero_win_rate": 0.49}}
+                    ],
+                },
+            },
+        )
+
+    collector = RankTableCollector(paths, pacing)
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        summary1, hero_ids = await collector.sync(
+            client, registry, ranks=("glory",), days_list=(1, 3), snapshot_date="2026-11-28"
+        )
+        assert summary1.completed == 2
+        assert hero_ids == {17, 18}
+
+        # Re-running the same date skips already checkpointed slices (0 new HTTP calls).
+        summary2, hero_ids2 = await collector.sync(
+            client, registry, ranks=("glory",), days_list=(1, 3), snapshot_date="2026-11-28"
+        )
+        assert summary2.skipped == 2
+        assert summary2.completed == 0
+        assert hero_ids2 == {17, 18}
+
+    assert len(calls) == 4
+
+
+async def test_static_collector_only_fetches_new_heroes(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    registry = _make_registry()
+    pacing = PacingConfig(min_delay_sec=0.0, max_delay_sec=0.0)
+
+    # Pre-seed hero 17 detail so only hero 18 should be queried.
+    details_dir = paths.raw_static_dir / "details"
+    details_dir.mkdir(parents=True, exist_ok=True)
+    (details_dir / "17.json").write_text(json.dumps({"hero_id": 17, "records": []}), encoding="utf-8")
+
+    detail_requests: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/list"):
+            return httpx.Response(
+                200,
+                json={
+                    "code": 0,
+                    "data": {
+                        "total": 2,
+                        "records": [
+                            {"data": {"hero_id": 17, "hero": {"data": {"name": "Fanny"}}}},
+                            {"data": {"hero_id": 18, "hero": {"data": {"name": "Cyclops"}}}},
+                        ],
+                    },
+                },
+            )
+        body = json.loads(request.content)
+        hid = next(f["value"] for f in body["filters"] if f["field"] == "hero_id")
+        detail_requests.append(hid)
+        return httpx.Response(200, json={"code": 0, "data": {"records": [{"hero_id": hid}]}})
+
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        summary = await StaticCollector(paths, pacing).sync(
+            client, registry, force=False, download_images=False
+        )
+
+    assert detail_requests == [18]
+    assert summary.completed == 1
+    assert summary.new_hero_ids == (18,)
+
+
+async def test_matchup_collector_preserves_checkpoint_on_circuit_breaker(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    registry = _make_registry()
+    pacing = PacingConfig(
+        min_delay_sec=0.0,
+        max_delay_sec=0.0,
+        rate_limit_cooldown_sec=0.0,
+        circuit_breaker_threshold=1,
+        max_retries=1,
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        hid = next(f["value"] for f in body["filters"] if f["field"] == "main_heroid")
+        if hid == 17:
+            return httpx.Response(200, json={"code": 0, "data": {"records": []}})
+        return httpx.Response(429, json={"error": "blocked"})
+
+    async with PoliteGmsClient(pacing, transport=httpx.MockTransport(handler)) as client:
+        summary = await MatchupCollector(paths, pacing).sync(
+            client,
+            registry,
+            hero_ids=[17, 18],
+            ranks=("glory",),
+            days_list=(7,),
+            snapshot_date="2026-11-28",
+        )
+
+    assert summary.completed == 1
+    assert summary.aborted_by_circuit_breaker is True
+    checkpoint = json.loads(
+        (paths.raw_matchups_dir / "2026-11-28" / "checkpoint.json").read_text(encoding="utf-8")
+    )
+    assert checkpoint["completed_keys"] == ["hero_counter:glory:7d:17"]
