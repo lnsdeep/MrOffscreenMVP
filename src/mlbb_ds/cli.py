@@ -14,6 +14,7 @@ from rich.table import Table
 from mlbb_ds.analytics.draft_engine import DraftEngine
 from mlbb_ds.analytics.matchup_model import build_matchup_matrices
 from mlbb_ds.analytics.tier_list import build_tier_lists
+from mlbb_ds.analytics.web_export import WebExportReport, export_web_bundle
 from mlbb_ds.config import PacingConfig, ProjectPaths
 from mlbb_ds.dataset.builder import DatasetBuilder
 from mlbb_ds.scraper.client import PoliteGmsClient
@@ -435,8 +436,50 @@ def build(
     console.print(table)
 
 
+def _print_web_export_table(report: WebExportReport) -> None:
+    table = Table(title="Compact Web Bundle (data/web/)")
+    table.add_column("File", style="cyan")
+    table.add_column("Rows", justify="right")
+    table.add_column("Raw Bytes", justify="right")
+    table.add_column("Gzip Bytes", justify="right")
+    for fname in (
+        "manifest.min.json",
+        "heroes.min.json",
+        "tier_lists.min.json",
+        "matrices.min.json",
+        "hero_details.min.json",
+    ):
+        stat = report.file_stats.get(fname)
+        if not stat:
+            continue
+        table.add_row(
+            fname,
+            str(stat["rows"]),
+            f"{stat['bytes']:,}",
+            f"{stat['gzip_bytes']:,}",
+        )
+    console.print(table)
+    boot_kb = report.boot_gzip_bytes / 1024.0
+    budget_style = "green" if report.boot_gzip_bytes < 200 * 1024 else "red"
+    lazy_kb = report.lazy_gzip_bytes / 1024.0
+    console.print(
+        f"Eager boot total: [{budget_style}]{report.boot_gzip_bytes:,} B ({boot_kb:.2f} KB)"
+        f"[/{budget_style}] gzipped (< 200 KB budget) | "
+        f"Lazy hero_details: {report.lazy_gzip_bytes:,} B ({lazy_kb:.2f} KB) gzipped"
+    )
+
+
 @app.command()
-def analyze(root: RootOpt = None) -> None:
+def analyze(
+    export_web: Annotated[
+        bool,
+        typer.Option(
+            "--export-web/--no-export-web",
+            help="Export compact browser JSON bundle to data/web/ after analytics.",
+        ),
+    ] = True,
+    root: RootOpt = None,
+) -> None:
     """Run Phase 2 Data Science pipeline: Tier Lists + 133x133 Counter/Synergy Matrices."""
     paths = _resolve_paths(root)
     tier_report = build_tier_lists(paths)
@@ -467,6 +510,18 @@ def analyze(root: RootOpt = None) -> None:
         console.print(f"Counter CV metrics: {matchup_report.counter_metrics}")
     if matchup_report.synergy_metrics:
         console.print(f"Synergy CV metrics: {matchup_report.synergy_metrics}")
+
+    if export_web:
+        web_report = export_web_bundle(paths)
+        _print_web_export_table(web_report)
+
+
+@app.command("export-web")
+def export_web(root: RootOpt = None) -> None:
+    """Export compact browser JSON bundle (data/web/*.min.json)."""
+    paths = _resolve_paths(root)
+    report = export_web_bundle(paths)
+    _print_web_export_table(report)
 
 
 @app.command("recommend")

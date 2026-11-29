@@ -12,7 +12,7 @@ Dynamic game & schema metadata discovered automatically from Moonton CMS:
 - `ranks`: Map of canonical rank slug → official `bigrank` ID (e.g., `{"all": 101, "epic": 5, "legend": 6, "mythic": 7, "honor": 8, "glory": 9}`).
 - `rank_labels`: Human-readable display labels (e.g., `"glory": "Mythical Glory+"`).
 - `timeframes`: Map of day window → label (e.g., `{"1": "Past 1 day", ..., "30": "Past 30 days"}`).
-- `roles` & `lanes`: Official role IDs and lane IDs + lane icon URLs.
+- `roles` & `lanes`: Official role IDs and lane IDs + lane icon URLs (`lanes` is keyed by numeric CMS ID strings `"1"`–`"5"`, e.g. `"1": "EXP Lane"`, `"2": "Mid Lane"`, `"3": "Roam"`, `"4": "Jungle"`, `"5": "Gold Lane"`, so web consumers map lane slug `exp`/`mid`/`roam`/`jungle`/`gold` ↔ CMS numeric ID when rendering `manifest.lanes[cmsId].icon`).
 - `tables`: Column names and dtypes for every processed table (auto-updates if Moonton adds new fields).
 
 ---
@@ -81,14 +81,14 @@ print(eval_result.ally_win_prob, eval_result.enemy_win_prob)
 
 ---
 
-## 5. Compact Web Bundle (`data/web/*.min.json`) — *(Planned — F3-S1 / Batch 2)*
+## 5. Compact Web Bundle (`data/web/*.min.json`)
 
-Once implemented in Batch 2 (`F3-S1`), `mlbb-ds export-web` *(Planned — F3-S1 / Batch 2)* will deterministically emit lightweight minified JSON bundles (`< 200 KB` gzipped initial boot) into `data/web/`:
+Generated deterministically by `mlbb-ds export-web` (and automatically by `mlbb-ds analyze --export-web`), emitting lightweight minified JSON bundles (`< 200 KiB` gzipped initial boot across the 4 eager files, `~168–195 KB gz` depending on `hero_matchups` slice count, staying `< 200 KB gz` even with 6-slice `hero_matchups`) into `data/web/`:
 
-| Planned File | Load Strategy | Schema Highlights |
+| File | Load Strategy | Schema Highlights |
 | :--- | :--- | :--- |
-| `data/web/manifest.min.json` | Eager | Season clock, rank/timeframe/lane/role metadata, `model_metrics`, and output file hashes/counts. |
-| `data/web/heroes.min.json` | Eager | Hero metadata keyed by `hero_id` with verified `local_path` images (`assets/heroes/<hero_id>/<kind>.<ext>`, `.png`/`.jpg`/`.webp`). |
-| `data/web/tier_lists.min.json` | Eager | Grouped by `"<rank_tier>:<days_window>"` plus `lane_tiers` / `role_tiers`, keeping raw `pick_rate` share (`sum ≈ 1.0`) alongside `contest_rate` (UI renders **Match Presence** as `pick_rate * 10`). |
-| `data/web/matrices.min.json` | Eager | Ordered `hero_ids`, quantized Int16 (`scale: 10000`) `counter_base` & `synergy_base` arrays, base64 provenance bitsets `counter_observed_bits` & `synergy_observed_bits` (`1` iff `source == "observed"`), and sparse `slice_overrides`. |
-| `data/web/hero_details.min.json` | Lazy | Per-hero `story`, `skills`, `relations`, and `combos` loaded on hero detail inspection. |
+| `data/web/manifest.min.json` | Eager | Season clock, rank/timeframe/role metadata, `lanes` (keyed by numeric CMS ID strings `"1"`–`"5"`, requiring slug ↔ ID lookup in `web/` for `manifest.lanes[cmsId].icon`), `model_metrics`, `boot_gzip_bytes`, and output `files` (`{path, rows, bytes, gzip_bytes, sha256}`). |
+| `data/web/heroes.min.json` | Eager | Keyed by `str(hero_id)` (ascending order): `{id, name, roles, lanes, primary_lane, speciality, difficulty, ability, skill_tags, head_url, images}`. `images` embeds slim verified `local_path` entries (`head?`, `squarehead?`, `head_big?`, `portrait?`; omits `smallmap`/`squarehead_big`) across `.png`/`.jpg`/`.webp`. |
+| `data/web/tier_lists.min.json` | Eager | Compact **columnar integer-scaled `slices`-only** arrays (`rate_scale: 10000`, `pick_scale: 100000`, `score_scale: 100`): `slices["<rank_tier>:<days_window>"]` (`{hero_id[], win_rate_i[], pick_rate_i[], ban_rate_i[], smoothed_wr_i[], meta_score_i[], tier[]}`, sorted so `meta_rank = idx + 1`; UI derives `contest_rate = clip(pick_rate * 10 + ban_rate, 0, 1)` and **Match Presence** `pick_rate * 10`, keeping raw `pick_rate` share `sum ≈ 1.0`). Omits pre-exploded lane/role tables (saving `~30 KB gz` so even 6-slice `hero_matchups` stays `< 200 KB gz`); `web/` computes lane-specific and role-specific tier rankings client-side in `< 0.5 ms` from `slices` + `heroes` via exact `tier_list.py` `_score_group` parity. |
+| `data/web/matrices.min.json` | Eager | Ordered `hero_ids`, quantized Int16 (`scale: 10000`) flat `counter_base` & `synergy_base` arrays, base64 provenance bitsets `counter_observed_bits` & `synergy_observed_bits` (`1` iff `source == "observed"`), and diff-only columnar `slice_overrides` (`{counter: {ia, ib, delta}, synergy: {ia, ib, delta}}`). |
+| `data/web/hero_details.min.json` | Lazy | Keyed by `str(hero_id)`: `{story, skills, relations, combos}` loaded on hero detail inspection (`< 550 KB` raw). |

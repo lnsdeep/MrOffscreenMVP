@@ -9,8 +9,12 @@ on:
       force:
         description: "Force re-download all hero images regardless of manifest"
         required: false
-        default: "false"
+        default: false
         type: boolean
+
+concurrency:
+  group: repo-data-write
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -18,6 +22,8 @@ permissions:
 jobs:
   sync-images:
     runs-on: ubuntu-latest
+    outputs:
+      data_changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,14 +43,27 @@ jobs:
           else
             mlbb-ds sync-images
           fi
-      - name: Rebuild processed image manifest
-        run: mlbb-ds build
-      - name: Commit new or updated hero images
+      - name: Rebuild processed datasets, analytics, and web bundle
+        run: |
+          mlbb-ds build
+          mlbb-ds analyze --no-export-web
+          mlbb-ds export-web
+      - name: Commit new or updated hero images & web bundle
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/heroes/ data/raw/static/ data/processed/
+          git add assets/heroes/ data/
           if ! git diff --cached --quiet; then
-            git commit -m "assets: sync new/updated MLBB hero images $(date -u +%Y-%m-%d)"
+            git commit -m "assets: sync new/updated MLBB hero images & web bundle $(date -u +%Y-%m-%d)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+# Batch 5 (F5-S1) workflow_call chaining readiness:
+# Once .github/workflows/deploy_pages.yml is added, attach a `deploy-pages` job:
+#   needs: sync-images
+#   if: ${{ needs.sync-images.outputs.data_changed == 'true' }}
+#   uses: ./.github/workflows/deploy_pages.yml

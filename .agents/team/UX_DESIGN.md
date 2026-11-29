@@ -1,8 +1,8 @@
 # MrOffscreenMVP — Phase 3 Web App UI/UX Specification (`UX_DESIGN.md`)
 
-**Author**: UI/UX Designer (co-designed with Domain Expert)  
+**Author**: UI/UX Designer (co-designed with Domain Expert; Mobile-First Alignment synced with Architect & Front-End)  
 **Target**: `web/` (Vite + TypeScript static SPA on GitHub Pages)  
-**Status**: Architect Feasibility Approved (Ready for BA Backlog Sync & FE Implementation)  
+**Status**: Architect Feasibility Approved + Mobile-First (`360px`–`390px`) Aligned (Ready for FE Implementation)  
 **Upstream Contracts**: `.agents/team/ARCHITECTURE.md` (§5), `.agents/team/BACKLOG.md` (`F3`, `F4`), `data/processed/meta.json`
 
 ---
@@ -10,30 +10,32 @@
 ## 1. Design Principles & Mobile-First Player Journey
 
 ### Core UX Principles
-1. **Live-Draft Speed (<= 2 Taps)**: During an active MLBB ranked draft (~25–30s pick timer), players hold their phone one-handed. Primary actions (switch tab, filter by lane, pick/ban a hero, inspect top counter) must execute in **<= 2 taps** within the lower 60% thumb zone.
-2. **Zero Clutter, High Signal**: Surface `tier` (`S+`–`D`), `meta_score`, `smoothed_win_rate`, and net counter/synergy lift immediately; defer lore, skill descriptions, and model diagnostics to drill-down/secondary tabs.
-3. **Domain-Authentic Clarity**: Preserve MLBB sign conventions (`+` = advantage/counters enemy or strong ally duo; `−` = countered by enemy or anti-synergy) and lane order (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`).
-4. **Zero-Server Static Speed**: Initial boot renders from eager `data/web/` bundles (`< 200 KB` gzipped); `hero_details.min.json` loads lazily only on Hero Explorer detail open.
+1. **Mobile-First (`360px`–`390px` Primary Viewport, Desktop Progressive Enhancement / Bonus)**: Design every control, card, draft slot, and sheet first for **`360×800`** (`336px` inner width with `12px` horizontal padding) and **`390×844`** phone viewports; `>= 768px` / `1280px+` desktop views progressively enhance layout density (split panes, multi-column tables, side-by-side trays). Enforce `overflow-x: hidden` / zero horizontal overflow (`document.documentElement.scrollWidth <= clientWidth`) at `360px`.
+2. **Live-Draft Speed (<= 2 Taps)**: During an active MLBB ranked draft (~25–30s pick timer), players hold their phone one-handed. Primary actions (switch tab, filter by lane, pick/ban a hero, inspect top counter) must execute in **<= 2 taps** within the lower 60% thumb zone.
+3. **Zero Clutter, High Signal**: Surface `tier` (`S+`–`D`), `meta_score`, `smoothed_win_rate`, and net counter/synergy lift immediately; defer lore, skill descriptions, and model diagnostics to drill-down/secondary tabs.
+4. **Domain-Authentic Clarity**: Preserve MLBB sign conventions (`+` = advantage/counters enemy or strong ally duo; `−` = countered by enemy or anti-synergy) and lane order (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`).
+5. **Zero-Server Static Speed & Bandwidth Discipline**: Initial boot renders from eager `data/web/` bundles (`< 200 KB` gzipped); dense grids/cards default to `squarehead` (`~4.7 KB` avg) with `head` fallback (saving `~4.9 MB` on mobile 4G), while `hero_details.min.json` loads lazily only on Hero Explorer detail open.
 
 ### Primary User Journeys
 | Persona | Context | <= 2-Tap Flow |
 | :--- | :--- | :--- |
-| **Live Ranked Mobile Player** | In MLBB lobby ban/pick countdown on phone | Open `#/draft` (or tap **Add to Draft** from `#/tier-list`) → Tap Enemy slot → Tap/search hero → Instant **Counter-Pick** & **Ban Advisor** updates below |
+| **Live Ranked Mobile Player** | In MLBB lobby ban/pick countdown on phone | Open `#/draft` (or tap **Add to Draft** from `#/tier-list`) → Tap Enemy slot → Tap/search hero → Instant **Counter-Pick** & **Ban Advisor** updates below (state persisted in `localStorage`) |
 | **Meta Climber** | Pre-queue check on mobile/desktop | Lands on `#/tier-list` (defaults: `glory`, `7d`) → Tap lane chip (`Gold` / `Jungle` / etc.) → Optionally toggle **Rank Delta** (`vs Epic`) to spot high-elo risers |
-| **Hero Learner / Analyst** | Studying matchups, combos, or model trust | Open `#/heroes` → Tap hero portrait (`head.<ext>`) → Inspect lazy-loaded kit, Top 10 Counters/Countered-By/Synergies, & conditional combos; check `#/status` for CV trust |
+| **Hero Learner / Analyst** | Studying matchups, combos, or model trust | Open `#/heroes` → Tap hero icon (`squarehead`→`head` in grid, `head`/`portrait` in detail) → Inspect lazy-loaded kit, Top 10 Counters/Countered-By/Synergies, & conditional combos; check `#/status` for CV trust |
 
 ---
 
 ## 2. Information Architecture & Hash-Routed Navigation
 
-### Persistent Top Context Bar (Sticky, `height: 52px` mobile / `56px` desktop)
-Visible across all 4 tabs so rank/window context never resets when switching views:
-- **Brand Mark**: Compact `MLBB DraftLab` badge + active route title.
-- **Rank Tier Selector**: Compact `<select>` / pill dropdown populated from `manifest.min.json` (`ranks` + `rank_labels`).
-  - **Default**: `glory` (*Mythical Glory+*), with 1-tap quick switch to `mythic` (*Mythic*), `honor` (*Mythical Honor*), `legend` (*Legend*), `epic` (*Epic*), `all` (*ALL*).
-- **Timeframe Selector**: Segmented pills / compact select (`1d`, `3d`, `7d`, `15d`, `30d` from `manifest.timeframes`).
+### Persistent Top Context Bar (Sticky, Single-Row `height: 52px` at `360px` mobile / `56px` desktop)
+Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap-1.5 px-3`) so rank/window context never resets and never wraps onto multiple lines at `360px` width:
+- **Brand Mark**: Compact `"DraftLab"` title/badge (`"MLBB"` prefix hidden below `420px`, `hidden min-[420px]:inline`).
+- **Rank Tier Selector**: Compact native `<select>` (`max-w-[116px] sm:max-w-none min-h-[44px] truncate`) populated from `manifest.min.json` (`ranks` + `rank_labels`).
+  - **Short Labels (`< 480px`)**: `Glory+`, `Honor`, `Mythic`, `Legend`, `Epic`, `ALL` (full labels `Mythical Glory+`, etc. on `>= 480px`).
+  - **Default**: `glory` (*Mythical Glory+*).
+- **Timeframe Selector**: Compact native `<select>` (`min-h-[44px]`, `1d`, `3d`, `7d`, `15d`, `30d` from `manifest.timeframes`).
   - **Default**: `7` (*7d*).
-- **Data Freshness Badge**: Tappable status pill (`Updated Xh/Xd ago` from `manifest.last_updated_utc`) linking directly to `#/status` (green if `< 8d`, amber if `8–14d`, rose if `> 14d`).
+- **Data Freshness Badge**: Tappable status pill (`min-h-[44px]` hit area, compact `● 2d` `< 400px` / `● 2d ago` `>= 400px` from `manifest.last_updated_utc`) linking directly to `#/status` (green if `< 8d`, amber if `8–14d`, rose if `> 14d`).
 
 ### 4 Hash-Routed Views (`window.location.hash`)
 | Route | Label | Mobile Bottom Nav (`<= 767px`) | Desktop Top Nav (`>= 768px`) |
@@ -43,40 +45,50 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 | `#/heroes` | **Heroes** | Fixed bottom bar | Inline top header tabs |
 | `#/status` | **Trust** | Fixed bottom bar | Inline top header tabs |
 
-> **Routing Rule**: All routes use hash URLs (`#/tier-list`, etc.) and `./`-relative asset paths so deployment works identically at `/` and `https://<user>.github.io/<repo>/`.
+> **Routing & Clearance Rules**:
+> - All routes use hash URLs (`#/tier-list`, etc.) and `./`-relative asset paths so deployment works identically at `/` and `https://<user>.github.io/<repo>/`.
+> - `<main>` MUST apply `pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-8` so the fixed mobile bottom nav never obscures the bottom-most cards, draft advisor rows, or status cards.
 
 ---
 
 ## 3. Screen-by-Screen Wireframes & Interaction States
 
 ### Tab 1: Meta Tier List (`#/tier-list`)
-**Data Sources**: `tier_lists.min.json` (`<rank>:<days>` + `lane_tiers` + `role_tiers`), `heroes.min.json`, `manifest.min.json` (`lanes`).
+**Data Sources**: `tier_lists.min.json` (compact columnar `slices["<rank>:<days>"]`), `heroes.min.json` (`lanes`, `roles`), `manifest.min.json` (`lanes` keyed by numeric CMS ID `"1"`–`"5"`).
 
 ```text
 +-------------------------------------------------------+
-| [MLBB DraftLab]  [Glory+ v] [7d v]   [● 2d ago ->]   |  <- Sticky Context Bar
+| [DraftLab]   [Glory+ v] [7d v]        [● 2d]          |  <- Only Sticky Bar (52px single-row)
 +-------------------------------------------------------+
-| Lane: [All] [EXP*] [Mid*] [Roam*] [Jgl*] [Gold*]     |  <- Horizontal scroll chips w/ lane icons
-| Role: [All Roles v]   [🔍 Search hero...]  [Δ vs: Off v]| <- Rank-Delta toggle (Off / vs Epic / vs 30d)
+| [🔍 Search hero... (flex-1)]        [Δ vs: Off v]     |  <- Scrollable Filter Row 1 (<640px)
+| [Role: All Roles v]                 [Sort: Score v]   |  <- Scrollable Filter Row 2 (2-col <640px)
+| [All][EXP][Mid][Roam][Jgl][Gold]  ->                  |  <- Horizontal-scroll Lane Chips
 +-------------------------------------------------------+
-| Sort: [Tier/Score v] [Win%] [Pick%] [Ban%] [Contest%] |
-+-------------------------------------------------------+
-| [S+] Belerick      Roam · Tank     Score 92.6  +Δ4.1  |
-|      WR 51.7% | Pres 16.0% | Ban 56.4% | Cst 72.4% [+Draft] |
+| [40px] [S+] Belerick           92.6 +Δ4.1   [+Draft]  |  <- Row 1: squarehead->head + truncate + 44×44
+|        Roam · Tank                                    |
+|   WR 51.7%  |  Pres 16.0%  |  Ban 56.4%  |  Cst 72.4% |  <- Row 2: grid-cols-4 gap-1.5
 |-------------------------------------------------------|
-| [S+] Obsidia       Gold · Marksman Score 94.7  -Δ1.2  |
-|      WR 52.2% | Pres 20.0% | Ban 56.3% | Cst 76.3% [+Draft] |
+| [40px] [S+] Obsidia            94.7 -Δ1.2   [+Draft]  |
+|        Gold · Marksman                                |
+|   WR 52.2%  |  Pres 20.0%  |  Ban 56.3%  |  Cst 76.3% |
 +-------------------------------------------------------+
 ```
 **Behavior & Interaction States**:
+- **Sticky & Fold Budget (`360×800`)**: Keep **only** the `52px` Context Bar sticky; filter and sort controls scroll normally with the page so `4–5` hero cards fit cleanly above the fold on `360×800`.
+- **Responsive Filter Layout**:
+  - `< 640px`: Row 1 = `[Search flex-1]` + `[Δ vs: Off v]`; Row 2 = 2-column grid `[Role v]` + `[Sort v]`; Row 3 = horizontal-scroll Lane chips (`overflow-x-auto flex-nowrap`).
+  - `>= 640px`: Inline toolbar above the TanStack Table (`max-width: 1200px`).
+- **2-Row Mobile Card (`< 768px`) vs Desktop Table (`>= 768px`)**:
+  - Mobile renders 2-row cards sized for `336px` inner width: **Row 1** = `[40px squarehead→head] [Tier pill] [min-w-0 truncate Name / Role·Lane] [Score + Δ] [+Draft 44×44px]`; **Row 2** = `grid-cols-4 gap-1.5` (`WR%`, `Pres%`, `Ban%`, `Cst%`) with `tabular-nums`, eliminating 5-item pipe-line overflow for long names like `"Popol and Kupa"`.
+  - Desktop (`>= 768px`) renders a sortable dense **TanStack Table**.
 - **View Modes**:
-  - `All` lane: uses global slice rankings (`tier_lists.min.json`).
-  - Specific lane (`exp`, `mid`, `roam`, `jungle`, `gold`): switches immediately to `lane_tiers[lane]` so scores/tiers normalize against lane peers; lane chips render official lane icon URLs (`manifest.lanes[id].icon`) with crisp inline SVG fallback if offline/blocked (no `assets/lanes/` sync needed).
-  - Role filter (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`): filters rows; optional "Score by Role" toggle uses `role_tiers[role]`.
-- **Pick Share vs Match Presence Display**: Raw `pick_rate` in `tier_lists.min.json` stays normalized hero share (`sum ≈ 1.0` across 133 heroes) for exact `tier_lists.csv` parity; the UI displays **Match Presence (`Pres%`)** = `pick_rate * 10` (summing to `~10.0`, i.e., 10 picks per match) alongside `Ban%` (`ban_rate`) and **Contest (`Cst%`)** = `clip(pick_rate * 10 + ban_rate, 0, 1)` (with raw `Share` shown in tooltip/sub-label), aligning visually with `F2-S1`.
-- **Visual Tiers**: `S+`, `S`, `A`, `B`, `C`, `D` rendered as high-contrast pill badges; desktop shows sortable dense table (`max-width: 1200px`), mobile renders stacked 2-line hero cards (`>= 44px` tap area).
-- **Rank-Delta Comparison Toggle**: Dropdown (`Off`, `vs Epic`, `vs Legend`, `vs Mythic`, `vs 30d`). When active, displays `Δ Score` (e.g., `+6.4` Emerald / `-4.2` Rose) and `Δ WR` (`+1.8%`) comparing active slice minus baseline slice.
-- **Quick "Add to Draft" Action**: `[+ Draft]` button on each row/card opens a tiny popover (`Blue Pick` / `Red Pick` / `Ban`) or 1-tap adds to next open Ally/Enemy slot and navigates/badges `#/draft`.
+  - `All` lane: uses global slice rankings (`tier_lists.min.json` `slices["<rank>:<days>"]`).
+  - Specific lane (`exp`, `mid`, `roam`, `jungle`, `gold`): filters active `tier_lists.slices["<rank>:<days>"]` by `heroes[id].lanes` and computes lane-normalized scores/tiers client-side in `< 0.5 ms` using exact `tier_list.py` `_score_group` Empirical Bayes + Z-score parity (pre-exploded lane/role tables are omitted from `tier_lists.min.json` to save `~30 KB gz`). Because `manifest.lanes` is keyed by numeric CMS ID strings (`"1"`: EXP Lane, `"2"`: Mid Lane, `"3"`: Roam, `"4"`: Jungle, `"5"`: Gold Lane), lane chips map lane slug (`exp`/`mid`/`roam`/`jungle`/`gold`) ↔ CMS numeric ID when rendering `manifest.lanes[cmsId].icon`, with crisp inline `<svg>` fallbacks if offline/blocked (no `assets/lanes/` sync needed).
+  - Role filter (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`): filters rows by `heroes[id].roles`; optional "Score by Role" toggle computes role-normalized scores/tiers client-side in `< 0.5 ms` from `slices` + `heroes` via the same `_score_group` formula (pre-exploded lane/role tables omitted from `tier_lists.min.json`).
+- **Pick Share vs Match Presence Display**: Raw `pick_rate` in `tier_lists.min.json` stays normalized hero share (`sum ≈ 1.0` across 133 heroes) for exact `tier_lists.csv` parity; the UI displays **Match Presence (`Pres%`)** = `pick_rate * 10` (summing to `~10.0`, i.e., 10 picks per match) alongside `Ban%` (`ban_rate`) and **Contest (`Cst%`)** = `clip(pick_rate * 10 + ban_rate, 0, 1)` (with raw `Share` shown in Radix `Tooltip`/`Popover`).
+- **Visual Tiers**: `S+`, `S`, `A`, `B`, `C`, `D` rendered as high-contrast pill badges.
+- **Rank-Delta Comparison Toggle**: Native `<select>` (`Off`, `vs Epic`, `vs Legend`, `vs Mythic`, `vs 30d`). When active, displays `Δ Score` (e.g., `+6.4` Emerald / `-4.2` Rose) and `Δ WR` (`+1.8%`) comparing active slice minus baseline slice.
+- **Quick "Add to Draft" Action**: `[+ Draft]` button (`>= 44×44px`) on each row/card opens a Radix `Popover` (`Blue Pick` / `Red Pick` / `Ban`) or 1-tap adds to next open Ally/Enemy slot and navigates/badges `#/draft`.
 - **Empty State**: Search/filter returning 0 heroes shows `"No heroes match '<query>' in <Lane/Role>"` + `Reset Filters` button.
 
 ---
@@ -86,48 +98,60 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 
 ```text
 +-------------------------------------------------------+
-| DRAFT BOARD   [Bans: 6 | 10*]  [Swap Sides] [Reset]  |
+| DRAFT   [6 | 10*]                     [⇄]  [↺]        |  <- Compact header (44×44px icon btns)
 +-------------------------------------------------------+
-| BLUE BANS: [x][x][x][ ][ ]   RED BANS: [x][x][ ][ ][ ]|  <- 3 or 5 slots/side (6 vs 10 ban toggle)
+| BLUE BANS: [x] [x] [x] [ ] [ ]        <- Row 1 (44×44)|  <- Stacked 2-row Ban Tray (<640px)
+| RED BANS:  [x] [x] [ ] [ ] [ ]        <- Row 2 (44×44)|     (Side-by-side on >=640px)
 +-------------------------------------------------------+
 | BLUE (ALLY) 54.8%  [=========|========]  45.2% RED   |  <- Win Probability Bar
-| Edges: Meta +0.18 | Counter +0.24 | Syn +0.09 | Comp -0.14 |
+| [Meta +0.18]  [Counter +0.24]                         |  <- grid-cols-2 sm:grid-cols-4
+| [Syn +0.09]   [Comp -0.14]                            |
 | Warnings: [⚠ Double Gold Lane] [⚠ No CC]             |  <- Comp Warning Pills
 +-------------------------------------------------------+
-| Lane    | BLUE (ALLY)         | RED (ENEMY)           |
-| [EXP]   | [+ Pick EXP]        | [Terizla       ×]     |
-| [Mid]   | [Valentina      ×]  | [+ Pick Mid]          |
-| [Roam]  | [Tigreal        ×]  | [Estes         ×]     |
-| [Jgl]   | [+ Pick Jungle]     | [Fanny         ×]     |
-| [Gold]  | [Melissa        ×]  | [+ Pick Gold]         |
+| BLUE (ALLY)    | Lane | RED (ENEMY)                   |  <- 10-slot board: single min-h-[48px]
+| [+ Pick EXP]   | EXP  | [28px Terizla…]               |     button per slot on <640px -> Popover
+| [28px Valent…] | Mid  | [+ Pick Mid]                  |     (Replace Hero / Clear Slot);
+| [28px Tigreal] | Roam | [28px Estes]                  |     inline [Change]+[×] on >=640px
+| [+ Pick Jgl]   | Jgl  | [28px Fanny]                  |
+| [28px Melissa] | Gold | [+ Pick Gold]                 |
 +-------------------------------------------------------+
 | ADVISOR: [Counter-Picks (Ally)] [Ban Threats]         |  <- Advisor Mode Tabs
-| Filter Lane: [All][EXP][Mid][Roam][Jgl][Gold]         |
-| 1. [Phoveus]  S  +3.4% ΔWin  Ctr +0.028 [Official GMS] [+]|
-|    vs Fanny (+0.031) · Syn +0.012                        |
-| 2. [Khufra]   A  +2.9% ΔWin  Ctr +0.024 [Kit Model Est.][+]|
-+----------------------------------------------------------+
+| Lane: [All][EXP][Mid][Roam][Jgl][Gold] ->             |  <- Horizontal-scroll chips
+| 1. [sq] Phoveus [S]        +3.4% ΔWin   [+] (44×44)   |  <- 2-line Advisor Card
+|    Ctr +0.028 · Syn +0.012 · [Official GMS]           |
+| 2. [sq] Khufra  [A]        +2.9% ΔWin   [+] (44×44)   |
+|    Ctr +0.024 · Syn +0.008 · [Kit Model Est.]         |
++-------------------------------------------------------+
 ```
 **Behavior & Interaction States**:
-- **10-Slot Lane Board (Flex-Pick Slot Parity)**: Fixed 5-row lane grid (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`) side-by-side on both mobile and desktop (compact horizontal split on mobile: Ally left / Lane icon center / Enemy right) so all 10 slots fit in one screen without scrolling!
-  - Flex picks are allowed in any slot; assigned slot lanes (`ally_lanes` / `enemy_lanes`) are passed into `predictDraft` / Python `DraftEngine` (`primary_lane` fallback when omitted/unassigned), preventing false `Double Lane` penalties on legitimate flex picks while keeping exact `±2e-4` parity. Clicking an empty lane slot pre-filters the Hero Picker modal/drawer *and* Advisor to that lane (with a `Show All Heroes` toggle).
-- **6-Ban vs 10-Ban Toggle**:
+- **Compact Draft Header**: Left: `DRAFT` + `[6 | 10]` segmented control; Right: `[⇄]` (Swap Sides) & `[↺]` (Reset) `44×44px` icon-buttons with accessible `aria-label`s.
+- **Rank-Aware Stacked Ban Tray**:
+  - `< 640px`: Stacked 2-row tray (`BLUE BANS` row + `RED BANS` row), each ban slot enforcing `min-w-[44px] min-h-[44px]` (`squarehead`→`head` portrait inside).
+  - `>= 640px`: Side-by-side Blue/Red ban tray.
   - `6 Bans` (3 Blue + 3 Red — `epic`/`legend` standard) vs `10 Bans` (5 Blue + 5 Red — `mythic`/`honor`/`glory`/`all` standard). Rank changes auto-default to `10 Bans` (`mythic`/`honor`/`glory`/`all`) or `6 Bans` (`epic`/`legend`) unless manually overridden; only active `banLimit` (`3` or `5` per side) slots count toward excluded heroes.
-- **Hero Picker Drawer / Modal**:
-  - Bottom sheet (`80vh`) on mobile; centered modal (`560px`) on desktop.
+- **10-Slot Lane Board (Flex-Pick Slot Parity & Zero-Overlap Mobile Slots)**:
+  - Fixed 5-row lane grid (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`) side-by-side (`Ally | Lane | Enemy`) so all 10 slots fit cleanly within `~553px` on `360×800` without horizontal overflow.
+  - **Mobile (`< 640px`)**: Each filled slot (`~142px` width at `360px`) is a **single** `min-h-[48px]` `<button>` (`[28px squarehead/head avatar + min-w-0 truncate hero name]`) opening a 2-action Radix `Popover` (`Replace Hero` / `Clear Slot`). This guarantees `~96px` name visibility, `>= 44×44px` touch area, and zero overlapping bounding rects.
+  - **Desktop (`>= 640px`)**: Shows inline `[Change]` + `[×]` buttons (`>= 44×44px`).
+  - Flex picks are allowed in any slot; assigned slot lanes (`ally_lanes` / `enemy_lanes`) are passed into `predictDraft` / Python `DraftEngine` (`primary_lane` fallback when omitted/unassigned), preventing false `Double Lane` penalties on legitimate flex picks while preserving `±0.0005` (`5e-4`) parity vs unquantized Python Parquet `DraftEngine` (and exact parity on quantized `data/web/` inputs). Clicking an empty lane slot pre-filters the Hero Picker modal/drawer *and* Advisor to that lane (with a `Show All Heroes` toggle).
+- **Hero Picker Drawer / Modal (`Radix Dialog`)**:
+  - Bottom sheet (`max-h-[85dvh]`, using dynamic viewport `dvh` rather than `vh`) on mobile; centered modal (`560px`) on desktop.
   - Auto-focuses search input on desktop (tappable on mobile to avoid unwanted keyboard pop), includes lane/role chips, and **disables/dims** heroes already picked or banned across Blue, Red, and active Ban trays (with tooltip/label `Picked` / `Banned`).
-- **Live Win Probability Bar & 4-Part Breakdown**:
+- **Live Win Probability Bar & 4-Part Edge Breakdown**:
   - `ally_win_prob` vs `enemy_win_prob` animated bar (`50.0% / 50.0%` neutral baseline when empty).
-  - 4 semantic edge chips matching Python `DraftEngine.predict_draft`: `Meta` (`meta_edge`), `Counter` (`counter_edge`), `Synergy` (`synergy_edge`), `Comp` (`comp_edge`), formatted with signed values (`+0.24` / `-0.14`).
+  - 4 semantic edge pills in `grid-cols-2 sm:grid-cols-4 gap-1.5` matching Python `DraftEngine.predict_draft`: `Meta` (`meta_edge`), `Counter` (`counter_edge`), `Synergy` (`synergy_edge`), `Comp` (`comp_edge`), formatted with signed values (`+0.24` / `-0.14`).
 - **Comp Warning Pills**: Live rule checks mirroring `DraftEngine._composition_score` (`F2-S3`):
   - `Double Gold Lane` / `Double Jungle` / `Double Mid` (evaluated against slot-assigned `ally_lanes`/`enemy_lanes` or `primary_lane` fallback)
   - `No Tank/Support Frontline` (when `>= 3` picks)
   - `No Crowd Control (CC)` (when `>= 3` picks)
   - `Heavy Physical` / `Heavy Magic` damage skew warning (when `>= 4` picks)
-- **Ranked Next-Pick & Ban Recommendations**:
+- **Ranked Next-Pick & Ban Recommendations (2-Line Advisor Cards)**:
+  - **Line 1**: `[squarehead/head avatar] + Name + Tier + ΔWin% + [+]/[Ban] (44×44px)`; **Line 2**: `Ctr`/`Syn` details + `Official GMS` / `Kit Model Est.` provenance badge.
   - **Counter-Picks Tab**: Ranks available heroes by `draft_win_prob` / `win_prob_delta`, showing `tier`, `ΔWin%`, `avg_counter_vs_enemies`, `avg_synergy_with_allies`, and 1-tap `[+]` insert into the active/matching lane slot.
   - **Ban Threats Tab**: Pure client-side `O(133)` threat scorer combining active slice `contest_rate` + normalized `meta_score`, positive counter lift against locked Ally picks (`max(0, net_counter(h, ally))`), and open Enemy lane relevance (`lanes` intersecting unfilled Enemy slots), with 1-tap `[Ban]` insert.
   - **Provenance Badge**: Displays `Official GMS` (`observed` — active `slice_overrides` entry or `counter_observed_bits`/`synergy_observed_bits` bit = 1) vs `Kit Model Est.` (`model_predicted` — bit = 0 and no slice override).
+- **`localStorage` Draft & Context Persistence**:
+  - Persist active draft (`allyIds`, `enemyIds`, `allyLanes`, `enemyLanes`, `bans`, `banLimit`) and active `rank`/`timeframe` in `localStorage` wrapped in `try/catch` (for private-browsing/storage-disabled resilience) so mobile players switching between MLBB and the browser never lose their live draft.
 
 ---
 
@@ -137,34 +161,40 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 ```text
 +-------------------------------------------------------+
 | [🔍 Search 133 heroes...]                             |
-| Role: [All][Tank][Fighter][Assn][Mage][MM][Support]   |
-| Lane: [All][EXP][Mid][Roam][Jungle][Gold]             |
+| Role: [All][Tank][Fighter][Assn][Mage][MM][Sup] ->    |  <- Horizontal-scroll / <select> (<640px)
+| Lane: [All][EXP][Mid][Roam][Jungle][Gold] ->          |  <- Horizontal-scroll (<640px)
 +-------------------------------------------------------+
-| [Head]  [Head]  [Head]  [Head]   <- 4 cols mobile     |
+| [Sq]    [Sq]    [Sq]    [Sq]     <- 4 cols mobile     |  <- squarehead -> head (4.7 KB avg)
 | Miya S  Balm C  Saber B Alice A     7-8 cols desktop  |
 +-------------------------------------------------------+
-         | (Tap hero -> Detail Drawer / Split Pane)
+         | (Tap hero -> Detail Sheet h-[100dvh]/92dvh)
          v
 +-------------------------------------------------------+
-| [Portrait/Head]  Valentina  [S+]  Mid · Mage          |
-| Meta Score: 86.4 | WR: 51.8% | Pres: 19.0% | Ban: 22%  |
+| [Portrait/Head]  Valentina  [S+]  Mid · Mage          |  <- Detail header uses head/portrait
+| Meta Score: 86.4 | WR: 51.8% | Pres: 19.0% | Ban: 22% |
 | [+ Add to Draft]                                      |
 |-------------------------------------------------------|
-| Kit Ratings:  Dur [██░░░] Off [████░] Ctrl [███░░] Diff [████░] |
-| Skills: [Passive] [S1 6s] [S2 10s] [Ult 42s]          |
+| Kit Ratings (grid-cols-2 sm:grid-cols-4):             |
+|   Dur [██░░░]   Off [████░]                           |
+|   Ctrl [███░░]  Diff [████░]                          |
+| Skills (flex-wrap Tabs): [Passive][S1 6s][S2][Ult]    |
 |   -> S1 Shadow Strike · CD 6.0s · Cost 60 · [CC][Burst]|
 |-------------------------------------------------------|
 | Matchups (Glory+ · 7d): [Counters] [Countered By] [Synergies] |
-|  1. [Estes]     +0.041 (+4.1% lift)  [Official GMS]   |
-|  2. [Faramis]   +0.036 (+3.6% lift)  [Kit Model Est.] |
+|  1. [sq] Estes      +0.041 (+4.1% lift)               |  <- 2-line Matchup row (<400px)
+|     [Official GMS]                                    |
+|  2. [sq] Faramis    +0.036 (+3.6% lift)               |
+|     [Kit Model Est.]                                  |
 |-------------------------------------------------------|
 | Official Relations: Strong vs / Weak vs / Assist with |
 | Official Combos: *(Rendered ONLY when combos.length > 0)* |
 +-------------------------------------------------------+
 ```
 **Behavior & Interaction States**:
-- **133-Hero Grid**: Uses `hero.images.head` (`./assets/heroes/<id>/head.<ext>`) with `loading="lazy"`, `decoding="async"`, `tier` corner badge, and hero name.
-- **Detail View**: Desktop shows master-detail split pane or slide-over (`480px`); mobile opens full-height detail sheet with sticky back button (`Escape` or `← Back`).
+- **Filter Controls (`< 640px`)**: `Role` and `Lane` filter chips use horizontal scroll (`overflow-x-auto flex-nowrap`) or compact native `<select>` controls so chips never stack into 3 rows above the grid.
+- **133-Hero Grid**: Uses `getHeroImage(hero, "squarehead")` (`squarehead` → `head` → `head_url` → SVG monogram) with `loading="lazy"`, `decoding="async"`, `tier` corner badge, and `truncate` hero name (`4` cols on mobile, `7–8` cols on desktop).
+- **Detail View (`100dvh` / `92dvh`)**: Desktop shows master-detail split pane or slide-over (`480px`); mobile opens full-height detail sheet (`h-[100dvh]` / `max-h-[92dvh]`) with sticky back button (`Escape` or `← Back`) and uses `getHeroImage(hero, "head")` / `portrait` in the Hero Detail header.
+- **Responsive Detail Widgets**: `Kit Ratings` uses `grid-cols-2 sm:grid-cols-4 gap-2`; `Skill` Radix `Tabs` wrap cleanly (`flex-wrap`); `Matchup` rows use `min-w-0 truncate` + compact 2-line layout on `< 400px`.
 - **Lazy Loading State**: On first hero detail open, if `hero_details.min.json` is not cached, show skeleton shimmer for `Skills / Lore / Relations / Combos` while `Ability` ratings and `Matrices` matchups render immediately from eager data! If lazy fetch fails, show retry banner without crashing eager sections.
 - **Top 10 Lists**: `Counters` (`counter_score > 0` descending), `Countered By` (`counter_score < 0` ascending), `Best Synergies` (`synergy_score > 0` descending) for active `(rank_tier, days_window)`, each tagged `Official GMS` vs `Kit Model Est.` (from `slice_overrides` + `counter_observed_bits`/`synergy_observed_bits`). Tapping any target hero opens their detail sheet.
 - **Conditional `hero_combos`**: Render the `Skill Combos` section **only** if `details.combos && details.combos.length > 0`. Omit the section entirely when empty (avoid showing an empty placeholder when `hero_combos` has 0 rows).
@@ -183,12 +213,12 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 | Season Start: 2026-09-16 (Day 73) · Heroes: 133       |
 +-------------------------------------------------------+
 | MODEL CALIBRATION (Held-Out Raw Edge Cross-Validation)|
-| Counter Model (7,632 observed edges)                  |
-|   Val RMSE: 0.0453 (vs Baseline 0.0462) | MAE: 0.0336 |
-|   Sign Accuracy: 59.4%                                |
-| Synergy Model (2,383 observed edges)                  |
-|   Val RMSE: 0.0367 (vs Baseline 0.0485) | MAE: 0.0283 |
-|   Sign Accuracy: 69.8%                                |
+| Counter Model (4,398 observed edges)                  |
+|   Val RMSE: 0.0395 (vs Baseline 0.0356) | MAE: 0.0304 |
+|   Sign Accuracy: 77.6%                                |
+| Synergy Model (1,330 observed edges)                  |
+|   Val RMSE: 0.0386 (vs Baseline 0.0559) | MAE: 0.0316 |
+|   Sign Accuracy: 65.0%                                |
 +-------------------------------------------------------+
 | REFRESH CADENCE & MANUAL TRIGGER                      |
 | • Weekly Auto Refresh: Sundays 01:30 UTC (Ranks+Model)|
@@ -197,12 +227,15 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 | [Open GitHub Actions Manual Refresh ↗]                |
 +-------------------------------------------------------+
 | BUNDLE INTEGRITY (data/web/*.min.json)                |
-| manifest | heroes | tier_lists | matrices | details   |
+| [manifest]            [heroes]      <- grid-cols-1    |
+| [tier_lists]          [matrices]       sm:grid-cols-2 |
+| [hero_details (lazy)]                                 |
 +-------------------------------------------------------+
 ```
 **Behavior & Interaction States**:
 - Displays human-friendly relative time + exact UTC ISO tooltip for `last_updated_utc` and `season_start_iso`.
 - Explains RMSE vs baseline RMSE and Sign Accuracy in plain language so non-ML players understand why `Observed` edges are empirical and `Model-Predicted` edges come from Kit-Ridge + ALS imputation.
+- **Bundle Integrity Cards**: Renders `manifest`, `heroes`, `tier_lists`, `matrices`, and `hero_details (lazy)` as a responsive `grid-cols-1 sm:grid-cols-2 gap-2` card list (showing raw/gzipped bytes, row counts, and SHA-256 prefix) instead of a 5-column horizontal strip.
 - Manual refresh link points to the repository's GitHub Actions `weekly_refresh.yml` dispatch page (`https://github.com/<owner>/<repo>/actions/workflows/weekly_refresh.yml`, configurable via build env/repo constant with fallback to GitHub Actions root).
 
 ---
@@ -254,38 +287,48 @@ Visible across all 4 tabs so rank/window context never resets when switching vie
 ### Loading, Empty & Mixed-Extension Image Fallbacks
 - **Mixed Image Extensions (`.png` / `.jpg` / `.webp`)**:
   - Never construct `./assets/heroes/${id}/head.png` manually.
-  - Resolve via helper `getHeroImage(hero, kind = "head")`:
-    1. `./${hero.images[kind]}` (exact verified `local_path`, e.g., `assets/heroes/1/head_big.jpg` or `assets/heroes/1/head.png`)
-    2. Fallback to `./${hero.images.head}` if requested `kind` is missing
+  - Resolve via helper `getHeroImage(hero, kind = "squarehead")`:
+    1. `./${hero.images[kind]}` (exact verified `local_path`, defaulting to `"squarehead"` `~4.7 KB` avg for dense Tier List rows, Draft Board/Ban Tray slots, Advisor cards, and 133-Hero Explorer grid; pass `kind = "head"` or `"portrait"` explicitly for Hero Detail headers)
+    2. Fallback to `./${hero.images.head}` if requested `kind` is missing (e.g. newest heroes `126`–`133` without `squarehead`)
     3. Fallback to `hero.head_url` (CDN) if no local path exists
   - Attach `onError` handler rendering a styled SVG circular monogram (`hero.name.slice(0, 2).toUpperCase()`) so broken images never show ugly browser broken-file icons or trigger layout shift (`aspect-ratio: 1 / 1` fixed container).
 - **App Boot Loading**: Skeleton placeholders matching Tier List rows during `< 200 KB` boot JSON fetch; friendly error card with `Retry` button if network fetch fails.
 
 ---
 
-## 5. Feasibility Review Sign-Off (Technical Architect)
+## 5. Feasibility Review Sign-Off & Mobile-First Alignment (`Technical Architect` + Team)
 
-**Verdict**: **APPROVED WITH CONTRACT UPDATES** (2026-11-28) — Static GitHub Pages architecture, `< 200 KB` gzipped boot budget, and `DraftEngine` client-side parity are feasible with the 7 contract clarifications below synced to `ARCHITECTURE.md`:
+**Verdict**: **APPROVED WITH CONTRACT UPDATES** (2026-11-28) & **MOBILE-FIRST (`360px`–`390px`) ALIGNED** (2026-11-29) — Static GitHub Pages architecture, `< 200 KB` gzipped boot budget, mobile-first layout density, and `DraftEngine` client-side parity are aligned across `ARCHITECTURE.md` and `BACKLOG.md`:
 
 1. **Payload Budget (`< 200 KB` gz boot)**:
-   - `manifest.min.json`, `heroes.min.json`, `tier_lists.min.json`, and `matrices.min.json` load on boot; `hero_details.min.json` is strictly deferred until Tab 3 hero detail click.
+   - `manifest.min.json`, `heroes.min.json` (with `head_url` and slim `images`: `head`, `squarehead?`, `head_big?`, `portrait?`), `tier_lists.min.json` (compact columnar integer-scaled `slices` only — omitting pre-exploded lane/role tables saves `~30 KB gz` while `web/` computes lane/role tiers client-side in `< 0.5 ms` via `tier_list.py` `_score_group` parity), and `matrices.min.json` (Int16 base + base64 observed bitsets + diff-only columnar `slice_overrides`) load on boot (`< 200 KB` gz, verified `~168–195 KB gz` even with 6-slice `hero_matchups`); `hero_details.min.json` is strictly deferred until Tab 3 hero detail click.
 2. **Provenance Bitsets in `matrices.min.json` (`F3-S1`)**:
-   - **Approved**: `export-web` will emit `counter_observed_bits` and `synergy_observed_bits` as base64-encoded bitsets (`ceil(N² / 8) = 2,212` bytes raw / ~1.5 KB gz each for `N = 133`, row-major `idx = a_idx * N + b_idx`, LSB-first bit `idx & 7` in byte `idx >> 3`).
+   - **Approved**: `export-web` emits `counter_observed_bits` and `synergy_observed_bits` as base64-encoded bitsets (`ceil(N² / 8) = 2,212` bytes raw / ~1.5 KB gz each for `N = 133`, row-major `idx = a_idx * N + b_idx`, LSB-first bit `idx & 7` in byte `idx >> 3`).
    - UI renders **`Official GMS`** when the pair is in active `slice_overrides` OR its base bitset bit equals `1`, and **`Kit Model Est.`** otherwise.
 3. **Pick Share vs Match Presence Display (`F2-S1` Alignment)**:
    - `tier_lists.min.json` preserves raw `pick_rate` (normalized hero share summing to `~1.0` across 133 heroes) for strict schema parity with `tier_lists.csv`.
    - `#/tier-list` and `#/heroes` display **Match Presence** (`pick_rate * 10`, summing to `~10.0`) alongside `ban_rate` and `contest_rate` (`clip(pick_rate * 10 + ban_rate, 0, 1)`), eliminating visual arithmetic confusion.
 4. **Flex-Pick Lane Slots & `DraftEngine` Parity (`F2-S3` / `F4-S3`)**:
-   - **Approved**: Both Python `DraftEngine.predict_draft` (`_composition_score`) and TS `draftEngine.ts` (`predictDraft`) will accept optional `ally_lanes` / `enemy_lanes` slot overrides (`allyLanes` / `enemyLanes` in TS), falling back to `hero.primary_lane` when omitted/unassigned. This preserves `±2e-4` mathematical parity while supporting legitimate flex picks in the 5-lane draft board without false `Double Lane` warnings.
+   - **Approved**: Both Python `DraftEngine.predict_draft` (`_composition_score`) and TS `draftEngine.ts` (`predictDraft`) accept optional `ally_lanes` / `enemy_lanes` slot overrides (`allyLanes` / `enemyLanes` in TS), falling back to `hero.primary_lane` when omitted/unassigned. This preserves `±0.0005` (`5e-4`) parity against unquantized Python Parquet `DraftEngine` (accounting for `scale=10000` `±5e-5` Int16 rounding across 35 matrix lookups) and exact parity on quantized `data/web/` inputs, while supporting legitimate flex picks without false `Double Lane` warnings.
 5. **Lane Icons & Offline Fallback**:
-   - **Approved**: Use `manifest.min.json` `lanes[id].icon` CDN URLs with 5 inline `<svg>` lane fallbacks bundled directly in `web/` (zero `assets/lanes/` scraper or staging complexity).
+   - **Approved**: `manifest.min.json` `lanes` is keyed by numeric CMS ID strings (`"1"`–`"5"`, e.g., `"1": "EXP Lane"`, `"2": "Mid Lane"`, `"3": "Roam"`, `"4": "Jungle"`, `"5": "Gold Lane"`). `web/` maps lane slug (`exp`/`mid`/`roam`/`jungle`/`gold`) ↔ CMS numeric ID to render `manifest.lanes[cmsId].icon` CDN URLs with 5 inline `<svg>` lane fallbacks bundled directly in `web/` (zero `assets/lanes/` scraper or staging complexity).
 6. **Rank-Aware 6/10 Bans & Client-Side Ban Advisor (`F4-S3`)**:
    - **Approved**: Auto-default `6` bans (3/side) for `epic`/`legend` and `10` bans (5/side) for `mythic`/`honor`/`glory`/`all` (manual override supported; only active `banLimit` slots exclude heroes). Ban Advisor runs synchronously in `O(133)` (< 1 ms) using `contest_rate`, `meta_score`, counter lift against locked allies, and open enemy lane relevance.
 7. **Static Subpath Compatibility**:
    - Vite `base: "./"`, hash routing `#/...`, and pre-build staging of `data/web/` + `assets/heroes/` into `web/public/` guarantee zero path breakage on GitHub Pages.
 
+### Mobile-First Alignment Review Addendum (2026-11-29)
+- **Scope Reviewed**: `360×800` (`336px` inner width) and `390×844` primary phone viewports + `>= 768px` / `1280px+` desktop progressive enhancement across all 4 tabs and `data/web/*.min.json`.
+- **Key Decisions**:
+  - Single-row `52px` sticky Context Bar (`DraftLab`, `max-w-[116px]` Rank `<select>` with short labels `< 480px`, compact Timeframe `<select>`, compact Freshness pill, `min-h-[44px]`) + `<main>` bottom clearance `pb-[calc(72px+env(safe-area-inset-bottom))]` on `< 768px`.
+  - `#/tier-list`: non-sticky split filters on `< 640px` + horizontal-scroll lane chips + 2-row mobile card (`grid-cols-4` stat strip).
+  - `#/draft`: compact Draft header, stacked 2-row `44×44px` Ban Tray on `< 640px`, `grid-cols-2 sm:grid-cols-4` Edge pills, single `min-h-[48px]` slot button opening Radix `Popover` (`Replace Hero` / `Clear Slot`) on `< 640px`, 2-line Advisor cards, `max-h-[85dvh]` mobile bottom sheet, and `localStorage` draft + context persistence (`try/catch`).
+  - `#/heroes` & `#/status`: horizontal-scroll/`<select>` filters on `< 640px`, `squarehead`→`head` dense thumbnails (`~4.9 MB` 4G savings), `grid-cols-2 sm:grid-cols-4` Kit Ratings, wrapping Skill Tabs, 2-line Matchup rows, `100dvh`/`92dvh` detail sheet, and `grid-cols-1 sm:grid-cols-2` Bundle Integrity cards.
+
 | Reviewer Role | Review Scope | Status | Date / Notes |
 | :--- | :--- | :--- | :--- |
-| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/10 bans, comp warnings, sign conventions | `Aligned` | Co-designed flows & UX alignment notes incorporated; verify final UAT in F4 |
-| **Technical Architect** | Static GitHub Pages feasibility, `< 200 KB` budget, `matrices.min.json` bitsets, `DraftEngine` slot parity | `Approved` | **2026-11-28**: Feasibility approved; contracts synced into `ARCHITECTURE.md` §3–§5 |
-| **Business Analyst** | Alignment with `BACKLOG.md` `F2-S3`, `F3-S1`, `F4-S0`..`F4-S4` Acceptance Criteria | `Synced` | **2026-11-28**: Synced into `BACKLOG.md` (`F4-S0`, `ally_lanes` in `F2-S3`/`F4-S3`, provenance bitsets in `F3-S1`, Match Presence in `F4-S2`/`F4-S4`) |
+| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/10 bans, comp warnings, sign conventions, `360px` draft usability | `Aligned` | **2026-11-29**: Co-designed mobile-first draft/ban tray & `localStorage` persistence; verify final UAT in F4 |
+| **Technical Architect** | Static GitHub Pages feasibility, `< 200 KB` columnar/diff-delta budget, `matrices.min.json` bitsets, `DraftEngine` slot parity (`±0.0005`) | `Approved` | **2026-11-29**: Feasibility & mobile-first payload/parity contracts synced into `ARCHITECTURE.md` §5 |
+| **UI/UX Designer** | `360px`–`390px` zero-overflow layout, `>= 44×44px` touch targets, `dvh` sheets, `squarehead`→`head` priority, WCAG AA | `Aligned` | **2026-11-29**: All 8 `360×800` layout fixes incorporated in `UX_DESIGN.md` §1–§4 |
+| **Front-End Developer** | Tailwind/Radix implementation feasibility (`Popover` slot actions, `grid-cols-4`, `dvh`, `localStorage` `try/catch`) | `Aligned` | **2026-11-29**: Confirmed stack compatibility for Batches 3–5 (`F4-S1`..`F4-S4`) |
+| **Business Analyst** | Alignment with `BACKLOG.md` `F2-S3`, `F3-S1`, `F4-S0`..`F4-S4`, `F5-S1..S2` Acceptance Criteria | `Synced` | **2026-11-29**: Synced into `BACKLOG.md` (preserving `5 Features, 15 Stories, 49 Tasks`) |

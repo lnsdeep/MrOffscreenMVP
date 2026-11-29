@@ -126,6 +126,10 @@ class ProjectPaths:
         return self.root / "data" / "analytics"
 
     @property
+    def web_dir(self) -> Path:
+        return self.root / "data" / "web"
+
+    @property
     def staging_dir(self) -> Path:
         return self.processed_dir / ".staging"
 
@@ -134,7 +138,7 @@ class ProjectPaths:
         return self.root / "assets" / "heroes"
 
     def ensure_base_dirs(self) -> None:
-        """Create standard directories required by Phase 1 & Phase 2."""
+        """Create standard directories required by Phase 1, Phase 2, and Web Export."""
         for path in (
             self.cache_dir,
             self.raw_static_dir,
@@ -142,6 +146,7 @@ class ProjectPaths:
             self.raw_matchups_dir,
             self.processed_dir,
             self.analytics_dir,
+            self.web_dir,
             self.assets_heroes_dir,
         ):
             path.mkdir(parents=True, exist_ok=True)

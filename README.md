@@ -28,8 +28,8 @@ This project turns **official Mobile Legends: Bang Bang (MLBB)** hero and ranked
 ```
 
 1. **Phase 1 — Official Data Collection** *(Working & Verified)*: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
-2. **Phase 2 — Data Science & Draft Analytics** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, and 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/).
-3. **Phase 3 — Weekly/Custom Refresh Optimization & GitHub Pages App** *(Planned Roadmap)*: Our 8-agent team has designed a compact browser data bundle (`data/web/*.min.json` via `mlbb-ds export-web` *(Planned — F3-S1 / Batch 2)*, `< 200 KB` gzipped), customizable weekly/manual GitHub Actions refreshes, and a mobile-first static web app hosted on GitHub Pages—see [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md) and [`BACKLOG.md`](.agents/team/BACKLOG.md).
+2. **Phase 2 — Data Science, Analytics & Compact Web Export** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), and deterministic browser-ready JSON bundles (`< 200 KB` gzipped boot, `~168–195 KB gz` even with 6-slice `hero_matchups`, using compact columnar `slices`-only `tier_lists.min.json` so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `_score_group` parity) in [`data/web/`](data/web/) via `mlbb-ds export-web`.
+3. **Phase 3 — Mobile-First GitHub Pages Web App** *(Planned — Batches 3–5)*: Our 8-agent team has aligned a **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static web app (`web/`) consuming `data/web/*.min.json` and `assets/heroes/`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
 
 ---
 
@@ -114,13 +114,23 @@ pytest -v
 
 *(Optional browser discovery fallback: `pip install -e ".[browser]" && playwright install chromium`)*
 
+### Node 20 LTS Setup (Phase 3 Web App `web/`)
+
+Batches 3–5 (`F4`–`F5`) require **Node 20 LTS** (`node v20.9.0+` / `npm 10+`). On Windows, if `node` is installed at `C:\Program Files\nodejs\` but missing from your shell's `$env:PATH`, prepend it before running `node`/`npm` commands:
+```powershell
+$env:PATH = "C:\Program Files\nodejs;$env:PATH"
+node -v; npm -v
+```
+
 ### Automated & Manual Refresh Workflows
+
+All three data-writing workflows below share `concurrency: { group: repo-data-write, cancel-in-progress: false }`, run `mlbb-ds build`, `mlbb-ds analyze`, and `mlbb-ds export-web`, and expose `outputs.data_changed` so Batch 5 (`F5-S1`) can chain `deploy_pages.yml` via `workflow_call` when bot commits update `data/` or `assets/`.
 
 | Cadence | Command / Workflow | What It Updates | Requests |
 | :--- | :--- | :--- | :--- |
-| **Daily (Automated Cron)** | `mlbb-ds discover --force --verify` → `mlbb-ds sync-ranks` → `mlbb-ds build` → `mlbb-ds analyze` ([`daily_collect.yml`](.github/workflows/daily_collect.yml)) | Overwrites `data/raw/daily/latest/`, `data/processed/hero_rank_stats.*`, `hero_rank_subheroes.*`, `meta.json`, and `data/analytics/*`. | ~33 reqs |
-| **Weekly / On Revamp (Diff-Only)** | `mlbb-ds sync-images` → `mlbb-ds build` ([`sync_images.yml`](.github/workflows/sync_images.yml)) | Compares live CDN image URLs against `data/raw/static/image_manifest.json` and downloads **only** missing or changed images into `assets/heroes/`. | 1–2 reqs (0 downloads if unchanged) |
-| **Manual / Seasonal / Patch** | `mlbb-ds sync-static --force --no-images --combos` + `mlbb-ds sync-matchups` + `build` + `analyze` ([`seasonal_static_sync.yml`](.github/workflows/seasonal_static_sync.yml)) | Hero skills, cooldowns, lore, relations, skill combos, and deep per-hero counters (`match_type=0`) & synergies (`match_type=1`). | On-demand |
+| **Weekly (Automated Cron `30 1 * * 0`) + Custom Dispatch** | `mlbb-ds discover --force --verify` → `sync-ranks` → optional `sync-images` / `sync-matchups` → `build` → `analyze` → `export-web` ([`weekly_refresh.yml`](.github/workflows/weekly_refresh.yml), 9 `workflow_dispatch` inputs: `ranks`, `days`, `auto_static`, `sync_combos`, `sync_matchups`, `matchup_ranks`, `matchup_days`, `sync_images`, `force_refresh`) | Overwrites `data/raw/daily/latest/`, updates `data/processed/*`, `data/analytics/*`, `data/web/*.min.json`, and `assets/` (when `sync_images=true`). | ~33+ reqs |
+| **Weekly / On Revamp (Diff-Only)** | `mlbb-ds sync-images` → `build` → `analyze` → `export-web` ([`sync_images.yml`](.github/workflows/sync_images.yml)) | Compares live CDN image URLs against `data/raw/static/image_manifest.json`, downloads **only** missing or changed images into `assets/heroes/`, and rebuilds processed/analytics/web bundles. | 1–2 reqs (0 downloads if unchanged) |
+| **Manual / Seasonal / Patch** | `mlbb-ds sync-static --force --no-images --combos` + `mlbb-ds sync-matchups` + `build` + `analyze` + `export-web` ([`seasonal_static_sync.yml`](.github/workflows/seasonal_static_sync.yml)) | Hero skills, cooldowns, lore, relations, skill combos, deep per-hero counters (`match_type=0`) & synergies (`match_type=1`), `data/analytics/*`, and `data/web/*.min.json`. | On-demand |
 
 ### CLI Quick Reference
 
@@ -128,7 +138,7 @@ pytest -v
 # 1. Discover live endpoints & CMS metadata (ranks, timeframes, season clock)
 mlbb-ds discover --force --verify
 
-# 2. Daily rank table sync across all discovered ranks & day windows (overwrites latest/)
+# 2. Rank table sync across all discovered ranks & day windows (overwrites latest/)
 mlbb-ds sync-ranks --no-auto-static
 #    Bypass same-day checkpoint (re-fetch), or sync new hero details + combos/images automatically:
 mlbb-ds sync-ranks --force --no-auto-static
@@ -142,11 +152,11 @@ mlbb-ds sync-static --force --no-images --combos
 mlbb-ds sync-matchups --ranks glory,honor,mythic --days 7,30 --types counter,synergy
 mlbb-ds sync-matchups --ranks glory --days 7 --force
 
-# 5. Build Phase 1 datasets & run Phase 2 Data Science analytics
+# 5. Build Phase 1 datasets, run Phase 2 analytics (auto-exports web bundle by default), or export web JSONs standalone
 mlbb-ds build
-mlbb-ds analyze
-# Planned — F3-S1 / Batch 2: emit compact web bundle into data/web/*.min.json
-# mlbb-ds export-web
+mlbb-ds analyze                    # Runs tier lists, matchup matrices, and export-web (--export-web default)
+mlbb-ds analyze --no-export-web    # Skip compact web JSON export during analyze
+mlbb-ds export-web                 # Deterministically emit data/web/*.min.json (< 200 KB gz boot; ~168–195 KB gz)
 
 # 6. Query counter-picks & 5v5 draft win probability directly from CLI
 mlbb-ds recommend --enemy "Miya" --lane gold --role Marksman --rank glory --days 7
@@ -162,9 +172,9 @@ See [`AGENTS.md`](AGENTS.md) for AI coding rules and [`data/README.md`](data/REA
 
 - `src/mlbb_ds/scraper/` — CMS discovery, polite `httpx` client, circuit breakers, collectors
 - `src/mlbb_ds/dataset/` — auto-evolving Parquet/CSV dataset builder & `meta.json`
-- `src/mlbb_ds/analytics/` — Tier Lists, Hybrid Counter/Synergy model, 5v5 Draft Engine
-- `data/processed/` & `data/analytics/` — normalized datasets & pre-computed analytics (`data/web/*.min.json` Planned — `F3-S1` / Batch 2)
+- `src/mlbb_ds/analytics/` — Tier Lists, Hybrid Counter/Synergy model, 5v5 Draft Engine, and `web_export.py`
+- `data/processed/`, `data/analytics/`, & `data/web/` — normalized datasets, pre-computed analytics, and compact browser JSON bundles (`*.min.json`)
 - `assets/heroes/<hero_id>/<kind>.<ext>` — hero icons, portraits, and minimap assets (`.png`, `.jpg`, `.webp`)
-- `.agents/team/` & `.agents/skills/mlbb-team/` — 8-agent charter, UX spec, architecture, backlog, and QA gate
+- `.agents/team/` & `.agents/skills/mlbb-team/` — 8-agent charter, mobile-first (`360px`–`390px`) UX spec, architecture, backlog, and QA gate
 
 </details>

@@ -6,18 +6,20 @@ This file provides essential project context, invariants, folder contracts, and 
 1. **Phase 1 — Polite, Dynamic Official Data Collection (`src/mlbb_ds/scraper/`, `src/mlbb_ds/dataset/`)**
    - Dynamically discovers Moonton CMS metadata (`/api/act/basev4` → `cdnPrefix.json` + `cdnPrefixLang_en.json`) including live rank tiers, timeframe windows, roles, lanes, and `season_start_time`.
    - Segregates refresh cadences so Moonton's servers are never scraped aggressively:
-     - **Daily**: `sync-ranks` (overwrites `data/raw/daily/latest/`, ~30 requests total; supports `--force` to bypass same-day checkpoints and `--auto-static` with `--static-combos/--no-static-combos`)
-     - **Diff-only images**: `sync-images` (downloads only missing or URL-changed images into `assets/heroes/<hero_id>/<asset_kind>.<ext>` tracked via `data/raw/static/image_manifest.json`)
-     - **Manual / Seasonal**: `sync-static --force --combos` (surfaces detail & combo failures in `SyncSummary.failed` / `last_error`) & `sync-matchups` (bounded concurrency `<= PacingConfig.max_concurrency` with batch checkpoints and `--force`)
+     - **Weekly Automated + Custom On-Demand (`weekly_refresh.yml`)**: `sync-ranks` (overwrites `data/raw/daily/latest/`, ~30 requests total; supports `--force` to bypass same-day checkpoints, `--auto-static` with `--static-combos/--no-static-combos`, and 9 `workflow_dispatch` inputs including optional `sync_images`/`sync_matchups`/`force_refresh`)
+     - **Diff-only images (`sync_images.yml`)**: `sync-images` (downloads only missing or URL-changed images into `assets/heroes/<hero_id>/<asset_kind>.<ext>` tracked via `data/raw/static/image_manifest.json`)
+     - **Manual / Seasonal (`seasonal_static_sync.yml`)**: `sync-static --force --combos` (surfaces detail & combo failures in `SyncSummary.failed` / `last_error`) & `sync-matchups` (bounded concurrency `<= PacingConfig.max_concurrency` with batch checkpoints and `--force`)
+     - **Workflow Concurrency & Pipeline Wiring**: All 3 refresh workflows share `concurrency: { group: repo-data-write, cancel-in-progress: false }`, run `mlbb-ds build`, `mlbb-ds analyze`, and `mlbb-ds export-web`, and expose `outputs.data_changed` for Batch 5 `workflow_call` chaining to `deploy_pages.yml`.
    - Normalizes into auto-evolving Parquet + CSV tables in `data/processed/` plus `data/processed/meta.json`.
 
-2. **Phase 2 — Pre-Computed Data Science Analytics (`src/mlbb_ds/analytics/`)**
+2. **Phase 2 — Pre-Computed Data Science Analytics & Web Export (`src/mlbb_ds/analytics/`)**
    - **`tier_list.py`**: Empirical Bayes smoothed win rate + ban/pick Z-score meta tier lists (`S+`..`D`, `meta_score` 0–100) across all `(rank_tier, days_window)` slices, plus lane-normalized and role-normalized tables. Keeps `pick_rate` as normalized hero share (`sum ≈ 1.0`), **Match Presence** = `pick_rate * 10`, and `contest_rate = round(clip(pick_rate * 10.0 + ban_rate, 0.0, 1.0), 6)`.
    - **`matchup_model.py`**: Hybrid Kit-Feature Bilinear Ridge + ALS Latent-Factor model trained on observed `increase_win_rate` edges (`sub_hero`, `sub_hero_last`, `hero_relations`) clipped to `[-0.15, 0.15]` + hero kit vectors (`roles`, `lanes`, `speciality`, `22` `skill_tags`, `abilityshow`) to output complete `133 × 133` counter & synergy matrices (`counter_matrix_base`, `synergy_matrix_base`, preserving exact `0.0` synergy via `is not None`) and raw-only held-out CV metrics without mirrored/prior leakage (`model_metrics.json`).
    - **`draft_engine.py`**: Pure Python 5v5 (10-slot) log-odds draft win-probability scorer (`predict_draft` with optional `ally_lanes` / `enemy_lanes` flex-lane overrides defaulting to `primary_lane`) and lane/role-filtered counter-pick recommender (`recommend_picks`), with `_composition_score()` checking double `gold`/`jungle`/`mid`, tank/support, CC, and 4+ hero physical/magic damage balance.
+   - **`web_export.py` (`mlbb-ds export-web`)**: Deterministically emits compact browser bundles (`data/web/{manifest,heroes,tier_lists,matrices,hero_details}.min.json`) under `< 200 KB` gzipped initial boot (`~168–195 KB gz`, staying `< 200 KB gz` even on 6-slice `hero_matchups`) via compact columnar `slices`-only `tier_lists.min.json` (`rate_scale: 10000`, `pick_scale: 100000`, `score_scale: 100`, omitting pre-exploded lane/role tables so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `tier_list.py` `_score_group` parity), diff-delta `slice_overrides`, `counter_observed_bits` / `synergy_observed_bits` base64 bitsets, `manifest.lanes` keyed by numeric CMS IDs (`"1"`–`"5"`), `head_url` + slim `images`, and lazy `hero_details`.
 
-3. **Phase 3 — GitHub Pages Mobile Draft Pick Web App (Planned in `.agents/team/`)**
-   - Will consume compact web JSON exports (`data/web/*.min.json` emitted by `mlbb-ds export-web` *(Planned — F3-S1 / Batch 2)*, including `counter_observed_bits` / `synergy_observed_bits` provenance bitsets and Match Presence `pick_rate * 10`) and `assets/heroes/{hero_id}/{asset_kind}.{ext}` (`local_path` resolved from `hero_images` manifest, since files use `.png`, `.jpg`, or `.webp`).
+3. **Phase 3 — GitHub Pages Mobile-First Draft Pick Web App (Planned in `.agents/team/`, Batches 3–5)**
+   - **Mobile-First UX (`360px`–`390px` primary viewport, `1280px+` desktop progressive enhancement / bonus)** specified in `.agents/team/UX_DESIGN.md`: consumes `data/web/*.min.json` and `assets/heroes/{hero_id}/{asset_kind}.{ext}` (`squarehead`→`head`→`head_url`→SVG monogram for dense grids/cards; `head`/`portrait` for Hero Detail headers), enforces zero horizontal overflow (`scrollWidth <= clientWidth`), `>= 44×44px` touch targets, `dvh` sheets, and `localStorage` draft persistence. Node 20 LTS (`v20.9.0` / `npm 10.1.0`) is installed at `C:\Program Files\nodejs\` (prepend to `$env:PATH` if missing in shell).
 
 ## 2. Mandatory Dynamic Documentation & Agent Context Rule
 > **IMPORTANT FOR AI AGENTS (Checked by Business Analyst & Quality Assurance):**
@@ -36,25 +38,25 @@ MrOffscreenMVP/
 ├── pyproject.toml / requirements.txt # Python 3.12 packaging & dependencies (`mlbb-ds` CLI)
 ├── .github/workflows/
 │   ├── ci.yml                        # Lint (ruff) + unit tests (pytest) on push/PR
-│   ├── daily_collect.yml             # Daily stats overwrite + Phase 2 analytics recompute
-│   ├── sync_images.yml               # Weekly/manual diff-only hero image sync -> commits assets/
-│   └── seasonal_static_sync.yml      # Manual seasonal/patch static details & deep matchups
+│   ├── weekly_refresh.yml            # Weekly cron + 9-input dispatch refresh + repo-data-write concurrency
+│   ├── sync_images.yml               # Weekly/manual diff-only hero image sync + build/analyze/export-web
+│   └── seasonal_static_sync.yml      # Manual seasonal/patch static details, deep matchups, & export-web
 ├── assets/heroes/<hero_id>/          # Committed hero image assets (<asset_kind>.<ext>: .png, .jpg, .webp)
 ├── data/
 │   ├── README.md                     # Website & consumer schema/join contract
 │   ├── raw/
 │   │   ├── static/                   # heroes_catalog.json, details/<id>.json, combos/<id>.json, image_manifest.json
-│   │   ├── daily/latest/             # Overwritten daily rank_<tier>_<days>d.json + checkpoint.json
+│   │   ├── daily/latest/             # Overwritten daily/weekly rank_<tier>_<days>d.json + checkpoint.json
 │   │   └── matchups/latest/          # Deep per-hero counter & synergy raw JSONs
 │   ├── processed/                    # Normalized Phase 1 tables (.parquet + .csv) + meta.json
 │   ├── analytics/                    # Pre-computed Phase 2 tier lists, 133x133 matrices, model_metrics.json
-│   └── web/                          # (Planned — F3-S1 / Batch 2) Compact web JSONs (mlbb-ds export-web)
+│   └── web/                          # Compact browser JSONs emitted by mlbb-ds export-web (*.min.json)
 ├── src/mlbb_ds/
 │   ├── config.py                     # Paths, pacing, fallback constants
 │   ├── cli.py                        # Typer CLI entrypoint (`mlbb-ds`)
 │   ├── scraper/                      # client.py, models.py, discovery.py, collectors.py
 │   ├── dataset/                      # builder.py (auto-evolving schema + meta.json)
-│   └── analytics/                    # tier_list.py, matchup_model.py, draft_engine.py
+│   └── analytics/                    # tier_list.py, matchup_model.py, draft_engine.py, web_export.py
 └── tests/                            # pytest unit tests (offline via httpx.MockTransport)
 ```
 

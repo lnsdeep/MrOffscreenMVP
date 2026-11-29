@@ -6,17 +6,17 @@ on:
       force_static:
         description: "Re-fetch all hero details, skills, lore, and relations"
         required: false
-        default: "true"
+        default: true
         type: boolean
       sync_combos:
         description: "Fetch official hero skill combos"
         required: false
-        default: "true"
+        default: true
         type: boolean
       sync_matchups:
         description: "Scrape deep per-hero counters & synergies (match_type 0 & 1)"
         required: false
-        default: "true"
+        default: true
         type: boolean
       matchup_ranks:
         description: "Comma-separated ranks for deep matchups"
@@ -29,12 +29,18 @@ on:
         default: "7,30"
         type: string
 
+concurrency:
+  group: repo-data-write
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   seasonal-sync:
     runs-on: ubuntu-latest
+    outputs:
+      data_changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,12 +64,18 @@ jobs:
       - name: Sync deep per-hero counters & synergies
         if: ${{ inputs.sync_matchups == true }}
         run: |
-          mlbb-ds sync-matchups --ranks "${{ inputs.matchup_ranks }}" --days "${{ inputs.matchup_days }}" --types counter,synergy
-      - name: Rebuild normalized datasets & retrain Phase 2 analytics
+          RANKS="${{ inputs.matchup_ranks }}"
+          DAYS="${{ inputs.matchup_days }}"
+          RANKS="${RANKS:-glory,honor,mythic}"
+          DAYS="${DAYS:-7,30}"
+          mlbb-ds sync-matchups --ranks "${RANKS}" --days "${DAYS}" --types counter,synergy
+      - name: Rebuild normalized datasets, retrain analytics, and export web bundle
         run: |
           mlbb-ds build
-          mlbb-ds analyze
-      - name: Commit updated static/matchup datasets & analytics
+          mlbb-ds analyze --no-export-web
+          mlbb-ds export-web
+      - name: Commit updated static/matchup datasets, analytics & web bundle
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -71,4 +83,13 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "data: seasonal static & matchup analytics sync $(date -u +%Y-%m-%d)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+# Batch 5 (F5-S1) workflow_call chaining readiness:
+# Once .github/workflows/deploy_pages.yml is added, attach a `deploy-pages` job:
+#   needs: seasonal-sync
+#   if: ${{ needs.seasonal-sync.outputs.data_changed == 'true' }}
+#   uses: ./.github/workflows/deploy_pages.yml
