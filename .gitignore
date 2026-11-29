@@ -33,3 +33,10 @@ htmlcov/
 .DS_Store
 data/processed/.staging/
 data/analytics/.staging/
+
+# Web frontend & staged static assets
+web/node_modules/
+web/dist/
+web/public/data/
+web/public/assets/
+web/.vite/

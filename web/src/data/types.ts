@@ -1,0 +1,174 @@
+export type AppRoute = "tier-list" | "draft" | "heroes" | "status";
+
+export type TierLetter = "S+" | "S" | "A" | "B" | "C" | "D";
+
+export type LaneSlug = "exp" | "mid" | "roam" | "jungle" | "gold";
+
+export type HeroImageKind = "head" | "squarehead" | "head_big" | "portrait";
+
+export interface HeroRecord {
+  id: number;
+  name: string;
+  roles: string[];
+  lanes: string[];
+  primary_lane: string;
+  speciality: string[];
+  difficulty: number;
+  ability: [number, number, number, number];
+  skill_tags: string[];
+  head_url: string;
+  images: Partial<Record<HeroImageKind, string>>;
+}
+
+export type HeroesBundle = Record<string, HeroRecord>;
+
+export interface ManifestLaneEntry {
+  icon: string;
+  name: string;
+}
+
+export interface ManifestFileStat {
+  path: string;
+  rows: number;
+  bytes: number;
+  gzip_bytes: number;
+  sha256: string;
+}
+
+export interface ManifestModelStat {
+  observed_edges: number;
+  val_rmse: number;
+  val_mae: number;
+  baseline_rmse: number;
+  sign_accuracy: number;
+}
+
+export interface ManifestData {
+  generated_at_utc: string;
+  last_updated_utc: string;
+  season_start_time_ms: number | null;
+  season_start_iso: string;
+  ranks: Record<string, number>;
+  rank_labels: Record<string, string>;
+  timeframes: Record<string, string>;
+  roles: Record<string, string>;
+  lanes: Record<string, ManifestLaneEntry>;
+  hero_count: number;
+  model_metrics: {
+    generated_at_utc?: string;
+    hero_count?: number;
+    total_directed_pairs?: number;
+    counter_model?: ManifestModelStat;
+    synergy_model?: ManifestModelStat;
+  };
+  boot_gzip_bytes: number;
+  files: Record<string, ManifestFileStat>;
+}
+
+export interface TierSliceColumns {
+  hero_id: number[];
+  win_rate_i: number[];
+  pick_rate_i: number[];
+  ban_rate_i: number[];
+  smoothed_wr_i: number[];
+  meta_score_i: number[];
+  tier: TierLetter[];
+}
+
+export interface TierListsBundle {
+  rate_scale: number;
+  pick_scale: number;
+  score_scale: number;
+  slices: Record<string, TierSliceColumns>;
+}
+
+export interface TierRow {
+  hero_id: number;
+  win_rate: number;
+  pick_rate: number;
+  ban_rate: number;
+  smoothed_win_rate: number;
+  meta_score: number;
+  meta_rank: number;
+  tier: TierLetter;
+  match_presence: number;
+  contest_rate: number;
+}
+
+export interface MatrixOverrideColumns {
+  ia: number[];
+  ib: number[];
+  delta: number[];
+}
+
+export interface MatricesBundle {
+  hero_ids: number[];
+  scale: number;
+  counter_base: number[];
+  synergy_base: number[];
+  counter_observed_bits: string;
+  synergy_observed_bits: string;
+  slice_overrides: Record<
+    string,
+    {
+      counter: MatrixOverrideColumns;
+      synergy: MatrixOverrideColumns;
+    }
+  >;
+}
+
+export interface HeroSkill {
+  index: string;
+  name: string;
+  cd: string;
+  cost: string;
+  desc: string;
+  icon_url: string;
+  tags: string[];
+}
+
+export interface HeroRelation {
+  target_id: number;
+  desc: string;
+}
+
+export interface HeroCombo {
+  combo_id: string;
+  title: string;
+  desc: string;
+  skill_ids: string[];
+}
+
+export interface HeroDetailRecord {
+  story: string;
+  skills: HeroSkill[];
+  relations: {
+    strong: HeroRelation[];
+    weak: HeroRelation[];
+    assist: HeroRelation[];
+  };
+  combos: HeroCombo[];
+}
+
+export type HeroDetailsBundle = Record<string, HeroDetailRecord>;
+
+export interface BootBundle {
+  manifest: ManifestData;
+  heroes: HeroesBundle;
+  tierLists: TierListsBundle;
+  matrices: MatricesBundle;
+}
+
+export interface ContextState {
+  rank: string;
+  days: number;
+}
+
+export interface DraftState {
+  allyIds: (number | null)[];
+  enemyIds: (number | null)[];
+  allyLanes: (LaneSlug | null)[];
+  enemyLanes: (LaneSlug | null)[];
+  bans: number[];
+  banLimit: 6 | 10;
+}

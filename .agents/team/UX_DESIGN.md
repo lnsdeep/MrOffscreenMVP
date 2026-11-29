@@ -2,8 +2,10 @@
 
 **Author**: UI/UX Designer (co-designed with Domain Expert; Mobile-First Alignment synced with Architect & Front-End)  
 **Target**: `web/` (Vite + TypeScript static SPA on GitHub Pages)  
-**Status**: Architect Feasibility Approved + Mobile-First (`360px`–`390px`) Aligned (Ready for FE Implementation)  
+**Status**: Architect Feasibility Approved + Mobile-First (`360px`–`390px`) Aligned (Batch 3 `F4-S1` + `F4-S2` Implemented & In QA; Batches 4–5 Pending)  
 **Upstream Contracts**: `.agents/team/ARCHITECTURE.md` (§5), `.agents/team/BACKLOG.md` (`F3`, `F4`), `data/processed/meta.json`
+
+> **Batch 3 Implementation Note (`F4-S1` + `F4-S2`)**: The `web/` SPA scaffold (`52px` single-row Context Bar, mobile bottom nav / desktop top nav, hash routing, `localStorage` persistence) and **Tab 1: Meta Tier List (`#/tier-list`)** (including `[+ Draft]` Radix Popover, Match Presence, CDN/SVG lane chips, Rank Delta toggle, and 2-row mobile cards / desktop TanStack Table) are implemented and verified. Full implementations of `#/draft` (`F4-S3`), `#/heroes`, and `#/status` (`F4-S4`) remain scoped in Batches 4–5 below and currently render clean preview placeholders (`PlaceholderViews.tsx`) preserving queued draft state and hash navigation.
 
 ---
 
