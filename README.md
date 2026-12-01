@@ -29,7 +29,7 @@ This project turns **official Mobile Legends: Bang Bang (MLBB)** hero and ranked
 
 1. **Phase 1 — Official Data Collection** *(Working & Verified)*: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
 2. **Phase 2 — Data Science, Analytics & Compact Web Export** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), and deterministic browser-ready JSON bundles (`< 200 KB` gzipped boot, `~168–195 KB gz` even with 6-slice `hero_matchups`, using compact columnar `slices`-only `tier_lists.min.json` so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `_score_group` parity) in [`data/web/`](data/web/) via `mlbb-ds export-web`.
-3. **Phase 3 — Mobile-First GitHub Pages Web App (`web/`)** *(Batch 3 Implemented; Batches 4–5 Upcoming)*: Our **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static React + Vite + TypeScript SPA in [`web/`](web/) consumes `data/web/*.min.json` and `assets/heroes/`. **Batch 3 (`F4-S1` + `F4-S2`)** is implemented and verified (static asset staging, client-side `_score_group` lane/role tier scoring + Int16/bitset decoding in `loader.ts`, `52px` Context Bar, hash routing, and **Tab 1 `#/tier-list`** Meta Tier List with Match Presence, CDN/SVG lane chips, Rank Delta toggle, `[+ Draft]` popover, and 2-row mobile cards). **Batches 4–5 (`F4-S3` full 5v5 Draft Room, `F4-S4` Hero Explorer & full Data/Model Freshness, `F5-S1` Pages CI/CD)** remain upcoming and currently render clean preview placeholders on `#/draft`, `#/heroes`, and `#/status`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
+3. **Phase 3 — Mobile-First GitHub Pages Web App (`web/`)** *(Batches 3–4 Implemented; Batch 5 Upcoming)*: Our **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static React + Vite + TypeScript SPA in [`web/`](web/) consumes `data/web/*.min.json` and `assets/heroes/`. **Batch 3 (`F4-S1` + `F4-S2`)** is `Done` (static asset staging, client-side `_score_group` lane/role tier scoring + Int16/bitset decoding in `loader.ts`, `52px` Context Bar, hash routing, and **Tab 1 `#/tier-list`** Meta Tier List with Match Presence, CDN/SVG lane chips, Rank Delta toggle, `[+ Draft]` popover, and 2-row mobile cards). **Batch 4 (`F4-S3`)** is implemented & `In QA` (client-side `draftEngine.ts` with `±0.0005` Python parity, **Tab 2 `#/draft`** 5v5 Draft Room with 10-slot flex-lane board, rank-aware stacked `6`/`10` Ban Tray, `Radix Dialog` Hero Picker, `aria-live` Win Probability Gauge, 4-way edges, comp warnings, and Counter-Picks / `O(133)` Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges). **Batch 5 (`F4-S4` Hero Explorer & full Data/Model Freshness, `F5-S1` Pages CI/CD)** remains upcoming and currently renders clean preview placeholders on `#/heroes` and `#/status`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
 
 ---
 
@@ -128,7 +128,7 @@ cd web
 npm ci              # or `npm install` on first local setup
 npm run sync-static # copies ../data/web/*.min.json & ../assets/heroes/ -> web/public/
 npm run typecheck   # tsc --noEmit
-npm test            # vitest run (loader parity & Tier List tests)
+npm test            # vitest run (loader parity, DraftEngine golden vectors, Tier List & Draft Room tests)
 npm run build       # sync-static + tsc --noEmit + vite build -> web/dist/ (base: "./")
 npm run dev         # sync-static + local Vite dev server
 ```
@@ -184,7 +184,7 @@ See [`AGENTS.md`](AGENTS.md) for AI coding rules and [`data/README.md`](data/REA
 - `src/mlbb_ds/scraper/` — CMS discovery, polite `httpx` client, circuit breakers, collectors
 - `src/mlbb_ds/dataset/` — auto-evolving Parquet/CSV dataset builder & `meta.json`
 - `src/mlbb_ds/analytics/` — Tier Lists, Hybrid Counter/Synergy model, 5v5 Draft Engine, and `web_export.py`
-- `web/` — mobile-first React + Vite + TypeScript SPA (`scripts/sync-static.mjs`, `src/data/`, `src/state/`, `src/components/`, `src/views/`, `src/__tests__/`)
+- `web/` — mobile-first React + Vite + TypeScript SPA (`scripts/sync-static.mjs`, `src/data/`, `src/engine/`, `src/state/`, `src/components/`, `src/views/`, `src/__tests__/`)
 - `data/processed/`, `data/analytics/`, & `data/web/` — normalized datasets, pre-computed analytics, and compact browser JSON bundles (`*.min.json`)
 - `assets/heroes/<hero_id>/<kind>.<ext>` — hero icons, portraits, and minimap assets (`.png`, `.jpg`, `.webp`)
 - `.agents/team/` & `.agents/skills/mlbb-team/` — 8-agent charter, mobile-first (`360px`–`390px`) UX spec, architecture, backlog, and QA gate

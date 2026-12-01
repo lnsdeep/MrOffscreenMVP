@@ -1,0 +1,327 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
+import { getTierLookupMap } from "../data/loader";
+import type {
+  BootBundle,
+  DraftState,
+  HeroRecord,
+  LaneSlug,
+  TierLetter,
+} from "../data/types";
+import { HeroAvatar } from "./HeroAvatar";
+import { LaneIcon } from "./LaneIcon";
+import { TierBadge } from "./TierBadge";
+
+const ROLE_OPTIONS = [
+  "all",
+  "Tank",
+  "Fighter",
+  "Assassin",
+  "Mage",
+  "Marksman",
+  "Support",
+] as const;
+
+export interface HeroPickerDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  bundle: BootBundle;
+  draft: DraftState;
+  rankTier: string;
+  daysWindow: number;
+  initialLane?: LaneSlug | "all";
+  allowHeroId?: number | null;
+  restoreFocusEl?: HTMLElement | null;
+  onSelectHero: (heroId: number) => void;
+}
+
+function getHeroDraftStatus(
+  draft: DraftState,
+  heroId: number,
+  allowHeroId?: number | null,
+): string | null {
+  if (allowHeroId !== undefined && allowHeroId === heroId) {
+    return null;
+  }
+  const activeBans = draft.bans.slice(0, draft.banLimit);
+  if (activeBans.includes(heroId)) {
+    return "Banned";
+  }
+  if (draft.allyIds.includes(heroId)) {
+    return "Picked";
+  }
+  if (draft.enemyIds.includes(heroId)) {
+    return "Picked";
+  }
+  return null;
+}
+
+export function HeroPickerDialog({
+  open,
+  onOpenChange,
+  title,
+  bundle,
+  draft,
+  rankTier,
+  daysWindow,
+  initialLane = "all",
+  allowHeroId = null,
+  restoreFocusEl = null,
+  onSelectHero,
+}: HeroPickerDialogProps) {
+  const [query, setQuery] = useState("");
+  const [laneFilter, setLaneFilter] = useState<LaneSlug | "all">(initialLane);
+  const [roleFilter, setRoleFilter] = useState<string>("all");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setQuery("");
+      setLaneFilter(initialLane);
+      setRoleFilter("all");
+    }
+  }, [open, initialLane]);
+
+  const sliceKey = `${rankTier}:${daysWindow}`;
+  const tierMap = useMemo(
+    () => getTierLookupMap(bundle.tierLists, sliceKey),
+    [bundle.tierLists, sliceKey],
+  );
+
+  const sortedHeroes = useMemo(() => {
+    const list: HeroRecord[] = Object.values(bundle.heroes);
+    return list.sort((a, b) => {
+      const scoreA = tierMap.get(a.id)?.meta_score ?? 0;
+      const scoreB = tierMap.get(b.id)?.meta_score ?? 0;
+      if (scoreB !== scoreA) {
+        return scoreB - scoreA;
+      }
+      return a.id - b.id;
+    });
+  }, [bundle.heroes, tierMap]);
+
+  const filteredHeroes = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return sortedHeroes.filter((hero) => {
+      if (q && !hero.name.toLowerCase().includes(q)) {
+        return false;
+      }
+      if (laneFilter !== "all") {
+        const lanes = hero.lanes.map(
+          (l) => normalizeLaneSlug(l) ?? l.trim().toLowerCase(),
+        );
+        if (!lanes.includes(laneFilter)) {
+          return false;
+        }
+      }
+      if (roleFilter !== "all") {
+        if (!hero.roles.includes(roleFilter)) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [sortedHeroes, query, laneFilter, roleFilter]);
+
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px]" />
+        <Dialog.Content
+          onOpenAutoFocus={(event) => {
+            const isDesktop =
+              typeof window !== "undefined" &&
+              typeof window.matchMedia === "function" &&
+              window.matchMedia("(min-width: 640px)").matches;
+            if (isDesktop && searchRef.current) {
+              event.preventDefault();
+              searchRef.current.focus();
+            }
+          }}
+          onCloseAutoFocus={(event) => {
+            if (restoreFocusEl && typeof restoreFocusEl.focus === "function") {
+              event.preventDefault();
+              restoreFocusEl.focus();
+            }
+          }}
+          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] w-full flex-col rounded-t-2xl border-t border-[#2A3650] bg-[#131A2A] p-3.5 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[82dvh] sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-4"
+        >
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div>
+              <Dialog.Title className="text-base font-bold text-[#F8FAFC]">
+                {title}
+              </Dialog.Title>
+              <Dialog.Description className="text-xs text-[#94A3B8]">
+                Select an available hero. Heroes already picked or banned are
+                disabled.
+              </Dialog.Description>
+            </div>
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                aria-label="Close hero picker"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-[#2A3650] bg-[#1B2438] text-[#94A3B8] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </Dialog.Close>
+          </div>
+
+          <div className="space-y-2 pb-2.5">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+                aria-hidden="true"
+              />
+              <input
+                ref={searchRef}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search hero..."
+                aria-label="Search heroes in picker"
+                className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] pl-9 pr-3 text-sm text-[#F8FAFC] placeholder-[#94A3B8]"
+              />
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter by lane"
+              className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => setLaneFilter("all")}
+                aria-pressed={laneFilter === "all"}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                  laneFilter === "all"
+                    ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                    : "border-[#2A3650] bg-[#1B2438] text-[#94A3B8] hover:text-[#F8FAFC]"
+                }`}
+              >
+                <LaneIcon lane="all" manifest={bundle.manifest} size={14} />
+                <span>Show All</span>
+              </button>
+              {LANE_ORDER.map((lane) => {
+                const active = laneFilter === lane;
+                return (
+                  <button
+                    key={lane}
+                    type="button"
+                    onClick={() => setLaneFilter(lane)}
+                    aria-pressed={active}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                        : "border-[#2A3650] bg-[#1B2438] text-[#94A3B8] hover:text-[#F8FAFC]"
+                    }`}
+                  >
+                    <LaneIcon lane={lane} manifest={bundle.manifest} size={14} />
+                    <span>{getLaneLabel(lane, true)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter by role"
+              className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5"
+            >
+              {ROLE_OPTIONS.map((role) => {
+                const active = roleFilter === role;
+                return (
+                  <button
+                    key={role}
+                    type="button"
+                    onClick={() => setRoleFilter(role)}
+                    aria-pressed={active}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "border-[#FBBF24] bg-[#FBBF24]/15 text-[#FBBF24]"
+                        : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
+                    }`}
+                  >
+                    {role === "all" ? "All Roles" : role}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+            {filteredHeroes.length === 0 ? (
+              <div className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-6 text-center text-sm text-[#94A3B8]">
+                No heroes match your filters.
+              </div>
+            ) : (
+              filteredHeroes.map((hero) => {
+                const tierRow = tierMap.get(hero.id);
+                const tier = (tierRow?.tier ?? "B") as TierLetter;
+                const wr = tierRow
+                  ? `${(tierRow.smoothed_win_rate * 100).toFixed(1)}%`
+                  : "50.0%";
+                const draftStatus = getHeroDraftStatus(
+                  draft,
+                  hero.id,
+                  allowHeroId,
+                );
+                const disabled = draftStatus !== null;
+
+                return (
+                  <button
+                    key={hero.id}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => {
+                      onSelectHero(hero.id);
+                      onOpenChange(false);
+                    }}
+                    className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left transition-colors ${
+                      disabled
+                        ? "cursor-not-allowed border-[#2A3650]/60 bg-[#0B0F19]/60 opacity-45"
+                        : "border-[#2A3650] bg-[#0B0F19] hover:border-[#38BDF8] hover:bg-[#1B2438]"
+                    }`}
+                  >
+                    <HeroAvatar
+                      hero={hero}
+                      preferredKind="squarehead"
+                      sizeClass="h-9 w-9"
+                    />
+                    <TierBadge tier={tier} />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-semibold text-[#F8FAFC]">
+                        {hero.name}
+                      </div>
+                      <div className="truncate text-xs text-[#94A3B8]">
+                        {hero.lanes
+                          .map((l) => getLaneLabel(l, true))
+                          .join("/")}{" "}
+                        · {hero.roles.join("/")} · WR{" "}
+                        <span className="tabular-nums text-[#F8FAFC]">
+                          {wr}
+                        </span>
+                      </div>
+                    </div>
+                    {draftStatus ? (
+                      <span className="shrink-0 rounded-md border border-[#334155] bg-[#1B2438] px-2 py-0.5 text-[11px] font-semibold text-[#CBD5E1]">
+                        {draftStatus}
+                      </span>
+                    ) : (
+                      <span className="shrink-0 text-xs font-mono-nums text-[#38BDF8]">
+                        {(tierRow?.meta_score ?? 50).toFixed(1)}
+                      </span>
+                    )}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

@@ -85,10 +85,11 @@ print(eval_result.ally_win_prob, eval_result.enemy_win_prob)
 
 Generated deterministically by `mlbb-ds export-web` (and automatically by `mlbb-ds analyze --export-web`), emitting lightweight minified JSON bundles (`< 200 KiB` gzipped initial boot across the 4 eager files, `~168–195 KB gz` depending on `hero_matchups` slice count, staying `< 200 KB gz` even with 6-slice `hero_matchups`) into `data/web/`.
 
-**Active Web Consumer (`web/`, Batch 3 `F4-S1` + `F4-S2`)**:
+**Active Web Consumer (`web/`, Batches 3–4 `F4-S1`–`F4-S3`)**:
 - `web/scripts/sync-static.mjs` stages `data/web/*.min.json` and `assets/heroes/` into `web/public/` (`./data/web/...` and `./assets/heroes/...` at runtime with Vite `base: "./"`).
-- `web/src/data/loader.ts` eagerly loads the 4 boot bundles (`manifest`, `heroes`, `tier_lists`, `matrices`), computes lane/role-normalized tiers client-side via `_score_group` parity, decodes Int16 matrices + `*_observed_bits` base64 bitsets + diff-delta `slice_overrides`, and resolves hero thumbnails via `getHeroImage` (`squarehead` → `head` → `head_url` → circular SVG monogram fallback).
-- `data/web/hero_details.min.json` is **not** requested on initial `#/tier-list` boot; `loadHeroDetails()` in `web/src/data/loader.ts` keeps it deferred and lazily cached for Batch 5 `F4-S4` (`#/heroes` Hero Explorer).
+- `web/src/data/loader.ts` eagerly loads the 4 boot bundles (`manifest`, `heroes`, `tier_lists`, `matrices`), computes lane/role-normalized tiers client-side via `_score_group` parity, memoizes global tier-slice lookups (`getTierLookupMap`), decodes Int16 matrices + `*_observed_bits` base64 bitsets + diff-delta `slice_overrides`, and resolves hero thumbnails via `getHeroImage` (`squarehead` → `head` → `head_url` → circular SVG monogram fallback).
+- `web/src/engine/draftEngine.ts` consumes `heroes`, `tier_lists`, and `matrices` (including unclipped `slice_overrides` and `*_observed_bits` provenance) to power `#/draft` client-side `predictDraft` (flex `allyLanes`/`enemyLanes`), `analyzeComposition`, `recommendPicks`, and `O(133)` `recommendBans`.
+- `data/web/hero_details.min.json` is **not** requested on initial `#/tier-list` or `#/draft` boot; `loadHeroDetails()` in `web/src/data/loader.ts` keeps it deferred and lazily cached for Batch 5 `F4-S4` (`#/heroes` Hero Explorer).
 
 | File | Load Strategy | Schema Highlights |
 | :--- | :--- | :--- |

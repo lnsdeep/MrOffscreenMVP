@@ -132,6 +132,35 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(screen.getByText("Masha")).toBeInTheDocument();
   });
 
+  it("desktop table [+ Draft] popover remains mounted after draft mutation and navigates via Open Draft", () => {
+    render(<App initialBundle={bundle} />);
+
+    const table = screen.getByRole("table");
+    const desktopAddBtn = within(table).getByRole("button", {
+      name: "Add Masha to draft",
+    });
+    fireEvent.click(desktopAddBtn);
+
+    const bluePickBtn = screen.getByRole("button", {
+      name: /Blue Pick \(Ally\)/i,
+    });
+    fireEvent.click(bluePickBtn);
+
+    expect(screen.getByText("Added to Blue")).toBeInTheDocument();
+    const openDraftBtn = screen.getByRole("button", { name: "Open Draft →" });
+    expect(openDraftBtn).toBeInTheDocument();
+    expect(
+      within(table).getByRole("button", { name: "Masha is already in draft" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(openDraftBtn);
+    expect(window.location.hash).toBe("#/draft");
+    expect(
+      screen.getByRole("heading", { name: /5v5 Draft Room/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Masha")).toBeInTheDocument();
+  });
+
   it("navigates across all 4 hash routes without errors", () => {
     window.location.hash = "#/heroes";
     render(<App initialBundle={bundle} />);

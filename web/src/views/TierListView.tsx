@@ -58,6 +58,16 @@ interface TierListViewProps {
   onNavigate: (route: AppRoute) => void;
 }
 
+interface TierTableMeta {
+  draft: DraftState;
+  onAddToDraft: (
+    heroId: number,
+    target: DraftInsertTarget,
+    preferredLane?: string,
+  ) => DraftInsertResult;
+  onNavigate: (route: AppRoute) => void;
+}
+
 function formatSigned(val: number, decimals = 1, suffix = ""): string {
   const sign = val > 0 ? "+" : "";
   return `${sign}${val.toFixed(decimals)}${suffix}`;
@@ -367,25 +377,33 @@ export function TierListView({
         header: "+ Draft",
         cell: (info) => {
           const row = info.row.original;
+          const meta = info.table.options.meta as TierTableMeta | undefined;
+          if (!meta) return null;
           return (
             <div className="flex justify-end">
               <AddToDraftPopover
                 hero={row.hero}
-                inDraft={isHeroInDraft(draft, row.hero.id)}
-                onAdd={onAddToDraft}
-                onNavigate={onNavigate}
+                inDraft={isHeroInDraft(meta.draft, row.hero.id)}
+                onAdd={meta.onAddToDraft}
+                onNavigate={meta.onNavigate}
               />
             </div>
           );
         },
       }),
     ],
+    [],
+  );
+
+  const tableMeta = useMemo<TierTableMeta>(
+    () => ({ draft, onAddToDraft, onNavigate }),
     [draft, onAddToDraft, onNavigate],
   );
 
   const table = useReactTable({
     data: mergedRows,
     columns,
+    meta: tableMeta,
     state: { sorting },
     onSortingChange: (updater) => {
       const next = typeof updater === "function" ? updater(sorting) : updater;

@@ -172,3 +172,57 @@ export interface DraftState {
   bans: number[];
   banLimit: 6 | 10;
 }
+
+export interface CompositionAnalysis {
+  resolvedLanes: LaneSlug[];
+  score: number;
+  warnings: string[];
+}
+
+export interface DraftEvaluation {
+  rankTier: string;
+  daysWindow: number;
+  allyIds: number[];
+  enemyIds: number[];
+  allyWinProb: number;
+  enemyWinProb: number;
+  metaEdge: number;
+  counterEdge: number;
+  synergyEdge: number;
+  compEdge: number;
+  allyWarnings: string[];
+  enemyWarnings: string[];
+}
+
+export interface PickRecommendation {
+  heroId: number;
+  heroName: string;
+  roles: string[];
+  lanes: string[];
+  primaryLane: string;
+  tier: TierLetter;
+  metaScore: number;
+  smoothedWinRate: number;
+  avgCounterVsEnemies: number;
+  avgSynergyWithAllies: number;
+  draftWinProb: number;
+  winProbDelta: number;
+  observed: boolean;
+}
+
+export interface BanRecommendation {
+  heroId: number;
+  heroName: string;
+  roles: string[];
+  lanes: string[];
+  primaryLane: string;
+  tier: TierLetter;
+  metaScore: number;
+  contestRate: number;
+  banRate: number;
+  matchPresence: number;
+  avgCounterVsAllies: number;
+  matchesOpenEnemyLane: boolean;
+  banScore: number;
+  observed: boolean;
+}

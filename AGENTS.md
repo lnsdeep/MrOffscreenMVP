@@ -18,9 +18,9 @@ This file provides essential project context, invariants, folder contracts, and 
    - **`draft_engine.py`**: Pure Python 5v5 (10-slot) log-odds draft win-probability scorer (`predict_draft` with optional `ally_lanes` / `enemy_lanes` flex-lane overrides defaulting to `primary_lane`) and lane/role-filtered counter-pick recommender (`recommend_picks`), with `_composition_score()` checking double `gold`/`jungle`/`mid`, tank/support, CC, and 4+ hero physical/magic damage balance.
    - **`web_export.py` (`mlbb-ds export-web`)**: Deterministically emits compact browser bundles (`data/web/{manifest,heroes,tier_lists,matrices,hero_details}.min.json`) under `< 200 KB` gzipped initial boot (`~168–195 KB gz`, staying `< 200 KB gz` even on 6-slice `hero_matchups`) via compact columnar `slices`-only `tier_lists.min.json` (`rate_scale: 10000`, `pick_scale: 100000`, `score_scale: 100`, omitting pre-exploded lane/role tables so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `tier_list.py` `_score_group` parity), diff-delta `slice_overrides`, `counter_observed_bits` / `synergy_observed_bits` base64 bitsets, `manifest.lanes` keyed by numeric CMS IDs (`"1"`–`"5"`), `head_url` + slim `images`, and lazy `hero_details`.
 
-3. **Phase 3 — GitHub Pages Mobile-First Draft Pick Web App (`web/`, Batch 3 Implemented; Batches 4–5 Pending)**
+3. **Phase 3 — GitHub Pages Mobile-First Draft Pick Web App (`web/`, Batches 3–4 Implemented; Batch 5 Pending)**
    - **Mobile-First UX (`360px`–`390px` primary viewport, `1280px+` desktop progressive enhancement / bonus)** specified in `.agents/team/UX_DESIGN.md`: consumes `data/web/*.min.json` and `assets/heroes/{hero_id}/{asset_kind}.{ext}` (`squarehead`→`head`→`head_url`→SVG monogram for dense grids/cards; `head`/`portrait` for Hero Detail headers), enforces zero horizontal overflow (`scrollWidth <= clientWidth`), `>= 44×44px` touch targets, `dvh` sheets, and `localStorage` draft persistence.
-   - **Batch 3 (`F4-S1` & `F4-S2`) Implemented**: React + Vite + TypeScript + Tailwind CSS + Radix UI + TanStack Table + Lucide React SPA in `web/` (`base: "./"`), featuring `web/scripts/sync-static.mjs` (staging `data/web/*.min.json` and `assets/heroes/` into `web/public/`), `web/src/data/loader.ts` (client-side `_score_group` lane/role tier scoring parity, Int16 + `*_observed_bits` bitset decoding, lazy `loadHeroDetails`, `getHeroImage` fallbacks), `52px` Context Bar, hash routing (`#/tier-list`, `#/draft`, `#/heroes`, `#/status`), and Tab 1 `#/tier-list` Meta Tier List. `#/draft`, `#/heroes`, and `#/status` currently render preview placeholders (`PlaceholderViews.tsx`) pending `F4-S3..F5`.
+   - **Batches 3–4 (`F4-S1`–`F4-S3`) Implemented**: React + Vite + TypeScript + Tailwind CSS + Radix UI + TanStack Table + Lucide React SPA in `web/` (`base: "./"`), featuring `web/scripts/sync-static.mjs` (staging `data/web/*.min.json` and `assets/heroes/` into `web/public/`), `web/src/data/loader.ts` (client-side `_score_group` lane/role tier scoring parity, memoized `getTierLookupMap`, Int16 + `*_observed_bits` bitset decoding, lazy `loadHeroDetails`, `getHeroImage` fallbacks), `web/src/engine/draftEngine.ts` (client-side `predictDraft` / `recommendPicks` within `±0.0005` of Python Parquet `DraftEngine` + `O(133)` `recommendBans` + `Official GMS` / `Kit Model Est.` provenance), hardened `web/src/state/persistence.ts` (manifest context sanitization, cross-slot/ban dedup & cap, draft mutation helpers), `52px` Context Bar, hash routing (`#/tier-list`, `#/draft`, `#/heroes`, `#/status`), **Tab 1 `#/tier-list`** Meta Tier List, and **Tab 2 `#/draft`** 5v5 Draft Room (`HeroPickerDialog.tsx`, `DraftView.tsx`). `#/heroes` and `#/status` currently render preview placeholders (`PlaceholderViews.tsx`) pending Batch 5 (`F4-S4..F5`).
    - **Frontend Verification**: Node 20 LTS (`v20.9.0` / `npm 10.1.0`) is installed at `C:\Program Files\nodejs\` (prepend `$env:PATH = "C:\Program Files\nodejs;$env:PATH"` if missing in shell); run `npm run typecheck`, `npm test`, and `npm run build` in `web/`.
 
 ## 2. Mandatory Dynamic Documentation & Agent Context Rule
@@ -60,16 +60,17 @@ MrOffscreenMVP/
 │   ├── dataset/                      # builder.py (auto-evolving schema + meta.json)
 │   └── analytics/                    # tier_list.py, matchup_model.py, draft_engine.py, web_export.py
 ├── tests/                            # pytest unit tests (offline via httpx.MockTransport)
-└── web/                              # Mobile-first GitHub Pages SPA (Batch 3 F4-S1/S2; F4-S3..F5 pending)
+└── web/                              # Mobile-first GitHub Pages SPA (F4-S1..S3 implemented; F4-S4..F5 pending)
     ├── index.html, package.json, tsconfig.json, vite.config.ts, vitest.config.ts
     ├── scripts/sync-static.mjs       # Stages data/web/*.min.json + assets/heroes/ -> web/public/
     └── src/
         ├── App.tsx, main.tsx         # App shell, boot skeleton/retry, Context Bar & route switching
-        ├── data/                     # lanes.ts, loader.ts (_score_group/Int16/bitset), types.ts
-        ├── state/                    # persistence.ts (localStorage), router.ts (hash routing)
-        ├── components/               # AddToDraftPopover, BottomNav, ContextBar, HeroAvatar, LaneIcon, TierBadge
-        ├── views/                    # TierListView.tsx (#/tier-list) + PlaceholderViews.tsx (#/draft,#/heroes,#/status)
-        └── __tests__/                # loader.test.ts, tierList.test.tsx (Vitest + Testing Library)
+        ├── data/                     # lanes.ts, loader.ts (_score_group/Int16/bitset/lookup), types.ts
+        ├── engine/                   # draftEngine.ts (5v5 predictDraft, recommendPicks, recommendBans)
+        ├── state/                    # persistence.ts (manifest context & draft sanitization), router.ts
+        ├── components/               # AddToDraftPopover, BottomNav, ContextBar, HeroAvatar, HeroPickerDialog, LaneIcon, TierBadge
+        ├── views/                    # TierListView.tsx (#/tier-list), DraftView.tsx (#/draft), PlaceholderViews.tsx (#/heroes,#/status)
+        └── __tests__/                # loader.test.ts, tierList.test.tsx, draftEngine.test.ts, draftRoom.test.tsx
 ```
 
 ## 4. Critical Domain & Data Contracts

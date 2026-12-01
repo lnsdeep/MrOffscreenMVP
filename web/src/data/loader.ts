@@ -90,6 +90,47 @@ export function decodeTierSlice(
   return rows;
 }
 
+const tierLookupCache = new WeakMap<
+  TierListsBundle,
+  Map<string, Map<number, TierRow>>
+>();
+
+export function getTierLookupMap(
+  tierLists: TierListsBundle,
+  sliceKey: string,
+): Map<number, TierRow> {
+  let bundleCache = tierLookupCache.get(tierLists);
+  if (!bundleCache) {
+    bundleCache = new Map<string, Map<number, TierRow>>();
+    tierLookupCache.set(tierLists, bundleCache);
+  }
+  const existing = bundleCache.get(sliceKey);
+  if (existing) {
+    return existing;
+  }
+
+  let rows = decodeTierSlice(tierLists, sliceKey);
+  if (rows.length === 0) {
+    if (tierLists.slices["glory:7"]?.hero_id.length) {
+      rows = decodeTierSlice(tierLists, "glory:7");
+    } else {
+      const firstValidKey = Object.keys(tierLists.slices).find(
+        (key) => (tierLists.slices[key]?.hero_id.length ?? 0) > 0,
+      );
+      if (firstValidKey) {
+        rows = decodeTierSlice(tierLists, firstValidKey);
+      }
+    }
+  }
+
+  const map = new Map<number, TierRow>();
+  for (let i = 0; i < rows.length; i += 1) {
+    map.set(rows[i].hero_id, rows[i]);
+  }
+  bundleCache.set(sliceKey, map);
+  return map;
+}
+
 function median(values: number[]): number {
   if (values.length === 0) {
     return 0;

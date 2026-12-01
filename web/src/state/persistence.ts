@@ -1,4 +1,10 @@
-import type { ContextState, DraftState, LaneSlug } from "../data/types";
+import type {
+  ContextState,
+  DraftState,
+  HeroesBundle,
+  LaneSlug,
+  ManifestData,
+} from "../data/types";
 
 const CONTEXT_STORAGE_KEY = "mlbb_draftlab_context_v1";
 const DRAFT_STORAGE_KEY = "mlbb_draftlab_draft_v1";
@@ -7,6 +13,14 @@ export const DEFAULT_CONTEXT: ContextState = {
   rank: "glory",
   days: 7,
 };
+
+export const DEFAULT_SLOT_LANES: readonly LaneSlug[] = [
+  "exp",
+  "mid",
+  "roam",
+  "jungle",
+  "gold",
+];
 
 export function createEmptyDraft(banLimit: 6 | 10 = 10): DraftState {
   return {
@@ -19,24 +33,73 @@ export function createEmptyDraft(banLimit: 6 | 10 = 10): DraftState {
   };
 }
 
-export function loadContextState(): ContextState {
+export function sanitizeContextState(
+  ctx: Partial<ContextState> | null | undefined,
+  manifest?: ManifestData,
+): ContextState {
+  let rank =
+    typeof ctx?.rank === "string" && ctx.rank.trim().length > 0
+      ? ctx.rank.trim()
+      : DEFAULT_CONTEXT.rank;
+
+  let days =
+    typeof ctx?.days === "number" &&
+    Number.isInteger(ctx.days) &&
+    ctx.days > 0
+      ? ctx.days
+      : DEFAULT_CONTEXT.days;
+
+  if (manifest) {
+    const rankKeys = Object.keys(manifest.ranks ?? {});
+    if (
+      rankKeys.length > 0 &&
+      !Object.prototype.hasOwnProperty.call(manifest.ranks, rank)
+    ) {
+      rank = Object.prototype.hasOwnProperty.call(
+        manifest.ranks,
+        DEFAULT_CONTEXT.rank,
+      )
+        ? DEFAULT_CONTEXT.rank
+        : rankKeys[0];
+    }
+
+    const timeframeKeys = Object.keys(manifest.timeframes ?? {}).sort(
+      (a, b) => Number(a) - Number(b),
+    );
+    if (
+      timeframeKeys.length > 0 &&
+      !Object.prototype.hasOwnProperty.call(manifest.timeframes, String(days))
+    ) {
+      if (
+        Object.prototype.hasOwnProperty.call(
+          manifest.timeframes,
+          String(DEFAULT_CONTEXT.days),
+        )
+      ) {
+        days = DEFAULT_CONTEXT.days;
+      } else {
+        const firstDay = Number(timeframeKeys[0]);
+        days =
+          Number.isInteger(firstDay) && firstDay > 0
+            ? firstDay
+            : DEFAULT_CONTEXT.days;
+      }
+    }
+  }
+
+  return { rank, days };
+}
+
+export function loadContextState(manifest?: ManifestData): ContextState {
   try {
     const raw = window.localStorage.getItem(CONTEXT_STORAGE_KEY);
     if (!raw) {
-      return { ...DEFAULT_CONTEXT };
+      return sanitizeContextState(DEFAULT_CONTEXT, manifest);
     }
     const parsed = JSON.parse(raw) as Partial<ContextState>;
-    const rank =
-      typeof parsed.rank === "string" && parsed.rank.length > 0
-        ? parsed.rank
-        : DEFAULT_CONTEXT.rank;
-    const days =
-      typeof parsed.days === "number" && Number.isFinite(parsed.days)
-        ? parsed.days
-        : DEFAULT_CONTEXT.days;
-    return { rank, days };
+    return sanitizeContextState(parsed, manifest);
   } catch {
-    return { ...DEFAULT_CONTEXT };
+    return sanitizeContextState(DEFAULT_CONTEXT, manifest);
   }
 }
 
@@ -79,51 +142,118 @@ export function normalizeSlotArray<T>(
     if (validate) {
       out[i] = validate(item) ? (item as T) : fallback;
     } else {
-      out[i] = (isValidHeroId(item) ? item : null) as T;
+      out[i] = isValidHeroId(item) ? (item as T) : fallback;
     }
   }
   return out;
 }
 
-export function loadDraftState(): DraftState {
+export function isDraftEmpty(draft: DraftState): boolean {
+  return (
+    draft.allyIds.every((id) => id === null) &&
+    draft.enemyIds.every((id) => id === null) &&
+    draft.bans.length === 0
+  );
+}
+
+export function sanitizeDraftState(
+  draft: Partial<DraftState> | null | undefined,
+  heroes?: HeroesBundle,
+): DraftState {
+  if (!draft || typeof draft !== "object") {
+    return createEmptyDraft();
+  }
+
+  const banLimit: 6 | 10 = draft.banLimit === 6 ? 6 : 10;
+
+  const allyIds = normalizeSlotArray<number | null>(
+    draft.allyIds,
+    5,
+    null,
+    isValidHeroId,
+  );
+  const enemyIds = normalizeSlotArray<number | null>(
+    draft.enemyIds,
+    5,
+    null,
+    isValidHeroId,
+  );
+  const allyLanes = normalizeSlotArray<LaneSlug | null>(
+    draft.allyLanes,
+    5,
+    null,
+    isValidLaneSlug,
+  );
+  const enemyLanes = normalizeSlotArray<LaneSlug | null>(
+    draft.enemyLanes,
+    5,
+    null,
+    isValidLaneSlug,
+  );
+
+  const isKnownHero = (id: number): boolean =>
+    !heroes || Object.prototype.hasOwnProperty.call(heroes, String(id));
+
+  const seen = new Set<number>();
+  for (let i = 0; i < 5; i += 1) {
+    const id = allyIds[i];
+    if (id !== null) {
+      if (!isKnownHero(id)) {
+        allyIds[i] = null;
+        allyLanes[i] = null;
+      } else if (seen.has(id)) {
+        allyIds[i] = null;
+      } else {
+        seen.add(id);
+      }
+    }
+  }
+  for (let i = 0; i < 5; i += 1) {
+    const id = enemyIds[i];
+    if (id !== null) {
+      if (!isKnownHero(id)) {
+        enemyIds[i] = null;
+        enemyLanes[i] = null;
+      } else if (seen.has(id)) {
+        enemyIds[i] = null;
+      } else {
+        seen.add(id);
+      }
+    }
+  }
+
+  const bans: number[] = [];
+  if (Array.isArray(draft.bans)) {
+    for (const id of draft.bans) {
+      if (!isValidHeroId(id) || !isKnownHero(id) || seen.has(id)) {
+        continue;
+      }
+      seen.add(id);
+      bans.push(id);
+      if (bans.length >= banLimit) {
+        break;
+      }
+    }
+  }
+
+  return {
+    allyIds,
+    enemyIds,
+    allyLanes,
+    enemyLanes,
+    bans,
+    banLimit,
+  };
+}
+
+export function loadDraftState(heroes?: HeroesBundle): DraftState {
   try {
     const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
     if (!raw) {
       return createEmptyDraft();
     }
     const parsed = JSON.parse(raw) as Partial<DraftState>;
-    const banLimit: 6 | 10 = parsed.banLimit === 6 ? 6 : 10;
-    const bans = Array.isArray(parsed.bans)
-      ? parsed.bans.filter((id): id is number => isValidHeroId(id))
-      : [];
-    return {
-      allyIds: normalizeSlotArray<number | null>(
-        parsed.allyIds,
-        5,
-        null,
-        isValidHeroId,
-      ),
-      enemyIds: normalizeSlotArray<number | null>(
-        parsed.enemyIds,
-        5,
-        null,
-        isValidHeroId,
-      ),
-      allyLanes: normalizeSlotArray<LaneSlug | null>(
-        parsed.allyLanes,
-        5,
-        null,
-        isValidLaneSlug,
-      ),
-      enemyLanes: normalizeSlotArray<LaneSlug | null>(
-        parsed.enemyLanes,
-        5,
-        null,
-        isValidLaneSlug,
-      ),
-      bans,
-      banLimit,
-    };
+    return sanitizeDraftState(parsed, heroes);
   } catch {
     return createEmptyDraft();
   }
@@ -145,13 +275,10 @@ export interface DraftInsertResult {
   message: string;
 }
 
-const DEFAULT_SLOT_LANES: readonly LaneSlug[] = [
-  "exp",
-  "mid",
-  "roam",
-  "jungle",
-  "gold",
-];
+export function getDefaultBanLimitForRank(rank: string): 6 | 10 {
+  const norm = rank.trim().toLowerCase();
+  return norm === "epic" || norm === "legend" ? 6 : 10;
+}
 
 export function isHeroInDraft(draft: DraftState, heroId: number): boolean {
   const activeBans = draft.bans.slice(0, draft.banLimit);
@@ -232,4 +359,129 @@ export function addHeroToDraft(
     status: "added",
     message: target === "ally" ? "Added to Blue" : "Added to Red",
   };
+}
+
+export function setDraftPickSlot(
+  draft: DraftState,
+  side: "ally" | "enemy",
+  slotIdx: number,
+  heroId: number | null,
+  lane?: LaneSlug | null,
+): DraftState {
+  if (slotIdx < 0 || slotIdx >= 5) {
+    return draft;
+  }
+
+  const ids = side === "ally" ? [...draft.allyIds] : [...draft.enemyIds];
+  const lanes = side === "ally" ? [...draft.allyLanes] : [...draft.enemyLanes];
+
+  if (heroId === null) {
+    ids[slotIdx] = null;
+    lanes[slotIdx] = lane !== undefined ? lane : null;
+  } else {
+    if (!isValidHeroId(heroId)) {
+      return draft;
+    }
+    const existingAtSlot = ids[slotIdx] === heroId;
+    if (!existingAtSlot && isHeroInDraft(draft, heroId)) {
+      return draft;
+    }
+    ids[slotIdx] = heroId;
+    lanes[slotIdx] =
+      lane !== undefined
+        ? lane
+        : (lanes[slotIdx] ?? DEFAULT_SLOT_LANES[slotIdx]);
+  }
+
+  const next: DraftState =
+    side === "ally"
+      ? { ...draft, allyIds: ids, allyLanes: lanes }
+      : { ...draft, enemyIds: ids, enemyLanes: lanes };
+  saveDraftState(next);
+  return next;
+}
+
+export function setDraftSlotLane(
+  draft: DraftState,
+  side: "ally" | "enemy",
+  slotIdx: number,
+  lane: LaneSlug | null,
+): DraftState {
+  if (slotIdx < 0 || slotIdx >= 5) {
+    return draft;
+  }
+  const lanes = side === "ally" ? [...draft.allyLanes] : [...draft.enemyLanes];
+  lanes[slotIdx] = lane;
+  const next: DraftState =
+    side === "ally"
+      ? { ...draft, allyLanes: lanes }
+      : { ...draft, enemyLanes: lanes };
+  saveDraftState(next);
+  return next;
+}
+
+export function setDraftBanSlot(
+  draft: DraftState,
+  banIdx: number,
+  heroId: number | null,
+): DraftState {
+  if (banIdx < 0 || banIdx >= draft.banLimit) {
+    return draft;
+  }
+  const activeBans = draft.bans.slice(0, draft.banLimit);
+
+  if (heroId === null) {
+    if (banIdx >= activeBans.length) {
+      return draft;
+    }
+    activeBans.splice(banIdx, 1);
+  } else {
+    if (!isValidHeroId(heroId)) {
+      return draft;
+    }
+    const existingHere =
+      banIdx < activeBans.length && activeBans[banIdx] === heroId;
+    if (!existingHere && isHeroInDraft(draft, heroId)) {
+      return draft;
+    }
+    if (banIdx < activeBans.length) {
+      activeBans[banIdx] = heroId;
+    } else if (activeBans.length < draft.banLimit) {
+      activeBans.push(heroId);
+    } else {
+      return draft;
+    }
+  }
+
+  const next: DraftState = {
+    ...draft,
+    bans: activeBans,
+  };
+  saveDraftState(next);
+  return next;
+}
+
+export function swapDraftSides(draft: DraftState): DraftState {
+  const next: DraftState = {
+    ...draft,
+    allyIds: [...draft.enemyIds],
+    enemyIds: [...draft.allyIds],
+    allyLanes: [...draft.enemyLanes],
+    enemyLanes: [...draft.allyLanes],
+  };
+  saveDraftState(next);
+  return next;
+}
+
+export function setDraftBanLimit(
+  draft: DraftState,
+  banLimit: 6 | 10,
+): DraftState {
+  const next: DraftState = {
+    ...draft,
+    banLimit,
+    bans: draft.bans.slice(0, banLimit),
+  };
+  saveDraftState(next);
+  return next;
 }

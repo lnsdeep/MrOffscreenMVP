@@ -1,5 +1,5 @@
 import { AlertTriangle, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { ContextBar } from "./components/ContextBar";
 import { loadBootBundle } from "./data/loader";
@@ -7,16 +7,21 @@ import type { BootBundle, ContextState, DraftState } from "./data/types";
 import {
   addHeroToDraft,
   createEmptyDraft,
+  getDefaultBanLimitForRank,
+  isDraftEmpty,
   loadContextState,
   loadDraftState,
+  sanitizeContextState,
+  sanitizeDraftState,
   saveContextState,
   saveDraftState,
+  setDraftBanLimit,
   type DraftInsertResult,
   type DraftInsertTarget,
 } from "./state/persistence";
 import { useHashRoute } from "./state/router";
+import { DraftView } from "./views/DraftView";
 import {
-  DraftPlaceholderView,
   HeroesPlaceholderView,
   StatusPlaceholderView,
 } from "./views/PlaceholderViews";
@@ -50,8 +55,24 @@ export function App({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!initialBundle);
   const [route, navigate] = useHashRoute();
-  const [context, setContext] = useState<ContextState>(() => loadContextState());
-  const [draft, setDraft] = useState<DraftState>(() => loadDraftState());
+  const [context, setContext] = useState<ContextState>(() =>
+    sanitizeContextState(loadContextState(), initialBundle?.manifest),
+  );
+  const [draft, setDraft] = useState<DraftState>(() => {
+    const loaded = loadDraftState(initialBundle?.heroes);
+    if (isDraftEmpty(loaded)) {
+      const defaultLimit = getDefaultBanLimitForRank(context.rank);
+      if (loaded.banLimit !== defaultLimit) {
+        return { ...loaded, banLimit: defaultLimit };
+      }
+    }
+    return loaded;
+  });
+  const [banLimitOverridden, setBanLimitOverridden] = useState(false);
+  const contextRef = useRef(context);
+  contextRef.current = context;
+  const banLimitOverriddenRef = useRef(banLimitOverridden);
+  banLimitOverriddenRef.current = banLimitOverridden;
 
   const fetchBoot = useCallback(() => {
     setLoading(true);
@@ -59,6 +80,31 @@ export function App({
     loadBootBundle(dataBasePath)
       .then((loaded) => {
         setBundle(loaded);
+        const nextContext = sanitizeContextState(
+          contextRef.current,
+          loaded.manifest,
+        );
+        saveContextState(nextContext);
+        setContext(nextContext);
+        setDraft((prev) => {
+          const sanitized = sanitizeDraftState(prev, loaded.heroes);
+          let nextDraft = sanitized;
+          if (!banLimitOverriddenRef.current && isDraftEmpty(sanitized)) {
+            const targetLimit = getDefaultBanLimitForRank(nextContext.rank);
+            if (sanitized.banLimit !== targetLimit) {
+              nextDraft = { ...sanitized, banLimit: targetLimit };
+            }
+          }
+          const changed =
+            nextDraft.banLimit !== prev.banLimit ||
+            nextDraft.bans.length !== prev.bans.length ||
+            nextDraft.allyIds.some((id, idx) => id !== prev.allyIds[idx]) ||
+            nextDraft.enemyIds.some((id, idx) => id !== prev.enemyIds[idx]);
+          if (changed) {
+            saveDraftState(nextDraft);
+          }
+          return nextDraft;
+        });
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -73,10 +119,20 @@ export function App({
     }
   }, [initialBundle, fetchBoot]);
 
-  const handleContextChange = useCallback((next: ContextState) => {
-    setContext(next);
-    saveContextState(next);
-  }, []);
+  const handleContextChange = useCallback(
+    (next: ContextState) => {
+      const sanitized = sanitizeContextState(next, bundle?.manifest);
+      if (sanitized.rank !== context.rank && !banLimitOverridden) {
+        const autoLimit = getDefaultBanLimitForRank(sanitized.rank);
+        if (autoLimit !== draft.banLimit) {
+          setDraft((prev) => setDraftBanLimit(prev, autoLimit));
+        }
+      }
+      setContext(sanitized);
+      saveContextState(sanitized);
+    },
+    [bundle?.manifest, context.rank, banLimitOverridden, draft.banLimit],
+  );
 
   const handleAddToDraft = useCallback(
     (
@@ -93,11 +149,25 @@ export function App({
     [draft],
   );
 
+  const handleDraftChange = useCallback((next: DraftState) => {
+    setDraft(next);
+  }, []);
+
+  const handleBanLimitManualChange = useCallback(
+    (limit: 6 | 10) => {
+      setBanLimitOverridden(true);
+      setDraft((prev) => setDraftBanLimit(prev, limit));
+    },
+    [],
+  );
+
   const handleResetDraft = useCallback(() => {
-    const empty = createEmptyDraft(draft.banLimit);
+    setBanLimitOverridden(false);
+    const defaultLimit = getDefaultBanLimitForRank(context.rank);
+    const empty = createEmptyDraft(defaultLimit);
     setDraft(empty);
     saveDraftState(empty);
-  }, [draft.banLimit]);
+  }, [context.rank]);
 
   const draftCount =
     draft.allyIds.filter((x) => x !== null).length +
@@ -152,11 +222,13 @@ export function App({
           />
         )}
         {route === "draft" && (
-          <DraftPlaceholderView
+          <DraftView
             bundle={bundle}
+            context={context}
             draft={draft}
+            onDraftChange={handleDraftChange}
+            onBanLimitManualChange={handleBanLimitManualChange}
             onResetDraft={handleResetDraft}
-            onNavigate={navigate}
           />
         )}
         {route === "heroes" && (

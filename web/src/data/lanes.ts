@@ -40,8 +40,45 @@ export const LANE_FULL_LABELS: Record<LaneSlug, string> = {
   gold: "Gold Lane",
 };
 
+export const LANE_ALIASES: Record<string, LaneSlug> = {
+  "1": "exp",
+  exp: "exp",
+  "exp lane": "exp",
+  "2": "mid",
+  mid: "mid",
+  "mid lane": "mid",
+  "3": "roam",
+  roam: "roam",
+  roaming: "roam",
+  "4": "jungle",
+  jungle: "jungle",
+  jungling: "jungle",
+  "5": "gold",
+  gold: "gold",
+  "gold lane": "gold",
+};
+
 export function isLaneSlug(value: string): value is LaneSlug {
   return value in LANE_TO_CMS_ID;
+}
+
+export function normalizeLaneSlug(
+  raw: string | null | undefined,
+): LaneSlug | null {
+  if (raw === null || raw === undefined) {
+    return null;
+  }
+  const normalized = String(raw).trim().toLowerCase();
+  if (!normalized || normalized === "none" || normalized === "unassigned") {
+    return null;
+  }
+  if (normalized in LANE_ALIASES) {
+    return LANE_ALIASES[normalized];
+  }
+  if (isLaneSlug(normalized)) {
+    return normalized;
+  }
+  return null;
 }
 
 export function getLaneIconUrl(
