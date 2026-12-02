@@ -1,79 +1,92 @@
-# MrOffscreenMVP — Mobile Legends: Bang Bang Meta & Draft Companion
+<div align="center">
 
-Welcome to **MrOffscreenMVP**!  
-This project turns **official Mobile Legends: Bang Bang (MLBB)** hero and ranked match statistics into clear **Tier Lists**, **Counter & Synergy Insights**, and a **5v5 Draft Assistant**—designed to refresh automatically and power a fast, mobile-friendly **GitHub Pages** web app.
+# ⚔️ MrOffscreenMVP — MLBB Meta & 5v5 Draft Companion
 
-> **Live Web App:** **[https://lnsdeep.github.io/MrOffscreenMVP/](https://lnsdeep.github.io/MrOffscreenMVP/)**  
-> Open it on mobile or desktop for interactive Tier Lists, 5v5 Draft Room, Hero & Matchup Explorer, and Data Freshness status.
+**Official Mobile Legends: Bang Bang (MLBB)** hero statistics turned into calibrated **Tier Lists**, **133 × 133 Counter & Synergy Insights**, and a **Mobile-First 5v5 Draft Assistant**—powered by automated weekly refreshes and GitHub Pages.
 
+[![Live App](https://img.shields.io/badge/Live_App-DraftLab_Web-38BDF8?style=for-the-badge&logo=githubpages&logoColor=white)](https://lnsdeep.github.io/MrOffscreenMVP/)
+[![CI](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/ci.yml)
+[![Weekly Refresh](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/weekly_refresh.yml?branch=main&style=for-the-badge&label=Weekly_Refresh)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml)
+[![Deploy Pages](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/deploy_pages.yml?branch=main&style=for-the-badge&label=Pages_Deploy)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/deploy_pages.yml)
+
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![React + Vite + TS](https://img.shields.io/badge/React_%2B_Vite_%2B_TS-SPA-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Mobile_First-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+[🌐 **Open Live Web App**](https://lnsdeep.github.io/MrOffscreenMVP/) · [⚡ **Features**](#-what-this-project-does-at-a-glance) · [🧭 **Architecture**](#-how-everything-fits-together) · [📊 **Explore Data**](#-explore-the-data-without-running-code) · [🤖 **Agent Team**](#-meet-the-ai-agent-team) · [💻 **Developer Guide**](#developer-guide-local-setup-cli-commands--automated-workflows-click-to-expand)
+
+</div>
+
+> [!TIP]
 > **New here? You don't need to read or write code to explore this project.**  
-> All hero portraits, tier lists, matchup tables, and project plans are stored in readable folders (`data/`, `assets/`, `.agents/team/`) and documented in plain English below.
+> Launch the **[Live Web App](https://lnsdeep.github.io/MrOffscreenMVP/)** on mobile or desktop, or browse the readable hero portraits, tier lists, matchup tables, and plans directly in `data/`, `assets/`, and `.agents/team/`.
 
 ---
 
-## What This Project Does (At a Glance)
+## ⚡ What This Project Does (At a Glance)
 
-- **Live Official Meta Tracking**: Pulls official hero win rates, pick rates, ban rates, and top matchups directly from Moonton's public game APIs across every rank (`Epic`, `Legend`, `Mythic`, `Mythical Honor`, `Mythical Glory+`, and `ALL`) and time window (`1`, `3`, `7`, `15`, and `30` days).
-- **Fair Meta Tier Lists (`S+` to `D`)**: Smooths out low-sample luck using statistical shrinkage (Empirical Bayes) and ranks heroes globally, by **Lane** (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`), and by **Role** (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`).
-- **Complete 133 × 133 Counter & Synergy Intelligence**: Combines official observed matchup deltas with a hybrid machine-learning model (hero kit features + latent factors) so every hero pair has a calibrated counter and ally-synergy score.
-- **5v5 Draft Simulator & Pick Recommender**: Evaluates partial or full 5v5 drafts using meta strength, counter matchups, teammate synergy, and team composition balance—and recommends the best next pick for your open lane.
-- **Polite, Self-Adapting Updates**: Discovers live endpoints and season metadata dynamically, caches diff-only hero images in git, and runs cleanly on automated schedules without overloading game servers.
+- 📊 **Live Official Meta Tracking**: Pulls official hero win rates, pick rates, ban rates, and top matchups directly from Moonton's public game APIs across every rank (`Epic`, `Legend`, `Mythic`, `Mythical Honor`, `Mythical Glory+`, and `ALL`) and time window (`1`, `3`, `7`, `15`, and `30` days).
+- 🏆 **Fair Meta Tier Lists (`S+` to `D`)**: Smooths out low-sample luck using statistical shrinkage (Empirical Bayes) and ranks heroes globally, by **Lane** (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`), and by **Role** (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`).
+- 🧬 **Complete 133 × 133 Counter & Synergy Intelligence**: Combines official observed matchup deltas with a hybrid machine-learning model (hero kit features + latent factors) so every hero pair has a calibrated counter and ally-synergy score.
+- ⚔️ **5v5 Draft Simulator & Pick Recommender**: Evaluates partial or full 5v5 drafts using meta strength, counter matchups, teammate synergy, and team composition balance—with rank-aware `6` / `8` / `10` bans (`Epic` / `Legend` / `Mythic+`) and keyboard-safe mobile hero search.
+- 🔄 **Polite, Self-Adapting Updates**: Discovers live endpoints and season metadata dynamically, caches diff-only hero images in git, and runs cleanly on automated weekly schedules without overloading game servers.
 
 ---
 
-## How Everything Fits Together
+## 🧭 How Everything Fits Together
 
-```text
-  Moonton Official APIs          Automated Analytics             GitHub Pages Web App
-  (Ranks, Heroes, Matchups)  ─▶  (Tier Lists, 133×133       ─▶  (Interactive Tier Lists,
-   Polite Weekly / Custom         Counter & Synergy Models,      Hero Explorer & Live
-   GitHub Actions Refresh         5v5 Draft Engine)              5v5 Draft Assistant)
+```mermaid
+flowchart LR
+    A["🎮 Moonton Official APIs<br/>(Ranks, Heroes, Matchups)"] --> B["📥 Phase 1: Scraper & Datasets<br/>(mlbb-ds · Weekly / Custom)"]
+    B --> C["🧠 Phase 2: Analytics & Export<br/>(Tier Lists, 133×133 Matrices, DraftEngine)"]
+    C --> D["🌐 Phase 3: GitHub Pages SPA<br/>(Live DraftLab Web App)"]
 ```
 
-1. **Phase 1 — Official Data Collection** *(Working & Verified)*: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
-2. **Phase 2 — Data Science, Analytics & Compact Web Export** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), and deterministic browser-ready JSON bundles (`< 200 KB` gzipped boot, `~168–195 KB gz` even with 6-slice `hero_matchups`, using compact columnar `slices`-only `tier_lists.min.json` so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `_score_group` parity) in [`data/web/`](data/web/) via `mlbb-ds export-web`.
-3. **Phase 3 — Mobile-First GitHub Pages Web App (`web/`)** *(All 4 Tabs & Pages CI/CD Done, QA Approved — [Live App](https://lnsdeep.github.io/MrOffscreenMVP/))*: Our **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static React + Vite + TypeScript SPA in [`web/`](web/) consumes `data/web/*.min.json` and `assets/heroes/`. **Batches 3–5 (`F4-S1`–`F4-S4`, `F5-S1`–`F5-S2`)** (`Done`, `QA_GATE.md = APPROVED`) deliver static asset staging, client-side `_score_group` lane/role tier scoring + Int16/bitset decoding in `loader.ts`, `52px` Context Bar, hash routing, **Tab 1 `#/tier-list`** Meta Tier List, **Tab 2 `#/draft`** 5v5 Draft Room (`draftEngine.ts` with `±0.0005` Python parity, 10-slot flex-lane board, rank-aware stacked `6`/`8`/`10` Ban Tray, keyboard-safe top-anchored `Radix Dialog` Hero Picker, `aria-live` Win Probability Gauge, and Counter-Picks / `O(133)` Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges), **Tab 3 `#/heroes`** Hero & Matchup Explorer (133-hero `squarehead`→`head` grid, `100dvh`/`92dvh` detail sheet or desktop split pane, lazy-loaded `hero_details.min.json`, conditional combos, Top 10 Counters/Countered-By/Synergies), **Tab 4 `#/status`** Data Freshness & Model Trust (season clock, `model_metrics`, Bundle Integrity cards, and manual refresh link), and `.github/workflows/deploy_pages.yml`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
+1. **📥 Phase 1 — Official Data Collection** *(Working & Verified)*: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
+2. **🧠 Phase 2 — Data Science, Analytics & Compact Web Export** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), and deterministic browser-ready JSON bundles (`< 200 KB` gzipped boot, `~168–195 KB gz` even with 6-slice `hero_matchups`, using compact columnar `slices`-only `tier_lists.min.json` so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `_score_group` parity) in [`data/web/`](data/web/) via `mlbb-ds export-web`.
+3. **🌐 Phase 3 — Mobile-First GitHub Pages Web App (`web/`)** *(All 4 Tabs & Pages CI/CD Done, QA Approved — [Live App](https://lnsdeep.github.io/MrOffscreenMVP/))*: Our **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static React + Vite + TypeScript SPA in [`web/`](web/) consumes `data/web/*.min.json` and `assets/heroes/`. **Batches 3–5 (`F4-S1`–`F4-S4`, `F5-S1`–`F5-S2`)** (`Done`, `QA_GATE.md = APPROVED`) deliver static asset staging, client-side `_score_group` lane/role tier scoring + Int16/bitset decoding in `loader.ts`, `52px` Context Bar, hash routing, **Tab 1 `#/tier-list`** Meta Tier List, **Tab 2 `#/draft`** 5v5 Draft Room (`draftEngine.ts` with `±0.0005` Python parity, 10-slot flex-lane board, rank-aware stacked `6`/`8`/`10` Ban Tray, keyboard-safe top-anchored `Radix Dialog` Hero Picker, `aria-live` Win Probability Gauge, and Counter-Picks / `O(133)` Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges), **Tab 3 `#/heroes`** Hero & Matchup Explorer (133-hero `squarehead`→`head` grid, `100dvh`/`92dvh` detail sheet or desktop split pane, lazy-loaded `hero_details.min.json`, conditional combos, Top 10 Counters/Countered-By/Synergies), **Tab 4 `#/status`** Data Freshness & Model Trust (season clock, `model_metrics`, Bundle Integrity cards, and manual refresh link), and `.github/workflows/deploy_pages.yml`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
 
 ---
 
-## Explore the Data Without Running Code
+## 📊 Explore the Data Without Running Code
 
 Want to browse the outputs directly on GitHub? Start here:
 
 | What You Want to See | Where to Open |
 | :--- | :--- |
-| **Plain-English Data Dictionary** | [`data/README.md`](data/README.md) — explains every table, column, and counter/synergy sign rule |
-| **Current Season & Rank Metadata** | [`data/processed/meta.json`](data/processed/meta.json) — live season start date, rank IDs, lanes, roles, and table sizes |
-| **Meta Tier List (Spreadsheet)** | [`data/analytics/tier_lists.csv`](data/analytics/tier_lists.csv) — hero tiers (`S+`–`D`), win rate, **Match Presence** (`pick_rate * 10`), `contest_rate`, and `meta_score` (`0–100`) |
-| **Lane & Role Tier Lists** | [`data/analytics/tier_lists_by_lane.csv`](data/analytics/tier_lists_by_lane.csv) & [`tier_lists_by_role.csv`](data/analytics/tier_lists_by_role.csv) |
-| **Counter & Synergy Matrices** | [`counter_matrix_base.csv`](data/analytics/counter_matrix_base.csv) & [`synergy_matrix_base.csv`](data/analytics/synergy_matrix_base.csv) |
-| **Model Accuracy Report** | [`data/analytics/model_metrics.json`](data/analytics/model_metrics.json) — cross-validation error and sign accuracy |
-| **Hero Portrait Gallery** | [`assets/hero_image_gallery.md`](assets/hero_image_gallery.md) & [`assets/heroes/`](assets/heroes/) |
+| 📖 **Plain-English Data Dictionary** | [`data/README.md`](data/README.md) — explains every table, column, and counter/synergy sign rule |
+| 🗓️ **Current Season & Rank Metadata** | [`data/processed/meta.json`](data/processed/meta.json) — live season start date, rank IDs, lanes, roles, and table sizes |
+| 🏆 **Meta Tier List (Spreadsheet)** | [`data/analytics/tier_lists.csv`](data/analytics/tier_lists.csv) — hero tiers (`S+`–`D`), win rate, **Match Presence** (`pick_rate * 10`), `contest_rate`, and `meta_score` (`0–100`) |
+| 🛣️ **Lane & Role Tier Lists** | [`data/analytics/tier_lists_by_lane.csv`](data/analytics/tier_lists_by_lane.csv) & [`tier_lists_by_role.csv`](data/analytics/tier_lists_by_role.csv) |
+| ⚔️ **Counter & Synergy Matrices** | [`counter_matrix_base.csv`](data/analytics/counter_matrix_base.csv) & [`synergy_matrix_base.csv`](data/analytics/synergy_matrix_base.csv) |
+| 📈 **Model Accuracy Report** | [`data/analytics/model_metrics.json`](data/analytics/model_metrics.json) — cross-validation error and sign accuracy |
+| 🖼️ **Hero Portrait Gallery** | [`assets/hero_image_gallery.md`](assets/hero_image_gallery.md) & [`assets/heroes/`](assets/heroes/) |
 
+> [!NOTE]
 > **Reading Counter & Synergy Numbers:**  
 > - **Counter (`+` / `-`)**: Positive means the hero **counters** the opponent; negative means the opponent **counters** the hero.  
 > - **Synergy (`+` / `-`)**: Positive means a **strong duo**; negative means **anti-synergy** (such as double Marksman compositions).
 
 ---
 
-## Meet the AI Agent Team
+## 🤖 Meet the AI Agent Team
 
 This repository is designed, maintained, and verified by an organized **8-agent delivery team** working together and reporting to the project owner. Every release requires **independent Quality Assurance approval** before any code is pushed.
 
-- **Technical Architect** — Top of the delivery hierarchy; designs system architecture, reviews UI/UX feasibility, splits features with the Business Analyst, and assigns tasks.
-- **Domain Expert** — MOBA / MLBB gaming specialist; validates rank/lane meta, counter & synergy semantics, draft rules, and player ergonomics.
-- **UI/UX Designer** — Works closely with the Domain Expert and Technical Architect to craft mobile-first wireframes, accessibility standards, and draft workflows ([`UX_DESIGN.md`](.agents/team/UX_DESIGN.md)).
-- **Business Analyst** — Co-owns Feature → Story → Task planning ([`BACKLOG.md`](.agents/team/BACKLOG.md)) and audits deliverable & context documentation for continuity.
-- **Data Engineer** — Maintains polite scrapers, dataset normalization, pipeline recovery, and weekly/customized GitHub Actions refreshes.
-- **Data Science Developer** — Maintains Tier Lists, Hybrid Kit + Latent-Factor matchup models, 5v5 Draft Engine scoring, and compact web exports.
-- **Front-End Developer** — Builds and maintains the static GitHub Pages dashboards, tabs, and 5v5 draft tools from the UI/UX and data contracts.
-- **Quality Assurance (Independent Gate)** — Independently verifies linting, unit tests, data integrity, docs, and builds before signing off in [`QA_GATE.md`](.agents/team/QA_GATE.md).
+- 🏗️ **Technical Architect** — Top of the delivery hierarchy; designs system architecture, reviews UI/UX feasibility, splits features with the Business Analyst, and assigns tasks.
+- 🎮 **Domain Expert** — MOBA / MLBB gaming specialist; validates rank/lane meta, counter & synergy semantics, draft rules, and player ergonomics.
+- 🎨 **UI/UX Designer** — Works closely with the Domain Expert and Technical Architect to craft mobile-first wireframes, accessibility standards, and draft workflows ([`UX_DESIGN.md`](.agents/team/UX_DESIGN.md)).
+- 📋 **Business Analyst** — Co-owns Feature → Story → Task planning ([`BACKLOG.md`](.agents/team/BACKLOG.md)) and audits deliverable & context documentation for continuity.
+- 🔧 **Data Engineer** — Maintains polite scrapers, dataset normalization, pipeline recovery, and weekly/customized GitHub Actions refreshes.
+- 🧪 **Data Science Developer** — Maintains Tier Lists, Hybrid Kit + Latent-Factor matchup models, 5v5 Draft Engine scoring, and compact web exports.
+- 💻 **Front-End Developer** — Builds and maintains the static GitHub Pages dashboards, tabs, and 5v5 draft tools from the UI/UX and data contracts.
+- 🛡️ **Quality Assurance (Independent Gate)** — Independently verifies linting, unit tests, data integrity, docs, and builds before signing off in [`QA_GATE.md`](.agents/team/QA_GATE.md).
 
 Team governance and agent context documents live in [`.agents/team/`](.agents/team/CHARTER.md) and [`.agents/skills/mlbb-team/`](.agents/skills/mlbb-team/SKILL.md).
 
 ---
 
-## Credits & Acknowledgments
+## 🙏 Credits & Acknowledgments
 
 This project is powered by:
 
