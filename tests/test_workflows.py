@@ -1,4 +1,4 @@
-"""YAML and structural validation tests for GitHub Actions workflows (F1-S3)."""
+"""YAML and structural validation tests for GitHub Actions workflows (F1-S3, F5-S1)."""
 
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ def test_all_workflows_parse_with_yaml_safe_load() -> None:
         "weekly_refresh.yml",
         "sync_images.yml",
         "seasonal_static_sync.yml",
+        "deploy_pages.yml",
     }.issubset(names)
 
     for path in yml_files:
@@ -114,7 +115,10 @@ def test_data_workflows_concurrency_pipeline_and_workflow_call_outputs(
         "group": "repo-data-write",
         "cancel-in-progress": False,
     }
-    assert wf.get("permissions", {}).get("contents") == "write"
+    perms = wf.get("permissions", {})
+    assert perms.get("contents") == "write"
+    assert perms.get("pages") == "write"
+    assert perms.get("id-token") == "write"
 
     job = wf["jobs"][job_id]
     run_script = _all_step_runs(job)
@@ -128,6 +132,12 @@ def test_data_workflows_concurrency_pipeline_and_workflow_call_outputs(
     assert "GITHUB_OUTPUT" in commit_steps[0]["run"]
     assert "changed=true" in commit_steps[0]["run"]
     assert "changed=false" in commit_steps[0]["run"]
+
+    deploy_job = wf["jobs"].get("deploy-pages")
+    assert isinstance(deploy_job, dict)
+    assert deploy_job.get("needs") == job_id
+    assert deploy_job.get("if") == f"${{{{ needs.{job_id}.outputs.data_changed == 'true' }}}}"
+    assert deploy_job.get("uses") == "./.github/workflows/deploy_pages.yml"
 
 
 def test_all_boolean_workflow_dispatch_inputs_use_native_bool_defaults() -> None:
@@ -162,4 +172,107 @@ def test_seasonal_static_sync_guards_empty_matchup_inputs() -> None:
     assert ":-7,30}" in run_script
     assert '--ranks "${{ inputs.matchup_ranks }}"' not in run_script
     assert '--days "${{ inputs.matchup_days }}"' not in run_script
+
+
+def test_deploy_pages_workflow_triggers_permissions_and_steps() -> None:
+    wf = _load_workflow("deploy_pages.yml")
+    triggers = _get_triggers(wf)
+
+    assert "push" in triggers
+    assert "workflow_dispatch" in triggers
+    assert "workflow_call" in triggers
+
+    push_cfg = triggers["push"]
+    assert push_cfg.get("branches") == ["main"]
+    assert {
+        "web/**",
+        "data/web/**",
+        "assets/heroes/**",
+        ".github/workflows/deploy_pages.yml",
+    }.issubset(set(push_cfg.get("paths", [])))
+
+    assert wf.get("concurrency") == {
+        "group": "pages",
+        "cancel-in-progress": False,
+    }
+    assert wf.get("permissions") == {
+        "contents": "read",
+        "pages": "write",
+        "id-token": "write",
+    }
+
+    deploy_job = wf["jobs"]["deploy"]
+    assert deploy_job.get("runs-on") == "ubuntu-latest"
+    env = deploy_job.get("environment")
+    assert isinstance(env, dict)
+    assert env.get("name") == "github-pages"
+    assert env.get("url") == "${{ steps.deployment.outputs.page_url }}"
+
+    steps = deploy_job["steps"]
+    checkout_steps = [s for s in steps if str(s.get("uses", "")).startswith("actions/checkout@")]
+    assert len(checkout_steps) == 1
+    assert checkout_steps[0].get("with", {}).get("ref") == "${{ github.ref }}"
+
+    node_steps = [s for s in steps if str(s.get("uses", "")).startswith("actions/setup-node@")]
+    assert len(node_steps) == 1
+    assert node_steps[0].get("with") == {
+        "node-version": "20",
+        "cache": "npm",
+        "cache-dependency-path": "web/package-lock.json",
+    }
+
+    web_run_steps = [
+        s for s in steps if s.get("working-directory") == "web" and "run" in s
+    ]
+    web_runs = "\n".join(str(s["run"]) for s in web_run_steps)
+    assert "npm ci" in web_runs
+    assert "npm run build" in web_runs
+
+    uses_list = [str(s.get("uses", "")) for s in steps]
+    assert "actions/configure-pages@v5" in uses_list
+
+    upload_steps = [s for s in steps if s.get("uses") == "actions/upload-pages-artifact@v3"]
+    assert len(upload_steps) == 1
+    assert upload_steps[0].get("with", {}).get("path") == "web/dist"
+
+    deploy_steps = [s for s in steps if s.get("uses") == "actions/deploy-pages@v4"]
+    assert len(deploy_steps) == 1
+    assert deploy_steps[0].get("id") == "deployment"
+
+
+def test_ci_workflow_runs_python_and_web_checks() -> None:
+    wf = _load_workflow("ci.yml")
+    triggers = _get_triggers(wf)
+    assert triggers.get("push", {}).get("branches") == ["main"]
+    assert triggers.get("pull_request", {}).get("branches") == ["main"]
+
+    assert wf.get("concurrency") == {
+        "group": "ci-${{ github.ref }}",
+        "cancel-in-progress": True,
+    }
+
+    py_job = wf["jobs"]["test"]
+    py_runs = _all_step_runs(py_job)
+    assert "ruff check src tests" in py_runs
+    assert "pytest -v" in py_runs
+
+    web_job = wf["jobs"]["web"]
+    assert web_job.get("runs-on") == "ubuntu-latest"
+    assert web_job.get("defaults", {}).get("run", {}).get("working-directory") == "web"
+
+    node_steps = [
+        s for s in web_job["steps"] if str(s.get("uses", "")).startswith("actions/setup-node@")
+    ]
+    assert len(node_steps) == 1
+    assert node_steps[0].get("with") == {
+        "node-version": "20",
+        "cache": "npm",
+        "cache-dependency-path": "web/package-lock.json",
+    }
+
+    web_runs = _all_step_runs(web_job)
+    assert "npm ci" in web_runs
+    assert "npm run typecheck" in web_runs
+    assert "npm test" in web_runs
+    assert "npm run build" in web_runs
 

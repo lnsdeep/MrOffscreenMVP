@@ -33,7 +33,7 @@
 | **F5** | CI/CD Pages Deployment & Independent QA Release Gate | 2 | 9 | `data-engineer`, `frontend-developer`, `ui-ux-designer`, `quality-assurance` |
 | **Total** | **5 Features** | **15** | **49** | **All 8 Team Roles** |
 
-> **Scope Note**: The `5 Features, 15 Stories, 49 Tasks` inventory above represents the **active MVP scope** (`F4-S0` is `In QA` and verified under `F5-S2`; Batches 1–5 execute the remaining 14 stories). Future enhancements are tracked separately in [Section 4: Post-MVP / Extra Features Roadmap](#4-post-mvp--extra-features-roadmap-deferred--post-mvp) as `Deferred / Post-MVP`.
+> **Scope Note**: The `5 Features, 15 Stories, 49 Tasks` inventory above represents the **active MVP scope** (`F4-S0` and all Batches 1–5 stories `F1-S1`–`F5-S2` are `Done` and `APPROVED` in `QA_GATE.md`). Future enhancements are tracked separately in [Section 4: Post-MVP / Extra Features Roadmap](#4-post-mvp--extra-features-roadmap-deferred--post-mvp) as `Deferred / Post-MVP`.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart LR
     B5 --> Push["QA_GATE.md = APPROVED -> git push & Pages Deploy"]
 ```
 
-*(Prerequisite `F4-S0` — `UX_DESIGN.md` spec & Architect feasibility review — is already `In QA` and enters final verification in Batch 5 / `F5-S2`.)*
+*(Prerequisite `F4-S0` — `UX_DESIGN.md` spec & Architect feasibility review — is `Done` and `APPROVED` in `.agents/team/QA_GATE.md` alongside Batch 5 / `F5-S2`.)*
 
 - **Batch 1 — Milestone 1A (6 stories — Parallel DE + DS + Docs, Zero Overlap)**:
   - `data-engineer`: `F1-S1` (`--force` flags & combo error telemetry), `F1-S2` (bounded `MatchupCollector` concurrency & `hero_combos` population), `F3-S2` (`data/README.md` / `README.md` / `AGENTS.md` `<kind>.<ext>` + `export-web` docs).
@@ -62,7 +62,7 @@ flowchart LR
   - `frontend-developer` (with `ui-ux-designer` & `domain-expert` review): `F4-S1` (`web/` scaffold using **React + Vite + TS + Tailwind CSS + Radix UI + TanStack Table + Lucide React + native `<select>`/`<button>`**, `base: "./"`, static staging, single-row `360px` Context Bar, hash routing with clean preview placeholders on `#/draft`, `#/heroes`, `#/status`) and `F4-S2` (Tab 1 Meta Tier List `#/tier-list` with Match Presence `pick_rate * 10`, CDN/SVG lane icons, Rank Delta toggle, `[+ Draft]` popover, and 2-row mobile cards).
 - **Batch 4 — Milestone 2B (`Done` — 1 dedicated story — TS `DraftEngine` Parity & Tab 2 Draft Room; `APPROVED` in `.agents/team/QA_GATE.md`)**:
   - `frontend-developer` + `data-science-developer` (with `domain-expert` & `ui-ux-designer` review): `F4-S3` (`web/src/engine/draftEngine.ts` Vitest parity within `±0.0005` vs unquantized Python Parquet `DraftEngine` incl. `allyLanes`/`enemyLanes` flex overrides, plus Tab 2 `#/draft` 5v5 Draft Room, stacked rank-aware `6`/`10` Ban Tray, `localStorage` draft persistence, and Counter/Ban Advisor with `Official GMS` vs `Kit Model Est.` provenance badges).
-- **Batch 5 — Milestone 2C + Release Gate (3 stories — Tabs 3 & 4, CI/Pages, UX Check & Playwright QA Gate)**:
+- **Batch 5 — Milestone 2C + Release Gate (`Done` — 3 stories — Tabs 3 & 4, CI/Pages, UX Check & Playwright QA Gate; `APPROVED` in `.agents/team/QA_GATE.md`)**:
   - `frontend-developer`: `F4-S4` (Tab 3 Hero & Matchup Explorer `#/heroes` with `squarehead`→`head` thumbnails and lazy `hero_details.min.json` + Tab 4 Data/Model Freshness `#/status`).
   - `data-engineer` + `frontend-developer` + `ui-ux-designer`: `F5-S1` (`.github/workflows/deploy_pages.yml` with `workflow_call` chaining, `.github/workflows/ci.yml` Node 20 checks, doc sync, and `ui-ux-designer` pre-QA mobile-first `360×800`/`390×844` + desktop `1280×800` UX & WCAG AA sign-off on `web/dist/`).
   - `quality-assurance`: `F5-S2` (full independent verification including Playwright browser/a11y/subpath checks across all 4 tabs at `360×800`, `390×844`, and `1280×800`, writing `APPROVED` or `BLOCKED` in `.agents/team/QA_GATE.md` **before any `git push`**).
@@ -255,7 +255,7 @@ flowchart LR
 - **Story**: As a UI/UX Designer & Domain Expert, I want a complete mobile-first, WCAG AA accessible UI/UX specification (`.agents/team/UX_DESIGN.md`) reviewed and approved for feasibility by the Technical Architect before Front-End implementation, so that all 4 SPA tabs deliver `<= 2`-tap ranked draft speed within the `< 200 KB` gzipped static boot budget.
 - **Owner**: `ui-ux-designer`
 - **Reviewers**: `domain-expert`, `technical-architect`, `business-analyst`, `quality-assurance`
-- **Status**: `In QA` *(authored by `ui-ux-designer` + `domain-expert`; feasibility-approved by `technical-architect` on `2026-11-28`; synced to `BACKLOG.md` by `business-analyst`; awaiting final verification in `F5-S2`)*
+- **Status**: `Done` *(authored by `ui-ux-designer` + `domain-expert`; feasibility-approved by `technical-architect` on `2026-11-28`; synced to `BACKLOG.md` by `business-analyst`; Batch 5 `F5-S1-T5` UX & `F5-S2` QA verified and `APPROVED` in `.agents/team/QA_GATE.md`)*
 - **Dependencies**: None
 - **Tasks**:
   - `F4-S0-T1`: Co-design primary player journeys (`<= 2`-tap live draft, meta climb, hero study), screen-by-screen wireframes (`#/tier-list`, `#/draft`, `#/heroes`, `#/status`), dark MOBA color tokens (`WCAG AA`), `>= 44px` touch targets, and `Official GMS` vs `Kit Model Est.` provenance badges with `domain-expert` in `.agents/team/UX_DESIGN.md`.
@@ -327,7 +327,7 @@ flowchart LR
 - **Story**: As an MLBB Player or Maintainer, I want a mobile-first (`360px`–`390px`) Hero & Matchup Explorer and Data/Model Freshness dashboard built with **React, Tailwind CSS, Radix UI (`Tabs`, `Tooltip`, `Popover`), Lucide React, and native `<select>`/`<button>`** displaying `squarehead`→`head` grid thumbnails, Match Presence (`pick_rate * 10`), lazy-loaded hero kits, conditional combos (`combos.length > 0`), relations, top-10 counters/synergies tagged `Official GMS` vs `Kit Model Est.`, season clock, update timestamps, CV metrics, and responsive Bundle Integrity cards, so that I can inspect hero details and verify pipeline/model trustworthiness.
 - **Owner**: `frontend-developer`
 - **Reviewers**: `ui-ux-designer`, `domain-expert`, `data-science-developer`, `quality-assurance`
-- **Status**: `Backlog`
+- **Status**: `Done` *(Batch 5 verified in `HeroesView.tsx`, `StatusView.tsx`, `ProvenanceBadge.tsx`, Vitest suites, & headless Chromium Playwright and `APPROVED` in `.agents/team/QA_GATE.md`)*
 - **Dependencies**: `F4-S0`, `F4-S1`, `F3-S1`
 - **Tasks**:
   - `F4-S4-T1`: Build Tab 3 (`#/heroes`) with horizontal-scroll (`overflow-x-auto flex-nowrap`) or `<select>` Role/Lane filters on `< 640px` and a 4-col mobile (`7–8`-col desktop) 133-hero grid using `getHeroImage(hero, "squarehead")` (`squarehead` → `head` → `head_url` → SVG monogram); selecting a hero opens a `h-[100dvh]`/`max-h-[92dvh]` mobile detail sheet (or desktop split pane) with `head`/`portrait` header, `grid-cols-2 sm:grid-cols-4` Kit Ratings, wrapping Skill **Radix `Tabs`**, **Match Presence (`Pres%`)** = `pick_rate * 10`, `[+ Add to Draft]` `<button>`, and 2-line Top 10 **Counters** / **Countered By** / **Best Synergies** rows (`Official GMS` vs `Kit Model Est.`) while lazy-loading `hero_details.min.json` (skeleton shimmer + retry banner; `Skill Combos` rendered **only** when `details.combos && details.combos.length > 0`).
@@ -351,7 +351,7 @@ flowchart LR
 - **Story**: As a Data Engineer, Front-End Developer & UI/UX Designer, I want `.github/workflows/deploy_pages.yml` (supporting `push`, `workflow_dispatch`, and `workflow_call` triggers), `.github/workflows/ci.yml` updated with Node 20 checks, and a completed mobile-first (`360×800` & `390×844`) + desktop (`1280×800`) UI/UX & accessibility sign-off on `web/dist/`, so that PRs verify both Python and TypeScript builds, every data refresh deploys to GitHub Pages, and UX/a11y quality is verified before entering the QA release gate.
 - **Owner**: `data-engineer` + `frontend-developer` (+ `ui-ux-designer` pre-gate sign-off)
 - **Reviewers**: `technical-architect`, `ui-ux-designer`, `domain-expert`, `quality-assurance`
-- **Status**: `Backlog`
+- **Status**: `Done` *(Batch 5 verified: `deploy_pages.yml`, `workflow_call` chaining, `ci.yml` Node 20 checks, `tests/test_workflows.py`, doc sync, `F5-S1-T5` UX sign-off, and `F5-S2` QA Gate `APPROVED` in `.agents/team/QA_GATE.md`)*
 - **Dependencies**: `F1-S3`, `F4-S1`, `F4-S2`, `F4-S3`, `F4-S4`
 - **Tasks**:
   - `F5-S1-T1`: Create `.github/workflows/deploy_pages.yml` triggered on `push` to `main` (paths: `web/**`, `data/web/**`, `assets/heroes/**`, `.github/workflows/deploy_pages.yml`), `workflow_dispatch`, and `workflow_call`; set `concurrency: { group: pages, cancel-in-progress: false }` and `permissions: { pages: write, id-token: write, contents: read }`; stage `data/web/` + `assets/heroes/`, run `npm ci && npm run build` in `web/`, upload `web/dist` via `actions/upload-pages-artifact@v3`, and deploy via `actions/deploy-pages@v4`.
@@ -371,7 +371,7 @@ flowchart LR
 - **Story**: As Quality Assurance, I want to independently verify all code, tests, CLI pipelines, web data bundles, rendered GitHub Pages SPA behavior & accessibility, workflows, and documentation, recording an explicit `APPROVED` or `BLOCKED` decision in `.agents/team/QA_GATE.md`, so that zero regressions or unverified claims are pushed to the repository.
 - **Owner**: `quality-assurance`
 - **Reviewers**: `technical-architect` (defect triage only; QA holds absolute push veto), `domain-expert` (meta plausibility), `ui-ux-designer` (a11y/UX confirmation)
-- **Status**: `Backlog`
+- **Status**: `Done` *(5-layer independent QA + BA verification complete and `APPROVED` in `.agents/team/QA_GATE.md`)*
 - **Dependencies**: `F1`, `F2`, `F3`, `F4`, `F5-S1`
 - **Tasks**:
   - `F5-S2-T1`: Independently execute `ruff check src tests` and `pytest -v` and verify all existing + new F1/F2/F3 tests pass cleanly.

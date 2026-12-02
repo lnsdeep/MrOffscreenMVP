@@ -35,6 +35,8 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   seasonal-sync:
@@ -88,8 +90,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-# Batch 5 (F5-S1) workflow_call chaining readiness:
-# Once .github/workflows/deploy_pages.yml is added, attach a `deploy-pages` job:
-#   needs: seasonal-sync
-#   if: ${{ needs.seasonal-sync.outputs.data_changed == 'true' }}
-#   uses: ./.github/workflows/deploy_pages.yml
+  deploy-pages:
+    needs: seasonal-sync
+    if: ${{ needs.seasonal-sync.outputs.data_changed == 'true' }}
+    uses: ./.github/workflows/deploy_pages.yml

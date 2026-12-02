@@ -1,0 +1,460 @@
+import * as Popover from "@radix-ui/react-popover";
+import {
+  Activity,
+  CalendarClock,
+  Database,
+  ExternalLink,
+  HelpCircle,
+  PackageCheck,
+  ShieldCheck,
+} from "lucide-react";
+import { getFreshnessSummary } from "../components/ContextBar";
+import type {
+  BootBundle,
+  ManifestFileStat,
+  ManifestModelStat,
+} from "../data/types";
+
+interface StatusViewProps {
+  bundle: BootBundle;
+}
+
+const DEFAULT_ACTIONS_URL =
+  "https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml";
+
+const ACTIONS_URL =
+  (import.meta.env.VITE_GITHUB_ACTIONS_URL as string | undefined) ||
+  DEFAULT_ACTIONS_URL;
+
+const BOOT_BUDGET_BYTES = 200 * 1024;
+
+function getSeasonDay(seasonStartIso: string): number | null {
+  const parsed = Date.parse(seasonStartIso);
+  if (Number.isNaN(parsed)) {
+    return null;
+  }
+  const diffDays = Math.floor((Date.now() - parsed) / 86400000);
+  return Math.max(1, diffDays + 1);
+}
+
+function getFreshnessStatusLabel(ageDays: number, shortText: string): string {
+  if (shortText === "N/A") {
+    return "Unknown";
+  }
+  if (ageDays > 14) {
+    return "Stale";
+  }
+  if (ageDays >= 8) {
+    return "Aging";
+  }
+  return "Healthy";
+}
+
+function MetricDefinitionPopover({
+  label,
+  title,
+  description,
+}: {
+  label: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Explain ${title}`}
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#131A2A] px-2.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+        >
+          <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{label}</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-72 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="mb-1 font-bold text-[#38BDF8]">{title}</div>
+          <p className="leading-relaxed text-[#CBD5E1]">{description}</p>
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function ModelCalibrationCard({
+  title,
+  stat,
+}: {
+  title: string;
+  stat: ManifestModelStat;
+}) {
+  const beatsBaseline = stat.val_rmse <= stat.baseline_rmse;
+  return (
+    <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-bold text-[#F8FAFC]">{title}</h3>
+        <span className="font-mono-nums rounded-full border border-[#2A3650] bg-[#131A2A] px-2 py-0.5 text-[11px] font-semibold text-[#94A3B8]">
+          {stat.observed_edges.toLocaleString("en-US")} observed edges
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+          <div className="text-[11px] text-[#94A3B8]">Val RMSE</div>
+          <div className="font-mono-nums text-sm font-bold text-[#F8FAFC]">
+            {stat.val_rmse.toFixed(4)}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+          <div className="text-[11px] text-[#94A3B8]">Baseline RMSE</div>
+          <div
+            className={`font-mono-nums text-sm font-bold ${
+              beatsBaseline ? "text-[#34D399]" : "text-[#CBD5E1]"
+            }`}
+          >
+            {stat.baseline_rmse.toFixed(4)}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+          <div className="text-[11px] text-[#94A3B8]">Val MAE</div>
+          <div className="font-mono-nums text-sm font-bold text-[#F8FAFC]">
+            {stat.val_mae.toFixed(4)}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+          <div className="text-[11px] text-[#94A3B8]">Sign Accuracy</div>
+          <div className="font-mono-nums text-sm font-bold text-[#34D399]">
+            {(stat.sign_accuracy * 100).toFixed(1)}%
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface IntegrityCardItem {
+  key: string;
+  path: string;
+  loadMode: "Eager" | "Lazy";
+  rows: number | null;
+  bytes: number | null;
+  gzipBytes: number;
+  sha256Prefix: string | null;
+}
+
+export function StatusView({ bundle }: StatusViewProps) {
+  const { manifest } = bundle;
+  const freshness = getFreshnessSummary(
+    manifest.last_updated_utc || manifest.generated_at_utc,
+  );
+  const freshnessStatus = getFreshnessStatusLabel(
+    freshness.ageDays,
+    freshness.shortText,
+  );
+  const seasonDay = getSeasonDay(manifest.season_start_iso);
+  const bootKib = (manifest.boot_gzip_bytes / 1024).toFixed(1);
+  const withinBudget = manifest.boot_gzip_bytes < BOOT_BUDGET_BYTES;
+
+  const counterModel = manifest.model_metrics.counter_model;
+  const synergyModel = manifest.model_metrics.synergy_model;
+
+  const fileOrder = ["heroes", "tier_lists", "matrices", "hero_details"];
+  const orderedFileKeys = [
+    ...fileOrder.filter((k) => k in manifest.files),
+    ...Object.keys(manifest.files).filter((k) => !fileOrder.includes(k)),
+  ];
+
+  const integrityCards: IntegrityCardItem[] = [
+    {
+      key: "manifest",
+      path: "data/web/manifest.min.json",
+      loadMode: "Eager",
+      rows: manifest.hero_count,
+      bytes: null,
+      gzipBytes: manifest.boot_gzip_bytes,
+      sha256Prefix: null,
+    },
+    ...orderedFileKeys.map((key) => {
+      const stat: ManifestFileStat = manifest.files[key];
+      return {
+        key,
+        path: stat.path,
+        loadMode: (key === "hero_details" ? "Lazy" : "Eager") as
+          | "Eager"
+          | "Lazy",
+        rows: stat.rows,
+        bytes: stat.bytes,
+        gzipBytes: stat.gzip_bytes,
+        sha256Prefix: stat.sha256.slice(0, 12),
+      };
+    }),
+  ];
+
+  return (
+    <div className="space-y-4">
+      <section
+        aria-label="Data Freshness and Model Trust Header"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-5 w-5 text-[#34D399]" aria-hidden="true" />
+          <h1 className="text-lg font-bold text-[#F8FAFC]">
+            Data Freshness &amp; Model Trust
+          </h1>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#2A3650] bg-[#0B0F19] px-3 py-1 text-xs font-semibold text-[#F8FAFC]">
+          <span
+            className={`h-2 w-2 rounded-full ${freshness.dotClass}`}
+            aria-hidden="true"
+          />
+          <span>
+            Status: {freshnessStatus} ({freshness.shortText} ago)
+          </span>
+        </span>
+      </section>
+
+      {/* Card 1: Data Freshness & Season Context */}
+      <section
+        aria-label="Data Freshness and Season Context"
+        className="space-y-3 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <Activity className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+            Data Freshness &amp; Season Context
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3"
+            title={manifest.last_updated_utc}
+          >
+            <div className="text-xs text-[#94A3B8]">Last Data Sync</div>
+            <div className="mt-0.5 font-mono-nums text-xs sm:text-sm font-semibold text-[#F8FAFC] break-all">
+              {manifest.last_updated_utc}
+            </div>
+            <div className="mt-1 text-[11px] text-[#34D399]">
+              Updated {freshness.shortText} ago
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3"
+            title={manifest.generated_at_utc}
+          >
+            <div className="text-xs text-[#94A3B8]">Web Bundle Built</div>
+            <div className="mt-0.5 font-mono-nums text-xs sm:text-sm font-semibold text-[#F8FAFC] break-all">
+              {manifest.generated_at_utc}
+            </div>
+            <div className="mt-1 text-[11px] text-[#94A3B8]">
+              Deterministic static export
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3"
+            title={manifest.season_start_iso}
+          >
+            <div className="text-xs text-[#94A3B8]">Season Clock</div>
+            <div className="mt-0.5 font-mono-nums text-xs sm:text-sm font-semibold text-[#F8FAFC] break-all">
+              {manifest.season_start_iso}
+            </div>
+            <div className="mt-1 font-mono-nums text-[11px] text-[#FBBF24]">
+              {seasonDay !== null ? `Season Day ${seasonDay}` : "Active Season"}{" "}
+              · {manifest.hero_count} Heroes
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2A3650] bg-[#0B0F19] px-3 py-2 text-xs">
+          <span className="text-[#94A3B8]">
+            Eager Boot Payload (4 files combined)
+          </span>
+          <span
+            className={`font-mono-nums font-bold ${
+              withinBudget ? "text-[#34D399]" : "text-[#FBBF24]"
+            }`}
+          >
+            {bootKib} KiB gz / 200.0 KiB budget
+          </span>
+        </div>
+      </section>
+
+      {/* Card 2: Model Calibration */}
+      <section
+        aria-label="Model Calibration"
+        className="space-y-3 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Database className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
+            <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+              Model Calibration (Held-Out Raw Edge Cross-Validation)
+            </h2>
+          </div>
+        </div>
+
+        <div className="space-y-2.5">
+          {counterModel && (
+            <ModelCalibrationCard title="Counter Model" stat={counterModel} />
+          )}
+          {synergyModel && (
+            <ModelCalibrationCard title="Synergy Model" stat={synergyModel} />
+          )}
+        </div>
+
+        <p className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3 text-xs leading-relaxed text-[#CBD5E1]">
+          Validation metrics are evaluated strictly on held-out raw Moonton
+          GMS matchup edges (with zero mirrored-pair or prior leakage).{" "}
+          <strong className="text-[#CCFBF1]">Official GMS</strong> badges mark
+          direct empirical Moonton win-rate edges, while{" "}
+          <strong className="text-[#F8FAFC]">Kit Model Est.</strong> badges
+          mark unrecorded pairs imputed via our Kit-Feature Ridge + ALS latent
+          factor model.
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          <MetricDefinitionPopover
+            label="RMSE & Baseline"
+            title="Root Mean Squared Error (RMSE)"
+            description="Measures prediction error on held-out win-rate lift (clipped to ±0.15). Lower than Baseline RMSE means the Kit-Ridge + ALS model beats predicting the global mean lift."
+          />
+          <MetricDefinitionPopover
+            label="MAE"
+            title="Mean Absolute Error (MAE)"
+            description="Average absolute difference between predicted matchup lift and observed GMS win-rate lift (e.g., 0.0304 ≈ ±3.0% win-rate lift)."
+          />
+          <MetricDefinitionPopover
+            label="Sign Accuracy"
+            title="Direction / Sign Accuracy"
+            description="Percentage of held-out matchups where the model correctly predicts whether a hero has a positive (+) or negative (−) matchup edge."
+          />
+        </div>
+      </section>
+
+      {/* Card 3: Refresh Cadence & Manual Trigger */}
+      <section
+        aria-label="Refresh Cadence and Manual Trigger"
+        className="space-y-3 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <CalendarClock className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+            Refresh Cadence &amp; Manual Trigger
+          </h2>
+        </div>
+
+        <ul className="space-y-1.5 text-xs text-[#CBD5E1]">
+          <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
+            <span className="font-semibold text-[#F8FAFC]">
+              Weekly Auto Refresh (Ranks + Model + Web Export)
+            </span>
+            <span className="font-mono-nums text-[#38BDF8]">
+              Sundays 01:30 UTC
+            </span>
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
+            <span className="font-semibold text-[#F8FAFC]">
+              Diff-Only Hero Images
+            </span>
+            <span className="font-mono-nums text-[#38BDF8]">
+              Sundays 03:00 UTC
+            </span>
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
+            <span className="font-semibold text-[#F8FAFC]">
+              Seasonal Static, Combos &amp; Deep Matchups
+            </span>
+            <span className="font-mono-nums text-[#FBBF24]">
+              Manual patch trigger
+            </span>
+          </li>
+        </ul>
+
+        <div>
+          <a
+            href={ACTIONS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#38BDF8] bg-[#38BDF8]/15 px-4 text-xs sm:text-sm font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8]/25"
+          >
+            <span>Open GitHub Actions Manual Refresh</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      {/* Card 4: Bundle Integrity */}
+      <section
+        aria-label="Bundle Integrity"
+        className="space-y-3 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <PackageCheck className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+            Bundle Integrity (data/web/*.min.json)
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {integrityCards.map((item) => (
+            <article
+              key={item.key}
+              className="space-y-1.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-nums text-xs font-bold text-[#F8FAFC]">
+                  {item.key}
+                </span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ${
+                    item.loadMode === "Lazy"
+                      ? "border border-[#FBBF24]/40 bg-[#78350F]/30 text-[#FEF3C7]"
+                      : "bg-[#0F766E] text-[#CCFBF1]"
+                  }`}
+                >
+                  {item.loadMode}
+                </span>
+              </div>
+
+              <div className="truncate font-mono-nums text-[11px] text-[#94A3B8]">
+                {item.path}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-nums text-[11px] text-[#CBD5E1]">
+                {item.rows !== null && (
+                  <span>
+                    {item.key === "manifest" ? "Heroes" : "Rows"}:{" "}
+                    {item.rows.toLocaleString("en-US")}
+                  </span>
+                )}
+                {item.bytes !== null && (
+                  <span>Raw: {(item.bytes / 1024).toFixed(1)} KiB</span>
+                )}
+                <span className="text-[#34D399]">
+                  {item.key === "manifest" ? "Boot Total" : "Gzip"}:{" "}
+                  {(item.gzipBytes / 1024).toFixed(1)} KiB gz
+                </span>
+              </div>
+
+              <div className="font-mono-nums text-[11px] text-[#94A3B8]">
+                {item.sha256Prefix
+                  ? `SHA-256: ${item.sha256Prefix}…`
+                  : "Index & Model Metrics Manifest"}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

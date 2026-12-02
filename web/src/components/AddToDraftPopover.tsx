@@ -14,6 +14,8 @@ interface AddToDraftPopoverProps {
     preferredLane?: string,
   ) => DraftInsertResult;
   onNavigate: (route: AppRoute) => void;
+  alwaysShowLabel?: boolean;
+  buttonLabel?: string;
 }
 
 export function AddToDraftPopover({
@@ -21,6 +23,8 @@ export function AddToDraftPopover({
   inDraft,
   onAdd,
   onNavigate,
+  alwaysShowLabel = false,
+  buttonLabel,
 }: AddToDraftPopoverProps) {
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState<DraftInsertResult | null>(null);
@@ -48,7 +52,9 @@ export function AddToDraftPopover({
               ? `${hero.name} is already in draft`
               : `Add ${hero.name} to draft`
           }
-          className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors ${
+          className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-lg border ${
+            alwaysShowLabel ? "px-3" : "px-2"
+          } text-xs font-semibold transition-colors ${
             inDraft
               ? "border-[#38BDF8]/60 bg-[#38BDF8]/15 text-[#38BDF8]"
               : "border-[#2A3650] bg-[#1B2438] text-[#F8FAFC] hover:border-[#38BDF8] hover:text-[#38BDF8]"
@@ -59,8 +65,12 @@ export function AddToDraftPopover({
           ) : (
             <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
           )}
-          <span className="hidden min-[480px]:inline">
-            {inDraft ? "In Draft" : "Draft"}
+          <span
+            className={
+              alwaysShowLabel ? "inline" : "hidden min-[480px]:inline"
+            }
+          >
+            {inDraft ? "In Draft" : (buttonLabel ?? "Draft")}
           </span>
         </button>
       </Popover.Trigger>

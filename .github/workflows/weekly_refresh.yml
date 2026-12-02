@@ -58,6 +58,8 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   refresh:
@@ -141,8 +143,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-# Batch 5 (F5-S1) workflow_call chaining readiness:
-# Once .github/workflows/deploy_pages.yml is added, attach a `deploy-pages` job:
-#   needs: refresh
-#   if: ${{ needs.refresh.outputs.data_changed == 'true' }}
-#   uses: ./.github/workflows/deploy_pages.yml
+  deploy-pages:
+    needs: refresh
+    if: ${{ needs.refresh.outputs.data_changed == 'true' }}
+    uses: ./.github/workflows/deploy_pages.yml

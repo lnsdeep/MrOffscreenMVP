@@ -2,10 +2,10 @@
 
 **Author**: UI/UX Designer (co-designed with Domain Expert; Mobile-First Alignment synced with Architect & Front-End)  
 **Target**: `web/` (Vite + TypeScript static SPA on GitHub Pages)  
-**Status**: Architect Feasibility Approved + Mobile-First (`360px`–`390px`) Aligned (Batches 3–4 Done & Approved in `QA_GATE.md`; Batch 5 Pending)  
+**Status**: Complete & Approved — Architect Feasibility Approved + Mobile-First (`360px`–`390px`) Aligned (Batches 3–5 `F4-S1`–`F4-S4` & `F5-S1` Done & `APPROVED` in `QA_GATE.md`)  
 **Upstream Contracts**: `.agents/team/ARCHITECTURE.md` (§5), `.agents/team/BACKLOG.md` (`F3`, `F4`), `data/processed/meta.json`
 
-> **Batches 3–4 Implementation Note (`F4-S1`–`F4-S3`)**: The `web/` SPA scaffold (`52px` single-row Context Bar, mobile bottom nav / desktop top nav, hash routing, `localStorage` persistence), **Tab 1: Meta Tier List (`#/tier-list`)**, and **Tab 2: 5v5 Draft Room & Counter/Ban Advisor (`#/draft`)** (including `draftEngine.ts`, 10-slot flex-lane board with mobile Radix `Popover`, rank-aware stacked `6`/`10` Ban Tray, `max-h-[85dvh]` `Radix Dialog` Hero Picker, `aria-live="polite"` Win Probability Gauge, 4-way edge pills, comp warnings, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` badges) are `Done` (`Batch 4 F4-S3 Approved in QA_GATE.md`). Full implementations of `#/heroes` and `#/status` (`F4-S4`) remain scoped in Batch 5 below and currently render clean preview placeholders (`PlaceholderViews.tsx`) preserving hash navigation.
+> **Batches 3–5 Implementation Note (`F4-S1`–`F4-S4` — `Done`, `QA_GATE.md = APPROVED`)**: All 4 SPA tabs are implemented and QA-verified across 56 Playwright viewport/mount/route checks: `web/` scaffold (`52px` single-row Context Bar, mobile bottom nav / desktop top nav, hash routing, `localStorage` persistence), **Tab 1: Meta Tier List (`#/tier-list`)**, **Tab 2: 5v5 Draft Room & Counter/Ban Advisor (`#/draft`)**, **Tab 3: Hero & Matchup Explorer (`#/heroes`)** (133-hero `squarehead`→`head` grid, `100dvh`/`92dvh` mobile detail sheet or `480px` desktop split pane, lazy `hero_details.min.json`, conditional `combos.length > 0`, Top 10 Counters/Countered-By/Synergies), and **Tab 4: Data Freshness & Model Trust (`#/status`)** (`manifest.min.json`, CV metrics, manual Actions link, `grid-cols-1 sm:grid-cols-2` Bundle Integrity cards).
 
 ---
 
@@ -238,7 +238,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - Displays human-friendly relative time + exact UTC ISO tooltip for `last_updated_utc` and `season_start_iso`.
 - Explains RMSE vs baseline RMSE and Sign Accuracy in plain language so non-ML players understand why `Observed` edges are empirical and `Model-Predicted` edges come from Kit-Ridge + ALS imputation.
 - **Bundle Integrity Cards**: Renders `manifest`, `heroes`, `tier_lists`, `matrices`, and `hero_details (lazy)` as a responsive `grid-cols-1 sm:grid-cols-2 gap-2` card list (showing raw/gzipped bytes, row counts, and SHA-256 prefix) instead of a 5-column horizontal strip.
-- Manual refresh link points to the repository's GitHub Actions `weekly_refresh.yml` dispatch page (`https://github.com/<owner>/<repo>/actions/workflows/weekly_refresh.yml`, configurable via build env/repo constant with fallback to GitHub Actions root).
+- Manual refresh link points to the repository's GitHub Actions `weekly_refresh.yml` dispatch page (`https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml`, configurable via `VITE_GITHUB_ACTIONS_URL`).
 
 ---
 
@@ -329,8 +329,8 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 
 | Reviewer Role | Review Scope | Status | Date / Notes |
 | :--- | :--- | :--- | :--- |
-| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/10 bans, comp warnings, sign conventions, `360px` draft usability | `Aligned` | **2026-11-29**: Co-designed mobile-first draft/ban tray & `localStorage` persistence; verify final UAT in F4 |
-| **Technical Architect** | Static GitHub Pages feasibility, `< 200 KB` columnar/diff-delta budget, `matrices.min.json` bitsets, `DraftEngine` slot parity (`±0.0005`) | `Approved` | **2026-11-29**: Feasibility & mobile-first payload/parity contracts synced into `ARCHITECTURE.md` §5 |
-| **UI/UX Designer** | `360px`–`390px` zero-overflow layout, `>= 44×44px` touch targets, `dvh` sheets, `squarehead`→`head` priority, WCAG AA | `Aligned` | **2026-11-29**: All 8 `360×800` layout fixes incorporated in `UX_DESIGN.md` §1–§4 |
-| **Front-End Developer** | Tailwind/Radix implementation feasibility (`Popover` slot actions, `grid-cols-4`, `dvh`, `localStorage` `try/catch`) | `Aligned` | **2026-11-29**: Confirmed stack compatibility for Batches 3–5 (`F4-S1`..`F4-S4`) |
-| **Business Analyst** | Alignment with `BACKLOG.md` `F2-S3`, `F3-S1`, `F4-S0`..`F4-S4`, `F5-S1..S2` Acceptance Criteria | `Synced` | **2026-11-29**: Synced into `BACKLOG.md` (preserving `5 Features, 15 Stories, 49 Tasks`) |
+| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/10 bans, comp warnings, sign conventions, `360px` draft usability | `Verified` | **2026-12-02**: Co-designed mobile-first draft/ban tray & `localStorage` persistence; Match Presence (`pick_rate * 10`), provenance badges, & Beatrix/Draft domain values verified in `F5-S1-T5`/`F5-S2` |
+| **Technical Architect** | Static GitHub Pages feasibility, `< 200 KB` columnar/diff-delta budget, `matrices.min.json` bitsets, `DraftEngine` slot parity (`±0.0005`) | `Approved` | **2026-11-29**: Feasibility & mobile-first payload/parity contracts synced into `ARCHITECTURE.md` §5; `164,859 B` gz boot & `DraftEngine` parity verified in `F5-S2` |
+| **UI/UX Designer** | `360px`–`390px` zero-overflow layout, `>= 44×44px` touch targets, `dvh` sheets, `squarehead`→`head` priority, WCAG AA | `Approved` | **2026-12-02 (`F5-S1-T5`)**: Pre-QA Playwright audit across `360×800`, `390×844`, `1280×800`, subpath `/MrOffscreenMVP/`, lazy `hero_details`, offline SVG fallbacks, `Escape` focus restore, and WCAG AA tokens (`18.3:1`) approved |
+| **Front-End Developer** | Tailwind/Radix implementation feasibility (`Popover` slot actions, `grid-cols-4`, `dvh`, `localStorage` `try/catch`) | `Done` | **2026-12-02**: All 4 tabs (`F4-S1`–`F4-S4`) built, `48/48` Vitest tests & `tsc --noEmit` passing |
+| **Business Analyst & QA** | Alignment with `BACKLOG.md` `F2-S3`, `F3-S1`, `F4-S0`..`F4-S4`, `F5-S1..S2` Acceptance Criteria & 5-layer release gate | `Approved` | **2026-12-02 (`F5-S2`)**: `56/56` Playwright cells + deep E2E + docs continuity verified; `F4-S0`..`F5-S2` `Done` and `APPROVED` in `QA_GATE.md` |

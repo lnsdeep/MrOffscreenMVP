@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HeroAvatar } from "../components/HeroAvatar";
 import { HeroPickerDialog } from "../components/HeroPickerDialog";
 import { LaneIcon } from "../components/LaneIcon";
+import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { TierBadge } from "../components/TierBadge";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
 import type {
@@ -77,18 +78,6 @@ function edgeBadgeClass(val: number): string {
     return "border-[#FB7185]/35 bg-[#881337]/40 text-[#FDA4AF]";
   }
   return "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8]";
-}
-
-function ProvenanceBadge({ observed }: { observed: boolean }) {
-  return observed ? (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-[#0F766E] px-2 py-0.5 text-[11px] font-semibold leading-none text-[#CCFBF1]">
-      Official GMS
-    </span>
-  ) : (
-    <span className="inline-flex shrink-0 items-center rounded-full border border-[#334155] bg-[#0B0F19] px-2 py-0.5 text-[11px] font-semibold leading-none text-[#CBD5E1]">
-      Kit Model Est.
-    </span>
-  );
 }
 
 interface EdgePillProps {

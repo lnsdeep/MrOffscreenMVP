@@ -21,10 +21,8 @@ import {
 } from "./state/persistence";
 import { useHashRoute } from "./state/router";
 import { DraftView } from "./views/DraftView";
-import {
-  HeroesPlaceholderView,
-  StatusPlaceholderView,
-} from "./views/PlaceholderViews";
+import { HeroesView } from "./views/HeroesView";
+import { StatusView } from "./views/StatusView";
 import { TierListView } from "./views/TierListView";
 
 interface AppProps {
@@ -232,11 +230,16 @@ export function App({
           />
         )}
         {route === "heroes" && (
-          <HeroesPlaceholderView bundle={bundle} onNavigate={navigate} />
+          <HeroesView
+            bundle={bundle}
+            context={context}
+            draft={draft}
+            dataBasePath={dataBasePath}
+            onAddToDraft={handleAddToDraft}
+            onNavigate={navigate}
+          />
         )}
-        {route === "status" && (
-          <StatusPlaceholderView bundle={bundle} onNavigate={navigate} />
-        )}
+        {route === "status" && <StatusView bundle={bundle} />}
       </main>
 
       <BottomNav
