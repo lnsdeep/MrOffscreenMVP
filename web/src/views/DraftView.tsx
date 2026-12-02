@@ -19,6 +19,7 @@ import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { TierBadge } from "../components/TierBadge";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
 import type {
+  BanLimit,
   BootBundle,
   ContextState,
   DraftState,
@@ -44,7 +45,7 @@ interface DraftViewProps {
   context: ContextState;
   draft: DraftState;
   onDraftChange: (next: DraftState) => void;
-  onBanLimitManualChange: (limit: 6 | 10) => void;
+  onBanLimitManualChange: (limit: BanLimit) => void;
   onResetDraft: () => void;
 }
 
@@ -624,7 +625,7 @@ export function DraftView({
             aria-label="Ban limit"
             className="inline-flex rounded-lg border border-[#2A3650] bg-[#0B0F19] p-0.5"
           >
-            {([6, 10] as const).map((limit) => {
+            {([6, 8, 10] as const).map((limit) => {
               const active = draft.banLimit === limit;
               return (
                 <button

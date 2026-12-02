@@ -164,13 +164,15 @@ export interface ContextState {
   days: number;
 }
 
+export type BanLimit = 6 | 8 | 10;
+
 export interface DraftState {
   allyIds: (number | null)[];
   enemyIds: (number | null)[];
   allyLanes: (LaneSlug | null)[];
   enemyLanes: (LaneSlug | null)[];
   bans: number[];
-  banLimit: 6 | 10;
+  banLimit: BanLimit;
 }
 
 export interface CompositionAnalysis {

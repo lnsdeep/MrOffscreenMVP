@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { ContextBar } from "./components/ContextBar";
 import { loadBootBundle } from "./data/loader";
-import type { BootBundle, ContextState, DraftState } from "./data/types";
+import type { BanLimit, BootBundle, ContextState, DraftState } from "./data/types";
 import {
   addHeroToDraft,
   createEmptyDraft,
@@ -152,7 +152,7 @@ export function App({
   }, []);
 
   const handleBanLimitManualChange = useCallback(
-    (limit: 6 | 10) => {
+    (limit: BanLimit) => {
       setBanLimitOverridden(true);
       setDraft((prev) => setDraftBanLimit(prev, limit));
     },

@@ -100,7 +100,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 
 ```text
 +-------------------------------------------------------+
-| DRAFT   [6 | 10*]                     [⇄]  [↺]        |  <- Compact header (44×44px icon btns)
+| DRAFT   [6 | 8 | 10*]                 [⇄]  [↺]        |  <- Compact header (44×44px icon btns)
 +-------------------------------------------------------+
 | BLUE BANS: [x] [x] [x] [ ] [ ]        <- Row 1 (44×44)|  <- Stacked 2-row Ban Tray (<640px)
 | RED BANS:  [x] [x] [ ] [ ] [ ]        <- Row 2 (44×44)|     (Side-by-side on >=640px)
@@ -126,19 +126,19 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 +-------------------------------------------------------+
 ```
 **Behavior & Interaction States**:
-- **Compact Draft Header**: Left: `DRAFT` + `[6 | 10]` segmented control; Right: `[⇄]` (Swap Sides) & `[↺]` (Reset) `44×44px` icon-buttons with accessible `aria-label`s.
+- **Compact Draft Header**: Left: `DRAFT` + `[6 | 8 | 10]` segmented control; Right: `[⇄]` (Swap Sides) & `[↺]` (Reset) `44×44px` icon-buttons with accessible `aria-label`s.
 - **Rank-Aware Stacked Ban Tray**:
   - `< 640px`: Stacked 2-row tray (`BLUE BANS` row + `RED BANS` row), each ban slot enforcing `min-w-[44px] min-h-[44px]` (`squarehead`→`head` portrait inside).
   - `>= 640px`: Side-by-side Blue/Red ban tray.
-  - `6 Bans` (3 Blue + 3 Red — `epic`/`legend` standard) vs `10 Bans` (5 Blue + 5 Red — `mythic`/`honor`/`glory`/`all` standard). Rank changes auto-default to `10 Bans` (`mythic`/`honor`/`glory`/`all`) or `6 Bans` (`epic`/`legend`) unless manually overridden; only active `banLimit` (`3` or `5` per side) slots count toward excluded heroes.
+  - `6 Bans` (`3` Blue + `3` Red — `epic` standard), `8 Bans` (`4` Blue + `4` Red — `legend` standard), vs `10 Bans` (`5` Blue + `5` Red — `mythic`/`honor`/`glory`/`all` standard). Rank changes auto-default to `6 Bans` (`epic`), `8 Bans` (`legend`), or `10 Bans` (`mythic`/`honor`/`glory`/`all`) unless manually overridden; only active `banLimit` (`3`, `4`, or `5` per side) slots count toward excluded heroes.
 - **10-Slot Lane Board (Flex-Pick Slot Parity & Zero-Overlap Mobile Slots)**:
   - Fixed 5-row lane grid (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`) side-by-side (`Ally | Lane | Enemy`) so all 10 slots fit cleanly within `~553px` on `360×800` without horizontal overflow.
   - **Mobile (`< 640px`)**: Each filled slot (`~142px` width at `360px`) is a **single** `min-h-[48px]` `<button>` (`[28px squarehead/head avatar + min-w-0 truncate hero name]`) opening a 2-action Radix `Popover` (`Replace Hero` / `Clear Slot`). This guarantees `~96px` name visibility, `>= 44×44px` touch area, and zero overlapping bounding rects.
   - **Desktop (`>= 640px`)**: Shows inline `[Change]` + `[×]` buttons (`>= 44×44px`).
   - Flex picks are allowed in any slot; assigned slot lanes (`ally_lanes` / `enemy_lanes`) are passed into `predictDraft` / Python `DraftEngine` (`primary_lane` fallback when omitted/unassigned), preventing false `Double Lane` penalties on legitimate flex picks while preserving `±0.0005` (`5e-4`) parity vs unquantized Python Parquet `DraftEngine` (and exact parity on quantized `data/web/` inputs). Clicking an empty lane slot pre-filters the Hero Picker modal/drawer *and* Advisor to that lane (with a `Show All Heroes` toggle).
 - **Hero Picker Drawer / Modal (`Radix Dialog`)**:
-  - Bottom sheet (`max-h-[85dvh]`, using dynamic viewport `dvh` rather than `vh`) on mobile; centered modal (`560px`) on desktop.
-  - Auto-focuses search input on desktop (tappable on mobile to avoid unwanted keyboard pop), includes lane/role chips, and **disables/dims** heroes already picked or banned across Blue, Red, and active Ban trays (with tooltip/label `Picked` / `Banned`).
+  - **Keyboard-safe top-anchored sheet on mobile (`< 640px`)**: Anchored at `top-0` (`inset-x-0 top-0 rounded-b-2xl max-h-[92dvh]`) and dynamically bounded to `window.visualViewport` (`top`, `height`) alongside `interactive-widget=resizes-content` in `index.html`, so narrowing search results shrink upward toward the top of the screen and stay visible **above** the open virtual keyboard (never collapsing to `bottom-0` behind the keyboard); centered `560px` modal (`max-h-[82dvh]`) on desktop (`>= 640px`).
+  - Auto-focuses search input on desktop (tappable on mobile to avoid unwanted keyboard pop), places `[Search]` + `[Role <select>]` on a single compact row above horizontal `Lane` chips (`sr-only` `Dialog.Description`, scrolling results back to top on filter change), and **disables/dims** heroes already picked or banned across Blue, Red, and active Ban trays (with tooltip/label `Picked` / `Banned`).
 - **Live Win Probability Bar & 4-Part Edge Breakdown**:
   - `ally_win_prob` vs `enemy_win_prob` animated bar (`50.0% / 50.0%` neutral baseline when empty).
   - 4 semantic edge pills in `grid-cols-2 sm:grid-cols-4 gap-1.5` matching Python `DraftEngine.predict_draft`: `Meta` (`meta_edge`), `Counter` (`counter_edge`), `Synergy` (`synergy_edge`), `Comp` (`comp_edge`), formatted with signed values (`+0.24` / `-0.14`).
@@ -282,7 +282,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 
 ### Keyboard Navigation & Accessibility
 - Landmark structure (`<header>`, `<nav aria-label="Primary">`, `<main>`, `<section>`).
-- Arrow-key navigation inside tab bars and radio pill groups (`6/10 bans`, advisor mode); `Escape` closes Hero Picker modal and Hero Detail sheet, returning focus to trigger button.
+- Arrow-key navigation inside tab bars and radio pill groups (`6/8/10 bans`, advisor mode); `Escape` closes Hero Picker modal and Hero Detail sheet, returning focus to trigger button.
 - Visible `:focus-visible` outline (`2px solid #38BDF8`, `offset: 2px`) across all interactive controls.
 - Screen-reader `aria-live="polite"` region announces updated Draft Win Probability (`"Blue win probability 54.8%"`) and filtered result counts.
 
@@ -314,8 +314,8 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
    - **Approved**: Both Python `DraftEngine.predict_draft` (`_composition_score`) and TS `draftEngine.ts` (`predictDraft`) accept optional `ally_lanes` / `enemy_lanes` slot overrides (`allyLanes` / `enemyLanes` in TS), falling back to `hero.primary_lane` when omitted/unassigned. This preserves `±0.0005` (`5e-4`) parity against unquantized Python Parquet `DraftEngine` (accounting for `scale=10000` `±5e-5` Int16 rounding across 35 matrix lookups) and exact parity on quantized `data/web/` inputs, while supporting legitimate flex picks without false `Double Lane` warnings.
 5. **Lane Icons & Offline Fallback**:
    - **Approved**: `manifest.min.json` `lanes` is keyed by numeric CMS ID strings (`"1"`–`"5"`, e.g., `"1": "EXP Lane"`, `"2": "Mid Lane"`, `"3": "Roam"`, `"4": "Jungle"`, `"5": "Gold Lane"`). `web/` maps lane slug (`exp`/`mid`/`roam`/`jungle`/`gold`) ↔ CMS numeric ID to render `manifest.lanes[cmsId].icon` CDN URLs with 5 inline `<svg>` lane fallbacks bundled directly in `web/` (zero `assets/lanes/` scraper or staging complexity).
-6. **Rank-Aware 6/10 Bans & Client-Side Ban Advisor (`F4-S3`)**:
-   - **Approved**: Auto-default `6` bans (3/side) for `epic`/`legend` and `10` bans (5/side) for `mythic`/`honor`/`glory`/`all` (manual override supported; only active `banLimit` slots exclude heroes). Ban Advisor runs synchronously in `O(133)` (< 1 ms) using `contest_rate`, `meta_score`, counter lift against locked allies, and open enemy lane relevance.
+6. **Rank-Aware 6/8/10 Bans & Client-Side Ban Advisor (`F4-S3`)**:
+   - **Approved**: Auto-default `6` bans (3/side) for `epic`, `8` bans (4/side) for `legend`, and `10` bans (5/side) for `mythic`/`honor`/`glory`/`all` (manual override supported; only active `banLimit` slots exclude heroes). Ban Advisor runs synchronously in `O(133)` (< 1 ms) using `contest_rate`, `meta_score`, counter lift against locked allies, and open enemy lane relevance.
 7. **Static Subpath Compatibility**:
    - Vite `base: "./"`, hash routing `#/...`, and pre-build staging of `data/web/` + `assets/heroes/` into `web/public/` guarantee zero path breakage on GitHub Pages.
 
@@ -324,12 +324,12 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - **Key Decisions**:
   - Single-row `52px` sticky Context Bar (`DraftLab`, `max-w-[116px]` Rank `<select>` with short labels `< 480px`, compact Timeframe `<select>`, compact Freshness pill, `min-h-[44px]`) + `<main>` bottom clearance `pb-[calc(72px+env(safe-area-inset-bottom))]` on `< 768px`.
   - `#/tier-list`: non-sticky split filters on `< 640px` + horizontal-scroll lane chips + 2-row mobile card (`grid-cols-4` stat strip).
-  - `#/draft`: compact Draft header, stacked 2-row `44×44px` Ban Tray on `< 640px`, `grid-cols-2 sm:grid-cols-4` Edge pills, single `min-h-[48px]` slot button opening Radix `Popover` (`Replace Hero` / `Clear Slot`) on `< 640px`, 2-line Advisor cards, `max-h-[85dvh]` mobile bottom sheet, and `localStorage` draft + context persistence (`try/catch`).
+  - `#/draft`: compact Draft header (`[6 | 8 | 10]`), stacked 2-row `44×44px` Ban Tray on `< 640px`, `grid-cols-2 sm:grid-cols-4` Edge pills, single `min-h-[48px]` slot button opening Radix `Popover` (`Replace Hero` / `Clear Slot`) on `< 640px`, 2-line Advisor cards, top-anchored `visualViewport`-aware mobile Hero Picker sheet, and `localStorage` draft + context persistence (`try/catch`).
   - `#/heroes` & `#/status`: horizontal-scroll/`<select>` filters on `< 640px`, `squarehead`→`head` dense thumbnails (`~4.9 MB` 4G savings), `grid-cols-2 sm:grid-cols-4` Kit Ratings, wrapping Skill Tabs, 2-line Matchup rows, `100dvh`/`92dvh` detail sheet, and `grid-cols-1 sm:grid-cols-2` Bundle Integrity cards.
 
 | Reviewer Role | Review Scope | Status | Date / Notes |
 | :--- | :--- | :--- | :--- |
-| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/10 bans, comp warnings, sign conventions, `360px` draft usability | `Verified` | **2026-12-02**: Co-designed mobile-first draft/ban tray & `localStorage` persistence; Match Presence (`pick_rate * 10`), provenance badges, & Beatrix/Draft domain values verified in `F5-S1-T5`/`F5-S2` |
+| **Domain Expert** | MLBB draft workflows, defaults (`glory` 7d), 6/8/10 bans, comp warnings, sign conventions, `360px` draft usability | `Verified` | **2026-12-02**: Co-designed mobile-first draft/ban tray (`6/8/10` bans) & `localStorage` persistence; Match Presence (`pick_rate * 10`), provenance badges, & Beatrix/Draft domain values verified in `F5-S1-T5`/`F5-S2` |
 | **Technical Architect** | Static GitHub Pages feasibility, `< 200 KB` columnar/diff-delta budget, `matrices.min.json` bitsets, `DraftEngine` slot parity (`±0.0005`) | `Approved` | **2026-11-29**: Feasibility & mobile-first payload/parity contracts synced into `ARCHITECTURE.md` §5; `164,859 B` gz boot & `DraftEngine` parity verified in `F5-S2` |
 | **UI/UX Designer** | `360px`–`390px` zero-overflow layout, `>= 44×44px` touch targets, `dvh` sheets, `squarehead`→`head` priority, WCAG AA | `Approved` | **2026-12-02 (`F5-S1-T5`)**: Pre-QA Playwright audit across `360×800`, `390×844`, `1280×800`, subpath `/MrOffscreenMVP/`, lazy `hero_details`, offline SVG fallbacks, `Escape` focus restore, and WCAG AA tokens (`18.3:1`) approved |
 | **Front-End Developer** | Tailwind/Radix implementation feasibility (`Popover` slot actions, `grid-cols-4`, `dvh`, `localStorage` `try/catch`) | `Done` | **2026-12-02**: All 4 tabs (`F4-S1`–`F4-S4`) built, `48/48` Vitest tests & `tsc --noEmit` passing |

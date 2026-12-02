@@ -75,15 +75,79 @@ export function HeroPickerDialog({
   const [query, setQuery] = useState("");
   const [laneFilter, setLaneFilter] = useState<LaneSlug | "all">(initialLane);
   const [roleFilter, setRoleFilter] = useState<string>("all");
+  const [isDesktopSm, setIsDesktopSm] = useState<boolean>(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return false;
+    }
+    return window.matchMedia("(min-width: 640px)").matches;
+  });
+  const [vvBounds, setVvBounds] = useState<{
+    top: number;
+    height: number;
+  } | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return;
+    }
+    const mq = window.matchMedia("(min-width: 640px)");
+    const onChange = () => setIsDesktopSm(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!open || isDesktopSm || typeof window === "undefined") {
+      setVvBounds(null);
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) {
+      setVvBounds(null);
+      return;
+    }
+    const updateBounds = () => {
+      setVvBounds({
+        top: Math.max(0, Math.round(vv.offsetTop)),
+        height: Math.max(240, Math.floor(vv.height)),
+      });
+    };
+    updateBounds();
+    vv.addEventListener("resize", updateBounds);
+    vv.addEventListener("scroll", updateBounds);
+    window.addEventListener("resize", updateBounds);
+    return () => {
+      vv.removeEventListener("resize", updateBounds);
+      vv.removeEventListener("scroll", updateBounds);
+      window.removeEventListener("resize", updateBounds);
+    };
+  }, [open, isDesktopSm]);
 
   useEffect(() => {
     if (open) {
       setQuery("");
       setLaneFilter(initialLane);
       setRoleFilter("all");
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
     }
   }, [open, initialLane]);
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
+  }, [query, laneFilter, roleFilter]);
 
   const sliceKey = `${rankTier}:${daysWindow}`;
   const tierMap = useMemo(
@@ -147,14 +211,22 @@ export function HeroPickerDialog({
               restoreFocusEl.focus();
             }
           }}
-          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] w-full flex-col rounded-t-2xl border-t border-[#2A3650] bg-[#131A2A] p-3.5 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[82dvh] sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-4"
+          style={
+            !isDesktopSm && vvBounds
+              ? {
+                  top: `${vvBounds.top}px`,
+                  maxHeight: `${vvBounds.height}px`,
+                }
+              : undefined
+          }
+          className="fixed inset-x-0 top-0 z-50 flex max-h-[92dvh] w-full flex-col rounded-b-2xl border-b border-[#2A3650] bg-[#131A2A] p-3 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[82dvh] sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-4"
         >
-          <div className="mb-2.5 flex items-center justify-between gap-2">
-            <div>
-              <Dialog.Title className="text-base font-bold text-[#F8FAFC]">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <Dialog.Title className="truncate text-base font-bold text-[#F8FAFC]">
                 {title}
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-[#94A3B8]">
+              <Dialog.Description className="sr-only">
                 Select an available hero. Heroes already picked or banned are
                 disabled.
               </Dialog.Description>
@@ -170,21 +242,36 @@ export function HeroPickerDialog({
             </Dialog.Close>
           </div>
 
-          <div className="space-y-2 pb-2.5">
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
-                aria-hidden="true"
-              />
-              <input
-                ref={searchRef}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search hero..."
-                aria-label="Search heroes in picker"
-                className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] pl-9 pr-3 text-sm text-[#F8FAFC] placeholder-[#94A3B8]"
-              />
+          <div className="space-y-2 pb-2">
+            <div className="grid grid-cols-[minmax(0,1fr)_118px] gap-2 sm:grid-cols-[minmax(0,1fr)_150px]">
+              <div className="relative min-w-0">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={searchRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search hero..."
+                  aria-label="Search heroes in picker"
+                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] pl-9 pr-3 text-sm text-[#F8FAFC] placeholder-[#94A3B8]"
+                />
+              </div>
+
+              <select
+                aria-label="Filter by role"
+                value={roleFilter}
+                onChange={(e) => setRoleFilter(e.target.value)}
+                className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs sm:text-sm font-medium text-[#F8FAFC]"
+              >
+                {ROLE_OPTIONS.map((role) => (
+                  <option key={role} value={role}>
+                    {role === "all" ? "All Roles" : role}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div
@@ -225,34 +312,12 @@ export function HeroPickerDialog({
                 );
               })}
             </div>
-
-            <div
-              role="group"
-              aria-label="Filter by role"
-              className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5"
-            >
-              {ROLE_OPTIONS.map((role) => {
-                const active = roleFilter === role;
-                return (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => setRoleFilter(role)}
-                    aria-pressed={active}
-                    className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                      active
-                        ? "border-[#FBBF24] bg-[#FBBF24]/15 text-[#FBBF24]"
-                        : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
-                    }`}
-                  >
-                    {role === "all" ? "All Roles" : role}
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
-          <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+          <div
+            ref={listRef}
+            className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5"
+          >
             {filteredHeroes.length === 0 ? (
               <div className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-6 text-center text-sm text-[#94A3B8]">
                 No heroes match your filters.

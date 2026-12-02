@@ -1,4 +1,5 @@
 import type {
+  BanLimit,
   ContextState,
   DraftState,
   HeroesBundle,
@@ -22,7 +23,7 @@ export const DEFAULT_SLOT_LANES: readonly LaneSlug[] = [
   "gold",
 ];
 
-export function createEmptyDraft(banLimit: 6 | 10 = 10): DraftState {
+export function createEmptyDraft(banLimit: BanLimit = 10): DraftState {
   return {
     allyIds: [null, null, null, null, null],
     enemyIds: [null, null, null, null, null],
@@ -164,7 +165,10 @@ export function sanitizeDraftState(
     return createEmptyDraft();
   }
 
-  const banLimit: 6 | 10 = draft.banLimit === 6 ? 6 : 10;
+  const banLimit: BanLimit =
+    draft.banLimit === 6 || draft.banLimit === 8 || draft.banLimit === 10
+      ? draft.banLimit
+      : 10;
 
   const allyIds = normalizeSlotArray<number | null>(
     draft.allyIds,
@@ -275,9 +279,11 @@ export interface DraftInsertResult {
   message: string;
 }
 
-export function getDefaultBanLimitForRank(rank: string): 6 | 10 {
+export function getDefaultBanLimitForRank(rank: string): BanLimit {
   const norm = rank.trim().toLowerCase();
-  return norm === "epic" || norm === "legend" ? 6 : 10;
+  if (norm === "epic") return 6;
+  if (norm === "legend") return 8;
+  return 10;
 }
 
 export function isHeroInDraft(draft: DraftState, heroId: number): boolean {
@@ -475,7 +481,7 @@ export function swapDraftSides(draft: DraftState): DraftState {
 
 export function setDraftBanLimit(
   draft: DraftState,
-  banLimit: 6 | 10,
+  banLimit: BanLimit,
 ): DraftState {
   const next: DraftState = {
     ...draft,

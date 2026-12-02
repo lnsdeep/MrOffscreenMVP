@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import heroesJson from "../../../data/web/heroes.min.json";
 import manifestJson from "../../../data/web/manifest.min.json";
@@ -110,7 +110,7 @@ describe("persistence.ts hardening carry-over & draft helpers", () => {
 
   it("pure draft mutation helpers enforce invariants and persist cleanly", () => {
     expect(getDefaultBanLimitForRank("epic")).toBe(6);
-    expect(getDefaultBanLimitForRank("legend")).toBe(6);
+    expect(getDefaultBanLimitForRank("legend")).toBe(8);
     expect(getDefaultBanLimitForRank("mythic")).toBe(10);
     expect(getDefaultBanLimitForRank("glory")).toBe(10);
 
@@ -142,11 +142,14 @@ describe("persistence.ts hardening carry-over & draft helpers", () => {
     expect(swapped.enemyLanes[0]).toBe("jungle");
     expect(swapped.bans).toEqual([88]);
 
-    // Cap bans on limit change
-    const fullBans = [1, 2, 3, 4, 5, 6, 7, 8];
-    const capped = setDraftBanLimit({ ...draft, bans: fullBans }, 6);
-    expect(capped.banLimit).toBe(6);
-    expect(capped.bans).toHaveLength(6);
+    // Cap bans on limit change (10 -> 8 -> 6)
+    const fullBans = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const capped8 = setDraftBanLimit({ ...draft, bans: fullBans }, 8);
+    expect(capped8.banLimit).toBe(8);
+    expect(capped8.bans).toHaveLength(8);
+    const capped6 = setDraftBanLimit(capped8, 6);
+    expect(capped6.banLimit).toBe(6);
+    expect(capped6.bans).toHaveLength(6);
   });
 
   it("sanitizeDraftState strips unknown hero IDs like 999999 when heroes bundle is provided", () => {
@@ -169,7 +172,7 @@ describe("persistence.ts hardening carry-over & draft helpers", () => {
     expect(sanitized.bans).toEqual([125, 110]);
   });
 
-  it("initializes banLimit to 6 when localStorage starts with epic/legend context and no saved draft", () => {
+  it("initializes banLimit to 6 for epic and 8 for legend when localStorage has no saved draft", () => {
     const bundle = loadRealBundle();
     window.localStorage.setItem(
       "mlbb_draftlab_context_v1",
@@ -194,10 +197,11 @@ describe("persistence.ts hardening carry-over & draft helpers", () => {
       JSON.stringify(createEmptyDraft(10)),
     );
     render(<App initialBundle={bundle} />);
-    expect(screen.getByRole("button", { name: "6 bans" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "8 bans" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
+    expect(screen.getAllByText("0/4")).toHaveLength(2);
   });
 });
 
@@ -209,7 +213,7 @@ describe("Batch 4 Tab 2 #/draft 5v5 Draft Room UI", () => {
     window.location.hash = "#/draft";
   });
 
-  it("renders 10-slot board, stacked rank-aware 6/10 ban tray, and auto-defaults bans on rank change", () => {
+  it("renders 10-slot board, stacked rank-aware 6/8/10 ban tray, and auto-defaults bans on rank change", () => {
     render(<App initialBundle={bundle} />);
 
     expect(
@@ -219,26 +223,91 @@ describe("Batch 4 Tab 2 #/draft 5v5 Draft Room UI", () => {
 
     // Default glory -> 10 bans (5 Blue + 5 Red)
     const btn6 = screen.getByRole("button", { name: "6 bans" });
+    const btn8 = screen.getByRole("button", { name: "8 bans" });
     const btn10 = screen.getByRole("button", { name: "10 bans" });
     expect(btn10).toHaveAttribute("aria-pressed", "true");
+    expect(btn8).toHaveAttribute("aria-pressed", "false");
     expect(btn6).toHaveAttribute("aria-pressed", "false");
     expect(screen.getAllByText("0/5")).toHaveLength(2);
 
-    // Switching rank to epic auto-defaults banLimit to 6
+    // Switching rank to legend auto-defaults banLimit to 8 (4 Blue + 4 Red)
     const rankSelect = screen.getByLabelText("Rank tier") as HTMLSelectElement;
+    fireEvent.change(rankSelect, { target: { value: "legend" } });
+    expect(btn8).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByText("0/4")).toHaveLength(2);
+
+    // Switching rank to epic auto-defaults banLimit to 6 (3 Blue + 3 Red)
     fireEvent.change(rankSelect, { target: { value: "epic" } });
     expect(btn6).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByText("0/3")).toHaveLength(2);
 
-    // Manual override to 10 persists across rank change until Reset
-    fireEvent.click(btn10);
+    // Manual override to 8 persists across rank change until Reset
+    fireEvent.click(btn8);
+    expect(btn8).toHaveAttribute("aria-pressed", "true");
+    fireEvent.change(rankSelect, { target: { value: "glory" } });
+    expect(btn8).toHaveAttribute("aria-pressed", "true");
+
+    // Reset restores rank-aware default (glory -> 10), and switching to legend sets 8
+    fireEvent.click(screen.getByRole("button", { name: "Reset draft" }));
     expect(btn10).toHaveAttribute("aria-pressed", "true");
     fireEvent.change(rankSelect, { target: { value: "legend" } });
-    expect(btn10).toHaveAttribute("aria-pressed", "true");
+    expect(btn8).toHaveAttribute("aria-pressed", "true");
+  });
 
-    // Reset restores rank-aware default (legend -> 6)
-    fireEvent.click(screen.getByRole("button", { name: "Reset draft" }));
-    expect(btn6).toHaveAttribute("aria-pressed", "true");
+  it("anchors HeroPickerDialog to top and tracks visualViewport height on mobile keyboard open, and supports Role select", () => {
+    const listeners = new Map<string, Set<() => void>>();
+    const mockVv = {
+      width: 360,
+      height: 420,
+      offsetTop: 0,
+      offsetLeft: 0,
+      pageTop: 0,
+      pageLeft: 0,
+      scale: 1,
+      addEventListener: (type: string, cb: () => void) => {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(cb);
+      },
+      removeEventListener: (type: string, cb: () => void) => {
+        listeners.get(type)?.delete(cb);
+      },
+    };
+    const origVv = window.visualViewport;
+    Object.defineProperty(window, "visualViewport", {
+      configurable: true,
+      value: mockVv,
+    });
+
+    try {
+      render(<App initialBundle={bundle} />);
+      fireEvent.click(screen.getByRole("button", { name: "Pick Blue EXP" }));
+
+      const dialog = screen.getByRole("dialog");
+      expect(dialog.className).toContain("top-0");
+      expect(dialog.className).not.toContain("bottom-0");
+      expect(dialog.style.top).toBe("0px");
+      expect(dialog.style.maxHeight).toBe("420px");
+
+      // Simulate keyboard shrinking visualViewport further
+      act(() => {
+        mockVv.height = 360;
+        listeners.get("resize")?.forEach((cb) => cb());
+      });
+      expect(dialog.style.maxHeight).toBe("360px");
+
+      // Role select filters picker results cleanly
+      const roleSelect = within(dialog).getByLabelText("Filter by role");
+      fireEvent.change(roleSelect, { target: { value: "Fighter" } });
+      fireEvent.change(within(dialog).getByLabelText("Search heroes in picker"), {
+        target: { value: "Alpha" },
+      });
+      expect(within(dialog).getByRole("button", { name: /Alpha/i })).toBeInTheDocument();
+    } finally {
+      Object.defineProperty(window, "visualViewport", {
+        configurable: true,
+        value: origVv,
+      });
+    }
   });
 
   it("opens HeroPickerDialog from empty slot, picks hero, disables Picked/Banned, updates Win Prob aria-live, and supports mobile slot Popover", () => {
