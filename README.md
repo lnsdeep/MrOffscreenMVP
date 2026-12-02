@@ -33,18 +33,22 @@
 
 ---
 
-## 🧭 How Everything Fits Together
+## 🧭 How It Works
 
 ```mermaid
 flowchart LR
-    A["🎮 Moonton Official APIs<br/>(Ranks, Heroes, Matchups)"] --> B["📥 Phase 1: Scraper & Datasets<br/>(mlbb-ds · Weekly / Custom)"]
-    B --> C["🧠 Phase 2: Analytics & Export<br/>(Tier Lists, 133×133 Matrices, DraftEngine)"]
-    C --> D["🌐 Phase 3: GitHub Pages SPA<br/>(Live DraftLab Web App)"]
+    A["🎮 Moonton Official APIs<br/>(Ranks, Heroes, Matchups)"] --> B["📥 Data Pipeline<br/>(mlbb-ds · Weekly / Custom)"]
+    B --> C["🧠 Analytics & Draft Engine<br/>(Tier Lists, 133×133 Matrices, 5v5 Scoring)"]
+    C --> D["🌐 DraftLab Web App<br/>(Mobile-First GitHub Pages SPA)"]
 ```
 
-1. **📥 Phase 1 — Official Data Collection** *(Working & Verified)*: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
-2. **🧠 Phase 2 — Data Science, Analytics & Compact Web Export** *(Working & Verified)*: Computes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), and deterministic browser-ready JSON bundles (`< 200 KB` gzipped boot, `~168–195 KB gz` even with 6-slice `hero_matchups`, using compact columnar `slices`-only `tier_lists.min.json` so `web/` computes lane/role tiers client-side in `< 0.5 ms` via `_score_group` parity) in [`data/web/`](data/web/) via `mlbb-ds export-web`.
-3. **🌐 Phase 3 — Mobile-First GitHub Pages Web App (`web/`)** *(All 4 Tabs & Pages CI/CD Done, QA Approved — [Live App](https://lnsdeep.github.io/MrOffscreenMVP/))*: Our **mobile-first (`360px`–`390px` primary viewport, desktop progressive enhancement / bonus)** static React + Vite + TypeScript SPA in [`web/`](web/) consumes `data/web/*.min.json` and `assets/heroes/`. **Batches 3–5 (`F4-S1`–`F4-S4`, `F5-S1`–`F5-S2`)** (`Done`, `QA_GATE.md = APPROVED`) deliver static asset staging, client-side `_score_group` lane/role tier scoring + Int16/bitset decoding in `loader.ts`, `52px` Context Bar, hash routing, **Tab 1 `#/tier-list`** Meta Tier List, **Tab 2 `#/draft`** 5v5 Draft Room (`draftEngine.ts` with `±0.0005` Python parity, 10-slot flex-lane board, rank-aware stacked `6`/`8`/`10` Ban Tray, keyboard-safe top-anchored `Radix Dialog` Hero Picker, `aria-live` Win Probability Gauge, and Counter-Picks / `O(133)` Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges), **Tab 3 `#/heroes`** Hero & Matchup Explorer (133-hero `squarehead`→`head` grid, `100dvh`/`92dvh` detail sheet or desktop split pane, lazy-loaded `hero_details.min.json`, conditional combos, Top 10 Counters/Countered-By/Synergies), **Tab 4 `#/status`** Data Freshness & Model Trust (season clock, `model_metrics`, Bundle Integrity cards, and manual refresh link), and `.github/workflows/deploy_pages.yml`—see [`UX_DESIGN.md`](.agents/team/UX_DESIGN.md), [`ARCHITECTURE.md`](.agents/team/ARCHITECTURE.md), and [`BACKLOG.md`](.agents/team/BACKLOG.md).
+1. **📥 Automated Data Pipeline (`src/mlbb_ds/`)**: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
+2. **🧠 Analytics & Compact Web Export**: Computes Empirical Bayes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, and 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), exporting deterministic `< 200 KB` gzipped browser bundles in [`data/web/`](data/web/) via `mlbb-ds export-web`.
+3. **🌐 DraftLab Web App ([Live App](https://lnsdeep.github.io/MrOffscreenMVP/))**: A mobile-first (`360px`–`390px` primary, desktop-enhanced) React + Vite + TypeScript SPA in [`web/`](web/) with 4 views:
+   - **`#/tier-list` — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, Rank Delta comparisons, and quick `[+ Draft]` actions.
+   - **`#/draft` — 5v5 Draft Room**: 10-slot flex-lane board, rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), keyboard-safe top-anchored Hero Picker, live Win Probability Gauge, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges.
+   - **`#/heroes` — Hero & Matchup Explorer**: 133-hero grid, lazy-loaded skills & combos, kit ratings, and Top 10 Counters / Countered-By / Synergies.
+   - **`#/status` — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, and manual refresh trigger.
 
 ---
 
@@ -83,6 +87,18 @@ This repository is designed, maintained, and verified by an organized **8-agent 
 - 🛡️ **Quality Assurance (Independent Gate)** — Independently verifies linting, unit tests, data integrity, docs, and builds before signing off in [`QA_GATE.md`](.agents/team/QA_GATE.md).
 
 Team governance and agent context documents live in [`.agents/team/`](.agents/team/CHARTER.md) and [`.agents/skills/mlbb-team/`](.agents/skills/mlbb-team/SKILL.md).
+
+---
+
+## 🔮 Future Roadmap
+
+Planned enhancements for upcoming releases (see [`.agents/team/BACKLOG.md`](.agents/team/BACKLOG.md#4-post-mvp--extra-features-roadmap-deferred--post-mvp)):
+
+- 🔗 **Shareable Draft Snapshot URLs** — 1-click `#/draft?...` links to share live 5v5 drafts with your squad or coach.
+- ⭐ **Personal Hero Pool Pinning** — Pin your comfort heroes in `localStorage` to highlight them in Tier Lists and Counter-Picks.
+- 💬 **Plain-English Matchup Explanations** — Combine `hero_relations` and `skill_tags` to explain *why* a counter or synergy works.
+- 🤖 **AI Mock Draft & Turn-Order Simulator** — Practice ranked ban/pick turn order against a `DraftEngine` bot with post-draft grading.
+- 📈 **Multi-Window Trend Sparklines & Patch Snapshots** — Visual `1d` / `7d` / `30d` trajectories and historical patch-over-patch meta shifts.
 
 ---
 
