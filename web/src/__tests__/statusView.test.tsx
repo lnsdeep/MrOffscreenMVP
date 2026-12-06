@@ -2,6 +2,9 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import indexHtmlRaw from "../../index.html?raw";
 import llmsTxtRaw from "../../public/llms.txt?raw";
+import llmsFullTxtRaw from "../../public/llms-full.txt?raw";
+import robotsTxtRaw from "../../public/robots.txt?raw";
+import sitemapXmlRaw from "../../public/sitemap.xml?raw";
 import heroesJson from "../../../data/web/heroes.min.json";
 import manifestJson from "../../../data/web/manifest.min.json";
 import matricesJson from "../../../data/web/matrices.min.json";
@@ -187,28 +190,54 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     expect(llmsLink).toHaveAttribute("href", "./llms.txt");
   });
 
-  it("ships web/public/llms.txt and index.html alternate link documenting website, routes, static endpoints, and GitHub repo", () => {
+  it("ships data-rich llms.txt, llms-full.txt (133 heroes + counters/synergies), robots.txt, sitemap.xml, and index.html SEO tags", () => {
     expect(indexHtmlRaw).toContain('href="./llms.txt"');
+    expect(indexHtmlRaw).toContain('href="./llms-full.txt"');
+    expect(indexHtmlRaw).toContain('name="description"');
+    expect(indexHtmlRaw).toContain('rel="canonical"');
+    expect(indexHtmlRaw).toContain('property="og:title"');
+    expect(indexHtmlRaw).toContain('name="twitter:card"');
+    expect(indexHtmlRaw).toContain('type="application/ld+json"');
 
+    // llms.txt includes live 133-hero tier table, citation guide, routes, and endpoints
     expect(llmsTxtRaw).toContain("https://lnsdeep.github.io/MrOffscreenMVP/");
+    expect(llmsTxtRaw).toContain("https://lnsdeep.github.io/MrOffscreenMVP/llms-full.txt");
     expect(llmsTxtRaw).toContain("https://github.com/lnsdeep/MrOffscreenMVP");
+    const topGloryHeroId = bundle.tierLists.slices["glory:7"].hero_id[0];
+    const topGloryHero = bundle.heroes[String(topGloryHeroId)];
+    expect(llmsTxtRaw).toContain(`| 1 | ${topGloryHero.name} |`);
+    for (const hero of Object.values(bundle.heroes)) {
+      expect(llmsTxtRaw).toContain(`| ${hero.name} |`);
+    }
     for (const route of ["#/tier-list", "#/draft", "#/heroes", "#/status"]) {
       expect(llmsTxtRaw).toContain(route);
     }
     for (const endpoint of [
-      "data/web/manifest.min.json",
-      "data/web/heroes.min.json",
-      "data/web/tier_lists.min.json",
-      "data/web/matrices.min.json",
-      "data/web/hero_details.min.json",
-      "data/analytics/tier_lists.csv",
-      "data/analytics/tier_lists_by_lane.csv",
-      "data/analytics/tier_lists_by_role.csv",
-      "data/analytics/counter_matrix_base.csv",
-      "data/analytics/synergy_matrix_base.csv",
+      "manifest.min.json",
+      "heroes.min.json",
+      "tier_lists.min.json",
+      "matrices.min.json",
+      "hero_details.min.json",
+      "tier_lists.csv",
+      "counter_matrix_base.csv",
+      "synergy_matrix_base.csv",
     ]) {
       expect(llmsTxtRaw).toContain(endpoint);
     }
+
+    // llms-full.txt includes all 133 hero profiles with Strong Counters, Countered By & Best Synergies
+    expect(llmsFullTxtRaw).toContain("Strong Counters (Best vs)");
+    expect(llmsFullTxtRaw).toContain("Countered By (Weak vs)");
+    expect(llmsFullTxtRaw).toContain("Best Ally Synergies");
+    for (const hero of Object.values(bundle.heroes)) {
+      expect(llmsFullTxtRaw).toContain(`${hero.name} (ID ${hero.id})`);
+    }
+
+    // robots.txt & sitemap.xml
+    expect(robotsTxtRaw).toContain("Sitemap: https://lnsdeep.github.io/MrOffscreenMVP/sitemap.xml");
+    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/</loc>");
+    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/llms.txt</loc>");
+    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/llms-full.txt</loc>");
   });
 
   it("renders all 5 Bundle Integrity cards (manifest + 4 manifest.files) in responsive 1-col / 2-col grid", () => {

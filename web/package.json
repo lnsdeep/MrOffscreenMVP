@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/sync-static.mjs && vite",
-    "build": "node scripts/sync-static.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/sync-static.mjs && tsc --noEmit && vite build && node scripts/generate-seo-llms.mjs --inject-dist",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/sync-static.mjs",
     "test": "vitest run",
     "preview": "vite preview",
     "sync-static": "node scripts/sync-static.mjs"

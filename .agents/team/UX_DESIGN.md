@@ -50,7 +50,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 
 > **Routing & Clearance Rules**:
 > - All routes use hash URLs (`#/tier-list`, etc.) and `./`-relative asset paths so deployment works identically at `/` and `https://<user>.github.io/<repo>/`.
-> - A subtle persistent `<footer>` (`aria-label="Site footer"`, rendering `GitHub` -> `https://github.com/lnsdeep/MrOffscreenMVP` and `llms.txt` -> `./llms.txt` with `min-h-[44px]` touch targets) sits below `<main>` and applies `pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-8` so the fixed mobile bottom nav never obscures bottom-most cards, draft advisor rows, status cards, or footer links.
+> - A subtle persistent `<footer>` (`aria-label="Site footer"`, rendering `GitHub` -> `https://github.com/lnsdeep/MrOffscreenMVP` and `llms.txt` -> `./llms.txt`, linking to auto-generated data-rich `/llms.txt` & `/llms-full.txt`, with `min-h-[44px]` touch targets) sits below `<main>` and applies `pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-8` so the fixed mobile bottom nav never obscures bottom-most cards, draft advisor rows, status cards, or footer links.
 
 ---
 

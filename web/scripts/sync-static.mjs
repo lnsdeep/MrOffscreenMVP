@@ -1,6 +1,7 @@
 import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { generateSeoAndLlmsFiles } from "./generate-seo-llms.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -8,9 +9,10 @@ const webRoot = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(webRoot, "..");
 
 const dataWebSrc = path.join(repoRoot, "data", "web");
-const dataWebDest = path.join(webRoot, "public", "data", "web");
+const publicDir = path.join(webRoot, "public");
+const dataWebDest = path.join(publicDir, "data", "web");
 const assetsSrc = path.join(repoRoot, "assets", "heroes");
-const assetsDest = path.join(webRoot, "public", "assets", "heroes");
+const assetsDest = path.join(publicDir, "assets", "heroes");
 
 async function assertDir(dirPath, label) {
   try {
@@ -59,9 +61,10 @@ async function syncStatic() {
   await mkdir(assetsDest, { recursive: true });
   await cp(assetsSrc, assetsDest, { recursive: true, force: true });
 
+  const seoStats = await generateSeoAndLlmsFiles(dataWebSrc, publicDir);
   const assetCount = await countFiles(assetsDest);
   console.log(
-    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/ and ${assetCount} hero assets -> public/assets/heroes/`,
+    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/, ${assetCount} hero assets -> public/assets/heroes/, and generated llms.txt (${(seoStats.llmsBytes / 1024).toFixed(1)} KiB) + llms-full.txt (${(seoStats.llmsFullBytes / 1024).toFixed(1)} KiB) + sitemap.xml for ${seoStats.heroCount} heroes`,
   );
 }
 
