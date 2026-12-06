@@ -38,6 +38,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - **Timeframe Selector**: Compact native `<select>` (`min-h-[44px]`, `1d`, `3d`, `7d`, `15d`, `30d` from `manifest.timeframes`).
   - **Default**: `7` (*7d*).
 - **Data Freshness Badge**: Tappable status pill (`min-h-[44px]` hit area, compact `● 2d` `< 400px` / `● 2d ago` `>= 400px` from `manifest.last_updated_utc`) linking directly to `#/status` (green if `< 8d`, amber if `8–14d`, rose if `> 14d`).
+- **Desktop GitHub Icon Button (`>= 768px` only)**: Compact `44×44px` (`hidden md:inline-flex`) repository icon link (`https://github.com/lnsdeep/MrOffscreenMVP`) positioned after the freshness badge; strictly hidden on `< 768px` mobile viewports so the `360px` single-row top bar stays uncrowded.
 
 ### 4 Hash-Routed Views (`window.location.hash`)
 | Route | Label | Mobile Bottom Nav (`<= 767px`) | Desktop Top Nav (`>= 768px`) |
@@ -49,7 +50,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 
 > **Routing & Clearance Rules**:
 > - All routes use hash URLs (`#/tier-list`, etc.) and `./`-relative asset paths so deployment works identically at `/` and `https://<user>.github.io/<repo>/`.
-> - `<main>` MUST apply `pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-8` so the fixed mobile bottom nav never obscures the bottom-most cards, draft advisor rows, or status cards.
+> - A subtle persistent `<footer>` (`aria-label="Site footer"`, rendering `GitHub` -> `https://github.com/lnsdeep/MrOffscreenMVP` and `llms.txt` -> `./llms.txt` with `min-h-[44px]` touch targets) sits below `<main>` and applies `pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-8` so the fixed mobile bottom nav never obscures bottom-most cards, draft advisor rows, status cards, or footer links.
 
 ---
 
@@ -226,7 +227,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 | • Weekly Auto Refresh: Sundays 01:30 UTC (Ranks+Model)|
 | • Diff-Only Images: Sundays 03:00 UTC                 |
 | • Seasonal Static/Combos: Manual patch trigger        |
-| [Open GitHub Actions Manual Refresh ↗]                |
+| [Open GitHub Actions Manual Refresh ↗] [View on GitHub ↗] |
 +-------------------------------------------------------+
 | BUNDLE INTEGRITY (data/web/*.min.json)                |
 | [manifest]            [heroes]      <- grid-cols-1    |
@@ -238,7 +239,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - Displays human-friendly relative time + exact UTC ISO tooltip for `last_updated_utc` and `season_start_iso`.
 - Explains RMSE vs baseline RMSE and Sign Accuracy in plain language so non-ML players understand why `Observed` edges are empirical and `Model-Predicted` edges come from Kit-Ridge + ALS imputation.
 - **Bundle Integrity Cards**: Renders `manifest`, `heroes`, `tier_lists`, `matrices`, and `hero_details (lazy)` as a responsive `grid-cols-1 sm:grid-cols-2 gap-2` card list (showing raw/gzipped bytes, row counts, and SHA-256 prefix) instead of a 5-column horizontal strip.
-- Manual refresh link points to the repository's GitHub Actions `weekly_refresh.yml` dispatch page (`https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml`, configurable via `VITE_GITHUB_ACTIONS_URL`).
+- Manual refresh link points to the repository's GitHub Actions `weekly_refresh.yml` dispatch page (`https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml`, configurable via `VITE_GITHUB_ACTIONS_URL`), paired side-by-side (`flex-wrap`) with a **View on GitHub** repository button (`https://github.com/lnsdeep/MrOffscreenMVP`).
 
 ---
 
@@ -326,6 +327,11 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
   - `#/tier-list`: non-sticky split filters on `< 640px` + horizontal-scroll lane chips + 2-row mobile card (`grid-cols-4` stat strip).
   - `#/draft`: compact Draft header (`[6 | 8 | 10]`), stacked 2-row `44×44px` Ban Tray on `< 640px`, `grid-cols-2 sm:grid-cols-4` Edge pills, single `min-h-[48px]` slot button opening Radix `Popover` (`Replace Hero` / `Clear Slot`) on `< 640px`, 2-line Advisor cards, top-anchored `visualViewport`-aware mobile Hero Picker sheet, and `localStorage` draft + context persistence (`try/catch`).
   - `#/heroes` & `#/status`: horizontal-scroll/`<select>` filters on `< 640px`, `squarehead`→`head` dense thumbnails (`~4.9 MB` 4G savings), `grid-cols-2 sm:grid-cols-4` Kit Ratings, wrapping Skill Tabs, 2-line Matchup rows, `100dvh`/`92dvh` detail sheet, and `grid-cols-1 sm:grid-cols-2` Bundle Integrity cards.
+
+### Repository Links & `llms.txt` Placement Addendum (2026-12-02)
+- **Designer Decision (`ui-ux-designer`) + Architect Approval (`technical-architect`)**:
+  - **Repository URL (`https://github.com/lnsdeep/MrOffscreenMVP`)** is surfaced in three zero-clutter locations: (1) a desktop-only (`hidden md:inline-flex`, `>= 768px`) `44×44px` GitHub icon button in `ContextBar`, preserving the `360px` single-row mobile top bar; (2) a **View on GitHub** secondary button (`min-h-[44px]`) beside **Open GitHub Actions Manual Refresh** in Tab 4 (`#/status`); and (3) a subtle `GitHub` link alongside `llms.txt` in the persistent `<footer>` across every route.
+  - **`web/public/llms.txt`** (plus `<link rel="alternate" type="text/plain" href="./llms.txt">` in `web/index.html`) is emitted at `/llms.txt` in `web/dist/` to document routes, `data/web/*.min.json`, `data/analytics/*.csv`, and the GitHub repository without inflating JS boot size.
 
 | Reviewer Role | Review Scope | Status | Date / Notes |
 | :--- | :--- | :--- | :--- |

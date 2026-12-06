@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getFreshnessSummary } from "../components/ContextBar";
+import { GITHUB_REPO_URL, GitHubIcon } from "../components/GitHubIcon";
 import type {
   BootBundle,
   ManifestFileStat,
@@ -380,7 +381,7 @@ export function StatusView({ bundle }: StatusViewProps) {
           </li>
         </ul>
 
-        <div>
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={ACTIONS_URL}
             target="_blank"
@@ -388,6 +389,16 @@ export function StatusView({ bundle }: StatusViewProps) {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#38BDF8] bg-[#38BDF8]/15 px-4 text-xs sm:text-sm font-semibold text-[#38BDF8] transition-colors hover:bg-[#38BDF8]/25"
           >
             <span>Open GitHub Actions Manual Refresh</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-4 text-xs sm:text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+          >
+            <GitHubIcon className="h-4 w-4 shrink-0" />
+            <span>View on GitHub</span>
             <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
         </div>

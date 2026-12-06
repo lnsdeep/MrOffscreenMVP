@@ -48,7 +48,7 @@ flowchart LR
    - **`#/tier-list` — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, Rank Delta comparisons, and quick `[+ Draft]` actions.
    - **`#/draft` — 5v5 Draft Room**: 10-slot flex-lane board, rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), keyboard-safe top-anchored Hero Picker, live Win Probability Gauge, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges.
    - **`#/heroes` — Hero & Matchup Explorer**: 133-hero grid, lazy-loaded skills & combos, kit ratings, and Top 10 Counters / Countered-By / Synergies.
-   - **`#/status` — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, and manual refresh trigger.
+   - **`#/status` — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, manual refresh trigger, and **View on GitHub** repository link (`llms.txt` discovery also served at `/llms.txt`).
 
 ---
 
@@ -219,7 +219,7 @@ See [`AGENTS.md`](AGENTS.md) for AI coding rules and [`data/README.md`](data/REA
 - `src/mlbb_ds/scraper/` — CMS discovery, polite `httpx` client, circuit breakers, collectors
 - `src/mlbb_ds/dataset/` — auto-evolving Parquet/CSV dataset builder & `meta.json`
 - `src/mlbb_ds/analytics/` — Tier Lists, Hybrid Counter/Synergy model, 5v5 Draft Engine, and `web_export.py`
-- `web/` — mobile-first React + Vite + TypeScript SPA (`scripts/sync-static.mjs`, `src/data/`, `src/engine/`, `src/state/`, `src/components/` incl. `ProvenanceBadge.tsx`, `src/views/` with `TierListView.tsx`, `DraftView.tsx`, `HeroesView.tsx`, `StatusView.tsx`, and `src/__tests__/` with `loader.test.ts`, `tierList.test.tsx`, `draftEngine.test.ts`, `draftRoom.test.tsx`, `heroesExplorer.test.tsx`, `statusView.test.tsx`)
+- `web/` — mobile-first React + Vite + TypeScript SPA (`public/llms.txt`, `scripts/sync-static.mjs`, `src/data/`, `src/engine/`, `src/state/`, `src/components/` incl. `GitHubIcon.tsx` & `ProvenanceBadge.tsx`, `src/views/` with `TierListView.tsx`, `DraftView.tsx`, `HeroesView.tsx`, `StatusView.tsx`, and `src/__tests__/` with `loader.test.ts`, `tierList.test.tsx`, `draftEngine.test.ts`, `draftRoom.test.tsx`, `heroesExplorer.test.tsx`, `statusView.test.tsx`)
 - `data/processed/`, `data/analytics/`, & `data/web/` — normalized datasets, pre-computed analytics, and compact browser JSON bundles (`*.min.json`)
 - `assets/heroes/<hero_id>/<kind>.<ext>` — hero icons, portraits, and minimap assets (`.png`, `.jpg`, `.webp`)
 - `.agents/team/` & `.agents/skills/mlbb-team/` — 8-agent charter, mobile-first (`360px`–`390px`) UX spec, architecture, backlog, and QA gate

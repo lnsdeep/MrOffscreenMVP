@@ -33,7 +33,7 @@
 | **F5** | CI/CD Pages Deployment & Independent QA Release Gate | 2 | 9 | `data-engineer`, `frontend-developer`, `ui-ux-designer`, `quality-assurance` |
 | **Total** | **5 Features** | **15** | **49** | **All 8 Team Roles** |
 
-> **Scope Note**: The `5 Features, 15 Stories, 49 Tasks` inventory above represents the **active MVP scope** (`F4-S0` and all Batches 1–5 stories `F1-S1`–`F5-S2` are `Done` and `APPROVED` in `QA_GATE.md`). Future enhancements are tracked separately in [Section 4: Post-MVP / Extra Features Roadmap](#4-post-mvp--extra-features-roadmap-deferred--post-mvp) as `Deferred / Post-MVP`.
+> **Scope Note**: The `5 Features, 15 Stories, 49 Tasks` inventory above represents the **active MVP scope** (`F4-S0` and all Batches 1–5 stories `F1-S1`–`F5-S2` are `Done` and `APPROVED` in `QA_GATE.md`). Post-MVP polish items (`6/8/10 Bans + Keyboard-Safe Picker` and `GitHub Repository Link Placements + /llms.txt Discovery`) are tracked in `QA_GATE.md`, and future enhancements are tracked separately in [Section 4: Post-MVP / Extra Features Roadmap](#4-post-mvp--extra-features-roadmap-deferred--post-mvp) as `Deferred / Post-MVP`.
 
 ---
 

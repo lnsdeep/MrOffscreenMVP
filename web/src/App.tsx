@@ -1,7 +1,8 @@
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import { AlertTriangle, ExternalLink, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { ContextBar } from "./components/ContextBar";
+import { GITHUB_REPO_URL, GitHubIcon } from "./components/GitHubIcon";
 import { loadBootBundle } from "./data/loader";
 import type { BanLimit, BootBundle, ContextState, DraftState } from "./data/types";
 import {
@@ -199,7 +200,7 @@ export function App({
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-[#0B0F19] text-[#F8FAFC]">
       <ContextBar
         manifest={bundle.manifest}
         context={context}
@@ -209,7 +210,7 @@ export function App({
         onNavigate={navigate}
       />
 
-      <main className="mx-auto max-w-[1200px] px-3 pt-3 pb-[calc(72px+env(safe-area-inset-bottom))] sm:px-4 md:pb-8">
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-3 pt-3 pb-4 sm:px-4">
         {route === "tier-list" && (
           <TierListView
             bundle={bundle}
@@ -241,6 +242,35 @@ export function App({
         )}
         {route === "status" && <StatusView bundle={bundle} />}
       </main>
+
+      <footer
+        aria-label="Site footer"
+        className="mx-auto w-full max-w-[1200px] px-3 pt-2 pb-[calc(72px+env(safe-area-inset-bottom))] sm:px-4 md:pb-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A3650]/70 pt-3 text-xs text-[#94A3B8]">
+          <span>DraftLab · MLBB Meta &amp; 5v5 Draft Advisor</span>
+          <div className="flex flex-wrap items-center gap-1">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 font-medium text-[#CBD5E1] transition-colors hover:text-[#38BDF8]"
+            >
+              <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>GitHub</span>
+              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href="./llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 font-mono-nums text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
+            >
+              llms.txt
+            </a>
+          </div>
+        </div>
+      </footer>
 
       <BottomNav
         route={route}

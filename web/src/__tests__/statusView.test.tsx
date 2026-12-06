@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
+import indexHtmlRaw from "../../index.html?raw";
+import llmsTxtRaw from "../../public/llms.txt?raw";
 import heroesJson from "../../../data/web/heroes.min.json";
 import manifestJson from "../../../data/web/manifest.min.json";
 import matricesJson from "../../../data/web/matrices.min.json";
@@ -112,6 +114,74 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
+
+    const repoLink = within(cadenceSection).getByRole("link", {
+      name: /View on GitHub/i,
+    }) as HTMLAnchorElement;
+    expect(repoLink).toHaveAttribute(
+      "href",
+      "https://github.com/lnsdeep/MrOffscreenMVP",
+    );
+    expect(repoLink).toHaveAttribute("target", "_blank");
+    expect(repoLink).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("renders GitHub repository links in desktop ContextBar and app footer across views, plus llms.txt discovery link", () => {
+    window.location.hash = "#/tier-list";
+    render(<App initialBundle={bundle} />);
+
+    const header = screen.getByRole("banner");
+    const headerRepoLink = within(header).getByRole("link", {
+      name: /View MrOffscreenMVP on GitHub/i,
+    }) as HTMLAnchorElement;
+    expect(headerRepoLink).toHaveAttribute(
+      "href",
+      "https://github.com/lnsdeep/MrOffscreenMVP",
+    );
+    expect(headerRepoLink).toHaveAttribute("target", "_blank");
+    expect(headerRepoLink).toHaveAttribute("rel", "noopener noreferrer");
+    expect(headerRepoLink.className).toContain("hidden");
+    expect(headerRepoLink.className).toContain("md:inline-flex");
+
+    const footer = screen.getByRole("contentinfo", { name: "Site footer" });
+    const footerRepoLink = within(footer).getByRole("link", {
+      name: /GitHub/i,
+    }) as HTMLAnchorElement;
+    expect(footerRepoLink).toHaveAttribute(
+      "href",
+      "https://github.com/lnsdeep/MrOffscreenMVP",
+    );
+    expect(footerRepoLink).toHaveAttribute("target", "_blank");
+    expect(footerRepoLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    const llmsLink = within(footer).getByRole("link", {
+      name: /llms\.txt/i,
+    }) as HTMLAnchorElement;
+    expect(llmsLink).toHaveAttribute("href", "./llms.txt");
+  });
+
+  it("ships web/public/llms.txt and index.html alternate link documenting website, routes, static endpoints, and GitHub repo", () => {
+    expect(indexHtmlRaw).toContain('href="./llms.txt"');
+
+    expect(llmsTxtRaw).toContain("https://lnsdeep.github.io/MrOffscreenMVP/");
+    expect(llmsTxtRaw).toContain("https://github.com/lnsdeep/MrOffscreenMVP");
+    for (const route of ["#/tier-list", "#/draft", "#/heroes", "#/status"]) {
+      expect(llmsTxtRaw).toContain(route);
+    }
+    for (const endpoint of [
+      "data/web/manifest.min.json",
+      "data/web/heroes.min.json",
+      "data/web/tier_lists.min.json",
+      "data/web/matrices.min.json",
+      "data/web/hero_details.min.json",
+      "data/analytics/tier_lists.csv",
+      "data/analytics/tier_lists_by_lane.csv",
+      "data/analytics/tier_lists_by_role.csv",
+      "data/analytics/counter_matrix_base.csv",
+      "data/analytics/synergy_matrix_base.csv",
+    ]) {
+      expect(llmsTxtRaw).toContain(endpoint);
+    }
   });
 
   it("renders all 5 Bundle Integrity cards (manifest + 4 manifest.files) in responsive 1-col / 2-col grid", () => {

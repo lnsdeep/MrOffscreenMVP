@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BarChart3, Shield, Swords, Users } from "lucide-react";
 import type { AppRoute, ContextState, ManifestData } from "../data/types";
+import { GITHUB_REPO_URL, GitHubIcon } from "./GitHubIcon";
 
 interface ContextBarProps {
   manifest: ManifestData;
@@ -140,7 +141,7 @@ export function ContextBar({
                   href={`#/${id}`}
                   aria-current={active ? "page" : undefined}
                   onClick={() => onNavigate(id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 lg:px-3 text-sm font-medium transition-colors ${
                     active
                       ? "bg-[#131A2A] text-[#FBBF24] border border-[#2A3650]"
                       : "text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#131A2A]/60"
@@ -166,7 +167,7 @@ export function ContextBar({
             onChange={(e) =>
               onContextChange({ ...context, rank: e.target.value })
             }
-            className="h-[44px] min-h-[44px] max-w-[104px] min-[390px]:max-w-[116px] sm:max-w-none truncate rounded-lg border border-[#2A3650] bg-[#131A2A] px-2 text-xs sm:text-sm font-medium text-[#F8FAFC]"
+            className="h-[44px] min-h-[44px] max-w-[104px] min-[390px]:max-w-[116px] sm:max-w-[144px] lg:max-w-none truncate rounded-lg border border-[#2A3650] bg-[#131A2A] px-2 text-xs sm:text-sm font-medium text-[#F8FAFC]"
           >
             {rankKeys.map((key) => {
               const full = manifest.rank_labels[key] ?? key;
@@ -209,6 +210,17 @@ export function ContextBar({
               {freshness.shortText}
               <span className="hidden min-[400px]:inline"> ago</span>
             </span>
+          </a>
+
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View MrOffscreenMVP on GitHub"
+            aria-label="View MrOffscreenMVP on GitHub"
+            className="hidden md:inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#2A3650] bg-[#131A2A] px-2.5 text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8]"
+          >
+            <GitHubIcon className="h-4 w-4 shrink-0" />
           </a>
         </div>
       </div>
