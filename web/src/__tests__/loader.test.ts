@@ -188,18 +188,22 @@ describe("data/loader", () => {
 
   it("decodeTierSlice derives Match Presence (pick_rate * 10) and Contest correctly", () => {
     const rows = decodeTierSlice(tierLists, "glory:7");
-    expect(rows).toHaveLength(133);
+    const rawSlice = tierLists.slices["glory:7"];
+    expect(rows).toHaveLength(Object.keys(heroes).length);
 
-    expect(rows[0].hero_id).toBe(88); // Masha
+    expect(rows[0].hero_id).toBe(rawSlice.hero_id[0]);
     expect(rows[0].meta_rank).toBe(1);
-    expect(rows[0].meta_score).toBe(97.46);
-    expect(rows[0].tier).toBe("S+");
+    expect(rows[0].meta_score).toBe(
+      rawSlice.meta_score_i[0] / tierLists.score_scale,
+    );
+    expect(rows[0].tier).toBe(rawSlice.tier[0]);
+    expect(rows[0].meta_score).toBeGreaterThanOrEqual(rows[1].meta_score);
 
-    const obsidia = rows[1];
-    expect(obsidia.hero_id).toBe(130);
-    expect(obsidia.match_presence).toBeCloseTo(obsidia.pick_rate * 10, 6);
-    expect(obsidia.contest_rate).toBeCloseTo(
-      Math.min(1, obsidia.pick_rate * 10 + obsidia.ban_rate),
+    const second = rows[1];
+    expect(second.hero_id).toBe(rawSlice.hero_id[1]);
+    expect(second.match_presence).toBeCloseTo(second.pick_rate * 10, 6);
+    expect(second.contest_rate).toBeCloseTo(
+      Math.min(1, second.pick_rate * 10 + second.ban_rate),
       6,
     );
 

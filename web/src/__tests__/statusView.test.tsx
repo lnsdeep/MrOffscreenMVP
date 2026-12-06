@@ -67,19 +67,46 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
       name: "Model Calibration",
     });
 
+    const counter = bundle.manifest.model_metrics.counter_model!;
+    const synergy = bundle.manifest.model_metrics.synergy_model!;
+
     // Counter model metrics
-    expect(within(modelSection).getByText(/4,398 observed edges/i)).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0395")).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0356")).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0304")).toBeInTheDocument();
-    expect(within(modelSection).getByText("77.6%")).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(
+        new RegExp(`${counter.observed_edges.toLocaleString("en-US")}\\s*observed edges`, "i"),
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(counter.val_rmse.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(counter.baseline_rmse.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(counter.val_mae.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(`${(counter.sign_accuracy * 100).toFixed(1)}%`),
+    ).toBeInTheDocument();
 
     // Synergy model metrics
-    expect(within(modelSection).getByText(/1,330 observed edges/i)).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0386")).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0559")).toBeInTheDocument();
-    expect(within(modelSection).getByText("0.0316")).toBeInTheDocument();
-    expect(within(modelSection).getByText("65.0%")).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(
+        new RegExp(`${synergy.observed_edges.toLocaleString("en-US")}\\s*observed edges`, "i"),
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(synergy.val_rmse.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(synergy.baseline_rmse.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(synergy.val_mae.toFixed(4)),
+    ).toBeInTheDocument();
+    expect(
+      within(modelSection).getByText(`${(synergy.sign_accuracy * 100).toFixed(1)}%`),
+    ).toBeInTheDocument();
 
     // Plain-language explanation
     expect(within(modelSection).getByText("Official GMS")).toBeInTheDocument();

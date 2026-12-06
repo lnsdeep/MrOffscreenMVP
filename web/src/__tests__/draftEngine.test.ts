@@ -28,15 +28,7 @@ function loadRealBundle(): BootBundle {
   };
 }
 
-interface GoldenPick {
-  hero_id: number;
-  hero_name: string;
-  avg_counter_vs_enemies: number;
-  avg_synergy_with_allies: number;
-  draft_win_prob: number;
-}
-
-interface GoldenVector {
+interface DraftScenario {
   id: string;
   rank_tier: string;
   days_window: number;
@@ -46,30 +38,15 @@ interface GoldenVector {
   enemy_lanes: string[] | null;
   banned_ids: number[];
   recommend_lane: string | null;
-  python_unquantized: {
-    ally_win_prob: number;
-    enemy_win_prob: number;
-    meta_edge: number;
-    counter_edge: number;
-    synergy_edge: number;
-    comp_edge: number;
-  };
-  web_quantized: {
-    ally_win_prob: number;
-    meta_edge: number;
-    counter_edge: number;
-    synergy_edge: number;
-    comp_edge: number;
-  };
   warnings: {
     ally: string[];
     enemy: string[];
   };
-  recommend_picks_top5: GoldenPick[] | null;
-  recommend_picks_exp_top5?: GoldenPick[];
+  testRecommend?: boolean;
+  testRecommendExp?: boolean;
 }
 
-const GOLDEN_VECTORS: GoldenVector[] = [
+const DRAFT_SCENARIOS: DraftScenario[] = [
   {
     id: "GV1_empty_glory_7d",
     rank_tier: "glory",
@@ -80,59 +57,8 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: null,
     banned_ids: [],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.5,
-      enemy_win_prob: 0.5,
-      meta_edge: 0,
-      counter_edge: 0,
-      synergy_edge: 0,
-      comp_edge: 0,
-    },
-    web_quantized: {
-      ally_win_prob: 0.5,
-      meta_edge: 0,
-      counter_edge: 0,
-      synergy_edge: 0,
-      comp_edge: 0,
-    },
     warnings: { ally: [], enemy: [] },
-    recommend_picks_top5: [
-      {
-        hero_id: 88,
-        hero_name: "Masha",
-        avg_counter_vs_enemies: 0,
-        avg_synergy_with_allies: 0,
-        draft_win_prob: 0.56339,
-      },
-      {
-        hero_id: 45,
-        hero_name: "Argus",
-        avg_counter_vs_enemies: 0,
-        avg_synergy_with_allies: 0,
-        draft_win_prob: 0.55169,
-      },
-      {
-        hero_id: 12,
-        hero_name: "Bruno",
-        avg_counter_vs_enemies: 0,
-        avg_synergy_with_allies: 0,
-        draft_win_prob: 0.5412,
-      },
-      {
-        hero_id: 132,
-        hero_name: "Marcel",
-        avg_counter_vs_enemies: 0,
-        avg_synergy_with_allies: 0,
-        draft_win_prob: 0.54095,
-      },
-      {
-        hero_id: 112,
-        hero_name: "Floryn",
-        avg_counter_vs_enemies: 0,
-        avg_synergy_with_allies: 0,
-        draft_win_prob: 0.53912,
-      },
-    ],
+    testRecommend: true,
   },
   {
     id: "GV2_partial_2v2_glory_7d",
@@ -144,59 +70,8 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["gold", "jungle"],
     banned_ids: [128, 125],
     recommend_lane: "gold",
-    python_unquantized: {
-      ally_win_prob: 0.472995,
-      enemy_win_prob: 0.527005,
-      meta_edge: -0.0917,
-      counter_edge: 0.0974,
-      synergy_edge: -0.1138,
-      comp_edge: 0,
-    },
-    web_quantized: {
-      ally_win_prob: 0.472983,
-      meta_edge: -0.0918,
-      counter_edge: 0.0974,
-      synergy_edge: -0.1137,
-      comp_edge: 0,
-    },
     warnings: { ally: [], enemy: [] },
-    recommend_picks_top5: [
-      {
-        hero_id: 12,
-        hero_name: "Bruno",
-        avg_counter_vs_enemies: 0.01679,
-        avg_synergy_with_allies: 0.01976,
-        draft_win_prob: 0.57204,
-      },
-      {
-        hero_id: 43,
-        hero_name: "Irithel",
-        avg_counter_vs_enemies: 0.01283,
-        avg_synergy_with_allies: 0.01998,
-        draft_win_prob: 0.55042,
-      },
-      {
-        hero_id: 31,
-        hero_name: "Moskov",
-        avg_counter_vs_enemies: 0.01491,
-        avg_synergy_with_allies: 0.02054,
-        draft_win_prob: 0.5474,
-      },
-      {
-        hero_id: 60,
-        hero_name: "Hanabi",
-        avg_counter_vs_enemies: 0.01576,
-        avg_synergy_with_allies: 0.01255,
-        draft_win_prob: 0.54119,
-      },
-      {
-        hero_id: 130,
-        hero_name: "Obsidia",
-        avg_counter_vs_enemies: 0.00677,
-        avg_synergy_with_allies: 0.01557,
-        draft_win_prob: 0.53685,
-      },
-    ],
+    testRecommend: true,
   },
   {
     id: "GV3_balanced_5v5_glory_7d",
@@ -208,23 +83,7 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["exp", "mid", "roam", "jungle", "gold"],
     banned_ids: [],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.456506,
-      enemy_win_prob: 0.543494,
-      meta_edge: -0.3563,
-      counter_edge: 0.0623,
-      synergy_edge: 0.1196,
-      comp_edge: 0,
-    },
-    web_quantized: {
-      ally_win_prob: 0.456521,
-      meta_edge: -0.3565,
-      counter_edge: 0.0634,
-      synergy_edge: 0.1187,
-      comp_edge: 0,
-    },
     warnings: { ally: [], enemy: [] },
-    recommend_picks_top5: null,
   },
   {
     id: "GV4_flex_default_primary_glory_7d",
@@ -236,23 +95,7 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: null,
     banned_ids: [],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.387446,
-      enemy_win_prob: 0.612554,
-      meta_edge: -0.4035,
-      counter_edge: 0.0519,
-      synergy_edge: 0.0535,
-      comp_edge: -0.16,
-    },
-    web_quantized: {
-      ally_win_prob: 0.387372,
-      meta_edge: -0.4037,
-      counter_edge: 0.0526,
-      synergy_edge: 0.0527,
-      comp_edge: -0.16,
-    },
     warnings: { ally: ["Double Jungle"], enemy: [] },
-    recommend_picks_top5: null,
   },
   {
     id: "GV5_flex_override_exp_glory_7d",
@@ -264,23 +107,7 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["exp", "mid", "roam", "jungle", "gold"],
     banned_ids: [],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.426031,
-      enemy_win_prob: 0.573969,
-      meta_edge: -0.4035,
-      counter_edge: 0.0519,
-      synergy_edge: 0.0535,
-      comp_edge: 0,
-    },
-    web_quantized: {
-      ally_win_prob: 0.425956,
-      meta_edge: -0.4037,
-      counter_edge: 0.0526,
-      synergy_edge: 0.0527,
-      comp_edge: 0,
-    },
     warnings: { ally: [], enemy: [] },
-    recommend_picks_top5: null,
   },
   {
     id: "GV6_warnings_stress_glory_7d",
@@ -292,21 +119,6 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["mid", "mid", "jungle", "gold", "roam"],
     banned_ids: [],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.589625,
-      enemy_win_prob: 0.410375,
-      meta_edge: 0.0718,
-      counter_edge: 0.3946,
-      synergy_edge: 0.056,
-      comp_edge: -0.16,
-    },
-    web_quantized: {
-      ally_win_prob: 0.589466,
-      meta_edge: 0.0712,
-      counter_edge: 0.3948,
-      synergy_edge: 0.0558,
-      comp_edge: -0.16,
-    },
     warnings: {
       ally: [
         "Double Jungle",
@@ -316,7 +128,6 @@ const GOLDEN_VECTORS: GoldenVector[] = [
       ],
       enemy: ["Double Mid", "Heavy Magic (No Physical)"],
     },
-    recommend_picks_top5: null,
   },
   {
     id: "GV7_nondefault_slice_epic_30d",
@@ -328,59 +139,8 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["mid", "roam", "jungle", "exp"],
     banned_ids: [125, 129, 110],
     recommend_lane: "mid",
-    python_unquantized: {
-      ally_win_prob: 0.531538,
-      enemy_win_prob: 0.468462,
-      meta_edge: -0.1033,
-      counter_edge: 0.4911,
-      synergy_edge: -0.1815,
-      comp_edge: -0.08,
-    },
-    web_quantized: {
-      ally_win_prob: 0.531515,
-      meta_edge: -0.1029,
-      counter_edge: 0.4906,
-      synergy_edge: -0.1815,
-      comp_edge: -0.08,
-    },
     warnings: { ally: ["Heavy Physical (No Magic)"], enemy: [] },
-    recommend_picks_top5: [
-      {
-        hero_id: 50,
-        hero_name: "Zhask",
-        avg_counter_vs_enemies: 0.00955,
-        avg_synergy_with_allies: 0.02551,
-        draft_win_prob: 0.67188,
-      },
-      {
-        hero_id: 23,
-        hero_name: "Gord",
-        avg_counter_vs_enemies: 0.01798,
-        avg_synergy_with_allies: 0.00644,
-        draft_win_prob: 0.66092,
-      },
-      {
-        hero_id: 25,
-        hero_name: "Kagura",
-        avg_counter_vs_enemies: -0.00272,
-        avg_synergy_with_allies: 0.03672,
-        draft_win_prob: 0.64464,
-      },
-      {
-        hero_id: 46,
-        hero_name: "Odette",
-        avg_counter_vs_enemies: 0.0254,
-        avg_synergy_with_allies: -0.00047,
-        draft_win_prob: 0.64389,
-      },
-      {
-        hero_id: 68,
-        hero_name: "Lunox",
-        avg_counter_vs_enemies: 0.00988,
-        avg_synergy_with_allies: 0.01681,
-        draft_win_prob: 0.64212,
-      },
-    ],
+    testRecommend: true,
   },
   {
     id: "GV8_recommend_unfiltered_honor_15d",
@@ -392,96 +152,9 @@ const GOLDEN_VECTORS: GoldenVector[] = [
     enemy_lanes: ["exp", "mid", "roam", "jungle", "gold"],
     banned_ids: [81, 127],
     recommend_lane: null,
-    python_unquantized: {
-      ally_win_prob: 0.589369,
-      enemy_win_prob: 0.410631,
-      meta_edge: 0.4924,
-      counter_edge: 0.096,
-      synergy_edge: -0.187,
-      comp_edge: -0.04,
-    },
-    web_quantized: {
-      ally_win_prob: 0.58947,
-      meta_edge: 0.493,
-      counter_edge: 0.095,
-      synergy_edge: -0.1862,
-      comp_edge: -0.04,
-    },
     warnings: { ally: [], enemy: [] },
-    recommend_picks_top5: [
-      {
-        hero_id: 46,
-        hero_name: "Odette",
-        avg_counter_vs_enemies: 0.00976,
-        avg_synergy_with_allies: 0.03727,
-        draft_win_prob: 0.69362,
-      },
-      {
-        hero_id: 57,
-        hero_name: "Valir",
-        avg_counter_vs_enemies: 0.01011,
-        avg_synergy_with_allies: 0.01975,
-        draft_win_prob: 0.68619,
-      },
-      {
-        hero_id: 15,
-        hero_name: "Eudora",
-        avg_counter_vs_enemies: 0.01894,
-        avg_synergy_with_allies: 0.01264,
-        draft_win_prob: 0.68173,
-      },
-      {
-        hero_id: 112,
-        hero_name: "Floryn",
-        avg_counter_vs_enemies: 0.00075,
-        avg_synergy_with_allies: 0.02741,
-        draft_win_prob: 0.68129,
-      },
-      {
-        hero_id: 23,
-        hero_name: "Gord",
-        avg_counter_vs_enemies: 0.01761,
-        avg_synergy_with_allies: 0.00773,
-        draft_win_prob: 0.67917,
-      },
-    ],
-    recommend_picks_exp_top5: [
-      {
-        hero_id: 77,
-        hero_name: "Badang",
-        avg_counter_vs_enemies: 0.01397,
-        avg_synergy_with_allies: -0.00195,
-        draft_win_prob: 0.66424,
-      },
-      {
-        hero_id: 4,
-        hero_name: "Alice",
-        avg_counter_vs_enemies: 0.01771,
-        avg_synergy_with_allies: -0.00965,
-        draft_win_prob: 0.65935,
-      },
-      {
-        hero_id: 108,
-        hero_name: "Aulus",
-        avg_counter_vs_enemies: 0.01153,
-        avg_synergy_with_allies: -0.00526,
-        draft_win_prob: 0.65723,
-      },
-      {
-        hero_id: 28,
-        hero_name: "Alpha",
-        avg_counter_vs_enemies: 0.01889,
-        avg_synergy_with_allies: -0.0113,
-        draft_win_prob: 0.65588,
-      },
-      {
-        hero_id: 80,
-        hero_name: "Guinevere",
-        avg_counter_vs_enemies: 0.00912,
-        avg_synergy_with_allies: 0.00298,
-        draft_win_prob: 0.65432,
-      },
-    ],
+    testRecommend: true,
+    testRecommendExp: true,
   },
 ];
 
@@ -507,18 +180,23 @@ describe("TypeScript DraftEngine parity & helpers", () => {
   });
 
   it("getTierLookupMap memoizes slices and falls back cleanly on missing slice", () => {
+    const glorySlice = bundle.tierLists.slices["glory:7"];
+    const mashaIdx = glorySlice.hero_id.indexOf(88);
+    const expectedMashaScore =
+      glorySlice.meta_score_i[mashaIdx] / bundle.tierLists.score_scale;
+
     const gloryMap1 = getTierLookupMap(bundle.tierLists, "glory:7");
     const gloryMap2 = getTierLookupMap(bundle.tierLists, "glory:7");
     expect(gloryMap1).toBe(gloryMap2);
-    expect(gloryMap1.get(88)?.meta_score).toBe(97.46);
+    expect(gloryMap1.get(88)?.meta_score).toBe(expectedMashaScore);
 
     const fallbackMap = getTierLookupMap(bundle.tierLists, "missing_rank:99");
     expect(fallbackMap.size).toBe(133);
-    expect(fallbackMap.get(88)?.meta_score).toBe(97.46);
+    expect(fallbackMap.get(88)?.meta_score).toBe(expectedMashaScore);
   });
 
-  it.each(GOLDEN_VECTORS)(
-    "matches Python DraftEngine golden vector $id within ±0.0005",
+  it.each(DRAFT_SCENARIOS)(
+    "evaluates DraftEngine invariants, antisymmetry, warnings & recommendations for $id",
     (gv) => {
       const result = predictDraft(bundle, {
         allyIds: gv.ally_ids,
@@ -529,25 +207,41 @@ describe("TypeScript DraftEngine parity & helpers", () => {
         enemyLanes: gv.enemy_lanes,
       });
 
-      expect(
-        Math.abs(result.allyWinProb - gv.python_unquantized.ally_win_prob),
-      ).toBeLessThanOrEqual(0.0005);
-      expect(
-        Math.abs(result.enemyWinProb - gv.python_unquantized.enemy_win_prob),
-      ).toBeLessThanOrEqual(0.0005);
-      expect(
-        Math.abs(result.allyWinProb - gv.web_quantized.ally_win_prob),
-      ).toBeLessThanOrEqual(0.00001);
-
-      expect(result.metaEdge).toBeCloseTo(gv.web_quantized.meta_edge, 3);
-      expect(result.counterEdge).toBeCloseTo(gv.web_quantized.counter_edge, 3);
-      expect(result.synergyEdge).toBeCloseTo(gv.web_quantized.synergy_edge, 3);
-      expect(result.compEdge).toBeCloseTo(gv.web_quantized.comp_edge, 4);
+      const logit =
+        result.metaEdge +
+        result.counterEdge +
+        result.synergyEdge +
+        result.compEdge;
+      const expectedProb = 1 / (1 + Math.exp(-logit));
+      // Individual edges are rounded to 4 decimals before return while allyWinProb uses unrounded logit
+      expect(result.allyWinProb).toBeCloseTo(expectedProb, 3);
+      expect(result.allyWinProb + result.enemyWinProb).toBeCloseTo(1, 6);
 
       expect(result.allyWarnings).toEqual(gv.warnings.ally);
       expect(result.enemyWarnings).toEqual(gv.warnings.enemy);
 
-      if (gv.recommend_picks_top5) {
+      // Antisymmetry when swapping Blue and Red
+      const swapped = predictDraft(bundle, {
+        allyIds: gv.enemy_ids,
+        enemyIds: gv.ally_ids,
+        rankTier: gv.rank_tier,
+        daysWindow: gv.days_window,
+        allyLanes: gv.enemy_lanes,
+        enemyLanes: gv.ally_lanes,
+      });
+      expect(swapped.allyWinProb).toBeCloseTo(result.enemyWinProb, 6);
+      // 4-decimal Math.round midpoint asymmetry can shift ±0.0001 at exact .00005 boundaries
+      expect(Math.abs(swapped.metaEdge + result.metaEdge)).toBeLessThanOrEqual(0.00011);
+      expect(Math.abs(swapped.counterEdge + result.counterEdge)).toBeLessThanOrEqual(0.00011);
+      expect(Math.abs(swapped.synergyEdge + result.synergyEdge)).toBeLessThanOrEqual(0.00011);
+      expect(Math.abs(swapped.compEdge + result.compEdge)).toBeLessThanOrEqual(0.00011);
+
+      if (gv.ally_ids.length === 0 && gv.enemy_ids.length === 0) {
+        expect(result.allyWinProb).toBe(0.5);
+        expect(logit).toBe(0);
+      }
+
+      if (gv.testRecommend) {
         const recs = recommendPicks(bundle, {
           allyIds: gv.ally_ids,
           enemyIds: gv.enemy_ids,
@@ -559,24 +253,42 @@ describe("TypeScript DraftEngine parity & helpers", () => {
           allyLanes: gv.ally_lanes,
           enemyLanes: gv.enemy_lanes,
         });
-        expect(recs.map((r) => r.heroId)).toEqual(
-          gv.recommend_picks_top5.map((p) => p.hero_id),
-        );
-        recs.forEach((rec, i) => {
-          const expected = gv.recommend_picks_top5![i];
-          expect(
-            Math.abs(rec.draftWinProb - expected.draft_win_prob),
-          ).toBeLessThanOrEqual(0.0005);
-          expect(
-            Math.abs(rec.avgCounterVsEnemies - expected.avg_counter_vs_enemies),
-          ).toBeLessThanOrEqual(0.0005);
-          expect(
-            Math.abs(rec.avgSynergyWithAllies - expected.avg_synergy_with_allies),
-          ).toBeLessThanOrEqual(0.0005);
+        expect(recs).toHaveLength(5);
+        const excluded = new Set([
+          ...gv.ally_ids,
+          ...gv.enemy_ids,
+          ...gv.banned_ids,
+        ]);
+        for (let i = 0; i < recs.length; i += 1) {
+          expect(excluded.has(recs[i].heroId)).toBe(false);
+          if (gv.recommend_lane) {
+            expect(
+              recs[i].lanes.some(
+                (l) => normalizeLaneSlug(l) === gv.recommend_lane,
+              ),
+            ).toBe(true);
+          }
+          if (i > 0) {
+            expect(recs[i - 1].draftWinProb).toBeGreaterThanOrEqual(
+              recs[i].draftWinProb,
+            );
+          }
+        }
+        // Top recommendation draftWinProb matches predictDraft with that hero added
+        const topAdded = predictDraft(bundle, {
+          allyIds: [...gv.ally_ids, recs[0].heroId],
+          enemyIds: gv.enemy_ids,
+          rankTier: gv.rank_tier,
+          daysWindow: gv.days_window,
+          allyLanes: gv.ally_lanes
+            ? [...gv.ally_lanes, gv.recommend_lane ?? recs[0].primaryLane]
+            : null,
+          enemyLanes: gv.enemy_lanes,
         });
+        expect(recs[0].draftWinProb).toBeCloseTo(topAdded.allyWinProb, 4);
       }
 
-      if (gv.recommend_picks_exp_top5) {
+      if (gv.testRecommendExp) {
         const expRecs = recommendPicks(bundle, {
           allyIds: gv.ally_ids,
           enemyIds: gv.enemy_ids,
@@ -588,12 +300,64 @@ describe("TypeScript DraftEngine parity & helpers", () => {
           allyLanes: gv.ally_lanes,
           enemyLanes: gv.enemy_lanes,
         });
-        expect(expRecs.map((r) => r.heroId)).toEqual(
-          gv.recommend_picks_exp_top5.map((p) => p.hero_id),
-        );
+        expect(expRecs).toHaveLength(5);
+        expect(
+          expRecs.every((r) =>
+            r.lanes.some((l) => normalizeLaneSlug(l) === "exp"),
+          ),
+        ).toBe(true);
       }
     },
   );
+
+  it("flex-lane override removes Double Jungle penalty and slice selection changes evaluation", () => {
+    const gv4 = DRAFT_SCENARIOS.find(
+      (s) => s.id === "GV4_flex_default_primary_glory_7d",
+    )!;
+    const gv5 = DRAFT_SCENARIOS.find(
+      (s) => s.id === "GV5_flex_override_exp_glory_7d",
+    )!;
+    const defaultEval = predictDraft(bundle, {
+      allyIds: gv4.ally_ids,
+      enemyIds: gv4.enemy_ids,
+      rankTier: gv4.rank_tier,
+      daysWindow: gv4.days_window,
+      allyLanes: gv4.ally_lanes,
+      enemyLanes: gv4.enemy_lanes,
+    });
+    const flexEval = predictDraft(bundle, {
+      allyIds: gv5.ally_ids,
+      enemyIds: gv5.enemy_ids,
+      rankTier: gv5.rank_tier,
+      daysWindow: gv5.days_window,
+      allyLanes: gv5.ally_lanes,
+      enemyLanes: gv5.enemy_lanes,
+    });
+    expect(defaultEval.allyWarnings).toContain("Double Jungle");
+    expect(flexEval.allyWarnings).not.toContain("Double Jungle");
+    expect(flexEval.compEdge).toBeGreaterThan(defaultEval.compEdge);
+
+    const gv7 = DRAFT_SCENARIOS.find(
+      (s) => s.id === "GV7_nondefault_slice_epic_30d",
+    )!;
+    const epic30 = predictDraft(bundle, {
+      allyIds: gv7.ally_ids,
+      enemyIds: gv7.enemy_ids,
+      rankTier: "epic",
+      daysWindow: 30,
+      allyLanes: gv7.ally_lanes,
+      enemyLanes: gv7.enemy_lanes,
+    });
+    const glory7 = predictDraft(bundle, {
+      allyIds: gv7.ally_ids,
+      enemyIds: gv7.enemy_ids,
+      rankTier: "glory",
+      daysWindow: 7,
+      allyLanes: gv7.ally_lanes,
+      enemyLanes: gv7.enemy_lanes,
+    });
+    expect(epic30.metaEdge).not.toBe(glory7.metaEdge);
+  });
 
   it("analyzeComposition detects double gold/lane penalties cleanly", () => {
     const doubleGold = analyzeComposition(

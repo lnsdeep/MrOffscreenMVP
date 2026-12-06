@@ -9,6 +9,7 @@ import { AddToDraftPopover } from "../components/AddToDraftPopover";
 import { HeroAvatar } from "../components/HeroAvatar";
 import { LaneIcon } from "../components/LaneIcon";
 import { LANE_ORDER } from "../data/lanes";
+import { getTierRowsForView } from "../data/loader";
 import type {
   BootBundle,
   HeroesBundle,
@@ -49,22 +50,61 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
 
     expect(screen.getByText("133", { selector: "strong" })).toBeInTheDocument();
 
+    const expectedRows = getTierRowsForView({
+      tierLists: bundle.tierLists,
+      heroes: bundle.heroes,
+      sliceKey: "glory:7",
+      lane: "all",
+      role: "all",
+      normalizeByRole: false,
+    });
+
     // Check top 5 overall heroes in glory:7
     const table = screen.getByRole("table");
     const rows = within(table).getAllByRole("row");
-    // Row 0 is header, rows 1..5 are top 5
-    expect(within(rows[1]).getByText("Masha")).toBeInTheDocument();
-    expect(within(rows[2]).getByText("Obsidia")).toBeInTheDocument();
-    expect(within(rows[2]).getByText("23.4%")).toBeInTheDocument(); // Match Presence (0.02338 * 10)
-    expect(within(rows[2]).getByText("65.9%")).toBeInTheDocument(); // Ban%
-    expect(within(rows[2]).getByText("89.3%")).toBeInTheDocument(); // Contest%
-    expect(within(rows[3]).getByText("Sun")).toBeInTheDocument();
-    expect(within(rows[4]).getByText("Marcel")).toBeInTheDocument();
-    expect(within(rows[5]).getByText("Floryn")).toBeInTheDocument();
+    for (let i = 0; i < 5; i += 1) {
+      const hero = bundle.heroes[String(expectedRows[i].hero_id)];
+      expect(within(rows[i + 1]).getByText(hero.name)).toBeInTheDocument();
+    }
+    const second = expectedRows[1];
+    expect(
+      within(rows[2]).getByText(`${(second.match_presence * 100).toFixed(1)}%`),
+    ).toBeInTheDocument();
+    expect(
+      within(rows[2]).getByText(`${(second.ban_rate * 100).toFixed(1)}%`),
+    ).toBeInTheDocument();
+    expect(
+      within(rows[2]).getByText(`${(second.contest_rate * 100).toFixed(1)}%`),
+    ).toBeInTheDocument();
   });
 
   it("filters by lane (computing client-side lane-normalized rankings) and supports Rank Delta", () => {
     render(<App initialBundle={bundle} />);
+
+    const expectedGold = getTierRowsForView({
+      tierLists: bundle.tierLists,
+      heroes: bundle.heroes,
+      sliceKey: "glory:7",
+      lane: "gold",
+      role: "all",
+      normalizeByRole: false,
+    });
+    const expectedAll = getTierRowsForView({
+      tierLists: bundle.tierLists,
+      heroes: bundle.heroes,
+      sliceKey: "glory:7",
+      lane: "all",
+      role: "all",
+      normalizeByRole: false,
+    });
+    const expectedEpic = getTierRowsForView({
+      tierLists: bundle.tierLists,
+      heroes: bundle.heroes,
+      sliceKey: "epic:7",
+      lane: "all",
+      role: "all",
+      normalizeByRole: false,
+    });
 
     const goldTab = screen.getByRole("tab", { name: "Gold Lane" });
     fireEvent.mouseDown(goldTab);
@@ -72,8 +112,16 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
 
     const table = screen.getByRole("table");
     const goldRows = within(table).getAllByRole("row");
-    expect(within(goldRows[1]).getByText("Obsidia")).toBeInTheDocument();
-    expect(within(goldRows[2]).getByText("Bruno")).toBeInTheDocument();
+    expect(
+      within(goldRows[1]).getByText(
+        bundle.heroes[String(expectedGold[0].hero_id)].name,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(goldRows[2]).getByText(
+        bundle.heroes[String(expectedGold[1].hero_id)].name,
+      ),
+    ).toBeInTheDocument();
 
     // Switch back to All lanes and enable Rank Delta vs Epic
     const allTab = screen.getByRole("tab", { name: /All/i });
@@ -86,8 +134,11 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     fireEvent.change(deltaSelect, { target: { value: "epic" } });
 
     expect(screen.getByText(/Comparing vs Epic/i)).toBeInTheDocument();
-    // Masha jumps +50.8 score from epic to glory
-    expect(within(table).getByText("Δ+50.8")).toBeInTheDocument();
+    const topGlory = expectedAll[0];
+    const topEpic = expectedEpic.find((r) => r.hero_id === topGlory.hero_id)!;
+    const delta = topGlory.meta_score - topEpic.meta_score;
+    const expectedDeltaLabel = `Δ${delta > 0 ? "+" : ""}${delta.toFixed(1)}`;
+    expect(within(table).getByText(expectedDeltaLabel)).toBeInTheDocument();
   });
 
   it("shows empty state and resets filters cleanly", () => {
@@ -106,8 +157,11 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
   it("adds hero via [+ Draft] Radix Popover to localStorage and displays in #/draft preview", () => {
     render(<App initialBundle={bundle} />);
 
+    const topHeroId = bundle.tierLists.slices["glory:7"].hero_id[0];
+    const topHero = bundle.heroes[String(topHeroId)];
+
     const addButtons = screen.getAllByRole("button", {
-      name: "Add Masha to draft",
+      name: `Add ${topHero.name} to draft`,
     });
     fireEvent.click(addButtons[0]);
 
@@ -121,7 +175,7 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     const saved = JSON.parse(
       window.localStorage.getItem("mlbb_draftlab_draft_v1") ?? "{}",
     );
-    expect(saved.allyIds).toContain(88);
+    expect(saved.allyIds).toContain(topHeroId);
 
     const openDraftBtn = screen.getByRole("button", { name: /Open Draft/i });
     fireEvent.click(openDraftBtn);
@@ -129,15 +183,18 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(
       screen.getByRole("heading", { name: /5v5 Draft Room/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Masha")).toBeInTheDocument();
+    expect(screen.getByText(topHero.name)).toBeInTheDocument();
   });
 
   it("desktop table [+ Draft] popover remains mounted after draft mutation and navigates via Open Draft", () => {
     render(<App initialBundle={bundle} />);
 
+    const topHeroId = bundle.tierLists.slices["glory:7"].hero_id[0];
+    const topHero = bundle.heroes[String(topHeroId)];
+
     const table = screen.getByRole("table");
     const desktopAddBtn = within(table).getByRole("button", {
-      name: "Add Masha to draft",
+      name: `Add ${topHero.name} to draft`,
     });
     fireEvent.click(desktopAddBtn);
 
@@ -150,7 +207,9 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     const openDraftBtn = screen.getByRole("button", { name: "Open Draft →" });
     expect(openDraftBtn).toBeInTheDocument();
     expect(
-      within(table).getByRole("button", { name: "Masha is already in draft" }),
+      within(table).getByRole("button", {
+        name: `${topHero.name} is already in draft`,
+      }),
     ).toBeInTheDocument();
 
     fireEvent.click(openDraftBtn);
@@ -158,7 +217,7 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(
       screen.getByRole("heading", { name: /5v5 Draft Room/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Masha")).toBeInTheDocument();
+    expect(screen.getByText(topHero.name)).toBeInTheDocument();
   });
 
   it("navigates across all 4 hash routes without errors", () => {
@@ -173,7 +232,10 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(
       screen.getByRole("heading", { name: /Data Freshness & Model Trust/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/77\.6%/)).toBeInTheDocument();
+    const counterSignPct = (
+      bundle.manifest.model_metrics.counter_model!.sign_accuracy * 100
+    ).toFixed(1);
+    expect(screen.getByText(new RegExp(`${counterSignPct}%`))).toBeInTheDocument();
 
     window.location.hash = "#/draft";
     fireEvent(window, new HashChangeEvent("hashchange"));
