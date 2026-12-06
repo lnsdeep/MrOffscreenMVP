@@ -36,12 +36,10 @@
 
 ## 🧭 How It Works
 
-```mermaid
-flowchart LR
-    A["🎮 Moonton Official APIs<br/>(Ranks, Heroes, Matchups)"] --> B["📥 Data Pipeline<br/>(mlbb-ds · Weekly / Custom)"]
-    B --> C["🧠 Analytics & Draft Engine<br/>(Tier Lists, 133×133 Matrices, 5v5 Scoring)"]
-    C --> D["🌐 DraftLab Web App<br/>(Mobile-First GitHub Pages SPA)"]
-```
+| 🎮 Official APIs | ➔ | 📥 Data Pipeline | ➔ | 🧠 Analytics Engine | ➔ | 🌐 Live Web App |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Moonton GMS & CMS** | | **`mlbb-ds` Weekly Sync** | | **Tier Lists & 133×133 ML** | | **DraftLab SPA** |
+| Ranks, Heroes, Matchups | | Clean Parquet & CSVs | | 5v5 Win-Prob Scoring | | [Live on GitHub Pages](https://lnsdeep.github.io/MrOffscreenMVP/) |
 
 1. **📥 Automated Data Pipeline (`src/mlbb_ds/`)**: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
 2. **🧠 Analytics & Compact Web Export**: Computes Empirical Bayes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, and 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), exporting deterministic `< 200 KB` gzipped browser bundles in [`data/web/`](data/web/) via `mlbb-ds export-web`.

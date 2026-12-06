@@ -235,9 +235,9 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
 
     // robots.txt & sitemap.xml
     expect(robotsTxtRaw).toContain("Sitemap: https://lnsdeep.github.io/MrOffscreenMVP/sitemap.xml");
+    expect(sitemapXmlRaw).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
     expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/</loc>");
-    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/llms.txt</loc>");
-    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/llms-full.txt</loc>");
+    expect(sitemapXmlRaw).not.toContain(".min.json");
   });
 
   it("renders all 5 Bundle Integrity cards (manifest + 4 manifest.files) in responsive 1-col / 2-col grid", () => {

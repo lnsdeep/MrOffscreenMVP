@@ -337,13 +337,6 @@ export function buildSitemapXml(manifest) {
 
   const urls = [
     { loc: SITE_URL, changefreq: "weekly", priority: "1.0" },
-    { loc: `${SITE_URL}llms.txt`, changefreq: "weekly", priority: "0.9" },
-    { loc: `${SITE_URL}llms-full.txt`, changefreq: "weekly", priority: "0.9" },
-    { loc: `${SITE_URL}data/web/manifest.min.json`, changefreq: "weekly", priority: "0.6" },
-    { loc: `${SITE_URL}data/web/heroes.min.json`, changefreq: "weekly", priority: "0.6" },
-    { loc: `${SITE_URL}data/web/tier_lists.min.json`, changefreq: "weekly", priority: "0.6" },
-    { loc: `${SITE_URL}data/web/matrices.min.json`, changefreq: "weekly", priority: "0.5" },
-    { loc: `${SITE_URL}data/web/hero_details.min.json`, changefreq: "weekly", priority: "0.5" },
   ];
 
   const entries = urls
@@ -358,7 +351,9 @@ export function buildSitemapXml(manifest) {
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 ${entries}
 </urlset>
 `;
