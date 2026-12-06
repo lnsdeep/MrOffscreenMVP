@@ -2,7 +2,7 @@
 
 # ⚔️ MrOffscreenMVP — MLBB Meta Tier List, Hero Counters & 5v5 Draft Companion
 
-**Official Mobile Legends: Bang Bang (MLBB)** hero statistics turned into calibrated **Meta Tier Lists (`S+` to `D`)**, **133 × 133 Hero Counters & Synergies**, and a **Mobile-First 5v5 Draft Pick Simulator**—powered by automated weekly refreshes, search/AI-ready feeds (`/llms.txt` & `/llms-full.txt`), and GitHub Pages.
+**Official Mobile Legends: Bang Bang (MLBB)** hero statistics turned into calibrated **Meta Tier Lists (`S+` to `D`)**, **133 × 133 Hero Counters & Synergies**, and a **Mobile-First 5v5 Draft Pick Simulator**—powered by automated weekly refreshes, split AI knowledge feeds (`/llms.txt` + `/llm/*.txt`), and GitHub Pages.
 
 [![Live App](https://img.shields.io/badge/Live_App-DraftLab_Web-38BDF8?style=for-the-badge&logo=githubpages&logoColor=white)](https://lnsdeep.github.io/MrOffscreenMVP/)
 [![CI](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/ci.yml)
@@ -29,7 +29,7 @@
 - 🏆 **Fair Meta Tier Lists (`S+` to `D`)**: Smooths out low-sample luck using statistical shrinkage (Empirical Bayes) and ranks heroes globally, by **Lane** (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`), and by **Role** (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`).
 - 🧬 **Complete 133 × 133 Counter & Synergy Intelligence**: Combines official observed matchup deltas with a hybrid machine-learning model (hero kit features + latent factors) so every hero pair has a calibrated counter and ally-synergy score.
 - ⚔️ **5v5 Draft Simulator & Pick Recommender**: Evaluates partial or full 5v5 drafts using meta strength, counter matchups, teammate synergy, and team composition balance—with rank-aware `6` / `8` / `10` bans (`Epic` / `Legend` / `Mythic+`) and keyboard-safe mobile hero search.
-- 🤖 **AI Search & Crawler Ready (`/llms.txt` & `/llms-full.txt`)**: Auto-generates live Markdown tier lists and all 133 hero counter/synergy profiles at `/llms.txt` and `/llms-full.txt` alongside `robots.txt`, `sitemap.xml`, and Schema.org JSON-LD so Google, Bing, Brave, DuckDuckGo, Perplexity, and Gemini can read and cite live MLBB data directly.
+- 🤖 **AI Search & Crawler Ready (`/llms.txt` + `/llm/*.txt`)**: Auto-generates a compact `/llms.txt` index plus `17` focused Markdown files under `/llm/` (`meta-epic.txt`..`meta-glory.txt`, plus lane & role counter files like `counters-exp.txt` and `counters-mage.txt`) alongside `robots.txt`, `sitemap.xml`, and Schema.org JSON-LD so Google, Bing, Brave, DuckDuckGo, Perplexity, and Gemini can read and cite live MLBB data without truncation.
 - 🔄 **Polite, Self-Adapting Updates**: Discovers live endpoints and season metadata dynamically, caches diff-only hero images in git, and runs cleanly on automated weekly schedules without overloading game servers.
 
 ---

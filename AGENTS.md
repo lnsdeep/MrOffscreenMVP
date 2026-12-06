@@ -64,7 +64,7 @@ MrOffscreenMVP/
 └── web/                              # Mobile-first GitHub Pages SPA (F4-S1..S4 & F5-S1..S2 Done, QA Approved)
     ├── index.html, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts
     ├── public/robots.txt              # Search & AI crawler rules pointing to sitemap.xml
-    ├── scripts/                      # sync-static.mjs + generate-seo-llms.mjs (auto-emits llms.txt, llms-full.txt, sitemap.xml & dist/index.html SEO snapshot)
+    ├── scripts/                      # sync-static.mjs + generate-seo-llms.mjs (auto-emits llms.txt index, 17 split llm/*.txt rank/lane/role files, sitemap.xml & dist/index.html SEO snapshot)
     └── src/
         ├── App.tsx, main.tsx         # App shell, boot skeleton/retry, Context Bar, footer & route switching
         ├── data/                     # lanes.ts, loader.ts (_score_group/Int16/bitset/lookup), types.ts

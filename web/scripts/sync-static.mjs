@@ -64,7 +64,7 @@ async function syncStatic() {
   const seoStats = await generateSeoAndLlmsFiles(dataWebSrc, publicDir);
   const assetCount = await countFiles(assetsDest);
   console.log(
-    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/, ${assetCount} hero assets -> public/assets/heroes/, and generated llms.txt (${(seoStats.llmsBytes / 1024).toFixed(1)} KiB) + llms-full.txt (${(seoStats.llmsFullBytes / 1024).toFixed(1)} KiB) + sitemap.xml for ${seoStats.heroCount} heroes`,
+    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/, ${assetCount} hero assets -> public/assets/heroes/, and generated llms.txt (${(seoStats.llmsBytes / 1024).toFixed(1)} KiB) + ${seoStats.splitCount} split llm/*.txt files (${(seoStats.totalSplitBytes / 1024).toFixed(1)} KiB total) + sitemap.xml for ${seoStats.heroCount} heroes`,
   );
 }
 
