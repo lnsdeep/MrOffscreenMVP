@@ -1,0 +1,479 @@
+{
+  "endpoint": "hero_detail",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2756564",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 134
+    }
+  ],
+  "fetched_at": "2026-12-20T06:45:39.490250+00:00",
+  "record_count": 1,
+  "records": [
+    {
+      "_id": "6b1a77611213c9e992fb9bf4",
+      "caption": "134多莉",
+      "configId": 144237,
+      "createdAt": 1796896609673,
+      "createdUser": "v_zhoujie",
+      "dynamic": null,
+      "id": 3771457,
+      "linkId": [
+        2667538
+      ],
+      "sort": 0,
+      "updatedAt": 1796896609673,
+      "updatedUser": "v_zhoujie",
+      "_object": 2667538,
+      "head": "https://akmweb.youngjoygame.com/web/gms/image/0a1667c684bba5429766cdd9c7e537cb.jpg",
+      "head_big": "https://akmweb.youngjoygame.com/web/gms/image/5c00cd79a3f6e48bf10802e7b26ce1b8.jpg",
+      "hero": {
+        "_createdAt": 1765974301950,
+        "_id": "6942a11ec33186df8619ba5e",
+        "_updatedAt": 1797408665579,
+        "data": {
+          "abilityshow": [
+            "20",
+            "90",
+            "50",
+            "10"
+          ],
+          "difficulty": "10",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png",
+          "heroid": 134,
+          "heroskilllist": [
+            {
+              "skilllist": [
+                {
+                  "skillcd&cost": "",
+                  "skilldesc": "Dori's skill damage applies a mark to targets for 4.5s. Hitting a marked enemy with a skill again detonates the mark, dealing 215 (+15*Hero Level) <font color=\"62f8fe\">(+1.1 Total Magic Power)</font> extra <font color=\"7f62fe\">Magic Damage</font>.\n\nEach time Dori casts a skill, she gains 30% Movement Speed for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9be7184a0da367981f90d433bbfa2b0a.png",
+                  "skillid": 13440,
+                  "skillname": "Merry Mark",
+                  "skilltag": [],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 14   Mana Cost: 75",
+                  "skilldesc": "Dori gains a 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield for 3s, knocking back nearby enemies and dealing 250<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5eb31d65e0545bd83b4360df27e42144.png",
+                  "skillid": 13410,
+                  "skillname": "Timid Courage",
+                  "skilltag": [],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 3.5   Mana Cost: 50",
+                  "skilldesc": "After a short delay, Dori deals 300<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a ring around her, slowing them by 15% for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5b77723d36ac56b7e406477975cf5e44.png",
+                  "skillid": 13420,
+                  "skillname": "Banner Twirl",
+                  "skilltag": [],
+                  "skillvideo": ""
+                },
+                {
+                  "skillcd&cost": "CD: 14   Mana Cost: 75",
+                  "skilldesc": "After a short delay, Dori deals 360<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a large ring area, stunning them for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3bcb57d189682c7bf180224305987bba.png",
+                  "skillid": 13430,
+                  "skillname": "Starlit Parade",
+                  "skilltag": [],
+                  "skillvideo": ""
+                }
+              ],
+              "skilllistid": "1341"
+            }
+          ],
+          "heroskin": null,
+          "name": "Dori",
+          "painting": "",
+          "recommendlevel": [
+            "2",
+            "3",
+            "1"
+          ],
+          "recommendlevellabel": "2-3-1",
+          "recommendmasterplan": [],
+          "roadsort": [
+            {
+              "_id": "66854225aa8e7f6ec4703d93",
+              "caption": "中路",
+              "configId": 144237,
+              "createdAt": 1720009253985,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2732073,
+                "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/facab1eacb218d767b5acb80304bfafd.svg",
+                "road_sort_id": "2",
+                "road_sort_title": "Mid Lane"
+              },
+              "dynamic": null,
+              "id": 2732084,
+              "linkId": [
+                2732073
+              ],
+              "sort": 0,
+              "updatedAt": 1723022943932,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "roadsorticon1": "",
+          "roadsorticon2": "",
+          "roadsortlabel": [
+            "Mid Lane",
+            ""
+          ],
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3807ff51bbe5c55921c0f926447524f1.png",
+          "sorticon1": "",
+          "sorticon2": "",
+          "sortid": [
+            {
+              "_id": "6698c015613093b976b4a974",
+              "caption": "4法师",
+              "configId": 144237,
+              "createdAt": 1721286677393,
+              "createdUser": "nickjin",
+              "data": {
+                "_object": 2740651,
+                "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+                "sort_id": "4",
+                "sort_title": "mage"
+              },
+              "dynamic": null,
+              "id": 2740663,
+              "linkId": [
+                2740651
+              ],
+              "sort": 0,
+              "updatedAt": 1723023128824,
+              "updatedUser": "nickjin"
+            },
+            ""
+          ],
+          "sortlabel": [
+            "Mage",
+            ""
+          ],
+          "speciality": [
+            "Poke",
+            "Control"
+          ],
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The stage manager who waves her banner to protect her troupe and the smiles on every face.",
+          "tale": ""
+        },
+        "id": 102812,
+        "sourceId": 2756563
+      },
+      "hero_id": 134,
+      "painting": "https://akmweb.youngjoygame.com/web/gms/image/6356dd81c426f6d5374d9496add634da.webp",
+      "relation": {
+        "assist": {
+          "desc": "Dori's wide-area CC works particularly well with allies who can reliably lock enemies down, such as Tigreal and Minotaur.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            6,
+            19
+          ]
+        },
+        "strong": {
+          "desc": "Dori's 3rd Skill can stun enemies from a good distance. Mages and Marksmen without mobility skills are especially vulnerable to getting caught by it. Heroes that must stand still to channel their Ultimates, like Gord, Ixia, and Pharsa, are prime targets.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            23,
+            121,
+            52
+          ]
+        },
+        "weak": {
+          "desc": "Against highly mobile heroes, Dori will have a hard time landing her delayed skills. She's also vulnerable to burst Assassins and heroes with multiple gap closers, such as Kagura and Saber.",
+          "target_hero": [
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
+              }
+            },
+            {
+              "data": {
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+              }
+            }
+          ],
+          "target_hero_id": [
+            25,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "6b1a77611213c9e992fb9bf4",
+            "caption": "134多莉",
+            "configId": 144237,
+            "createdAt": 1796896609673,
+            "createdUser": "v_zhoujie",
+            "data": {
+              "_object": 2667538,
+              "head": "https://akmweb.youngjoygame.com/web/gms/image/0a1667c684bba5429766cdd9c7e537cb.jpg",
+              "head_big": "https://akmweb.youngjoygame.com/web/gms/image/5c00cd79a3f6e48bf10802e7b26ce1b8.jpg",
+              "hero": {
+                "_createdAt": 1765974301950,
+                "_id": "6942a11ec33186df8619ba5e",
+                "_updatedAt": 1797408665579,
+                "data": {
+                  "abilityshow": [
+                    "20",
+                    "90",
+                    "50",
+                    "10"
+                  ],
+                  "difficulty": "10",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png",
+                  "heroid": 134,
+                  "heroskilllist": [
+                    {
+                      "skilllist": [
+                        {
+                          "skillcd&cost": "",
+                          "skilldesc": "Dori's skill damage applies a mark to targets for 4.5s. Hitting a marked enemy with a skill again detonates the mark, dealing 215 (+15*Hero Level) <font color=\"62f8fe\">(+1.1 Total Magic Power)</font> extra <font color=\"7f62fe\">Magic Damage</font>.\n\nEach time Dori casts a skill, she gains 30% Movement Speed for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9be7184a0da367981f90d433bbfa2b0a.png",
+                          "skillid": 13440,
+                          "skillname": "Merry Mark",
+                          "skilltag": [],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 14   Mana Cost: 75",
+                          "skilldesc": "Dori gains a 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield for 3s, knocking back nearby enemies and dealing 250<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5eb31d65e0545bd83b4360df27e42144.png",
+                          "skillid": 13410,
+                          "skillname": "Timid Courage",
+                          "skilltag": [],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 3.5   Mana Cost: 50",
+                          "skilldesc": "After a short delay, Dori deals 300<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a ring around her, slowing them by 15% for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5b77723d36ac56b7e406477975cf5e44.png",
+                          "skillid": 13420,
+                          "skillname": "Banner Twirl",
+                          "skilltag": [],
+                          "skillvideo": ""
+                        },
+                        {
+                          "skillcd&cost": "CD: 14   Mana Cost: 75",
+                          "skilldesc": "After a short delay, Dori deals 360<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a large ring area, stunning them for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3bcb57d189682c7bf180224305987bba.png",
+                          "skillid": 13430,
+                          "skillname": "Starlit Parade",
+                          "skilltag": [],
+                          "skillvideo": ""
+                        }
+                      ],
+                      "skilllistid": "1341"
+                    }
+                  ],
+                  "heroskin": null,
+                  "name": "Dori",
+                  "painting": "",
+                  "recommendlevel": [
+                    "2",
+                    "3",
+                    "1"
+                  ],
+                  "recommendlevellabel": "2-3-1",
+                  "recommendmasterplan": [],
+                  "roadsort": [
+                    {
+                      "_id": "66854225aa8e7f6ec4703d93",
+                      "caption": "中路",
+                      "configId": 144237,
+                      "createdAt": 1720009253985,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2732073,
+                        "road_sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/facab1eacb218d767b5acb80304bfafd.svg",
+                        "road_sort_id": "2",
+                        "road_sort_title": "Mid Lane"
+                      },
+                      "dynamic": null,
+                      "id": 2732084,
+                      "linkId": [
+                        2732073
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723022943932,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
+                  "roadsortlabel": [
+                    "Mid Lane",
+                    ""
+                  ],
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3807ff51bbe5c55921c0f926447524f1.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
+                  "sortid": [
+                    {
+                      "_id": "6698c015613093b976b4a974",
+                      "caption": "4法师",
+                      "configId": 144237,
+                      "createdAt": 1721286677393,
+                      "createdUser": "nickjin",
+                      "data": {
+                        "_object": 2740651,
+                        "sort_icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+                        "sort_id": "4",
+                        "sort_title": "mage"
+                      },
+                      "dynamic": null,
+                      "id": 2740663,
+                      "linkId": [
+                        2740651
+                      ],
+                      "sort": 0,
+                      "updatedAt": 1723023128824,
+                      "updatedUser": "nickjin"
+                    },
+                    ""
+                  ],
+                  "sortlabel": [
+                    "Mage",
+                    ""
+                  ],
+                  "speciality": [
+                    "Poke",
+                    "Control"
+                  ],
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The stage manager who waves her banner to protect her troupe and the smiles on every face.",
+                  "tale": ""
+                },
+                "id": 102812,
+                "sourceId": 2756563
+              },
+              "hero_id": 134,
+              "painting": "https://akmweb.youngjoygame.com/web/gms/image/6356dd81c426f6d5374d9496add634da.webp",
+              "relation": {
+                "assist": {
+                  "desc": "Dori's wide-area CC works particularly well with allies who can reliably lock enemies down, such as Tigreal and Minotaur.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    6,
+                    19
+                  ]
+                },
+                "strong": {
+                  "desc": "Dori's 3rd Skill can stun enemies from a good distance. Mages and Marksmen without mobility skills are especially vulnerable to getting caught by it. Heroes that must stand still to channel their Ultimates, like Gord, Ixia, and Pharsa, are prime targets.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    23,
+                    121,
+                    52
+                  ]
+                },
+                "weak": {
+                  "desc": "Against highly mobile heroes, Dori will have a hard time landing her delayed skills. She's also vulnerable to burst Assassins and heroes with multiple gap closers, such as Kagura and Saber.",
+                  "target_hero": [
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
+                      }
+                    },
+                    {
+                      "data": {
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                      }
+                    }
+                  ],
+                  "target_hero_id": [
+                    25,
+                    3
+                  ]
+                }
+              }
+            },
+            "dynamic": null,
+            "id": 3771457,
+            "linkId": [
+              2667538
+            ],
+            "sort": 0,
+            "updatedAt": 1796896609673,
+            "updatedUser": "v_zhoujie"
+          }
+        ],
+        "total": 1
+      }
+    }
+  ],
+  "hero_id": 134
+}

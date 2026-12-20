@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-13T17:04:55.526557+00:00",
+  "last_updated_utc": "2026-12-20T06:45:42.510468+00:00",
   "season_start_time_ms": 1789542000000,
   "season_start_iso": "2026-09-16T07:00:00+00:00",
   "ranks": {
@@ -57,7 +57,7 @@
   },
   "tables": {
     "heroes": {
-      "rows": 133,
+      "rows": 134,
       "columns": {
         "hero_id": "int64",
         "name": "object",
@@ -79,7 +79,7 @@
       }
     },
     "hero_images": {
-      "rows": 782,
+      "rows": 786,
       "columns": {
         "hero_id": "int64",
         "asset_kind": "object",
@@ -89,7 +89,7 @@
       }
     },
     "hero_skills": {
-      "rows": 622,
+      "rows": 626,
       "columns": {
         "hero_id": "int64",
         "skill_index": "object",
@@ -102,7 +102,7 @@
       }
     },
     "hero_relations": {
-      "rows": 846,
+      "rows": 853,
       "columns": {
         "hero_id": "int64",
         "relation_type": "object",
@@ -111,9 +111,9 @@
       }
     },
     "hero_combos": {
-      "rows": 0,
+      "rows": 2,
       "columns": {
-        "hero_id": "object",
+        "hero_id": "int64",
         "combo_id": "object",
         "title": "object",
         "desc": "object",
@@ -121,7 +121,7 @@
       }
     },
     "hero_rank_stats": {
-      "rows": 3990,
+      "rows": 4020,
       "columns": {
         "snapshot_date": "object",
         "rank_tier": "object",
@@ -134,7 +134,7 @@
       }
     },
     "hero_rank_subheroes": {
-      "rows": 19950,
+      "rows": 20100,
       "columns": {
         "snapshot_date": "object",
         "rank_tier": "object",
