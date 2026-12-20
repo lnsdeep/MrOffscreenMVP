@@ -8,7 +8,7 @@
       "value": 14
     }
   ],
-  "fetched_at": "2026-11-28T17:19:47.488627+00:00",
+  "fetched_at": "2026-12-20T09:02:24.748036+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500993",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,84 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
           "heroid": 14,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Rafaela can cast a special skill every 10s. After channeling for 2.5s, she instantly resurrects an ally and increases their Movement Speed by 30% for 5s (taking damage from heroes and Legend Creeps interrupts channeling and puts the skill on base cooldown).\nThis skill's cooldown is increased by 600% of the target's remaining respawn time, capped at 240s. This skill is not affected by Cooldown Reduction.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eb33edd56da79e4dbe8601648e2cb07a.png",
+                  "skilldesc": "Rafaela can cast a special skill every 10s. After channeling for 2.5s, she resurrects an ally and increases their Movement Speed by 30% for 5s (taking damage from heroes and legend creeps interrupts channeling and puts the skill on base cooldown).\n\nThis skill's cooldown is increased by 600% of the target's remaining respawn time, capped at 240s. This skill is not affected by Cooldown Reduction.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb33edd56da79e4dbe8601648e2cb07a.png",
                   "skillid": 1440,
                   "skillname": "Divine Resurrection",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5   Mana Cost: 45",
-                  "skilldesc": "Rafaela strikes the three nearest enemies with <font color=\"a6aafb\">Light of Retribution</font>, dealing them 350<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, briefly revealing their positions, and slowing them by 40% for 1.5s. Enemies hit by <font color=\"a6aafb\">Light of Retribution</font> again within 6s will take 20% extra damage (this effect stacks up to 3 times).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3672153fbf1dbeb4a98243958f9deb7.png",
+                  "skilldesc": "Rafaela strikes the three nearest enemies with Light of Retribution, dealing 350<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, briefly revealing their positions, and slowing them by 40% for 1.5s.\n\nRepeated hits on the same enemy within 6s deal 20% extra damage (up to 3 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e3672153fbf1dbeb4a98243958f9deb7.png",
                   "skillid": 1410,
                   "skillname": "Light of Retribution",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10.5   Mana Cost: 75",
-                  "skilldesc": "Rafaela calls upon Holy Light, recovering 100<font color=\"62f8fe\"> (+35% Total Magic Power)</font> HP to nearby allied heroes, plus an additional 150<font color=\"62f8fe\"> (+65% Total Magic Power)</font> HP to herself and the most injured allied hero in range. She also increases the Movement Speed of nearby allied heroes by 30% and grants Slow Immunity for 1s.\nEvery 10 <font color=\"62f8fe\"><1030></font> increases the Movement Speed bonus by 1%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a4ce274e4ea7ccb436e0adfec05457aa.png",
+                  "skilldesc": "Rafaela calls upon <font color=\"a6aafb\">Holy Light</font>, recovering 100<font color=\"62f8fe\"> (+0.35 Total Magic Power)</font> HP to nearby allied heroes, and an additional 150<font color=\"62f8fe\"> (+0.65 Total Magic Power)</font> HP to herself and the allied hero with the lowest HP in range. Nearby allied heroes also gain 30% Movement Speed and Slow Immunity for 1s.\nEvery 10 <font color=\"62f8fe\">Magic Power</font> increases the Movement Speed bonus by 1%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a4ce274e4ea7ccb436e0adfec05457aa.png",
                   "skillid": 1420,
                   "skillname": "Holy Healing",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 38   Mana Cost: 120",
-                  "skilldesc": "Rafaela unleashes the true power of <font color=\"a6aafb\">Holy Light</font> in the target direction, dealing 460<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a line and stunning them for 1.2s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_70f534ce6bfaa6640646551419211d4c.png",
+                  "skilldesc": "Rafaela unleashes the true power of <font color=\"a6aafb\">Holy Light</font> in the target direction, dealing 460<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a line and stunning them for 1.2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_70f534ce6bfaa6640646551419211d4c.png",
                   "skillid": 1430,
                   "skillname": "Holy Baptism",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Rafaela",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4d4ab4a6353c0dd1481a59d57d09cdf.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f22e22659e8b1acfb665aec8eaffabd7.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f22e22659e8b1acfb665aec8eaffabd7.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Regen",
             "Guard"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f5298620e2902c1c15fb11d5962486f2.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_491618ae5cb3d561f5f02fbb3d82a83d.jpg",
-          "story": "An angel loved and respected by the people of this world.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A compassionate angel, celebrated by others yet forever haunted by her inability to save her fallen older brother.",
           "tale": ""
         },
         "id": 100387,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
               }
             }
           ],
@@ -233,12 +194,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6495be044c2d28106e200f6918391d54.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png"
               }
             }
           ],
@@ -252,12 +213,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
               }
             }
           ],
@@ -289,7 +250,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500993",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -298,84 +259,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
                   "heroid": 14,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Rafaela can cast a special skill every 10s. After channeling for 2.5s, she instantly resurrects an ally and increases their Movement Speed by 30% for 5s (taking damage from heroes and Legend Creeps interrupts channeling and puts the skill on base cooldown).\nThis skill's cooldown is increased by 600% of the target's remaining respawn time, capped at 240s. This skill is not affected by Cooldown Reduction.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eb33edd56da79e4dbe8601648e2cb07a.png",
+                          "skilldesc": "Rafaela can cast a special skill every 10s. After channeling for 2.5s, she resurrects an ally and increases their Movement Speed by 30% for 5s (taking damage from heroes and legend creeps interrupts channeling and puts the skill on base cooldown).\n\nThis skill's cooldown is increased by 600% of the target's remaining respawn time, capped at 240s. This skill is not affected by Cooldown Reduction.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb33edd56da79e4dbe8601648e2cb07a.png",
                           "skillid": 1440,
                           "skillname": "Divine Resurrection",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5   Mana Cost: 45",
-                          "skilldesc": "Rafaela strikes the three nearest enemies with <font color=\"a6aafb\">Light of Retribution</font>, dealing them 350<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, briefly revealing their positions, and slowing them by 40% for 1.5s. Enemies hit by <font color=\"a6aafb\">Light of Retribution</font> again within 6s will take 20% extra damage (this effect stacks up to 3 times).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3672153fbf1dbeb4a98243958f9deb7.png",
+                          "skilldesc": "Rafaela strikes the three nearest enemies with Light of Retribution, dealing 350<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, briefly revealing their positions, and slowing them by 40% for 1.5s.\n\nRepeated hits on the same enemy within 6s deal 20% extra damage (up to 3 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e3672153fbf1dbeb4a98243958f9deb7.png",
                           "skillid": 1410,
                           "skillname": "Light of Retribution",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10.5   Mana Cost: 75",
-                          "skilldesc": "Rafaela calls upon Holy Light, recovering 100<font color=\"62f8fe\"> (+35% Total Magic Power)</font> HP to nearby allied heroes, plus an additional 150<font color=\"62f8fe\"> (+65% Total Magic Power)</font> HP to herself and the most injured allied hero in range. She also increases the Movement Speed of nearby allied heroes by 30% and grants Slow Immunity for 1s.\nEvery 10 <font color=\"62f8fe\"><1030></font> increases the Movement Speed bonus by 1%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a4ce274e4ea7ccb436e0adfec05457aa.png",
+                          "skilldesc": "Rafaela calls upon <font color=\"a6aafb\">Holy Light</font>, recovering 100<font color=\"62f8fe\"> (+0.35 Total Magic Power)</font> HP to nearby allied heroes, and an additional 150<font color=\"62f8fe\"> (+0.65 Total Magic Power)</font> HP to herself and the allied hero with the lowest HP in range. Nearby allied heroes also gain 30% Movement Speed and Slow Immunity for 1s.\nEvery 10 <font color=\"62f8fe\">Magic Power</font> increases the Movement Speed bonus by 1%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a4ce274e4ea7ccb436e0adfec05457aa.png",
                           "skillid": 1420,
                           "skillname": "Holy Healing",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 38   Mana Cost: 120",
-                          "skilldesc": "Rafaela unleashes the true power of <font color=\"a6aafb\">Holy Light</font> in the target direction, dealing 460<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a line and stunning them for 1.2s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_70f534ce6bfaa6640646551419211d4c.png",
+                          "skilldesc": "Rafaela unleashes the true power of <font color=\"a6aafb\">Holy Light</font> in the target direction, dealing 460<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in a line and stunning them for 1.2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_70f534ce6bfaa6640646551419211d4c.png",
                           "skillid": 1430,
                           "skillname": "Holy Baptism",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -384,7 +306,7 @@
                   ],
                   "heroskin": null,
                   "name": "Rafaela",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4d4ab4a6353c0dd1481a59d57d09cdf.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -416,14 +338,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f22e22659e8b1acfb665aec8eaffabd7.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f22e22659e8b1acfb665aec8eaffabd7.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -457,9 +379,9 @@
                     "Regen",
                     "Guard"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f5298620e2902c1c15fb11d5962486f2.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_491618ae5cb3d561f5f02fbb3d82a83d.jpg",
-                  "story": "An angel loved and respected by the people of this world.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A compassionate angel, celebrated by others yet forever haunted by her inability to save her fallen older brother.",
                   "tale": ""
                 },
                 "id": 100387,
@@ -472,12 +394,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
                       }
                     }
                   ],
@@ -491,12 +413,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6495be044c2d28106e200f6918391d54.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png"
                       }
                     }
                   ],
@@ -510,12 +432,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
                       }
                     }
                   ],

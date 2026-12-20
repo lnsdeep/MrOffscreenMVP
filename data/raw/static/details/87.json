@@ -8,7 +8,7 @@
       "value": 87
     }
   ],
-  "fetched_at": "2026-11-28T17:21:21.915056+00:00",
+  "fetched_at": "2026-12-20T09:04:10.295140+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009da",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "100",
@@ -40,7 +40,7 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80e408203869ca99302af195ac4f756c.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png",
           "heroid": 87,
           "heroskilllist": [
             {
@@ -48,81 +48,37 @@
                 {
                   "skillcd&cost": "",
                   "skilldesc": "Baxia activates the \"Baxia Mark\" permanently, reducing the final damage received by 15 (+1*Hero Level).\nAt the same time, Baxia will reduce the Shield and HP Regen of enemies hit by his skills by 40% for 4s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3d613bfe966ceef6b69452592a41820e.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3d613bfe966ceef6b69452592a41820e.png",
                   "skillid": 8740,
                   "skillname": "Baxia Mark",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 18   Mana Cost: 100",
-                  "skilldesc": "Baxia retracts himself into his shield and accelerates forward. When hitting an enemy unit, he will deal 300<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to it and nearby enemies, stunning the target for 0.8s and slightly knocking nearby enemies back.\nDuring the process of accelerating forward, use this skill again to launch Baxia upward so that he can cross obstacles and enemy minions. When leaping up, if there is an enemy hero under Baxia, he will strike this hero, dealing 375<font color=\"62f8fe\"> (+75% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to this hero and nearby enemies, stunning the target hit for 1.5s, and slightly knocking other nearby enemy targets back.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6d88e98786a2d23d7d3f350a154a6d12.png",
+                  "skilldesc": "Baxia retracts himself into his shield and accelerates forward. When hitting an enemy unit, he will deal 300<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to it and nearby enemies, stunning the target for 0.8s and slightly knocking nearby enemies back.\nDuring the process of accelerating forward, use this skill again to launch Baxia upward so that he can cross obstacles and enemy minions. When leaping up, if there is an enemy hero under Baxia, he will strike this hero, dealing 375<font color=\"62f8fe\"> (+0.75 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to this hero and nearby enemies, stunning the target hit for 1.5s, and slightly knocking other nearby enemy targets back.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6d88e98786a2d23d7d3f350a154a6d12.png",
                   "skillid": 8710,
                   "skillname": "Baxia-Shield Unity",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 20",
-                  "skilldesc": "Baxia throws out his shield, dealing 120<font color=\"62f8fe\"> (+100% Total Magic Power)</font> (+ 5% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, marking them for 5s, and slowing them by 50% for 1s. The shield disappears upon hitting the first enemy hero or creep.\nBaxia can cast the skill again in a short while. If an enemy hero or creep is hit by the skill, the skill's cooldown will be reduced to 15%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_66f13bc7bac649d5a92736041aede552.png",
+                  "skilldesc": "Baxia throws out his shield, dealing 120<font color=\"62f8fe\"> (+1 Total Magic Power)</font> (+ 5% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, marking them for 5s, and slowing them by 50% for 1s. The shield disappears upon hitting the first enemy hero or creep.\nBaxia can cast the skill again in a short while. If an enemy hero or creep is hit by the skill, the skill's cooldown will be reduced to 15%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_66f13bc7bac649d5a92736041aede552.png",
                   "skillid": 8720,
                   "skillname": "Shield of Spirit",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 40   Mana Cost: 150",
-                  "skilldesc": "Baxia holds his shield to the front and begins sprinting frantically, gaining 30% extra Movement Speed for 10s while leaving a lava path behind. Enemies on the path will take 40<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and be slowed by 15% for 0.5s every 0.5s.\nFor the duration, the Damage Reduction effect from <font color=\"a6aafb\">Baxia Mark</font> is increased to 200%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ebc90115517fd270e7c825e7724be631.png",
+                  "skilldesc": "Baxia holds his shield to the front and begins sprinting frantically, gaining 30% extra Movement Speed for 10s while leaving a lava path behind. Enemies on the path will take 40<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and be slowed by 15% for 0.5s every 0.5s.\nFor the duration, the Damage Reduction effect from <font color=\"a6aafb\">Baxia Mark</font> is increased to 200%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ebc90115517fd270e7c825e7724be631.png",
                   "skillid": 8730,
                   "skillname": "Tortoise’s Puissance",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -131,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Baxia",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2ef0eba78b5b1c21c50cb9b696ac71b.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -184,14 +140,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ae43a252fda0fe996322ea8d27a6fe69.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ae43a252fda0fe996322ea8d27a6fe69.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -225,8 +181,8 @@
             "Support",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2fee69d1c7794406d68ad208bde45b95.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_478a4875002331e56e73835a2697ad5d.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The Mystic Tortoise of the Oriental Fighters, a shield-wielding, unstoppable wheel of flames.",
           "tale": ""
         },
@@ -240,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
               }
             },
             0
@@ -261,12 +217,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e7b297af7c6e32a420b897aa4998071.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png"
               }
             },
             0,
@@ -284,12 +240,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
               }
             },
             0,
@@ -325,7 +281,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009da",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "100",
@@ -334,7 +290,7 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80e408203869ca99302af195ac4f756c.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png",
                   "heroid": 87,
                   "heroskilllist": [
                     {
@@ -342,81 +298,37 @@
                         {
                           "skillcd&cost": "",
                           "skilldesc": "Baxia activates the \"Baxia Mark\" permanently, reducing the final damage received by 15 (+1*Hero Level).\nAt the same time, Baxia will reduce the Shield and HP Regen of enemies hit by his skills by 40% for 4s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3d613bfe966ceef6b69452592a41820e.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3d613bfe966ceef6b69452592a41820e.png",
                           "skillid": 8740,
                           "skillname": "Baxia Mark",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 18   Mana Cost: 100",
-                          "skilldesc": "Baxia retracts himself into his shield and accelerates forward. When hitting an enemy unit, he will deal 300<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to it and nearby enemies, stunning the target for 0.8s and slightly knocking nearby enemies back.\nDuring the process of accelerating forward, use this skill again to launch Baxia upward so that he can cross obstacles and enemy minions. When leaping up, if there is an enemy hero under Baxia, he will strike this hero, dealing 375<font color=\"62f8fe\"> (+75% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to this hero and nearby enemies, stunning the target hit for 1.5s, and slightly knocking other nearby enemy targets back.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6d88e98786a2d23d7d3f350a154a6d12.png",
+                          "skilldesc": "Baxia retracts himself into his shield and accelerates forward. When hitting an enemy unit, he will deal 300<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to it and nearby enemies, stunning the target for 0.8s and slightly knocking nearby enemies back.\nDuring the process of accelerating forward, use this skill again to launch Baxia upward so that he can cross obstacles and enemy minions. When leaping up, if there is an enemy hero under Baxia, he will strike this hero, dealing 375<font color=\"62f8fe\"> (+0.75 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to this hero and nearby enemies, stunning the target hit for 1.5s, and slightly knocking other nearby enemy targets back.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6d88e98786a2d23d7d3f350a154a6d12.png",
                           "skillid": 8710,
                           "skillname": "Baxia-Shield Unity",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 20",
-                          "skilldesc": "Baxia throws out his shield, dealing 120<font color=\"62f8fe\"> (+100% Total Magic Power)</font> (+ 5% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, marking them for 5s, and slowing them by 50% for 1s. The shield disappears upon hitting the first enemy hero or creep.\nBaxia can cast the skill again in a short while. If an enemy hero or creep is hit by the skill, the skill's cooldown will be reduced to 15%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_66f13bc7bac649d5a92736041aede552.png",
+                          "skilldesc": "Baxia throws out his shield, dealing 120<font color=\"62f8fe\"> (+1 Total Magic Power)</font> (+ 5% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, marking them for 5s, and slowing them by 50% for 1s. The shield disappears upon hitting the first enemy hero or creep.\nBaxia can cast the skill again in a short while. If an enemy hero or creep is hit by the skill, the skill's cooldown will be reduced to 15%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_66f13bc7bac649d5a92736041aede552.png",
                           "skillid": 8720,
                           "skillname": "Shield of Spirit",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 40   Mana Cost: 150",
-                          "skilldesc": "Baxia holds his shield to the front and begins sprinting frantically, gaining 30% extra Movement Speed for 10s while leaving a lava path behind. Enemies on the path will take 40<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and be slowed by 15% for 0.5s every 0.5s.\nFor the duration, the Damage Reduction effect from <font color=\"a6aafb\">Baxia Mark</font> is increased to 200%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ebc90115517fd270e7c825e7724be631.png",
+                          "skilldesc": "Baxia holds his shield to the front and begins sprinting frantically, gaining 30% extra Movement Speed for 10s while leaving a lava path behind. Enemies on the path will take 40<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and be slowed by 15% for 0.5s every 0.5s.\nFor the duration, the Damage Reduction effect from <font color=\"a6aafb\">Baxia Mark</font> is increased to 200%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ebc90115517fd270e7c825e7724be631.png",
                           "skillid": 8730,
                           "skillname": "Tortoise’s Puissance",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -425,7 +337,7 @@
                   ],
                   "heroskin": null,
                   "name": "Baxia",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2ef0eba78b5b1c21c50cb9b696ac71b.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -478,14 +390,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ae43a252fda0fe996322ea8d27a6fe69.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ae43a252fda0fe996322ea8d27a6fe69.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -519,8 +431,8 @@
                     "Support",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2fee69d1c7794406d68ad208bde45b95.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_478a4875002331e56e73835a2697ad5d.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The Mystic Tortoise of the Oriental Fighters, a shield-wielding, unstoppable wheel of flames.",
                   "tale": ""
                 },
@@ -534,12 +446,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
                       }
                     },
                     0
@@ -555,12 +467,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e7b297af7c6e32a420b897aa4998071.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png"
                       }
                     },
                     0,
@@ -578,12 +490,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
                       }
                     },
                     0,

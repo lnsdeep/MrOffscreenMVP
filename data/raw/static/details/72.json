@@ -8,7 +8,7 @@
       "value": 72
     }
   ],
-  "fetched_at": "2026-11-28T17:21:02.249199+00:00",
+  "fetched_at": "2026-12-20T09:03:48.211982+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009cb",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "70",
@@ -40,84 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
           "heroid": 72,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Thamuz's Basic Attacks have a chance of 10%–60% (scaling with <font color=\"a6aafb\">Lava's Rage</font>) to conjure Lava Energy beneath the target that erupts after a brief delay, dealing 55<font color=\"ffe63c\"> (+60% Total Physical Attack)</font><font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font>. Basic Attacks that don't trigger Lava Energy increase Thamuz's <font color=\"a6aafb\">Lava's Rage</font>.\n\nWhile Thamuz is without his <font color=\"a6aafb\">Scythes</font>, he gains 25% Movement Speed. After retrieving his <font color=\"a6aafb\">Scythes</font>, his next Basic Attack slows the target by 30% and is guaranteed to trigger Lava Energy.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d051312911931ae72d9976cdd14c973d.png",
+                  "skilldesc": "Thamuz's Basic Attacks have a chance of 10%–60% (scaling with <font color=\"a6aafb\">Lava's Rage</font>) to conjure Lava Energy beneath the target that erupts after a brief delay, dealing 60<font color=\"ffe63c\"> (+0.5 Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"ffe63c\">True Damage</font>. Basic Attacks that don't trigger Lava Energy increase Thamuz's <font color=\"a6aafb\">Lava's Rage</font>.\n\nWhile Thamuz is without his <font color=\"a6aafb\">Scythes</font>, he gains 25% Movement Speed. After retrieving his <font color=\"a6aafb\">Scythes</font>, his next Basic Attack slows the target by 30% and is guaranteed to trigger Lava Energy.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d051312911931ae72d9976cdd14c973d.png",
                   "skillid": 7240,
                   "skillname": "Grand Lord Lava",
-                  "skilltag": [
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Thamuz tosses <font color=\"a6aafb\">Scythes</font> in the target direction. After traveling a set distance or hitting the first enemy hero, they deal 120<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. The <font color=\"a6aafb\">Scythes</font> will then slow nearby enemies by 30% and deal 45<font color=\"fba51f\"> (+20% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s.\n\nAfter leaving Thamuz for a short time or reaching a set distance, the <font color=\"a6aafb\">Scythes</font> return to him, dragging enemies along their path toward Thamuz. Thamuz can move toward the <font color=\"a6aafb\">Scythes</font> or cast the skill again to retrieve them.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6071a86da476531ddcd6d386aa96f4a.png",
+                  "skilldesc": "Thamuz tosses <font color=\"a6aafb\">Scythes</font> in the target direction. After traveling a set distance or hitting the first enemy hero, they deal 120<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. The <font color=\"a6aafb\">Scythes</font> will then slow nearby enemies by 30% and deal 40<font color=\"fba51f\"> (+0.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s.\n\nAfter leaving Thamuz for a short time or reaching a set distance, the <font color=\"a6aafb\">Scythes</font> return to him, dragging enemies along their path toward Thamuz. Thamuz can move toward the <font color=\"a6aafb\">Scythes</font> or cast the skill again to retrieve them.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e6071a86da476531ddcd6d386aa96f4a.png",
                   "skillid": 7210,
                   "skillname": "Molten Scythes",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Thamuz jumps to a designated area to deal 230<font color=\"fba51f\"> (+60% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slow the enemy units by 25% for 2s upon landing. \nIf the Scythes are still travelling, they will return to Thamuz and <font color=\"a6aafb\">Molten Scythes</font> will reset its CD instantly.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_40d76405ad463946a2cd7a742b69d19a.png",
+                  "skilldesc": "Thamuz jumps to a designated area to deal 230<font color=\"fba51f\"> (+0.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slow the enemy units by 25% for 2s upon landing. \nIf the Scythes are still travelling, they will return to Thamuz and <font color=\"a6aafb\">Molten Scythes</font> will reset its CD instantly.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_40d76405ad463946a2cd7a742b69d19a.png",
                   "skillid": 7220,
                   "skillname": "Chasm Trample",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 38",
-                  "skilldesc": "Thamuz spouts the lava within, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and creating a <font color=\"a6aafb\">Cauterant Zone</font> around himself. The <font color=\"a6aafb\">Cauterant Zone</font> lasts 9s and deals 30<font color=\"fba51f\"> (+10% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s to enemies in the area.\n\nMeanwhile, Thamuz gains 800<font color=\"26e407\"> (+50% Extra Max HP)</font> <font color=\"26e407\"><1005></font>, immediately healing for the same amount, and gains 60% Attack Speed. Each time his Basic Attacks or <font color=\"a6aafb\">Scythes</font> deal damage, he recovers 1.5% Max HP.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fa001f5f75ae598c8d362c04629ba328.png",
+                  "skilldesc": "Thamuz spouts the lava within, dealing 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and creating a <font color=\"a6aafb\">Cauterant Zone</font> around himself. The <font color=\"a6aafb\">Cauterant Zone</font> lasts 9s and deals 30<font color=\"fba51f\"> (+0.1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s to enemies in the area.\n\nMeanwhile, Thamuz gains 800<font color=\"26e407\"> (+0.5 Extra Max HP)</font> <font color=\"26e407\">Max HP</font>, immediately healing for the same amount, and gains 50% Attack Speed. Each time his Basic Attacks or <font color=\"a6aafb\">Scythes</font> deal damage, he recovers 1.5% Max HP.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fa001f5f75ae598c8d362c04629ba328.png",
                   "skillid": 7230,
                   "skillname": "Cauterant Inferno",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Thamuz",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fc38a2e465b275a72c3308152cab77d.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -178,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             "Jungling"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3e7e133556af2f5d82f49fa8624b6bd5.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e7e133556af2f5d82f49fa8624b6bd5.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -219,9 +180,9 @@
             "Chase",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0451a9cbf5db0669ca787a7102fd7499.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_029efc3da4bc9666f11fdc0248e84e86.jpg",
-          "story": "The lord of the Fire Demons who seeks to reignite the flames of the Abyss through war and violence.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The lord of the Abyssal Fire Demons, defending his people's future with lava and an iron fist.",
           "tale": ""
         },
         "id": 100443,
@@ -234,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             0
@@ -255,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
               }
             },
             0,
@@ -278,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
               }
             },
             0,
@@ -319,7 +280,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009cb",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "70",
@@ -328,84 +289,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
                   "heroid": 72,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Thamuz's Basic Attacks have a chance of 10%–60% (scaling with <font color=\"a6aafb\">Lava's Rage</font>) to conjure Lava Energy beneath the target that erupts after a brief delay, dealing 55<font color=\"ffe63c\"> (+60% Total Physical Attack)</font><font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font>. Basic Attacks that don't trigger Lava Energy increase Thamuz's <font color=\"a6aafb\">Lava's Rage</font>.\n\nWhile Thamuz is without his <font color=\"a6aafb\">Scythes</font>, he gains 25% Movement Speed. After retrieving his <font color=\"a6aafb\">Scythes</font>, his next Basic Attack slows the target by 30% and is guaranteed to trigger Lava Energy.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d051312911931ae72d9976cdd14c973d.png",
+                          "skilldesc": "Thamuz's Basic Attacks have a chance of 10%–60% (scaling with <font color=\"a6aafb\">Lava's Rage</font>) to conjure Lava Energy beneath the target that erupts after a brief delay, dealing 60<font color=\"ffe63c\"> (+0.5 Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"ffe63c\">True Damage</font>. Basic Attacks that don't trigger Lava Energy increase Thamuz's <font color=\"a6aafb\">Lava's Rage</font>.\n\nWhile Thamuz is without his <font color=\"a6aafb\">Scythes</font>, he gains 25% Movement Speed. After retrieving his <font color=\"a6aafb\">Scythes</font>, his next Basic Attack slows the target by 30% and is guaranteed to trigger Lava Energy.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d051312911931ae72d9976cdd14c973d.png",
                           "skillid": 7240,
                           "skillname": "Grand Lord Lava",
-                          "skilltag": [
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Thamuz tosses <font color=\"a6aafb\">Scythes</font> in the target direction. After traveling a set distance or hitting the first enemy hero, they deal 120<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. The <font color=\"a6aafb\">Scythes</font> will then slow nearby enemies by 30% and deal 45<font color=\"fba51f\"> (+20% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s.\n\nAfter leaving Thamuz for a short time or reaching a set distance, the <font color=\"a6aafb\">Scythes</font> return to him, dragging enemies along their path toward Thamuz. Thamuz can move toward the <font color=\"a6aafb\">Scythes</font> or cast the skill again to retrieve them.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6071a86da476531ddcd6d386aa96f4a.png",
+                          "skilldesc": "Thamuz tosses <font color=\"a6aafb\">Scythes</font> in the target direction. After traveling a set distance or hitting the first enemy hero, they deal 120<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. The <font color=\"a6aafb\">Scythes</font> will then slow nearby enemies by 30% and deal 40<font color=\"fba51f\"> (+0.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s.\n\nAfter leaving Thamuz for a short time or reaching a set distance, the <font color=\"a6aafb\">Scythes</font> return to him, dragging enemies along their path toward Thamuz. Thamuz can move toward the <font color=\"a6aafb\">Scythes</font> or cast the skill again to retrieve them.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e6071a86da476531ddcd6d386aa96f4a.png",
                           "skillid": 7210,
                           "skillname": "Molten Scythes",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Thamuz jumps to a designated area to deal 230<font color=\"fba51f\"> (+60% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slow the enemy units by 25% for 2s upon landing. \nIf the Scythes are still travelling, they will return to Thamuz and <font color=\"a6aafb\">Molten Scythes</font> will reset its CD instantly.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_40d76405ad463946a2cd7a742b69d19a.png",
+                          "skilldesc": "Thamuz jumps to a designated area to deal 230<font color=\"fba51f\"> (+0.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slow the enemy units by 25% for 2s upon landing. \nIf the Scythes are still travelling, they will return to Thamuz and <font color=\"a6aafb\">Molten Scythes</font> will reset its CD instantly.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_40d76405ad463946a2cd7a742b69d19a.png",
                           "skillid": 7220,
                           "skillname": "Chasm Trample",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 38",
-                          "skilldesc": "Thamuz spouts the lava within, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and creating a <font color=\"a6aafb\">Cauterant Zone</font> around himself. The <font color=\"a6aafb\">Cauterant Zone</font> lasts 9s and deals 30<font color=\"fba51f\"> (+10% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s to enemies in the area.\n\nMeanwhile, Thamuz gains 800<font color=\"26e407\"> (+50% Extra Max HP)</font> <font color=\"26e407\"><1005></font>, immediately healing for the same amount, and gains 60% Attack Speed. Each time his Basic Attacks or <font color=\"a6aafb\">Scythes</font> deal damage, he recovers 1.5% Max HP.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fa001f5f75ae598c8d362c04629ba328.png",
+                          "skilldesc": "Thamuz spouts the lava within, dealing 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and creating a <font color=\"a6aafb\">Cauterant Zone</font> around himself. The <font color=\"a6aafb\">Cauterant Zone</font> lasts 9s and deals 30<font color=\"fba51f\"> (+0.1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> every 0.5s to enemies in the area.\n\nMeanwhile, Thamuz gains 800<font color=\"26e407\"> (+0.5 Extra Max HP)</font> <font color=\"26e407\">Max HP</font>, immediately healing for the same amount, and gains 50% Attack Speed. Each time his Basic Attacks or <font color=\"a6aafb\">Scythes</font> deal damage, he recovers 1.5% Max HP.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fa001f5f75ae598c8d362c04629ba328.png",
                           "skillid": 7230,
                           "skillname": "Cauterant Inferno",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -414,7 +336,7 @@
                   ],
                   "heroskin": null,
                   "name": "Thamuz",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fc38a2e465b275a72c3308152cab77d.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -466,14 +388,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     "Jungling"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3e7e133556af2f5d82f49fa8624b6bd5.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e7e133556af2f5d82f49fa8624b6bd5.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -507,9 +429,9 @@
                     "Chase",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0451a9cbf5db0669ca787a7102fd7499.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_029efc3da4bc9666f11fdc0248e84e86.jpg",
-                  "story": "The lord of the Fire Demons who seeks to reignite the flames of the Abyss through war and violence.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The lord of the Abyssal Fire Demons, defending his people's future with lava and an iron fist.",
                   "tale": ""
                 },
                 "id": 100443,
@@ -522,12 +444,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     0
@@ -543,12 +465,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
                       }
                     },
                     0,
@@ -566,12 +488,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
                       }
                     },
                     0,

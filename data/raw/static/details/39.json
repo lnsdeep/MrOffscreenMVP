@@ -8,7 +8,7 @@
       "value": 39
     }
   ],
-  "fetched_at": "2026-11-28T17:20:19.584187+00:00",
+  "fetched_at": "2026-12-20T09:03:01.648984+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009b0",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
           "heroid": 39,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current <1005></font>. In wolf form, his attack deals extra damage equal to 4% of the target's [lost C6<1997>].\nExtra damage against creeps is capped at 60.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_09769166146e91d618341d4a45dbbf70.png",
+                  "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current Max HP</font>. In wolf form, his attack deals extra damage equal to 4% of the target's <font color=\"26e407\">Lost HP</font>\nExtra damage against creeps is capped at 60.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_09769166146e91d618341d4a45dbbf70.png",
                   "skillid": 3940,
                   "skillname": "Full Moon Curse",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 50",
-                  "skilldesc": "Roger fires two quick shots in the target direction, dealing a total of 250<font color=\"fba51f\"> (+125% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe first shot is a hunter net that slows the enemy by 80% for 1.5s.\nThe second is a bullet that reduces the enemy's <font color=\"fba51f\"><1060></font> by 10 for 5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f6a7a6f89ad205b579985ea0e5ac28a1.png",
+                  "skilldesc": "Roger fires two quick shots in the target direction, dealing a total of 250<font color=\"fba51f\"> (+1.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\n\n<font color=\"a6aafb\">First Shot</font>: Fires a hunting net that slows the enemy by 80% for 1.5s.\n<font color=\"a6aafb\">Second Shot</font>: Fires a bullet that reduces the enemy's <font color=\"fba51f\">Physical Defense</font> by 10 for 5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f6a7a6f89ad205b579985ea0e5ac28a1.png",
                   "skillid": 3910,
                   "skillname": "Open Fire",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 50",
                   "skilldesc": "Roger gains 20% Movement Speed and 20% Attack Speed for 2.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_42cfcbb066e1aef866c0cc1b9221811a.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_42cfcbb066e1aef866c0cc1b9221811a.png",
                   "skillid": 3920,
                   "skillname": "Hunter's Steps",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7.5",
-                  "skilldesc": "Roger lunges in the target direction and turns into wolf form, dealing 150<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 90% for 0.8s.\n\n<font color=\"a6aafb\">Passive</font>: In wolf form, Roger gains 20 <font color=\"26e407\"><1999></font> and 25 Movement Speed.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d414e77c739a173de440616d47260dd8.png",
+                  "skilldesc": "Roger lunges forward and turns into wolf form, dealing 150<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and slowing them by 90% for 0.8s.\n\n<font color=\"a6aafb\">Passive</font>: In wolf form, Roger gains 20 <font color=\"26e407\">Hybrid Defense</font> and 25 Movement Speed.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d414e77c739a173de440616d47260dd8.png",
                   "skillid": 3930,
                   "skillname": "Wolf Transformation",
-                  "skilltag": [
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -122,77 +88,38 @@
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current <1005></font>. In wolf form, his attack deals extra damage equal to 4% of the target's [lost C6<1997>].\nExtra damage against creeps is capped at 60.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_09769166146e91d618341d4a45dbbf70.png",
+                  "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current Max HP</font>. In wolf form, his attack deals extra damage equal to 4% of the target's <font color=\"26e407\">Lost HP</font>\nExtra damage against creeps is capped at 60.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_09769166146e91d618341d4a45dbbf70.png",
                   "skillid": 3940,
                   "skillname": "Full Moon Curse",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15   Mana Cost: 50",
-                  "skilldesc": "Roger lunges at the target enemy, becoming untargetable while dealing 250<font color=\"fba51f\"> (+125% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to 3 enemies in the area.\n\nGetting a kill or assist will reduce the cooldown of this skill by 80%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3c6152c1e1bb2ceae95818e06bcfed86.png",
+                  "skilldesc": "Roger lunges at the target, becoming untargetable while dealing 250<font color=\"fba51f\"> (+1.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to 3 enemies in the area.\n\nGetting a kill or assist reduces its cooldown by 80%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3c6152c1e1bb2ceae95818e06bcfed86.png",
                   "skillid": 3911,
                   "skillname": "Lycan Pounce",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 50",
-                  "skilldesc": "Roger lets out a howl, increasing his Attack Speed by 1.15 times for 5s and revealing nearby enemy heroes with HP below 40%. If there are enemy heroes with HP below 40% in range, Roger gains 50% Movement Speed.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c593ba4f2bebc21c6e099256e94ef2ec.png",
+                  "skilldesc": "Roger lets out a howl, increasing his Attack Speed by 1.15 times for 5s and revealing nearby enemy heroes whose <font color=\"26e407\">current Max HP</font> is below 40%.\n\nIf an enemy hero within range has a <font color=\"26e407\">current Max HP</font> below 40%, Roger gains 50% extra Movement Speed.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c593ba4f2bebc21c6e099256e94ef2ec.png",
                   "skillid": 3922,
                   "skillname": "Bloodthirsty Howl",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7.5",
-                  "skilldesc": "Roger rolls in the target direction and reverts back to human form, gaining a 200<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield for 1.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b11d01d56251927771353cdb54a1f59b.png",
+                  "skilldesc": "Roger rolls in the target direction and reverts back to human form, gaining a 200<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> shield for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b11d01d56251927771353cdb54a1f59b.png",
                   "skillid": 3932,
                   "skillname": "Restore Human Form",
-                  "skilltag": [
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -201,7 +128,7 @@
           ],
           "heroskin": null,
           "name": "Roger",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32304eb469dc241a15e3d539584f62a9.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -233,15 +160,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_168335bcb95f73c6d653ec4971420923.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_168335bcb95f73c6d653ec4971420923.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfe8613093b976b4a96c",
@@ -294,9 +221,9 @@
             "Finisher",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ef34009d11ca660530b70a55cb3af71b.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ff92c4b5afb41060af1b951ba9f03edd.jpg",
-          "story": "A werewolf wandering in the dark forest longing for revenge.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A wolf hunter who turned into a werewolf.",
           "tale": ""
         },
         "id": 100416,
@@ -309,12 +236,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
               }
             },
             0
@@ -330,12 +257,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             0,
@@ -353,12 +280,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
               }
             },
             0,
@@ -393,7 +320,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009b0",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -402,79 +329,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
                   "heroid": 39,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current <1005></font>. In wolf form, his attack deals extra damage equal to 4% of the target's [lost C6<1997>].\nExtra damage against creeps is capped at 60.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_09769166146e91d618341d4a45dbbf70.png",
+                          "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current Max HP</font>. In wolf form, his attack deals extra damage equal to 4% of the target's <font color=\"26e407\">Lost HP</font>\nExtra damage against creeps is capped at 60.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_09769166146e91d618341d4a45dbbf70.png",
                           "skillid": 3940,
                           "skillname": "Full Moon Curse",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 50",
-                          "skilldesc": "Roger fires two quick shots in the target direction, dealing a total of 250<font color=\"fba51f\"> (+125% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe first shot is a hunter net that slows the enemy by 80% for 1.5s.\nThe second is a bullet that reduces the enemy's <font color=\"fba51f\"><1060></font> by 10 for 5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f6a7a6f89ad205b579985ea0e5ac28a1.png",
+                          "skilldesc": "Roger fires two quick shots in the target direction, dealing a total of 250<font color=\"fba51f\"> (+1.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\n\n<font color=\"a6aafb\">First Shot</font>: Fires a hunting net that slows the enemy by 80% for 1.5s.\n<font color=\"a6aafb\">Second Shot</font>: Fires a bullet that reduces the enemy's <font color=\"fba51f\">Physical Defense</font> by 10 for 5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f6a7a6f89ad205b579985ea0e5ac28a1.png",
                           "skillid": 3910,
                           "skillname": "Open Fire",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 50",
                           "skilldesc": "Roger gains 20% Movement Speed and 20% Attack Speed for 2.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_42cfcbb066e1aef866c0cc1b9221811a.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_42cfcbb066e1aef866c0cc1b9221811a.png",
                           "skillid": 3920,
                           "skillname": "Hunter's Steps",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7.5",
-                          "skilldesc": "Roger lunges in the target direction and turns into wolf form, dealing 150<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 90% for 0.8s.\n\n<font color=\"a6aafb\">Passive</font>: In wolf form, Roger gains 20 <font color=\"26e407\"><1999></font> and 25 Movement Speed.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d414e77c739a173de440616d47260dd8.png",
+                          "skilldesc": "Roger lunges forward and turns into wolf form, dealing 150<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and slowing them by 90% for 0.8s.\n\n<font color=\"a6aafb\">Passive</font>: In wolf form, Roger gains 20 <font color=\"26e407\">Hybrid Defense</font> and 25 Movement Speed.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d414e77c739a173de440616d47260dd8.png",
                           "skillid": 3930,
                           "skillname": "Wolf Transformation",
-                          "skilltag": [
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -484,77 +377,38 @@
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current <1005></font>. In wolf form, his attack deals extra damage equal to 4% of the target's [lost C6<1997>].\nExtra damage against creeps is capped at 60.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_09769166146e91d618341d4a45dbbf70.png",
+                          "skilldesc": "Roger can freely switch between human and wolf forms.\nIn human form, Roger's attack deals extra damage equal to 4% of the target's <font color=\"26e407\">current Max HP</font>. In wolf form, his attack deals extra damage equal to 4% of the target's <font color=\"26e407\">Lost HP</font>\nExtra damage against creeps is capped at 60.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_09769166146e91d618341d4a45dbbf70.png",
                           "skillid": 3940,
                           "skillname": "Full Moon Curse",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15   Mana Cost: 50",
-                          "skilldesc": "Roger lunges at the target enemy, becoming untargetable while dealing 250<font color=\"fba51f\"> (+125% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to 3 enemies in the area.\n\nGetting a kill or assist will reduce the cooldown of this skill by 80%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3c6152c1e1bb2ceae95818e06bcfed86.png",
+                          "skilldesc": "Roger lunges at the target, becoming untargetable while dealing 250<font color=\"fba51f\"> (+1.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to 3 enemies in the area.\n\nGetting a kill or assist reduces its cooldown by 80%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3c6152c1e1bb2ceae95818e06bcfed86.png",
                           "skillid": 3911,
                           "skillname": "Lycan Pounce",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 50",
-                          "skilldesc": "Roger lets out a howl, increasing his Attack Speed by 1.15 times for 5s and revealing nearby enemy heroes with HP below 40%. If there are enemy heroes with HP below 40% in range, Roger gains 50% Movement Speed.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c593ba4f2bebc21c6e099256e94ef2ec.png",
+                          "skilldesc": "Roger lets out a howl, increasing his Attack Speed by 1.15 times for 5s and revealing nearby enemy heroes whose <font color=\"26e407\">current Max HP</font> is below 40%.\n\nIf an enemy hero within range has a <font color=\"26e407\">current Max HP</font> below 40%, Roger gains 50% extra Movement Speed.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c593ba4f2bebc21c6e099256e94ef2ec.png",
                           "skillid": 3922,
                           "skillname": "Bloodthirsty Howl",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7.5",
-                          "skilldesc": "Roger rolls in the target direction and reverts back to human form, gaining a 200<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield for 1.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b11d01d56251927771353cdb54a1f59b.png",
+                          "skilldesc": "Roger rolls in the target direction and reverts back to human form, gaining a 200<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> shield for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b11d01d56251927771353cdb54a1f59b.png",
                           "skillid": 3932,
                           "skillname": "Restore Human Form",
-                          "skilltag": [
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -563,7 +417,7 @@
                   ],
                   "heroskin": null,
                   "name": "Roger",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32304eb469dc241a15e3d539584f62a9.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -595,15 +449,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_168335bcb95f73c6d653ec4971420923.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_168335bcb95f73c6d653ec4971420923.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfe8613093b976b4a96c",
@@ -656,9 +510,9 @@
                     "Finisher",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ef34009d11ca660530b70a55cb3af71b.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ff92c4b5afb41060af1b951ba9f03edd.jpg",
-                  "story": "A werewolf wandering in the dark forest longing for revenge.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A wolf hunter who turned into a werewolf.",
                   "tale": ""
                 },
                 "id": 100416,
@@ -671,12 +525,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
                       }
                     },
                     0
@@ -692,12 +546,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     0,
@@ -715,12 +569,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
                       }
                     },
                     0,

@@ -8,7 +8,7 @@
       "value": 128
     }
   ],
-  "fetched_at": "2026-11-28T17:22:15.013851+00:00",
+  "fetched_at": "2026-12-20T09:05:08.558137+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1726745697727,
         "_id": "66ec0c61328f1c9ef8397ca1",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,74 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
           "heroid": 128,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "After casting a skill, Kalea creates a <font color=\"a6aafb\">Water Zone</font> on the ground. When Kalea casts a skill within this zone, she absorbs it to enhance her next 3 Basic Attacks with different effects and gains 60% Movement Speed for 1s:\n<font color=\"a6aafb\">First Basic Attack</font>: Kalea dashes to the target, dealing <font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Second Basic Attack</font>: Kalea unleashes a flurry of attacks, dealing 140 (+8*Hero Level)<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovering <font color=\"26e407\"> (+12% Max HP)</font>  <font color=\"62f8fe\">(+80% Total Magic Power)</font> HP to herself and the nearby ally with the lowest HP.\n<font color=\"a6aafb\">Third Basic Attack</font>: Kalea strikes around the target with her tail, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and creating a new <font color=\"a6aafb\">Water Zone</font>. (Enhanced Basic Attacks are not affected by Attack Speed.)\n<font color=\"A4AAC7\">Control effects can affect Kalea during the third Enhanced Basic Attack, but cannot interrupt it.</font>",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1d60372b6081b1d9aa2493a6939d38a1.png",
+                  "skilldesc": "After casting a skill, Kalea creates a <font color=\"a6aafb\">Water Zone</font> on the ground. When Kalea casts a skill within this zone, she absorbs it to enhance her next 3 Basic Attacks with different effects and gains 60% Movement Speed for 1s:\n<font color=\"a6aafb\">First Basic Attack</font>: Kalea dashes to the target, dealing <font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Second Basic Attack</font>: Kalea unleashes a flurry of attacks, dealing 140 (+8*Hero Level)<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovering <font color=\"26e407\"> (+0.1 Max HP)</font>-<font color=\"26e407\"> (+0.13 Max HP)</font>  <font color=\"62f8fe\">(+0.8 Total Magic Power)</font> HP (scales with hero level) to herself and the nearby ally with the lowest HP.\n<font color=\"a6aafb\">Third Basic Attack</font>: Kalea strikes around the target with her tail, dealing 100 (+12*Hero Level)<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and creating a new <font color=\"a6aafb\">Water Zone</font>. (Enhanced Basic Attacks are not affected by Attack Speed.)\n<font color=\"A4AAC7\">Control effects can affect Kalea during the third Enhanced Basic Attack, but cannot interrupt it.</font>",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1d60372b6081b1d9aa2493a6939d38a1.png",
                   "skillid": 12890,
                   "skillname": "Surge of Life",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 3.5",
-                  "skilldesc": "Kalea slams her fist into the ground, creating a wave that deals 200<font color=\"26e407\"> (+5% Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and slows them by 40% for 1.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e5ccc8c144997bb6676fe8199bc9979b.png",
+                  "skilldesc": "Kalea slams her fist into the ground, creating a wave that deals 150<font color=\"26e407\"> (+0.05 Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and slows them by 40% for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e5ccc8c144997bb6676fe8199bc9979b.png",
                   "skillid": 12810,
                   "skillname": "Wavebreaker",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 16",
-                  "skilldesc": "Kalea charges forward and body slams the first enemy hero she encounters, knocking them airborne for 0.6s (unaffected by Resilience) while dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\nIf she collides with an obstacle or touches the edge of a <font color=\"a6aafb\">Water Zone</font> during her charge, Kalea will leap into the air. Cast the skill again to slam down at a target location, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies airborne for 0.6s (unaffected by Resilience).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6cc2f9fe1c18c569d0f327e29f0c77fa.png",
+                  "skilldesc": "Kalea charges forward and body slams the first enemy hero she encounters, knocking them airborne for 0.6s (unaffected by Resilience) while dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\nIf she collides with an obstacle or touches the edge of a <font color=\"a6aafb\">Water Zone</font> during her charge, Kalea will leap into the air. Cast the skill again to slam down at a target location, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies airborne for 0.6s (unaffected by Resilience).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6cc2f9fe1c18c569d0f327e29f0c77fa.png",
                   "skillid": 12820,
                   "skillname": "Tidal Strike",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 56",
-                  "skilldesc": "Kalea grabs an enemy hero with her tail and slams them down in the Joystick's direction (drag the Joystick to change landing spot). She gains Control Immunity during this process. Upon landing, deals 300<font color=\"26e407\"> (+14% Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff24a8b43cd23f1be612856e11e8e761.png",
+                  "skilldesc": "Kalea grabs an enemy hero with her tail and slams them down in the Joystick's direction (drag the Joystick to change landing spot). She gains Control Immunity during this process. Upon landing, deals 300<font color=\"26e407\"> (+0.14 Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff24a8b43cd23f1be612856e11e8e761.png",
                   "skillid": 12830,
                   "skillname": "Tsunami Slam",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -150,15 +121,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9c5f2904026ba88b7aba8c9b2722f4ad.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c5f2904026ba88b7aba8c9b2722f4ad.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698c06a613093b976b4a97c",
@@ -227,17 +198,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
               }
             }
           ],
@@ -252,12 +223,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
               }
             }
           ],
@@ -271,12 +242,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
               }
             }
           ],
@@ -307,7 +278,7 @@
               "hero": {
                 "_createdAt": 1726745697727,
                 "_id": "66ec0c61328f1c9ef8397ca1",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -316,74 +287,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
                   "heroid": 128,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "After casting a skill, Kalea creates a <font color=\"a6aafb\">Water Zone</font> on the ground. When Kalea casts a skill within this zone, she absorbs it to enhance her next 3 Basic Attacks with different effects and gains 60% Movement Speed for 1s:\n<font color=\"a6aafb\">First Basic Attack</font>: Kalea dashes to the target, dealing <font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Second Basic Attack</font>: Kalea unleashes a flurry of attacks, dealing 140 (+8*Hero Level)<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovering <font color=\"26e407\"> (+12% Max HP)</font>  <font color=\"62f8fe\">(+80% Total Magic Power)</font> HP to herself and the nearby ally with the lowest HP.\n<font color=\"a6aafb\">Third Basic Attack</font>: Kalea strikes around the target with her tail, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and creating a new <font color=\"a6aafb\">Water Zone</font>. (Enhanced Basic Attacks are not affected by Attack Speed.)\n<font color=\"A4AAC7\">Control effects can affect Kalea during the third Enhanced Basic Attack, but cannot interrupt it.</font>",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1d60372b6081b1d9aa2493a6939d38a1.png",
+                          "skilldesc": "After casting a skill, Kalea creates a <font color=\"a6aafb\">Water Zone</font> on the ground. When Kalea casts a skill within this zone, she absorbs it to enhance her next 3 Basic Attacks with different effects and gains 60% Movement Speed for 1s:\n<font color=\"a6aafb\">First Basic Attack</font>: Kalea dashes to the target, dealing <font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Second Basic Attack</font>: Kalea unleashes a flurry of attacks, dealing 140 (+8*Hero Level)<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovering <font color=\"26e407\"> (+0.1 Max HP)</font>-<font color=\"26e407\"> (+0.13 Max HP)</font>  <font color=\"62f8fe\">(+0.8 Total Magic Power)</font> HP (scales with hero level) to herself and the nearby ally with the lowest HP.\n<font color=\"a6aafb\">Third Basic Attack</font>: Kalea strikes around the target with her tail, dealing 100 (+12*Hero Level)<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and creating a new <font color=\"a6aafb\">Water Zone</font>. (Enhanced Basic Attacks are not affected by Attack Speed.)\n<font color=\"A4AAC7\">Control effects can affect Kalea during the third Enhanced Basic Attack, but cannot interrupt it.</font>",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1d60372b6081b1d9aa2493a6939d38a1.png",
                           "skillid": 12890,
                           "skillname": "Surge of Life",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 3.5",
-                          "skilldesc": "Kalea slams her fist into the ground, creating a wave that deals 200<font color=\"26e407\"> (+5% Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and slows them by 40% for 1.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e5ccc8c144997bb6676fe8199bc9979b.png",
+                          "skilldesc": "Kalea slams her fist into the ground, creating a wave that deals 150<font color=\"26e407\"> (+0.05 Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and slows them by 40% for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e5ccc8c144997bb6676fe8199bc9979b.png",
                           "skillid": 12810,
                           "skillname": "Wavebreaker",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 16",
-                          "skilldesc": "Kalea charges forward and body slams the first enemy hero she encounters, knocking them airborne for 0.6s (unaffected by Resilience) while dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\nIf she collides with an obstacle or touches the edge of a <font color=\"a6aafb\">Water Zone</font> during her charge, Kalea will leap into the air. Cast the skill again to slam down at a target location, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies airborne for 0.6s (unaffected by Resilience).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6cc2f9fe1c18c569d0f327e29f0c77fa.png",
+                          "skilldesc": "Kalea charges forward and body slams the first enemy hero she encounters, knocking them airborne for 0.6s (unaffected by Resilience) while dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\nIf she collides with an obstacle or touches the edge of a <font color=\"a6aafb\">Water Zone</font> during her charge, Kalea will leap into the air. Cast the skill again to slam down at a target location, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies airborne for 0.6s (unaffected by Resilience).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6cc2f9fe1c18c569d0f327e29f0c77fa.png",
                           "skillid": 12820,
                           "skillname": "Tidal Strike",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 56",
-                          "skilldesc": "Kalea grabs an enemy hero with her tail and slams them down in the Joystick's direction (drag the Joystick to change landing spot). She gains Control Immunity during this process. Upon landing, deals 300<font color=\"26e407\"> (+14% Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff24a8b43cd23f1be612856e11e8e761.png",
+                          "skilldesc": "Kalea grabs an enemy hero with her tail and slams them down in the Joystick's direction (drag the Joystick to change landing spot). She gains Control Immunity during this process. Upon landing, deals 300<font color=\"26e407\"> (+0.14 Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff24a8b43cd23f1be612856e11e8e761.png",
                           "skillid": 12830,
                           "skillname": "Tsunami Slam",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -426,15 +368,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9c5f2904026ba88b7aba8c9b2722f4ad.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c5f2904026ba88b7aba8c9b2722f4ad.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698c06a613093b976b4a97c",
@@ -503,17 +445,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
                       }
                     }
                   ],
@@ -528,12 +470,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
                       }
                     }
                   ],
@@ -547,12 +489,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
                       }
                     }
                   ],

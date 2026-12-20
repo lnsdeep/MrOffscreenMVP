@@ -8,7 +8,7 @@
       "value": 51
     }
   ],
-  "fetched_at": "2026-11-28T17:20:33.711276+00:00",
+  "fetched_at": "2026-12-20T09:03:18.336278+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009bd",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,79 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
           "heroid": 51,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Helcurt remains in <font color=\"a6aafb\">Prowler</font> state until spotted by the enemy team, gaining 15% extra Movement Speed, and continuously regenerating <font color=\"fba51f\"> (+30% Total Physical Attack)</font> HP if he has not dealt any damage.\nHe gains 50% extra Attack Speed and 50% extra Movement Speed (decreasing over time) for 4s upon being spotted and leaves <font color=\"a6aafb\">Prowler</font> state 0.75s later.\nAny hero killed after being hit by Helcurt leaves a <font color=\"a6aafb\">dark fog</font> that explodes and spreads with a cooldown of 10s. Helcurt <font color=\"a6aafb\">Conceals</font> himself while within the <font color=\"a6aafb\">dark fog</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc8d2817dd15f112fee407d391b40263.png",
+                  "skilldesc": "Helcurt enters the <font color=\"a6aafb\">Prowler</font> state while out of enemies' sight range, gaining 15% Movement Speed and recovering <font color=\"fba51f\"> (+0.3 Total Physical Attack)</font> HP per second while not dealing damage.\nUpon entering enemies' sight range, Helcurt gains 50% Movement Speed that gradually decays and 50% Attack Speed for 4s. He leaves the <font color=\"a6aafb\">Prowler</font> state after 0.75s.\nWhen an enemy hero dies after taking damage from Helcurt, a spreading <font color=\"a6aafb\">Dark Fog</font> forms at their location. Helcurt becomes Concealed within the <font color=\"a6aafb\">Dark Fog</font>. Cooldown: 10s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc8d2817dd15f112fee407d391b40263.png",
                   "skillid": 5140,
                   "skillname": "Shadow of Styx",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: When Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, <font color=\"a6aafb\">Terrify</font> also affects enemy heroes hit and briefly reveals them. Its cooldown decreases 3 times as fast as normal.\n<font color=\"a6aafb\">Active</font>: Helcurt blinks to the target location and deals 150<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area, reducing their Movement Speed by 60% for 0.75s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c382e8831549b8418b96bd2bf1a1a747.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: When Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, this skill's cooldown counts down at 3 times the normal rate. Enemies hit are <font color=\"a6aafb\">Terrified</font> and briefly revealed.\n\n<font color=\"a6aafb\">Active</font>: Helcurt blinks to the target location, dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and slowing them by 60% for 0.75s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c382e8831549b8418b96bd2bf1a1a747.png",
                   "skillid": 5110,
                   "skillname": "Hidden Terror",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Helcurt gains 1 <font color=\"a6aafb\">Deadly Stinger</font> for every 1.5s spent in <font color=\"a6aafb\">Prowler</font> state or on each Basic Attack. Up to 5 <font color=\"a6aafb\">Deadly Stingers</font> can be stored.\n\n<font color=\"a6aafb\">Active</font>: Helcurt fires all <font color=\"a6aafb\">Deadly Stingers</font> forward, each dealing 180<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies (minions and creeps take only 70% of the damage).\n<font color=\"a6aafb\">Deadly Stinger</font> counts as a Basic Attack but cannot Crit.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_488c8c77f2759c625d9b480310190446.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: While Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, he gains 1 <font color=\"a6aafb\">Deadly Stinger</font> every 1.5s and with each Basic Attack. He can store up to 5 <font color=\"a6aafb\">Deadly Stingers</font>.\n\n<font color=\"a6aafb\">Active</font>: Helcurt fires all <font color=\"a6aafb\">Deadly Stingers</font> forward, each dealing 180<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies (damage against minions and creeps is reduced to 70%).\n\n<font color=\"a6aafb\">Deadly Stinger</font> counts as a Basic Attack but cannot Crit.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_488c8c77f2759c625d9b480310190446.png",
                   "skillid": 5120,
                   "skillname": "Deadly Stinger",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 60",
-                  "skilldesc": "Helcurt summons the Dark Night, reducing all enemies' sight range and blocking ally vision sharing for 3s. During Dark Night, Helcurt gains 40% extra Movement Speed.\n\nThe Dark Night makes it easier for Helcurt to leave enemies' sight range.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85ec55d4fae0baee5fc5b776963020c5.png",
+                  "skilldesc": "Helcurt summons the <font color=\"a6aafb\">Dark Night</font>, reducing all enemies' sight range and blocking ally vision sharing for 3s. During this time, Helcurt gains 40% Movement Speed.\nThe <font color=\"a6aafb\">Dark Night</font> makes it easier for Helcurt to leave enemies' sight range.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85ec55d4fae0baee5fc5b776963020c5.png",
                   "skillid": 5130,
                   "skillname": "Dark Night Falls",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Helcurt",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4fcae9e3a7db0bd9f49aea013839d217.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -173,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Roaming"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ffd27cd02c46f7075caedcd51de80d9a.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ffd27cd02c46f7075caedcd51de80d9a.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -214,9 +180,9 @@
             "Push",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_65be14656935f49b259fdeaee092307a.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7d54de9ffe40c05d51b4a27318ed5f6d.jpg",
-          "story": "The nightmare of the Abyss who's willing to betray anyone in order to survive.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A traitor to the Abyss who lurks in the shadows, putting survival above all else.",
           "tale": ""
         },
         "id": 100429,
@@ -229,17 +195,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4661a64a2c6b724e7b67032fcbface27.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
               }
             }
           ],
@@ -254,17 +220,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
               }
             },
             0
@@ -281,17 +247,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
               }
             },
             0
@@ -326,7 +292,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009bd",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -335,79 +301,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
                   "heroid": 51,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Helcurt remains in <font color=\"a6aafb\">Prowler</font> state until spotted by the enemy team, gaining 15% extra Movement Speed, and continuously regenerating <font color=\"fba51f\"> (+30% Total Physical Attack)</font> HP if he has not dealt any damage.\nHe gains 50% extra Attack Speed and 50% extra Movement Speed (decreasing over time) for 4s upon being spotted and leaves <font color=\"a6aafb\">Prowler</font> state 0.75s later.\nAny hero killed after being hit by Helcurt leaves a <font color=\"a6aafb\">dark fog</font> that explodes and spreads with a cooldown of 10s. Helcurt <font color=\"a6aafb\">Conceals</font> himself while within the <font color=\"a6aafb\">dark fog</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc8d2817dd15f112fee407d391b40263.png",
+                          "skilldesc": "Helcurt enters the <font color=\"a6aafb\">Prowler</font> state while out of enemies' sight range, gaining 15% Movement Speed and recovering <font color=\"fba51f\"> (+0.3 Total Physical Attack)</font> HP per second while not dealing damage.\nUpon entering enemies' sight range, Helcurt gains 50% Movement Speed that gradually decays and 50% Attack Speed for 4s. He leaves the <font color=\"a6aafb\">Prowler</font> state after 0.75s.\nWhen an enemy hero dies after taking damage from Helcurt, a spreading <font color=\"a6aafb\">Dark Fog</font> forms at their location. Helcurt becomes Concealed within the <font color=\"a6aafb\">Dark Fog</font>. Cooldown: 10s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc8d2817dd15f112fee407d391b40263.png",
                           "skillid": 5140,
                           "skillname": "Shadow of Styx",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: When Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, <font color=\"a6aafb\">Terrify</font> also affects enemy heroes hit and briefly reveals them. Its cooldown decreases 3 times as fast as normal.\n<font color=\"a6aafb\">Active</font>: Helcurt blinks to the target location and deals 150<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area, reducing their Movement Speed by 60% for 0.75s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c382e8831549b8418b96bd2bf1a1a747.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: When Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, this skill's cooldown counts down at 3 times the normal rate. Enemies hit are <font color=\"a6aafb\">Terrified</font> and briefly revealed.\n\n<font color=\"a6aafb\">Active</font>: Helcurt blinks to the target location, dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and slowing them by 60% for 0.75s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c382e8831549b8418b96bd2bf1a1a747.png",
                           "skillid": 5110,
                           "skillname": "Hidden Terror",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Helcurt gains 1 <font color=\"a6aafb\">Deadly Stinger</font> for every 1.5s spent in <font color=\"a6aafb\">Prowler</font> state or on each Basic Attack. Up to 5 <font color=\"a6aafb\">Deadly Stingers</font> can be stored.\n\n<font color=\"a6aafb\">Active</font>: Helcurt fires all <font color=\"a6aafb\">Deadly Stingers</font> forward, each dealing 180<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies (minions and creeps take only 70% of the damage).\n<font color=\"a6aafb\">Deadly Stinger</font> counts as a Basic Attack but cannot Crit.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_488c8c77f2759c625d9b480310190446.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: While Helcurt is in the <font color=\"a6aafb\">Prowler</font> state, he gains 1 <font color=\"a6aafb\">Deadly Stinger</font> every 1.5s and with each Basic Attack. He can store up to 5 <font color=\"a6aafb\">Deadly Stingers</font>.\n\n<font color=\"a6aafb\">Active</font>: Helcurt fires all <font color=\"a6aafb\">Deadly Stingers</font> forward, each dealing 180<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies (damage against minions and creeps is reduced to 70%).\n\n<font color=\"a6aafb\">Deadly Stinger</font> counts as a Basic Attack but cannot Crit.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_488c8c77f2759c625d9b480310190446.png",
                           "skillid": 5120,
                           "skillname": "Deadly Stinger",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 60",
-                          "skilldesc": "Helcurt summons the Dark Night, reducing all enemies' sight range and blocking ally vision sharing for 3s. During Dark Night, Helcurt gains 40% extra Movement Speed.\n\nThe Dark Night makes it easier for Helcurt to leave enemies' sight range.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85ec55d4fae0baee5fc5b776963020c5.png",
+                          "skilldesc": "Helcurt summons the <font color=\"a6aafb\">Dark Night</font>, reducing all enemies' sight range and blocking ally vision sharing for 3s. During this time, Helcurt gains 40% Movement Speed.\nThe <font color=\"a6aafb\">Dark Night</font> makes it easier for Helcurt to leave enemies' sight range.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85ec55d4fae0baee5fc5b776963020c5.png",
                           "skillid": 5130,
                           "skillname": "Dark Night Falls",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -416,7 +348,7 @@
                   ],
                   "heroskin": null,
                   "name": "Helcurt",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4fcae9e3a7db0bd9f49aea013839d217.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -468,14 +400,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Roaming"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ffd27cd02c46f7075caedcd51de80d9a.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ffd27cd02c46f7075caedcd51de80d9a.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -509,9 +441,9 @@
                     "Push",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_65be14656935f49b259fdeaee092307a.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7d54de9ffe40c05d51b4a27318ed5f6d.jpg",
-                  "story": "The nightmare of the Abyss who's willing to betray anyone in order to survive.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A traitor to the Abyss who lurks in the shadows, putting survival above all else.",
                   "tale": ""
                 },
                 "id": 100429,
@@ -524,17 +456,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4661a64a2c6b724e7b67032fcbface27.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
                       }
                     }
                   ],
@@ -549,17 +481,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
                       }
                     },
                     0
@@ -576,17 +508,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
                       }
                     },
                     0

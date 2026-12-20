@@ -8,7 +8,7 @@
       "value": 121
     }
   ],
-  "fetched_at": "2026-11-28T17:22:05.363331+00:00",
+  "fetched_at": "2026-12-20T09:04:58.907313+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009fd",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,74 +40,45 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png",
           "heroid": 121,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Ixia's Basic Attacks and skills apply a stack of <font color=\"a6aafb\">Starlium Charge</font> to enemies on hit. When Ixia performs a Basic Attack on an enemy with two stacks of <font color=\"a6aafb\">Starlium Charge</font>, the attack consumes the stacks and is replaced by <font color=\"a6aafb\">Siphon Starlium</font>, dealing <font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"26e407\"><88 200></font> +(+10*Hero Level) <font color=\"fb1f1f\">Physical Damage</font> to the target. Ixia recovers HP equal to the damage dealt (only 10<font color=\"26e407\"> <88 150></font>% against non-hero units) and slows the target by 25% for 1s.\n<font color=\"a6aafb\">Siphon Starlium</font> can hit all enemies in front of Ixia within her Basic Attack range, but it cannot Crit.\nIxia's Basic Attacks cannot trigger Lifesteal.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0b28b73c43760afb3539979ea9d5c312.png",
+                  "skilldesc": "Ixia's Basic Attacks and skills apply a stack of <font color=\"a6aafb\">Starlium Charge</font> to enemies on hit. When Ixia performs a Basic Attack on an enemy with two stacks of <font color=\"a6aafb\">Starlium Charge</font>, the attack consumes the stacks and is replaced by <font color=\"a6aafb\">Siphon Starlium</font>, dealing <font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"26e407\">(+200 Lifesteal)</font> +(+10*Hero Level) <font color=\"fb1f1f\">Physical Damage</font> to the target. Ixia recovers HP equal to the damage dealt (only 10<font color=\"26e407\"> (+150 Lifesteal)</font>% against non-hero units) and slows the target by 25% for 1s.\n<font color=\"a6aafb\">Siphon Starlium</font> can hit all enemies in front of Ixia within her Basic Attack range, but it cannot Crit.\nIxia's Basic Attacks cannot trigger Lifesteal.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0b28b73c43760afb3539979ea9d5c312.png",
                   "skillid": 12140,
                   "skillname": "Siphon Starlium",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Mana Cost: 35",
-                  "skilldesc": "Ixia fires 2 Starlium-charged energy beams along the ground in the target direction, dealing 100<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area. When hitting enemy heroes, Ixia gains 50% Movement Speed for 2s.\nEnemies hit by both beams will take double damage.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a8abf9eeb77d6cb3afccd0bd4bb9d772.png",
+                  "skilldesc": "Ixia fires 2 Starlium-charged energy beams along the ground in the target direction, dealing 100<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area. When hitting enemy heroes, Ixia gains 50% Movement Speed for 2s.\nEnemies hit by both beams will take double damage.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a8abf9eeb77d6cb3afccd0bd4bb9d772.png",
                   "skillid": 12110,
                   "skillname": "Dual Beam",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 11   Mana Cost: 65",
-                  "skilldesc": "Ixia unleashes a canister of Starlium energy in the target direction, knocking back nearby enemies. After a short delay, it pulls enemies in range to the center line and deals 200<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f4f780b9ada962f9e52903d9ad5359fd.png",
+                  "skilldesc": "Ixia unleashes a canister of Starlium energy in the target direction, knocking back nearby enemies. After a short delay, it pulls enemies in range to the center line and deals 200<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f4f780b9ada962f9e52903d9ad5359fd.png",
                   "skillid": 12120,
                   "skillname": "Star Helix",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 42   Mana Cost: 120",
-                  "skilldesc": "Ixia reassembles her weapon into 6 smaller weapons and enters the <font color=\"a6aafb\">Full Barrage</font> state for 4s. In this state, Ixia's Basic Attacks and skills can hit enemies in the large fan-shaped area in front of her, but not outside it. Ixia's Basic Attacks can hit up to 6 enemy units (prioritizes heroes), and <font color=\"a6aafb\">Siphon Starlium</font> will fire simultaneously with her normal Basic Attacks.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da280fb5742c603e295f58bf621d50c1.png",
+                  "skilldesc": "Ixia reassembles her weapon into 6 smaller weapons and enters the <font color=\"a6aafb\">Full Barrage</font> state for 4s. In this state, Ixia's Basic Attacks and skills can hit enemies in the large fan-shaped area in front of her, but not outside it.\nIxia's Basic Attacks can hit up to 6 enemy units (prioritizes heroes), and <font color=\"a6aafb\">Siphon Starlium</font> will fire simultaneously with her normal Basic Attacks.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da280fb5742c603e295f58bf621d50c1.png",
                   "skillid": 12130,
                   "skillname": "Full Barrage",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -116,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Ixia",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ad36ae3824bc4853dcc2f48fef767be1.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -148,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5f758bd1141327d36f2c77928268ab7.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5f758bd1141327d36f2c77928268ab7.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -189,8 +160,8 @@
             "Finisher",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_edfaa19ee9ec75545eb74e675886059c.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_48896a3cf0ee41c3d54c2b651ed926ea.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The leader of Bad Soul and self-proclaimed inventor, she wields a homemade weapon powered by a stolen Starlium reactor.",
           "tale": ""
         },
@@ -205,12 +176,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
               }
             },
             0
@@ -226,12 +197,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
               }
             },
             0
@@ -247,12 +218,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
               }
             }
           ],
@@ -284,7 +255,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009fd",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -293,74 +264,45 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png",
                   "heroid": 121,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Ixia's Basic Attacks and skills apply a stack of <font color=\"a6aafb\">Starlium Charge</font> to enemies on hit. When Ixia performs a Basic Attack on an enemy with two stacks of <font color=\"a6aafb\">Starlium Charge</font>, the attack consumes the stacks and is replaced by <font color=\"a6aafb\">Siphon Starlium</font>, dealing <font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"26e407\"><88 200></font> +(+10*Hero Level) <font color=\"fb1f1f\">Physical Damage</font> to the target. Ixia recovers HP equal to the damage dealt (only 10<font color=\"26e407\"> <88 150></font>% against non-hero units) and slows the target by 25% for 1s.\n<font color=\"a6aafb\">Siphon Starlium</font> can hit all enemies in front of Ixia within her Basic Attack range, but it cannot Crit.\nIxia's Basic Attacks cannot trigger Lifesteal.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0b28b73c43760afb3539979ea9d5c312.png",
+                          "skilldesc": "Ixia's Basic Attacks and skills apply a stack of <font color=\"a6aafb\">Starlium Charge</font> to enemies on hit. When Ixia performs a Basic Attack on an enemy with two stacks of <font color=\"a6aafb\">Starlium Charge</font>, the attack consumes the stacks and is replaced by <font color=\"a6aafb\">Siphon Starlium</font>, dealing <font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"26e407\">(+200 Lifesteal)</font> +(+10*Hero Level) <font color=\"fb1f1f\">Physical Damage</font> to the target. Ixia recovers HP equal to the damage dealt (only 10<font color=\"26e407\"> (+150 Lifesteal)</font>% against non-hero units) and slows the target by 25% for 1s.\n<font color=\"a6aafb\">Siphon Starlium</font> can hit all enemies in front of Ixia within her Basic Attack range, but it cannot Crit.\nIxia's Basic Attacks cannot trigger Lifesteal.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0b28b73c43760afb3539979ea9d5c312.png",
                           "skillid": 12140,
                           "skillname": "Siphon Starlium",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Mana Cost: 35",
-                          "skilldesc": "Ixia fires 2 Starlium-charged energy beams along the ground in the target direction, dealing 100<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area. When hitting enemy heroes, Ixia gains 50% Movement Speed for 2s.\nEnemies hit by both beams will take double damage.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a8abf9eeb77d6cb3afccd0bd4bb9d772.png",
+                          "skilldesc": "Ixia fires 2 Starlium-charged energy beams along the ground in the target direction, dealing 100<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area. When hitting enemy heroes, Ixia gains 50% Movement Speed for 2s.\nEnemies hit by both beams will take double damage.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a8abf9eeb77d6cb3afccd0bd4bb9d772.png",
                           "skillid": 12110,
                           "skillname": "Dual Beam",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 11   Mana Cost: 65",
-                          "skilldesc": "Ixia unleashes a canister of Starlium energy in the target direction, knocking back nearby enemies. After a short delay, it pulls enemies in range to the center line and deals 200<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f4f780b9ada962f9e52903d9ad5359fd.png",
+                          "skilldesc": "Ixia unleashes a canister of Starlium energy in the target direction, knocking back nearby enemies. After a short delay, it pulls enemies in range to the center line and deals 200<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f4f780b9ada962f9e52903d9ad5359fd.png",
                           "skillid": 12120,
                           "skillname": "Star Helix",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 42   Mana Cost: 120",
-                          "skilldesc": "Ixia reassembles her weapon into 6 smaller weapons and enters the <font color=\"a6aafb\">Full Barrage</font> state for 4s. In this state, Ixia's Basic Attacks and skills can hit enemies in the large fan-shaped area in front of her, but not outside it. Ixia's Basic Attacks can hit up to 6 enemy units (prioritizes heroes), and <font color=\"a6aafb\">Siphon Starlium</font> will fire simultaneously with her normal Basic Attacks.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da280fb5742c603e295f58bf621d50c1.png",
+                          "skilldesc": "Ixia reassembles her weapon into 6 smaller weapons and enters the <font color=\"a6aafb\">Full Barrage</font> state for 4s. In this state, Ixia's Basic Attacks and skills can hit enemies in the large fan-shaped area in front of her, but not outside it.\nIxia's Basic Attacks can hit up to 6 enemy units (prioritizes heroes), and <font color=\"a6aafb\">Siphon Starlium</font> will fire simultaneously with her normal Basic Attacks.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da280fb5742c603e295f58bf621d50c1.png",
                           "skillid": 12130,
                           "skillname": "Full Barrage",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -369,7 +311,7 @@
                   ],
                   "heroskin": null,
                   "name": "Ixia",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ad36ae3824bc4853dcc2f48fef767be1.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -401,14 +343,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5f758bd1141327d36f2c77928268ab7.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5f758bd1141327d36f2c77928268ab7.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -442,8 +384,8 @@
                     "Finisher",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_edfaa19ee9ec75545eb74e675886059c.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_48896a3cf0ee41c3d54c2b651ed926ea.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The leader of Bad Soul and self-proclaimed inventor, she wields a homemade weapon powered by a stolen Starlium reactor.",
                   "tale": ""
                 },
@@ -458,12 +400,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
                       }
                     },
                     0
@@ -479,12 +421,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
                       }
                     },
                     0
@@ -500,12 +442,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
                       }
                     }
                   ],

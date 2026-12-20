@@ -8,7 +8,7 @@
       "value": 88
     }
   ],
-  "fetched_at": "2026-11-28T17:21:23.266932+00:00",
+  "fetched_at": "2026-12-20T09:04:12.041257+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009db",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "50",
@@ -40,74 +40,45 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png",
           "heroid": 88,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Bear's Blessing</font>: Masha has 3 HP bars, each inheriting 50% of her Equipment HP bonuses. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes or creeps builds <font color=\"a6aafb\">Feral</font>, which converts into HP after she leaves combat.\n<font color=\"a6aafb\">Power of Wildness</font>: When Masha's skills damage an enemy hero, a <font color=\"a6aafb\">Wound</font> appears on a random side of the target. Breaking a <font color=\"a6aafb\">Wound</font> with a Basic Attack puts her into the <font color=\"a6aafb\">Feral</font> state.\n<font color=\"a6aafb\">Feral State</font>: For 3s, Masha gains 15<font color=\"ffe63c\"> (+1*Hero Level)</font>% Resilience, Attack Speed, and Movement Speed. Her next 3 Basic Attacks become fan-shaped claw strikes, dealing extra <font color=\"fb1f1f\">Physical Damage</font> equal to 3<font color=\"fba51f\"> (+0.5% Extra Physical Attack)</font> <font color=\"ffe63c\">(+0.2*Hero Level)</font>% <font color=\"26e407\"><1005></font> to enemies in the area (not against Turrets) and recovering 4<font color=\"ffe63c\"> (+0.4*Hero Level)</font>% HP.\n[C8Breaking another <font color=\"a6aafb\">Wound</font> during the <font color=\"a6aafb\">Feral</font> state refreshes the state's duration. Up to 6 claw strikes can be stored.]",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6542c500aa72062c01ec90a3228e83bf.png",
+                  "skilldesc": "<font color=\"a6aafb\">Bear's Blessing</font>: Masha has 3 HP bars, each inheriting 50% of her HP bonuses from Equipment and Talents. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes builds <font color=\"a6aafb\">Feral</font>, which converts into HP after she leaves combat.\n<font color=\"a6aafb\">Power of Wildness</font>: When Masha's skills damage an enemy hero or a minion, a <font color=\"a6aafb\">Wound</font> appears on a random side of the target. Breaking a <font color=\"a6aafb\">Wound</font> with a skill or Basic Attack puts her into the <font color=\"a6aafb\">Feral</font> state.\n<font color=\"a6aafb\">Feral State</font>: For 3s, Masha gains 15% Movement Speed. Her next 2 Basic Attacks become fan-shaped claw strikes with 60% bonus Attack Speed, dealing extra <font color=\"fb1f1f\">Physical Damage</font> equal to 3.5<font color=\"fba51f\"> (+0.01 Extra Physical Attack)</font>% <font color=\"26e407\">Max HP</font> to enemies in the area (not against Turrets) and recovering 150<font color=\"ffe63c\"> (+15*Hero Level)</font> HP.\n<font color=\"A4AAC7\">Breaking another</font> <font color=\"a6aafb\">Wound</font><font color=\"A4AAC7\"> during the</font> <font color=\"a6aafb\">Feral</font><font color=\"A4AAC7\"> state refreshes the state's duration. Up to 6 claw strikes can be stored.</font>",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6542c500aa72062c01ec90a3228e83bf.png",
                   "skillid": 8840,
                   "skillname": "Primal Pact",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Masha releases energy forward, dealing 250<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. It deals 150% damage to minions.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
+                  "skilldesc": "Masha releases energy forward, dealing 200<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
                   "skillid": 8810,
                   "skillname": "Feral Swipe",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 9",
-                  "skilldesc": "Masha dashes in the target direction, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and reducing enemy heroes' Movement Speed by 50% for 1s on hit.\n\n[C8Whenever an HP bar is depleted, the cooldown of <font color=\"a6aafb\">Claw Strike</font> resets.]",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+                  "skilldesc": "Masha dashes in the target direction, then deals 100<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows targets hit by 30% for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
                   "skillid": 8820,
                   "skillname": "Claw Strike",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 42",
-                  "skilldesc": "Masha charges toward an enemy hero, dealing 300<font color=\"26e407\"> (+50% Extra Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 1s while knocking back nearby enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a973d17d6ff36a513b419a343a131997.png",
+                  "skilldesc": "Masha charges toward an enemy hero, dealing 200<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s while knocking back nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a973d17d6ff36a513b419a343a131997.png",
                   "skillid": 8830,
                   "skillname": "Savage Maul",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -116,13 +87,13 @@
           ],
           "heroskin": null,
           "name": "Masha",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_087f15d931d74f75b577f5aff372ce25.png",
+          "painting": "",
           "recommendlevel": [
             "3",
-            "2",
-            "1"
+            "1",
+            "2"
           ],
-          "recommendlevellabel": "3-2-1",
+          "recommendlevellabel": "3-1-2",
           "recommendmasterplan": [],
           "roadsort": [
             {
@@ -148,15 +119,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_12c8811faed55965b22e2a7333971c1e.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12c8811faed55965b22e2a7333971c1e.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfe8613093b976b4a96c",
@@ -209,9 +180,9 @@
             "Push",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_cb32a0d6ed6e8fa174aab72e61d9e6da.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59893811b0123dc6babca117f5ead017.jpg",
-          "story": "Guardian of the Direbears.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A lone mercenary who wields the power of the Bear Spirit to defend both Northern Vale and her Direbear tribe.",
           "tale": ""
         },
         "id": 100459,
@@ -224,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
               }
             },
             0
@@ -245,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
               }
             },
             0,
@@ -268,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
               }
             },
             0,
@@ -309,7 +280,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009db",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "50",
@@ -318,74 +289,45 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png",
                   "heroid": 88,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Bear's Blessing</font>: Masha has 3 HP bars, each inheriting 50% of her Equipment HP bonuses. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes or creeps builds <font color=\"a6aafb\">Feral</font>, which converts into HP after she leaves combat.\n<font color=\"a6aafb\">Power of Wildness</font>: When Masha's skills damage an enemy hero, a <font color=\"a6aafb\">Wound</font> appears on a random side of the target. Breaking a <font color=\"a6aafb\">Wound</font> with a Basic Attack puts her into the <font color=\"a6aafb\">Feral</font> state.\n<font color=\"a6aafb\">Feral State</font>: For 3s, Masha gains 15<font color=\"ffe63c\"> (+1*Hero Level)</font>% Resilience, Attack Speed, and Movement Speed. Her next 3 Basic Attacks become fan-shaped claw strikes, dealing extra <font color=\"fb1f1f\">Physical Damage</font> equal to 3<font color=\"fba51f\"> (+0.5% Extra Physical Attack)</font> <font color=\"ffe63c\">(+0.2*Hero Level)</font>% <font color=\"26e407\"><1005></font> to enemies in the area (not against Turrets) and recovering 4<font color=\"ffe63c\"> (+0.4*Hero Level)</font>% HP.\n[C8Breaking another <font color=\"a6aafb\">Wound</font> during the <font color=\"a6aafb\">Feral</font> state refreshes the state's duration. Up to 6 claw strikes can be stored.]",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6542c500aa72062c01ec90a3228e83bf.png",
+                          "skilldesc": "<font color=\"a6aafb\">Bear's Blessing</font>: Masha has 3 HP bars, each inheriting 50% of her HP bonuses from Equipment and Talents. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes builds <font color=\"a6aafb\">Feral</font>, which converts into HP after she leaves combat.\n<font color=\"a6aafb\">Power of Wildness</font>: When Masha's skills damage an enemy hero or a minion, a <font color=\"a6aafb\">Wound</font> appears on a random side of the target. Breaking a <font color=\"a6aafb\">Wound</font> with a skill or Basic Attack puts her into the <font color=\"a6aafb\">Feral</font> state.\n<font color=\"a6aafb\">Feral State</font>: For 3s, Masha gains 15% Movement Speed. Her next 2 Basic Attacks become fan-shaped claw strikes with 60% bonus Attack Speed, dealing extra <font color=\"fb1f1f\">Physical Damage</font> equal to 3.5<font color=\"fba51f\"> (+0.01 Extra Physical Attack)</font>% <font color=\"26e407\">Max HP</font> to enemies in the area (not against Turrets) and recovering 150<font color=\"ffe63c\"> (+15*Hero Level)</font> HP.\n<font color=\"A4AAC7\">Breaking another</font> <font color=\"a6aafb\">Wound</font><font color=\"A4AAC7\"> during the</font> <font color=\"a6aafb\">Feral</font><font color=\"A4AAC7\"> state refreshes the state's duration. Up to 6 claw strikes can be stored.</font>",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6542c500aa72062c01ec90a3228e83bf.png",
                           "skillid": 8840,
                           "skillname": "Primal Pact",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Masha releases energy forward, dealing 250<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. It deals 150% damage to minions.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
+                          "skilldesc": "Masha releases energy forward, dealing 200<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
                           "skillid": 8810,
                           "skillname": "Feral Swipe",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 9",
-                          "skilldesc": "Masha dashes in the target direction, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and reducing enemy heroes' Movement Speed by 50% for 1s on hit.\n\n[C8Whenever an HP bar is depleted, the cooldown of <font color=\"a6aafb\">Claw Strike</font> resets.]",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+                          "skilldesc": "Masha dashes in the target direction, then deals 100<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows targets hit by 30% for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
                           "skillid": 8820,
                           "skillname": "Claw Strike",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 42",
-                          "skilldesc": "Masha charges toward an enemy hero, dealing 300<font color=\"26e407\"> (+50% Extra Max HP)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 1s while knocking back nearby enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a973d17d6ff36a513b419a343a131997.png",
+                          "skilldesc": "Masha charges toward an enemy hero, dealing 200<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s while knocking back nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a973d17d6ff36a513b419a343a131997.png",
                           "skillid": 8830,
                           "skillname": "Savage Maul",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -394,13 +336,13 @@
                   ],
                   "heroskin": null,
                   "name": "Masha",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_087f15d931d74f75b577f5aff372ce25.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
-                    "2",
-                    "1"
+                    "1",
+                    "2"
                   ],
-                  "recommendlevellabel": "3-2-1",
+                  "recommendlevellabel": "3-1-2",
                   "recommendmasterplan": [],
                   "roadsort": [
                     {
@@ -426,15 +368,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_12c8811faed55965b22e2a7333971c1e.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12c8811faed55965b22e2a7333971c1e.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfe8613093b976b4a96c",
@@ -487,9 +429,9 @@
                     "Push",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_cb32a0d6ed6e8fa174aab72e61d9e6da.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59893811b0123dc6babca117f5ead017.jpg",
-                  "story": "Guardian of the Direbears.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A lone mercenary who wields the power of the Bear Spirit to defend both Northern Vale and her Direbear tribe.",
                   "tale": ""
                 },
                 "id": 100459,
@@ -502,12 +444,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
                       }
                     },
                     0
@@ -523,12 +465,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
                       }
                     },
                     0,
@@ -546,12 +488,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
                       }
                     },
                     0,

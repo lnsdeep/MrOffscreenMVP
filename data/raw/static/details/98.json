@@ -8,7 +8,7 @@
       "value": 98
     }
   ],
-  "fetched_at": "2026-11-28T17:21:36.146095+00:00",
+  "fetched_at": "2026-12-20T09:04:26.247904+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009e3",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "80",
@@ -40,84 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png",
           "heroid": 98,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Khaleed accumulates <font color=\"a6aafb\">Desert Power</font> while moving. After <font color=\"a6aafb\">Desert Power</font> is fully charged, he will glide on sand, increasing Movement Speed by 35%, making his next Basic Attack deal 50<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target (cannot Crit), and reducing the target's Movement Speed by 40% for 1.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de65492aeccc8a5738aa42de8a33141e.png",
+                  "skilldesc": "Khaleed accumulates <font color=\"a6aafb\">Desert Power</font> while moving. After <font color=\"a6aafb\">Desert Power</font> is fully charged, he will glide on sand, increasing Movement Speed by 35%, making his next Basic Attack deal 50<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target (cannot Crit), and reducing the target's Movement Speed by 40% for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de65492aeccc8a5738aa42de8a33141e.png",
                   "skillid": 9840,
                   "skillname": "Sand Walk",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6.5",
-                  "skilldesc": "Khaleed whirls his scimitar, dealing 175<font color=\"fba51f\"> (+130% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and pulling them toward him. This skill can be used up to 3 time(s) in a row.\n\nThis skill deals 60% damage to Minions and Creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d923b809f919ef60ae354ec162cc853.png",
+                  "skilldesc": "Khaleed whirls his scimitar, dealing 175<font color=\"fba51f\"> (+1.3 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and pulling them toward him. This skill can be used up to 3 time(s) in a row.\n\nThis skill deals 60% damage to Minions and Creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d923b809f919ef60ae354ec162cc853.png",
                   "skillid": 9810,
                   "skillname": "Desert Tornado",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 18",
-                  "skilldesc": "Khaleed protects himself with quicksand, restoring HP equal to <font color=\"26e407\">60 + 5% of his <1998></font> and 10 <font color=\"a6aafb\">Desert Power</font> every 0.5s. He also gains 25% Damage Reduction for up to 4s.\n\nWhile channeling, quicksand appears beneath him, slowing the enemy by 60%.\nThis is a <font color=\"a6aafb\">Focused Cast</font>. Other control effects will interrupt this skill.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d70b9b7d9c0de2d528e8f86bcebe9093.png",
+                  "skilldesc": "Khaleed protects himself with quicksand, restoring HP equal to <font color=\"26e407\">60 + 5% of his Lost HP</font> and 10 <font color=\"a6aafb\">Desert Power</font> every 0.5s. He also gains 25% Damage Reduction for up to 4s.\n\nWhile channeling, quicksand appears beneath him, slowing the enemy by 60%.\nThis is a <font color=\"a6aafb\">Focused Cast</font>. Other control effects will interrupt this skill.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d70b9b7d9c0de2d528e8f86bcebe9093.png",
                   "skillid": 9820,
                   "skillname": "Quicksand Guard",
-                  "skilltag": [
-                    {
-                      "tagid": 63,
-                      "tagname": "Reduce DMG",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 46",
-                  "skilldesc": "Khaleed rides the sandstorm and charges toward a designated location, dealing 100<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and knocking them toward his destination. Khaleed is immune to control effects during this process.\n\nUpon reaching the destination, Khaleed will smash the ground, dealing 450<font color=\"fba51f\"> (+160% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 1s, and fully charge his <font color=\"a6aafb\">Desert Power</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af48a3f5f3aaf4ea2f41f018fc51e92a.png",
+                  "skilldesc": "Khaleed rides the sandstorm and charges toward a designated location, dealing 100<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and knocking them toward his destination. Khaleed is immune to control effects during this process.\n\nUpon reaching the destination, Khaleed will smash the ground, dealing 450<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 1s, and fully charge his <font color=\"a6aafb\">Desert Power</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af48a3f5f3aaf4ea2f41f018fc51e92a.png",
                   "skillid": 9830,
                   "skillname": "Raging Sandstorm",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Khaleed",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9f6754dc95d5afbacfae441ae43b6051.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -178,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_216ea76d9188164c58950885b3962ba1.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_216ea76d9188164c58950885b3962ba1.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -219,9 +180,9 @@
             "Damage",
             "Regen"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2c011296c9c9a46013034896c2898d52.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_155712d0d854711a12f2754865acc17b.jpg",
-          "story": "A sand-walking intrepid Clan leader.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The Desert Scimitar, who shapes sand into blades and takes it upon himself to defend his people.",
           "tale": ""
         },
         "id": 100467,
@@ -234,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
               }
             },
             0
@@ -255,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
               }
             },
             0,
@@ -278,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png"
               }
             },
             0,
@@ -319,7 +280,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009e3",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "80",
@@ -328,84 +289,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png",
                   "heroid": 98,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Khaleed accumulates <font color=\"a6aafb\">Desert Power</font> while moving. After <font color=\"a6aafb\">Desert Power</font> is fully charged, he will glide on sand, increasing Movement Speed by 35%, making his next Basic Attack deal 50<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target (cannot Crit), and reducing the target's Movement Speed by 40% for 1.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de65492aeccc8a5738aa42de8a33141e.png",
+                          "skilldesc": "Khaleed accumulates <font color=\"a6aafb\">Desert Power</font> while moving. After <font color=\"a6aafb\">Desert Power</font> is fully charged, he will glide on sand, increasing Movement Speed by 35%, making his next Basic Attack deal 50<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target (cannot Crit), and reducing the target's Movement Speed by 40% for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de65492aeccc8a5738aa42de8a33141e.png",
                           "skillid": 9840,
                           "skillname": "Sand Walk",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6.5",
-                          "skilldesc": "Khaleed whirls his scimitar, dealing 175<font color=\"fba51f\"> (+130% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and pulling them toward him. This skill can be used up to 3 time(s) in a row.\n\nThis skill deals 60% damage to Minions and Creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d923b809f919ef60ae354ec162cc853.png",
+                          "skilldesc": "Khaleed whirls his scimitar, dealing 175<font color=\"fba51f\"> (+1.3 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and pulling them toward him. This skill can be used up to 3 time(s) in a row.\n\nThis skill deals 60% damage to Minions and Creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d923b809f919ef60ae354ec162cc853.png",
                           "skillid": 9810,
                           "skillname": "Desert Tornado",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 18",
-                          "skilldesc": "Khaleed protects himself with quicksand, restoring HP equal to <font color=\"26e407\">60 + 5% of his <1998></font> and 10 <font color=\"a6aafb\">Desert Power</font> every 0.5s. He also gains 25% Damage Reduction for up to 4s.\n\nWhile channeling, quicksand appears beneath him, slowing the enemy by 60%.\nThis is a <font color=\"a6aafb\">Focused Cast</font>. Other control effects will interrupt this skill.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d70b9b7d9c0de2d528e8f86bcebe9093.png",
+                          "skilldesc": "Khaleed protects himself with quicksand, restoring HP equal to <font color=\"26e407\">60 + 5% of his Lost HP</font> and 10 <font color=\"a6aafb\">Desert Power</font> every 0.5s. He also gains 25% Damage Reduction for up to 4s.\n\nWhile channeling, quicksand appears beneath him, slowing the enemy by 60%.\nThis is a <font color=\"a6aafb\">Focused Cast</font>. Other control effects will interrupt this skill.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d70b9b7d9c0de2d528e8f86bcebe9093.png",
                           "skillid": 9820,
                           "skillname": "Quicksand Guard",
-                          "skilltag": [
-                            {
-                              "tagid": 63,
-                              "tagname": "Reduce DMG",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 46",
-                          "skilldesc": "Khaleed rides the sandstorm and charges toward a designated location, dealing 100<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and knocking them toward his destination. Khaleed is immune to control effects during this process.\n\nUpon reaching the destination, Khaleed will smash the ground, dealing 450<font color=\"fba51f\"> (+160% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 1s, and fully charge his <font color=\"a6aafb\">Desert Power</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af48a3f5f3aaf4ea2f41f018fc51e92a.png",
+                          "skilldesc": "Khaleed rides the sandstorm and charges toward a designated location, dealing 100<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and knocking them toward his destination. Khaleed is immune to control effects during this process.\n\nUpon reaching the destination, Khaleed will smash the ground, dealing 450<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 1s, and fully charge his <font color=\"a6aafb\">Desert Power</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af48a3f5f3aaf4ea2f41f018fc51e92a.png",
                           "skillid": 9830,
                           "skillname": "Raging Sandstorm",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -414,7 +336,7 @@
                   ],
                   "heroskin": null,
                   "name": "Khaleed",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9f6754dc95d5afbacfae441ae43b6051.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -466,14 +388,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_216ea76d9188164c58950885b3962ba1.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_216ea76d9188164c58950885b3962ba1.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -507,9 +429,9 @@
                     "Damage",
                     "Regen"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2c011296c9c9a46013034896c2898d52.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_155712d0d854711a12f2754865acc17b.jpg",
-                  "story": "A sand-walking intrepid Clan leader.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The Desert Scimitar, who shapes sand into blades and takes it upon himself to defend his people.",
                   "tale": ""
                 },
                 "id": 100467,
@@ -522,12 +444,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
                       }
                     },
                     0
@@ -543,12 +465,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
                       }
                     },
                     0,
@@ -566,12 +488,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png"
                       }
                     },
                     0,

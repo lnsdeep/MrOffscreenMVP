@@ -8,7 +8,7 @@
       "value": 71
     }
   ],
-  "fetched_at": "2026-11-28T17:21:00.868188+00:00",
+  "fetched_at": "2026-12-20T09:03:46.868285+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009cc",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
           "heroid": 71,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Kimmy can move and aim in different directions while using her Spray Gun, but she cannot lock onto a specific target. Each <font color=\"a6aafb\">Chemical Bolt</font> deals <font color=\"fba51f\"> (+18% Total Physical Attack)</font> <font color=\"62f8fe\">(+24% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Hitting enemy heroes or non-hero units restores 6 / 3 Starlium, respectively. At max Starlium, she continuously consumes it to enhance her Basic Attacks, making them deal <font color=\"fba51f\"> (+22.5% Total Physical Attack)</font> <font color=\"62f8fe\">(+30% Total Magic Power)</font> damage and pierce targets (enhanced Basic Attacks only benefit from 50% Spell Vamp).\nKimmy can keep moving while shooting and does not benefit from Attack Speed Bonus. Every 1% Attack Speed gained is converted to 1 <font color=\"62f8fe\"><1030></font>.\nKimmy's Basic Attacks only deal 60% damage to Turrets.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eeb909d230d71d199bbd3122a738b76b.png",
+                  "skilldesc": "Kimmy can move and aim in different directions while using her Spray Gun, but she cannot lock onto a specific target. Each <font color=\"a6aafb\">Chemical Bolt</font> deals <font color=\"fba51f\"> (+0.18 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.24 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Hitting enemy heroes or non-hero units grants 6 / 3 Starlium, respectively. At max Starlium, she continuously consumes it to enhance her Basic Attacks, making them deal <font color=\"fba51f\"> (+0.225 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.3 Total Magic Power)</font> damage and pierce targets (enhanced Basic Attacks only benefit from 50% Spell Vamp).\nKimmy can keep moving while shooting and does not benefit from Attack Speed Bonus. Every 1% Attack Speed gained is converted to 1 <font color=\"62f8fe\">Magic Power</font>.\nKimmy's Basic Attacks only deal 60% damage to Turrets.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eeb909d230d71d199bbd3122a738b76b.png",
                   "skillid": 7180,
                   "skillname": "Aerial Dominance",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 14",
-                  "skilldesc": "Kimmy uses her jetpack to take flight, removing and becoming immune to slow effects. She can pass through terrain and gains 120% extra Movement Speed that decays over 1s. During the flight, she continuously fires 4 <font color=\"a6aafb\">Chemical Bolts</font> at nearby enemies, each dealing 20<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"62f8fe\">(+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 50% for 0.5s.\nKimmy does not consume Starlium during flight.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_493613c92ea4ee9483f41d659e8b5046.png",
+                  "skilldesc": "Kimmy uses her jetpack to take flight, removing and becoming immune to slow effects. She can pass through terrain and gains 120% extra Movement Speed that decays over 1s.\nDuring the flight, she continuously fires 4 <font color=\"a6aafb\">Chemical Bolts</font> at nearby enemies, each dealing 20<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 50% for 0.5s. Kimmy does not consume Starlium during flight.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_493613c92ea4ee9483f41d659e8b5046.png",
                   "skillid": 7110,
                   "skillname": "Anti-Grav Thruster",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
-                  "skilldesc": "Kimmy fires a <font color=\"a6aafb\">Starlium Beam</font> in the target direction, immobilizing enemies in its path and dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"62f8fe\">(+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> for 1s.\nEach enemy hero hit grants 20 Starlium.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a12d486bc0fe88134bc844174b505943.png",
+                  "skilldesc": "Kimmy fires a <font color=\"a6aafb\">Starlium Beam</font> in the target direction, immobilizing enemies in its path for 1s and dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nEach enemy hero hit grants 20 Starlium.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a12d486bc0fe88134bc844174b505943.png",
                   "skillid": 7120,
                   "skillname": "Starlium Beam",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 50",
-                  "skilldesc": "Kimmy charges up and fires a <font color=\"a6aafb\">Traction Pulse</font> in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"62f8fe\">(+54% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and creating a force field that slows enemies within by 50%.\n\nAfter 1s, the field contracts, pulling enemy heroes within it to its center and dealing 15% of their <font color=\"26e407\">current <1005></font> as <font color=\"7f62fe\">Magic Damage</font>. It also slows them by 50% for 2s. Each enemy hero hit grants Kimmy 40 Starlium.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df6d2e3daa34ffeacc637e53f9765bb8.png",
+                  "skilldesc": "After charging, Kimmy fires a <font color=\"a6aafb\">Traction Pulse</font> in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.54 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies. The explosion leaves a force field that slows enemies within by 50%.\nAfter 1s, the field contracts, pulling all enemy heroes within to its center. The contraction deals 15% of each target's <font color=\"26e407\">current Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> and slows them by 50% for 2s. Each hero hit by this damage grants Kimmy 40 Starlium.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df6d2e3daa34ffeacc637e53f9765bb8.png",
                   "skillid": 7130,
                   "skillname": "Traction Pulse",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Kimmy",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_53a544034aaaf52b773be2d2450d16d4.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -179,15 +140,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Mid Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3fa938873a71f33898f26b19db654b7d.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fa938873a71f33898f26b19db654b7d.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698c04f613093b976b4a978",
@@ -240,8 +201,8 @@
             "Damage",
             "Magic Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_b0488bd296b732c713092abb9feb427c.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8dd9819c63ae5b4068ba094c3e1a63c4.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "Born into a military family, she earned recognition through her own merit as the bold yet laid-back \"tough girl\" of the Border Guard.",
           "tale": ""
         },
@@ -255,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4b96c75b136290576d849309722d4d20.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png"
               }
             }
           ],
@@ -274,12 +235,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7729262d5b4abdc34ae5181e964c235.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             }
           ],
@@ -293,12 +254,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             }
           ],
@@ -329,7 +290,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009cc",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -338,84 +299,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
                   "heroid": 71,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Kimmy can move and aim in different directions while using her Spray Gun, but she cannot lock onto a specific target. Each <font color=\"a6aafb\">Chemical Bolt</font> deals <font color=\"fba51f\"> (+18% Total Physical Attack)</font> <font color=\"62f8fe\">(+24% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Hitting enemy heroes or non-hero units restores 6 / 3 Starlium, respectively. At max Starlium, she continuously consumes it to enhance her Basic Attacks, making them deal <font color=\"fba51f\"> (+22.5% Total Physical Attack)</font> <font color=\"62f8fe\">(+30% Total Magic Power)</font> damage and pierce targets (enhanced Basic Attacks only benefit from 50% Spell Vamp).\nKimmy can keep moving while shooting and does not benefit from Attack Speed Bonus. Every 1% Attack Speed gained is converted to 1 <font color=\"62f8fe\"><1030></font>.\nKimmy's Basic Attacks only deal 60% damage to Turrets.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eeb909d230d71d199bbd3122a738b76b.png",
+                          "skilldesc": "Kimmy can move and aim in different directions while using her Spray Gun, but she cannot lock onto a specific target. Each <font color=\"a6aafb\">Chemical Bolt</font> deals <font color=\"fba51f\"> (+0.18 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.24 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Hitting enemy heroes or non-hero units grants 6 / 3 Starlium, respectively. At max Starlium, she continuously consumes it to enhance her Basic Attacks, making them deal <font color=\"fba51f\"> (+0.225 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.3 Total Magic Power)</font> damage and pierce targets (enhanced Basic Attacks only benefit from 50% Spell Vamp).\nKimmy can keep moving while shooting and does not benefit from Attack Speed Bonus. Every 1% Attack Speed gained is converted to 1 <font color=\"62f8fe\">Magic Power</font>.\nKimmy's Basic Attacks only deal 60% damage to Turrets.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eeb909d230d71d199bbd3122a738b76b.png",
                           "skillid": 7180,
                           "skillname": "Aerial Dominance",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 14",
-                          "skilldesc": "Kimmy uses her jetpack to take flight, removing and becoming immune to slow effects. She can pass through terrain and gains 120% extra Movement Speed that decays over 1s. During the flight, she continuously fires 4 <font color=\"a6aafb\">Chemical Bolts</font> at nearby enemies, each dealing 20<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"62f8fe\">(+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 50% for 0.5s.\nKimmy does not consume Starlium during flight.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_493613c92ea4ee9483f41d659e8b5046.png",
+                          "skilldesc": "Kimmy uses her jetpack to take flight, removing and becoming immune to slow effects. She can pass through terrain and gains 120% extra Movement Speed that decays over 1s.\nDuring the flight, she continuously fires 4 <font color=\"a6aafb\">Chemical Bolts</font> at nearby enemies, each dealing 20<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 50% for 0.5s. Kimmy does not consume Starlium during flight.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_493613c92ea4ee9483f41d659e8b5046.png",
                           "skillid": 7110,
                           "skillname": "Anti-Grav Thruster",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
-                          "skilldesc": "Kimmy fires a <font color=\"a6aafb\">Starlium Beam</font> in the target direction, immobilizing enemies in its path and dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"62f8fe\">(+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> for 1s.\nEach enemy hero hit grants 20 Starlium.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a12d486bc0fe88134bc844174b505943.png",
+                          "skilldesc": "Kimmy fires a <font color=\"a6aafb\">Starlium Beam</font> in the target direction, immobilizing enemies in its path for 1s and dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nEach enemy hero hit grants 20 Starlium.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a12d486bc0fe88134bc844174b505943.png",
                           "skillid": 7120,
                           "skillname": "Starlium Beam",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 50",
-                          "skilldesc": "Kimmy charges up and fires a <font color=\"a6aafb\">Traction Pulse</font> in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"62f8fe\">(+54% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and creating a force field that slows enemies within by 50%.\n\nAfter 1s, the field contracts, pulling enemy heroes within it to its center and dealing 15% of their <font color=\"26e407\">current <1005></font> as <font color=\"7f62fe\">Magic Damage</font>. It also slows them by 50% for 2s. Each enemy hero hit grants Kimmy 40 Starlium.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df6d2e3daa34ffeacc637e53f9765bb8.png",
+                          "skilldesc": "After charging, Kimmy fires a <font color=\"a6aafb\">Traction Pulse</font> in the target direction. Upon hitting an enemy or reaching its max range, it explodes, dealing 150<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.54 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies. The explosion leaves a force field that slows enemies within by 50%.\nAfter 1s, the field contracts, pulling all enemy heroes within to its center. The contraction deals 15% of each target's <font color=\"26e407\">current Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> and slows them by 50% for 2s. Each hero hit by this damage grants Kimmy 40 Starlium.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df6d2e3daa34ffeacc637e53f9765bb8.png",
                           "skillid": 7130,
                           "skillname": "Traction Pulse",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -424,7 +346,7 @@
                   ],
                   "heroskin": null,
                   "name": "Kimmy",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_53a544034aaaf52b773be2d2450d16d4.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -477,15 +399,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Mid Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3fa938873a71f33898f26b19db654b7d.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fa938873a71f33898f26b19db654b7d.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698c04f613093b976b4a978",
@@ -538,8 +460,8 @@
                     "Damage",
                     "Magic Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_b0488bd296b732c713092abb9feb427c.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8dd9819c63ae5b4068ba094c3e1a63c4.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "Born into a military family, she earned recognition through her own merit as the bold yet laid-back \"tough girl\" of the Border Guard.",
                   "tale": ""
                 },
@@ -553,12 +475,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4b96c75b136290576d849309722d4d20.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png"
                       }
                     }
                   ],
@@ -572,12 +494,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7729262d5b4abdc34ae5181e964c235.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     }
                   ],
@@ -591,12 +513,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     }
                   ],

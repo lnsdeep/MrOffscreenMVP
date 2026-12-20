@@ -8,7 +8,7 @@
       "value": 2
     }
   ],
-  "fetched_at": "2026-11-28T17:19:33.404921+00:00",
+  "fetched_at": "2026-12-20T09:02:06.441846+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500988",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "80",
@@ -40,79 +40,45 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
           "heroid": 2,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Balmond recovers 5% <font color=\"26e407\"><1005></font> upon killing a minion or creep, and 10% <font color=\"26e407\"><1005></font> upon a hero kill or assist.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a9aa00dcaf998c9636e1dbb874a225c5.png",
+                  "skilldesc": "Balmond recovers 5% <font color=\"26e407\">Max HP</font> upon killing a minion or creep, and 10% <font color=\"26e407\">Max HP</font> upon a hero kill or assist.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a9aa00dcaf998c9636e1dbb874a225c5.png",
                   "skillid": 240,
                   "skillname": "Bloodthirst",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Balmond charges in the target direction, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way.\nHe stops upon hitting an enemy hero, knocking them back and slowing them by 40% for 3s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8bfe9cffa391a97995c46977e95d4be8.png",
+                  "skilldesc": "Balmond charges in the target direction, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way.\nHe stops upon hitting an enemy hero, knocking them back and slowing them by 40% for 3s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8bfe9cffa391a97995c46977e95d4be8.png",
                   "skillid": 210,
                   "skillname": "Soul Lock",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6",
-                  "skilldesc": "Balmond gains 15% Movement Speed and spins with his axe for 3s, dealing 30<font color=\"26e407\"> (+1.3% Max HP)</font> <font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit to nearby enemies up to 14 times.\n\nEach hit reduces the target's <font color=\"fba51f\"><1060></font> by 5% (up to 40%).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5120ddf10175a28628b37ddb846df631.png",
+                  "skilldesc": "Balmond gains 15% Movement Speed and spins with his axe for 3s, dealing 30<font color=\"26e407\"> (+0.013 Max HP)</font> <font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit to nearby enemies up to 14 times.\n\nEach hit reduces the target's <font color=\"fba51f\">Physical Defense</font> by 5% (up to 40%).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5120ddf10175a28628b37ddb846df631.png",
                   "skillid": 220,
                   "skillname": "Cyclone Sweep",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 34",
-                  "skilldesc": "Balmond unleashes a powerful strike in a target direction, dealing 150<font color=\"fba51f\"> (+70% Total Physical Attack)</font> (+ 30% of the target's <font color=\"26e407\">lost <1997></font>) as <font color=\"ffe63c\">True Damage</font>. This skill can only be interrupted by <font color=\"a6aafb\">Suppression</font>.\n\nDamage dealt to non-hero units is capped at 1000 <font color=\"ffe63c\">True Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0a7365234448da509cb88a0baf2b92dd.png",
+                  "skilldesc": "Balmond unleashes a powerful strike in a target direction, dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> (+ 30% of the target's <font color=\"26e407\">lost HP</font>) as <font color=\"ffe63c\">True Damage</font>. This skill can only be interrupted by <font color=\"a6aafb\">Suppression</font>.\n\nDamage dealt to non-hero units is capped at 1000 <font color=\"ffe63c\">True Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0a7365234448da509cb88a0baf2b92dd.png",
                   "skillid": 230,
                   "skillname": "Lethal Counter",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Balmond",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80be8a6ffd65666746a218bdae1648a0.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -174,14 +140,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6c018674ea709972b4837ec90518e79e.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c018674ea709972b4837ec90518e79e.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -215,9 +181,9 @@
             "Damage",
             "Regen"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_78258580fdcd4461a47331ddf0526bdd.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8f49801963afcd9b7c6fe6f59153ccc0.jpg",
-          "story": "One day, the Orcs will break free from their shackles.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "An Orc warrior who has awakened his primal power, determined to lead his people back to glory.",
           "tale": ""
         },
         "id": 100376,
@@ -230,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             0
@@ -251,12 +217,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             0
@@ -272,12 +238,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
               }
             },
             0
@@ -310,7 +276,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500988",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "80",
@@ -319,79 +285,45 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
                   "heroid": 2,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Balmond recovers 5% <font color=\"26e407\"><1005></font> upon killing a minion or creep, and 10% <font color=\"26e407\"><1005></font> upon a hero kill or assist.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a9aa00dcaf998c9636e1dbb874a225c5.png",
+                          "skilldesc": "Balmond recovers 5% <font color=\"26e407\">Max HP</font> upon killing a minion or creep, and 10% <font color=\"26e407\">Max HP</font> upon a hero kill or assist.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a9aa00dcaf998c9636e1dbb874a225c5.png",
                           "skillid": 240,
                           "skillname": "Bloodthirst",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Balmond charges in the target direction, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way.\nHe stops upon hitting an enemy hero, knocking them back and slowing them by 40% for 3s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8bfe9cffa391a97995c46977e95d4be8.png",
+                          "skilldesc": "Balmond charges in the target direction, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way.\nHe stops upon hitting an enemy hero, knocking them back and slowing them by 40% for 3s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8bfe9cffa391a97995c46977e95d4be8.png",
                           "skillid": 210,
                           "skillname": "Soul Lock",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6",
-                          "skilldesc": "Balmond gains 15% Movement Speed and spins with his axe for 3s, dealing 30<font color=\"26e407\"> (+1.3% Max HP)</font> <font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit to nearby enemies up to 14 times.\n\nEach hit reduces the target's <font color=\"fba51f\"><1060></font> by 5% (up to 40%).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5120ddf10175a28628b37ddb846df631.png",
+                          "skilldesc": "Balmond gains 15% Movement Speed and spins with his axe for 3s, dealing 30<font color=\"26e407\"> (+0.013 Max HP)</font> <font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit to nearby enemies up to 14 times.\n\nEach hit reduces the target's <font color=\"fba51f\">Physical Defense</font> by 5% (up to 40%).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5120ddf10175a28628b37ddb846df631.png",
                           "skillid": 220,
                           "skillname": "Cyclone Sweep",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 34",
-                          "skilldesc": "Balmond unleashes a powerful strike in a target direction, dealing 150<font color=\"fba51f\"> (+70% Total Physical Attack)</font> (+ 30% of the target's <font color=\"26e407\">lost <1997></font>) as <font color=\"ffe63c\">True Damage</font>. This skill can only be interrupted by <font color=\"a6aafb\">Suppression</font>.\n\nDamage dealt to non-hero units is capped at 1000 <font color=\"ffe63c\">True Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0a7365234448da509cb88a0baf2b92dd.png",
+                          "skilldesc": "Balmond unleashes a powerful strike in a target direction, dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> (+ 30% of the target's <font color=\"26e407\">lost HP</font>) as <font color=\"ffe63c\">True Damage</font>. This skill can only be interrupted by <font color=\"a6aafb\">Suppression</font>.\n\nDamage dealt to non-hero units is capped at 1000 <font color=\"ffe63c\">True Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0a7365234448da509cb88a0baf2b92dd.png",
                           "skillid": 230,
                           "skillname": "Lethal Counter",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -400,7 +332,7 @@
                   ],
                   "heroskin": null,
                   "name": "Balmond",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80be8a6ffd65666746a218bdae1648a0.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -453,14 +385,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6c018674ea709972b4837ec90518e79e.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c018674ea709972b4837ec90518e79e.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -494,9 +426,9 @@
                     "Damage",
                     "Regen"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_78258580fdcd4461a47331ddf0526bdd.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8f49801963afcd9b7c6fe6f59153ccc0.jpg",
-                  "story": "One day, the Orcs will break free from their shackles.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "An Orc warrior who has awakened his primal power, determined to lead his people back to glory.",
                   "tale": ""
                 },
                 "id": 100376,
@@ -509,12 +441,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     0
@@ -530,12 +462,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     0
@@ -551,12 +483,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
                       }
                     },
                     0

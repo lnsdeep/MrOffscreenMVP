@@ -8,7 +8,7 @@
       "value": 58
     }
   ],
-  "fetched_at": "2026-11-28T17:20:43.483174+00:00",
+  "fetched_at": "2026-12-20T09:03:27.950319+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c2",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,84 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
           "heroid": 58,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Each time Martis uses a skill, his Attack Speed will be increased by 30%, 120% maximum. Lasts 4s. He gains (+8*Hero Level) extra Attack at full stacks.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f48a1786aeb1572d0309f509ddd0b444.png",
+                  "skilldesc": "Martis gains 30% Attack Speed for 4s each time he uses a skill (up to 120%). He gains (+8*Hero Level) extra Attack at full stacks.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f48a1786aeb1572d0309f509ddd0b444.png",
                   "skillid": 5840,
                   "skillname": "Asura's Wrath",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7",
-                  "skilldesc": "Martis draws enemies to a fan-shaped area in front of him and deals 350<font color=\"fba51f\"> (+130% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, slowing them by 40% for 2s. ",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dec679229c3d8b5f18144acfc2cda27f.png",
+                  "skilldesc": "Martis draws enemies to a fan-shaped area in front of him, dealing 350<font color=\"fba51f\"> (+1.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, and slowing them by 40% for 2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dec679229c3d8b5f18144acfc2cda27f.png",
                   "skillid": 5810,
                   "skillname": "Asura Aura",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Martis strikes in the target direction three times, each time dealing 225<font color=\"fba51f\"> (+120% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. Enemies hit by the first and third strike are also knocked back. The attack direction can be changed once using the Joystick.\n\n<font color=\"a6aafb\">Use Again</font>: Martis leaps in the target direction, dealing 300<font color=\"fba51f\"> (+150% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path and knocking them airborne.\nMartis gains Control Immunity and 60% Damage Reduction when casting this skill.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_910d3e465d051726ab223b215b7cfdb5.png",
+                  "skilldesc": "Martis strikes enemies in a rectangular area ahead, dealing 225<font color=\"fba51f\"> (+1.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back. He can change direction once using the Joystick and knock enemies back again.\n\n<font color=\"a6aafb\">Use Again</font>: Martis charges forward, dealing 300<font color=\"fba51f\"> (+1.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path and knocking them airborne.\nMartis gains Control Immunity and 60% Damage Reduction when casting this skill.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_910d3e465d051726ab223b215b7cfdb5.png",
                   "skillid": 5820,
                   "skillname": "Mortal Coil",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 36",
-                  "skilldesc": "Martis lunges at a designated enemy hero, dealing 700<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> (deals True Damage if the enemy's HP is below 50%).\nIf the enemy is killed by this skill, Martis can cast the skill again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bbdf118fe86a5279e943a6db86fc4d7a.png",
+                  "skilldesc": "Martis lunges at the target enemy hero, dealing 700<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> (deals <font color=\"ffe63c\">True Damage</font> if the enemy's HP is below 50%).\n\n<font color=\"a6aafb\">Use Again</font>: If the enemy is killed by this skill, Martis can cast it again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bbdf118fe86a5279e943a6db86fc4d7a.png",
                   "skillid": 5830,
                   "skillname": "Decimation",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Martis",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe6e9c466dbcf83d81b6f37e311bfcd.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -180,14 +141,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9691f86f84a553ea3982014738905f3f.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9691f86f84a553ea3982014738905f3f.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -221,8 +182,8 @@
             "Finisher",
             "Charge"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_024f6f2bf8e25d31120c28ded1fe98db.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_01b9995a75249c3155ca96e4713139a9.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "Persistent and victorious Asura King.",
           "tale": ""
         },
@@ -236,12 +197,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
               }
             },
             0
@@ -257,12 +218,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             0,
@@ -280,12 +241,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             0,
@@ -320,7 +281,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c2",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -329,84 +290,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
                   "heroid": 58,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Each time Martis uses a skill, his Attack Speed will be increased by 30%, 120% maximum. Lasts 4s. He gains (+8*Hero Level) extra Attack at full stacks.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f48a1786aeb1572d0309f509ddd0b444.png",
+                          "skilldesc": "Martis gains 30% Attack Speed for 4s each time he uses a skill (up to 120%). He gains (+8*Hero Level) extra Attack at full stacks.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f48a1786aeb1572d0309f509ddd0b444.png",
                           "skillid": 5840,
                           "skillname": "Asura's Wrath",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7",
-                          "skilldesc": "Martis draws enemies to a fan-shaped area in front of him and deals 350<font color=\"fba51f\"> (+130% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, slowing them by 40% for 2s. ",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dec679229c3d8b5f18144acfc2cda27f.png",
+                          "skilldesc": "Martis draws enemies to a fan-shaped area in front of him, dealing 350<font color=\"fba51f\"> (+1.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, and slowing them by 40% for 2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dec679229c3d8b5f18144acfc2cda27f.png",
                           "skillid": 5810,
                           "skillname": "Asura Aura",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Martis strikes in the target direction three times, each time dealing 225<font color=\"fba51f\"> (+120% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. Enemies hit by the first and third strike are also knocked back. The attack direction can be changed once using the Joystick.\n\n<font color=\"a6aafb\">Use Again</font>: Martis leaps in the target direction, dealing 300<font color=\"fba51f\"> (+150% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path and knocking them airborne.\nMartis gains Control Immunity and 60% Damage Reduction when casting this skill.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_910d3e465d051726ab223b215b7cfdb5.png",
+                          "skilldesc": "Martis strikes enemies in a rectangular area ahead, dealing 225<font color=\"fba51f\"> (+1.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back. He can change direction once using the Joystick and knock enemies back again.\n\n<font color=\"a6aafb\">Use Again</font>: Martis charges forward, dealing 300<font color=\"fba51f\"> (+1.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path and knocking them airborne.\nMartis gains Control Immunity and 60% Damage Reduction when casting this skill.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_910d3e465d051726ab223b215b7cfdb5.png",
                           "skillid": 5820,
                           "skillname": "Mortal Coil",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 36",
-                          "skilldesc": "Martis lunges at a designated enemy hero, dealing 700<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> (deals True Damage if the enemy's HP is below 50%).\nIf the enemy is killed by this skill, Martis can cast the skill again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bbdf118fe86a5279e943a6db86fc4d7a.png",
+                          "skilldesc": "Martis lunges at the target enemy hero, dealing 700<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> (deals <font color=\"ffe63c\">True Damage</font> if the enemy's HP is below 50%).\n\n<font color=\"a6aafb\">Use Again</font>: If the enemy is killed by this skill, Martis can cast it again within 10s and gains 100% extra Movement Speed that gradually decays over 5s. Each successive cast also increases the skill's damage by 15% (up to 30%).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bbdf118fe86a5279e943a6db86fc4d7a.png",
                           "skillid": 5830,
                           "skillname": "Decimation",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -415,7 +337,7 @@
                   ],
                   "heroskin": null,
                   "name": "Martis",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe6e9c466dbcf83d81b6f37e311bfcd.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -469,14 +391,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9691f86f84a553ea3982014738905f3f.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9691f86f84a553ea3982014738905f3f.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -510,8 +432,8 @@
                     "Finisher",
                     "Charge"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_024f6f2bf8e25d31120c28ded1fe98db.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_01b9995a75249c3155ca96e4713139a9.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "Persistent and victorious Asura King.",
                   "tale": ""
                 },
@@ -525,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
                       }
                     },
                     0
@@ -546,12 +468,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     0,
@@ -569,12 +491,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     0,

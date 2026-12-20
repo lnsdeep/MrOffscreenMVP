@@ -8,7 +8,7 @@
       "value": 35
     }
   ],
-  "fetched_at": "2026-11-28T17:20:14.339791+00:00",
+  "fetched_at": "2026-12-20T09:02:55.503138+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009aa",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "90",
@@ -40,89 +40,45 @@
             "10"
           ],
           "difficulty": "10",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_acd700708dc515f5c63a08f8835a9941.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png",
           "heroid": 35,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Hilda recovers 2% HP per second while in the bush. Entering a bush enhances her next Basic Attack, which deals 110<font color=\"fba51f\"> (+130% Total Physical Attack)</font><font color=\"ffe63c\">(+12*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, reduces the target's Movement Speed by 40%, and deals 40<font color=\"fba51f\"> (+100% Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown.\n\nHilda's Basic Attack and skills apply a <font color=\"a6aafb\">Wilderness Mark</font> on hit, which lasts up to 4s and stacks up to 6 times. Each stack reduces the enemy hero's <font color=\"26e407\"><1999></font> by 3%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_34b0dddc37a0bd20d686616d9b7b984e.png",
+                  "skilldesc": "Hilda recovers 2% <font color=\"26e407\">Max HP</font> per second while in a bush. Entering a bush enhances her next Basic Attack, which deals 110<font color=\"fba51f\"> (+1.3 Total Physical Attack)</font><font color=\"ffe63c\">(+12*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, reduces their Movement Speed by 40%, and deals 40<font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown.\nHilda's Basic Attack and skills apply 1 stack of <font color=\"a6aafb\">Wilderness Mark</font> on hit. The mark lasts 4s and stacks up to 6 times. Each stack reduces the enemy hero's <font color=\"26e407\">Hybrid Defense</font> by 3%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_34b0dddc37a0bd20d686616d9b7b984e.png",
                   "skillid": 3540,
                   "skillname": "Blessing of Wilderness",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10",
-                  "skilldesc": "Hilda gains 60% Movement Speed for 3s and receives a shield that absorbs damage equal to 10% <font color=\"26e407\"><1005></font>, lasting 3s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2ffa9fe6df7c70e85144e9250f0f5bf.png",
+                  "skilldesc": "Hilda gains 60% Movement Speed for 3s and receives a shield that absorbs damage equal to 10% <font color=\"26e407\">Max HP</font>, lasting 3s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2ffa9fe6df7c70e85144e9250f0f5bf.png",
                   "skillid": 3510,
                   "skillname": "Combat Ritual",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7",
-                  "skilldesc": "Hilda locks onto an enemy target, dealing 200<font color=\"fba51f\"> (+90% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit. This skill can be cast up to 3 times. The 2nd attack deals extra damage to nearby enemies. The 3rd attack deals damage to the target and nearby enemies, knocking them back briefly.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2f407178c40dbabccf8d787b2e0e30cc.png",
+                  "skilldesc": "Hilda locks onto and strikes the target enemy, dealing 200<font color=\"fba51f\"> (+0.9 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This skill can be cast up to 3 times. The 2nd cast deals extra damage to enemies around the target. The 3rd cast deals extra damage and knocks back the target and nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2f407178c40dbabccf8d787b2e0e30cc.png",
                   "skillid": 3520,
                   "skillname": "Art of Hunting",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 32",
-                  "skilldesc": "Hilda launches a powerful slash at the target enemy, dealing 600<font color=\"fba51f\"> (+250% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Nearby enemies take 60% of the damage.\n\nEach stack of <font color=\"a6aafb\">Wilderness Mark</font> increases <font color=\"a6aafb\">Power of Wildness</font>'s damage by 2.5% of the target's <font color=\"26e407\"><1005></font>. At max stacks, the extra damage increases to 20% of the target's <font color=\"26e407\"><1005></font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_323f1e87195d3a50d0c307f239241b61.png",
+                  "skilldesc": "Hilda launches a powerful slash at the target enemy, dealing 600<font color=\"fba51f\"> (+2.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Nearby enemies take 60% of the damage.\n\nEach stack of <font color=\"a6aafb\">Wilderness Mark</font> increases <font color=\"a6aafb\">Power of Wildness</font>'s damage by 2.5% of the target's <font color=\"26e407\">Max HP</font>. At max stacks, the extra damage increases to 20% of the target's <font color=\"26e407\">Max HP</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_323f1e87195d3a50d0c307f239241b61.png",
                   "skillid": 3530,
                   "skillname": "Power of Wildness",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -131,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Hilda",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e71f7aa2d75cd340da108318b3d5a3f1.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -183,15 +139,15 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee3a714054edf41ae09dd0c33faf07de.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee3a714054edf41ae09dd0c33faf07de.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfe8613093b976b4a96c",
@@ -244,9 +200,9 @@
             "Damage",
             "Regen"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_566622b6b977fc85490d983169a83788.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_35f2e88037398136c01b314deb573eb0.jpg",
-          "story": "Inheritor of the Power of the Megalith.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A warrior from the wastelands wielding the Power of Megalith. She seeks its true meaning—a heart as resilient and indomitable as the Megalith.",
           "tale": ""
         },
         "id": 100410,
@@ -259,12 +215,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             0
@@ -280,12 +236,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             0,
@@ -303,12 +259,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
               }
             },
             0,
@@ -344,7 +300,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009aa",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "90",
@@ -353,89 +309,45 @@
                     "10"
                   ],
                   "difficulty": "10",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_acd700708dc515f5c63a08f8835a9941.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png",
                   "heroid": 35,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Hilda recovers 2% HP per second while in the bush. Entering a bush enhances her next Basic Attack, which deals 110<font color=\"fba51f\"> (+130% Total Physical Attack)</font><font color=\"ffe63c\">(+12*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, reduces the target's Movement Speed by 40%, and deals 40<font color=\"fba51f\"> (+100% Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown.\n\nHilda's Basic Attack and skills apply a <font color=\"a6aafb\">Wilderness Mark</font> on hit, which lasts up to 4s and stacks up to 6 times. Each stack reduces the enemy hero's <font color=\"26e407\"><1999></font> by 3%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_34b0dddc37a0bd20d686616d9b7b984e.png",
+                          "skilldesc": "Hilda recovers 2% <font color=\"26e407\">Max HP</font> per second while in a bush. Entering a bush enhances her next Basic Attack, which deals 110<font color=\"fba51f\"> (+1.3 Total Physical Attack)</font><font color=\"ffe63c\">(+12*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, reduces their Movement Speed by 40%, and deals 40<font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"ffe63c\">(+10*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies behind the target. After using the enhanced Basic Attack, this effect enters a 6s cooldown.\nHilda's Basic Attack and skills apply 1 stack of <font color=\"a6aafb\">Wilderness Mark</font> on hit. The mark lasts 4s and stacks up to 6 times. Each stack reduces the enemy hero's <font color=\"26e407\">Hybrid Defense</font> by 3%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_34b0dddc37a0bd20d686616d9b7b984e.png",
                           "skillid": 3540,
                           "skillname": "Blessing of Wilderness",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10",
-                          "skilldesc": "Hilda gains 60% Movement Speed for 3s and receives a shield that absorbs damage equal to 10% <font color=\"26e407\"><1005></font>, lasting 3s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2ffa9fe6df7c70e85144e9250f0f5bf.png",
+                          "skilldesc": "Hilda gains 60% Movement Speed for 3s and receives a shield that absorbs damage equal to 10% <font color=\"26e407\">Max HP</font>, lasting 3s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2ffa9fe6df7c70e85144e9250f0f5bf.png",
                           "skillid": 3510,
                           "skillname": "Combat Ritual",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7",
-                          "skilldesc": "Hilda locks onto an enemy target, dealing 200<font color=\"fba51f\"> (+90% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> per hit. This skill can be cast up to 3 times. The 2nd attack deals extra damage to nearby enemies. The 3rd attack deals damage to the target and nearby enemies, knocking them back briefly.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2f407178c40dbabccf8d787b2e0e30cc.png",
+                          "skilldesc": "Hilda locks onto and strikes the target enemy, dealing 200<font color=\"fba51f\"> (+0.9 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This skill can be cast up to 3 times. The 2nd cast deals extra damage to enemies around the target. The 3rd cast deals extra damage and knocks back the target and nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2f407178c40dbabccf8d787b2e0e30cc.png",
                           "skillid": 3520,
                           "skillname": "Art of Hunting",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 32",
-                          "skilldesc": "Hilda launches a powerful slash at the target enemy, dealing 600<font color=\"fba51f\"> (+250% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Nearby enemies take 60% of the damage.\n\nEach stack of <font color=\"a6aafb\">Wilderness Mark</font> increases <font color=\"a6aafb\">Power of Wildness</font>'s damage by 2.5% of the target's <font color=\"26e407\"><1005></font>. At max stacks, the extra damage increases to 20% of the target's <font color=\"26e407\"><1005></font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_323f1e87195d3a50d0c307f239241b61.png",
+                          "skilldesc": "Hilda launches a powerful slash at the target enemy, dealing 600<font color=\"fba51f\"> (+2.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Nearby enemies take 60% of the damage.\n\nEach stack of <font color=\"a6aafb\">Wilderness Mark</font> increases <font color=\"a6aafb\">Power of Wildness</font>'s damage by 2.5% of the target's <font color=\"26e407\">Max HP</font>. At max stacks, the extra damage increases to 20% of the target's <font color=\"26e407\">Max HP</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_323f1e87195d3a50d0c307f239241b61.png",
                           "skillid": 3530,
                           "skillname": "Power of Wildness",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -444,7 +356,7 @@
                   ],
                   "heroskin": null,
                   "name": "Hilda",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e71f7aa2d75cd340da108318b3d5a3f1.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -496,15 +408,15 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee3a714054edf41ae09dd0c33faf07de.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee3a714054edf41ae09dd0c33faf07de.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfe8613093b976b4a96c",
@@ -557,9 +469,9 @@
                     "Damage",
                     "Regen"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_566622b6b977fc85490d983169a83788.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_35f2e88037398136c01b314deb573eb0.jpg",
-                  "story": "Inheritor of the Power of the Megalith.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A warrior from the wastelands wielding the Power of Megalith. She seeks its true meaning—a heart as resilient and indomitable as the Megalith.",
                   "tale": ""
                 },
                 "id": 100410,
@@ -572,12 +484,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     0
@@ -593,12 +505,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     0,
@@ -616,12 +528,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
                       }
                     },
                     0,

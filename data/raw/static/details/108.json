@@ -8,7 +8,7 @@
       "value": 108
     }
   ],
-  "fetched_at": "2026-11-28T17:21:48.215025+00:00",
+  "fetched_at": "2026-12-20T09:04:41.626555+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009f0",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,79 +40,45 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1366d775809e52ee6526b5b58d93cdff.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png",
           "heroid": 108,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_212853d016e25b580810f20925cca284.png",
+                  "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+0.20 Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_212853d016e25b580810f20925cca284.png",
                   "skillid": 10840,
                   "skillname": "Fighting Spirit",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15",
                   "skilldesc": "Aulus starts accumulating <font color=\"a6aafb\">Fighting Spirit</font>, removes all slow effects, and gains 30% extra Movement Speed for 5s.\n\nIf Aulus does not take high-level control effects within 2s, he will enter the <font color=\"a6aafb\">Enraged</font> state and gain Control Immunity.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e59b01cde830c737ad24c462840c73dd.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e59b01cde830c737ad24c462840c73dd.png",
                   "skillid": 10810,
                   "skillname": "Aulus, Charge!",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10",
-                  "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
+                  "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
                   "skillid": 10820,
                   "skillname": "The Power of Axe",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 50",
-                  "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
+                  "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+1.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
                   "skillid": 10830,
                   "skillname": "Cleaving Axe",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Aulus",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b18a4e09124187587ef09826dee69ec3.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -173,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -214,9 +180,9 @@
             "Damage",
             "Charge"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4beb05b58c46e8c88d06e88a50cf67e2.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_882d9e4fe4067e09acc97ab6be99f06b.jpg",
-          "story": "A Leonin warrior who inherited his predecessor's resolve, cleaving his own path with burning ferocity.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A young Leonin who takes up a hero's battle axe and carves out his own legend through ferocity and fury.",
           "tale": ""
         },
         "id": 100480,
@@ -229,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
               }
             },
             0
@@ -250,17 +216,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
               }
             }
           ],
@@ -275,17 +241,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
               }
             }
           ],
@@ -318,7 +284,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009f0",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -327,79 +293,45 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1366d775809e52ee6526b5b58d93cdff.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png",
                   "heroid": 108,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_212853d016e25b580810f20925cca284.png",
+                          "skilldesc": "Whenever Aulus deals skill damage to a unit, he gains an enhanced Basic Attack for 2s (capped at 4s).\nEnhanced Basic Attack: Aulus raises his axe and slams it into the ground, dealing 120 (+12*Hero Level)<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line and recovering 15<font color=\"fba51f\"> (+0.20 Total Physical Attack)</font> HP. Enemies hit are slowed by 10% for 1s. Aulus also gains 0.5 Attack Range and 20% Attack Speed for 1s.\nEnhanced Basic Attack deals 240 (+24*Hero Level)<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_212853d016e25b580810f20925cca284.png",
                           "skillid": 10840,
                           "skillname": "Fighting Spirit",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15",
                           "skilldesc": "Aulus starts accumulating <font color=\"a6aafb\">Fighting Spirit</font>, removes all slow effects, and gains 30% extra Movement Speed for 5s.\n\nIf Aulus does not take high-level control effects within 2s, he will enter the <font color=\"a6aafb\">Enraged</font> state and gain Control Immunity.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e59b01cde830c737ad24c462840c73dd.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e59b01cde830c737ad24c462840c73dd.png",
                           "skillid": 10810,
                           "skillname": "Aulus, Charge!",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10",
-                          "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
+                          "skilldesc": "Aulus swings his axe, dealing 240<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and stunning them for 0.3s.\n\n<font color=\"a6aafb\">Use Again</font>: Aulus dashes forward and smashes the ground, dealing 240<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_72b33b15b9ec5c345c6413b5ead37f95.png",
                           "skillid": 10820,
                           "skillname": "The Power of Axe",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 50",
-                          "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+60% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
+                          "skilldesc": "Aulus repeatedly swings his axe at nearby enemies, dealing 150<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each time. After 4 strikes, Aulus briefly charges before unleashing a wider slash, dealing 450<font color=\"fba51f\"> (+1.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a large area.\n\nDuring this skill, Aulus gains 20% Damage Reduction and a short burst of Movement Speed with each slash.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3df0c4668657ef5cdaec0ebbd529772f.png",
                           "skillid": 10830,
                           "skillname": "Cleaving Axe",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -408,7 +340,7 @@
                   ],
                   "heroskin": null,
                   "name": "Aulus",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b18a4e09124187587ef09826dee69ec3.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -460,14 +392,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -501,9 +433,9 @@
                     "Damage",
                     "Charge"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4beb05b58c46e8c88d06e88a50cf67e2.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_882d9e4fe4067e09acc97ab6be99f06b.jpg",
-                  "story": "A Leonin warrior who inherited his predecessor's resolve, cleaving his own path with burning ferocity.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A young Leonin who takes up a hero's battle axe and carves out his own legend through ferocity and fury.",
                   "tale": ""
                 },
                 "id": 100480,
@@ -516,12 +448,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
                       }
                     },
                     0
@@ -537,17 +469,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
                       }
                     }
                   ],
@@ -562,17 +494,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
                       }
                     }
                   ],

@@ -8,7 +8,7 @@
       "value": 57
     }
   ],
-  "fetched_at": "2026-11-28T17:20:42.058415+00:00",
+  "fetched_at": "2026-12-20T09:03:26.822740+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009be",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "20",
@@ -40,89 +40,45 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bf16690876761b80822df90eb3320d69.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png",
           "heroid": 57,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Valir's skills apply a stack of <font color=\"a6aafb\">Ablaze</font> to enemies hit, dealing them <font color=\"7f62fe\">Magic Damage</font> equal to 1<font color=\"62f8fe\"> (+0.2% Total Magic Power)</font>% of their <font color=\"26e407\"><1005></font> per second for 3s.\n\nAt 3 stacks, the fire detonates, dealing <font color=\"7f62fe\">Magic Damage</font> equal to 5<font color=\"62f8fe\"> (+1% Total Magic Power)</font>% of the target's <font color=\"26e407\"><1005></font> and stunning them for 1s.\nA target can only be stunned by Valir's skills once every 7s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_65b74c606ad3b8d47f18b6f87bc25bee.png",
+                  "skilldesc": "Valir's skills apply <font color=\"a6aafb\">Ablaze</font> to enemies on hit. It deals 1<font color=\"62f8fe\"> (+0.002 Total Magic Power)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> every second for 3s.\n\nAt 3 stacks, <font color=\"a6aafb\">Ablaze</font> detonates, dealing 5<font color=\"62f8fe\"> (+0.01 Total Magic Power)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> and stunning them for 1s (once per target every 7s).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_65b74c606ad3b8d47f18b6f87bc25bee.png",
                   "skillid": 5740,
                   "skillname": "Ashing",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 1.5   Mana Cost: 45",
-                  "skilldesc": "Valir launches a fireball that explodes upon hitting the first target, dealing 235<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 30% for 1s. The flame on the ground explodes after 1s, dealing 118<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n\nValir recharges 1 fireball every 9s (up to 2 charges). Hitting an enemy hero or legend creep with this skill immediately restores 1 charge, while hitting a minion restores 4s of the recharge time.\n\n<font color=\"a6aafb\">Vengeance Flame</font>: Increases the cast range of <font color=\"a6aafb\">Burst Fireball</font> by 30%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_37f8cc042e3430f6afcf4a18e1c8d064.png",
+                  "skilldesc": "Valir launches a fireball forward that explodes upon hitting the first target, dealing 235<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 30% for 1s. The flame on the ground explodes again after 1s, dealing 118<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nValir recharges 1 fireball every 9s (up to 2 charges). Hitting an enemy hero or legend creep with this skill immediately restores 1 charge. Hitting a minion reduces skill recharge time by 4s.\n<font color=\"a6aafb\">Vengeance Flame</font>: Increases the cast range of <font color=\"a6aafb\">Burst Fireball</font> by 30%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_37f8cc042e3430f6afcf4a18e1c8d064.png",
                   "skillid": 5710,
                   "skillname": "Burst Fireball",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 13   Mana Cost: 75",
-                  "skilldesc": "Valir unleashes a torrent of flames in the target direction, dealing 200<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and knocking them back to the end of its path.\n\n<font color=\"a6aafb\">Vengeance Flame</font>: The torrent forms a firewall at the end of its path that lasts 4s, dealing 100<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies every 1s.\n\nEnemies hit by the torrent or the firewall are slowed by 25% for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d2289b367b7fb08328145563195346f6.png",
+                  "skilldesc": "Valir unleashes a torrent of flames forward, knocking enemies back to the end of its path and dealing 200<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n<font color=\"a6aafb\">Vengeance Flame</font>: The torrent forms a firewall at the end of its path that lasts 4s. It deals 100<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies every 1s.\nEnemies hit by the torrent or firewall are slowed by 25% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2289b367b7fb08328145563195346f6.png",
                   "skillid": 5720,
                   "skillname": "Searing Torrent",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 36   Mana Cost: 100",
-                  "skilldesc": "Valir removes all debuffs on himself and gains 40% Movement Speed that decays over 3s. Meanwhile, he conjures 4 <font color=\"a6aafb\">Vengeance Flames</font> that enhance <font color=\"a6aafb\">Burst Fireball</font> and <font color=\"a6aafb\">Searing Torrent</font> for 9s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87bb3708c7ffb7391a768de2c82370a7.png",
+                  "skilldesc": "Valir removes all debuffs on himself and gains 40% Movement Speed that decays over 3s.\n\nMeanwhile, he conjures 4 <font color=\"a6aafb\">Vengeance Flames</font> around himself to enhance <font color=\"a6aafb\">Burst Fireball</font> and <font color=\"a6aafb\">Searing Torrent</font> for 9s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87bb3708c7ffb7391a768de2c82370a7.png",
                   "skillid": 5730,
                   "skillname": "Vengeance Flame",
-                  "skilltag": [
-                    {
-                      "tagid": 64,
-                      "tagname": "Remove CC",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -131,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Valir",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_88b057a88cdb623936e6d9d49e081aa7.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -163,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Mid Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cd4c780c0ed639e2889c1131e56638ec.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cd4c780c0ed639e2889c1131e56638ec.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -204,9 +160,9 @@
             "Damage",
             "Guard"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4128d471ee828dad8fe9cf20bfe6a32e.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7a285a7d75ceb5fecceec6b2608b232f.jpg",
-          "story": "Heir to Fire Throat, fire mage.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The prince of Fire Throat Kingdom, caught between vengeance and redemption.",
           "tale": ""
         },
         "id": 100430,
@@ -219,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
               }
             },
             0
@@ -240,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             0,
@@ -263,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
               }
             },
             0,
@@ -303,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009be",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "20",
@@ -312,89 +268,45 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bf16690876761b80822df90eb3320d69.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png",
                   "heroid": 57,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Valir's skills apply a stack of <font color=\"a6aafb\">Ablaze</font> to enemies hit, dealing them <font color=\"7f62fe\">Magic Damage</font> equal to 1<font color=\"62f8fe\"> (+0.2% Total Magic Power)</font>% of their <font color=\"26e407\"><1005></font> per second for 3s.\n\nAt 3 stacks, the fire detonates, dealing <font color=\"7f62fe\">Magic Damage</font> equal to 5<font color=\"62f8fe\"> (+1% Total Magic Power)</font>% of the target's <font color=\"26e407\"><1005></font> and stunning them for 1s.\nA target can only be stunned by Valir's skills once every 7s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_65b74c606ad3b8d47f18b6f87bc25bee.png",
+                          "skilldesc": "Valir's skills apply <font color=\"a6aafb\">Ablaze</font> to enemies on hit. It deals 1<font color=\"62f8fe\"> (+0.002 Total Magic Power)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> every second for 3s.\n\nAt 3 stacks, <font color=\"a6aafb\">Ablaze</font> detonates, dealing 5<font color=\"62f8fe\"> (+0.01 Total Magic Power)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"7f62fe\">Magic Damage</font> and stunning them for 1s (once per target every 7s).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_65b74c606ad3b8d47f18b6f87bc25bee.png",
                           "skillid": 5740,
                           "skillname": "Ashing",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 1.5   Mana Cost: 45",
-                          "skilldesc": "Valir launches a fireball that explodes upon hitting the first target, dealing 235<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 30% for 1s. The flame on the ground explodes after 1s, dealing 118<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n\nValir recharges 1 fireball every 9s (up to 2 charges). Hitting an enemy hero or legend creep with this skill immediately restores 1 charge, while hitting a minion restores 4s of the recharge time.\n\n<font color=\"a6aafb\">Vengeance Flame</font>: Increases the cast range of <font color=\"a6aafb\">Burst Fireball</font> by 30%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_37f8cc042e3430f6afcf4a18e1c8d064.png",
+                          "skilldesc": "Valir launches a fireball forward that explodes upon hitting the first target, dealing 235<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 30% for 1s. The flame on the ground explodes again after 1s, dealing 118<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nValir recharges 1 fireball every 9s (up to 2 charges). Hitting an enemy hero or legend creep with this skill immediately restores 1 charge. Hitting a minion reduces skill recharge time by 4s.\n<font color=\"a6aafb\">Vengeance Flame</font>: Increases the cast range of <font color=\"a6aafb\">Burst Fireball</font> by 30%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_37f8cc042e3430f6afcf4a18e1c8d064.png",
                           "skillid": 5710,
                           "skillname": "Burst Fireball",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 13   Mana Cost: 75",
-                          "skilldesc": "Valir unleashes a torrent of flames in the target direction, dealing 200<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and knocking them back to the end of its path.\n\n<font color=\"a6aafb\">Vengeance Flame</font>: The torrent forms a firewall at the end of its path that lasts 4s, dealing 100<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies every 1s.\n\nEnemies hit by the torrent or the firewall are slowed by 25% for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d2289b367b7fb08328145563195346f6.png",
+                          "skilldesc": "Valir unleashes a torrent of flames forward, knocking enemies back to the end of its path and dealing 200<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n<font color=\"a6aafb\">Vengeance Flame</font>: The torrent forms a firewall at the end of its path that lasts 4s. It deals 100<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies every 1s.\nEnemies hit by the torrent or firewall are slowed by 25% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2289b367b7fb08328145563195346f6.png",
                           "skillid": 5720,
                           "skillname": "Searing Torrent",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 36   Mana Cost: 100",
-                          "skilldesc": "Valir removes all debuffs on himself and gains 40% Movement Speed that decays over 3s. Meanwhile, he conjures 4 <font color=\"a6aafb\">Vengeance Flames</font> that enhance <font color=\"a6aafb\">Burst Fireball</font> and <font color=\"a6aafb\">Searing Torrent</font> for 9s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87bb3708c7ffb7391a768de2c82370a7.png",
+                          "skilldesc": "Valir removes all debuffs on himself and gains 40% Movement Speed that decays over 3s.\n\nMeanwhile, he conjures 4 <font color=\"a6aafb\">Vengeance Flames</font> around himself to enhance <font color=\"a6aafb\">Burst Fireball</font> and <font color=\"a6aafb\">Searing Torrent</font> for 9s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87bb3708c7ffb7391a768de2c82370a7.png",
                           "skillid": 5730,
                           "skillname": "Vengeance Flame",
-                          "skilltag": [
-                            {
-                              "tagid": 64,
-                              "tagname": "Remove CC",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -403,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Valir",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_88b057a88cdb623936e6d9d49e081aa7.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -435,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Mid Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cd4c780c0ed639e2889c1131e56638ec.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cd4c780c0ed639e2889c1131e56638ec.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -476,9 +388,9 @@
                     "Damage",
                     "Guard"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4128d471ee828dad8fe9cf20bfe6a32e.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7a285a7d75ceb5fecceec6b2608b232f.jpg",
-                  "story": "Heir to Fire Throat, fire mage.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The prince of Fire Throat Kingdom, caught between vengeance and redemption.",
                   "tale": ""
                 },
                 "id": 100430,
@@ -491,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
                       }
                     },
                     0
@@ -512,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     0,
@@ -535,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
                       }
                     },
                     0,

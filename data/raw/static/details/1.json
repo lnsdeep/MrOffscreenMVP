@@ -8,7 +8,7 @@
       "value": 1
     }
   ],
-  "fetched_at": "2026-11-28T17:19:32.586148+00:00",
+  "fetched_at": "2026-12-20T09:02:05.479344+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c50098a",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "10",
@@ -40,84 +40,45 @@
             "10"
           ],
           "difficulty": "10",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png",
           "heroid": 1,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Each time Miya's Basic Attack hits a target, she gains 5% Attack Speed for 4s (up to 5 stacks).\n\nAt maximum stacks, each Basic Attack also summons a <font color=\"a6aafb\">Moonlight Shadow</font> to attack the target, dealing 25<font color=\"fba51f\"> (+20% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, inheriting 20% Attack Effects.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fbe01740efd779f6059fd2313b427457.png",
+                  "skilldesc": "Each time Miya's Basic Attack hits a target, she gains 5% Attack Speed for 4s (up to 5 stacks).\n\nAt maximum stacks, each Basic Attack also summons a <font color=\"a6aafb\">Moonlight Shadow</font> to attack the target, dealing 25<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbe01740efd779f6059fd2313b427457.png",
                   "skillid": 140,
                   "skillname": "Moon Blessing",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 11   Mana Cost: 60",
-                  "skilldesc": "Miya's Basic Attacks shoot 2 extra <font color=\"a6aafb\">Split Arrows</font>, each inheriting 30% of Attack Effects. They deal 10<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the primary target and 30% damage to other targets.\n\nThis effect lasts 4s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de41566ded345f89064e32da9dfd8893.png",
+                  "skilldesc": "Miya's Basic Attacks shoot 2 extra <font color=\"a6aafb\">Split Arrows</font>, dealing 10<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the primary target and 30% damage to other targets.\nThis effect lasts 4s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de41566ded345f89064e32da9dfd8893.png",
                   "skillid": 110,
                   "skillname": "Moon Arrow",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 90",
-                  "skilldesc": "Miya calls upon the power of <font color=\"a6aafb\">Moon Eclipse</font> in the target area, dealing 270<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and immobilizing them for 1.2s.\n\nThe attack then splits into 6 arrows that scatter in different directions. Each arrow deals 40<font color=\"fba51f\"> (+20% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies hit by 30% for 2s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5771dd5686278640dabfaa26839545c.png",
+                  "skilldesc": "Miya calls upon the power of <font color=\"a6aafb\">Moon Eclipse</font> in the target area, dealing 270<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and immobilizing them for 1.2s.\n\nThe attack then splits into 6 arrows that scatter in different directions. Each arrow deals 40<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies hit by 30% for 2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5771dd5686278640dabfaa26839545c.png",
                   "skillid": 120,
                   "skillname": "Arrow of Eclipse",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 30   Mana Cost: 120",
                   "skilldesc": "Miya removes all debuffs and enters the <font color=\"a6aafb\">Conceal</font> state, gaining 65% Movement Speed for up to 2s (attacking ends the state early).\n\nUpon exiting the <font color=\"a6aafb\">Conceal</font> state, Miya gains maximum stacks of <font color=\"a6aafb\">Moon Blessing</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_361546d795e6df7029a1cf1252e57ac8.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_361546d795e6df7029a1cf1252e57ac8.png",
                   "skillid": 130,
                   "skillname": "Hidden Moonlight",
-                  "skilltag": [
-                    {
-                      "tagid": 74,
-                      "tagname": "Conceal",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 64,
-                      "tagname": "Remove CC",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Miya",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f6d3f7f102e1f0fb9dc92b971d1128ec.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -160,14 +121,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32c0d9d3a727a9052754296af6251435.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32c0d9d3a727a9052754296af6251435.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -201,8 +162,8 @@
             "Finisher",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7c5b221cf1f95a1f06da1b7b644adfec.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5264c2a7b30fee59a25fc2133ff001ac.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The Priestess of the Moon and protector of the Moonlit Forest.",
           "tale": ""
         },
@@ -216,12 +177,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             0
@@ -237,17 +198,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
               }
             }
           ],
@@ -262,12 +223,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
               }
             },
             0
@@ -301,7 +262,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c50098a",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "10",
@@ -310,84 +271,45 @@
                     "10"
                   ],
                   "difficulty": "10",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png",
                   "heroid": 1,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Each time Miya's Basic Attack hits a target, she gains 5% Attack Speed for 4s (up to 5 stacks).\n\nAt maximum stacks, each Basic Attack also summons a <font color=\"a6aafb\">Moonlight Shadow</font> to attack the target, dealing 25<font color=\"fba51f\"> (+20% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>, inheriting 20% Attack Effects.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fbe01740efd779f6059fd2313b427457.png",
+                          "skilldesc": "Each time Miya's Basic Attack hits a target, she gains 5% Attack Speed for 4s (up to 5 stacks).\n\nAt maximum stacks, each Basic Attack also summons a <font color=\"a6aafb\">Moonlight Shadow</font> to attack the target, dealing 25<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbe01740efd779f6059fd2313b427457.png",
                           "skillid": 140,
                           "skillname": "Moon Blessing",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 11   Mana Cost: 60",
-                          "skilldesc": "Miya's Basic Attacks shoot 2 extra <font color=\"a6aafb\">Split Arrows</font>, each inheriting 30% of Attack Effects. They deal 10<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the primary target and 30% damage to other targets.\n\nThis effect lasts 4s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de41566ded345f89064e32da9dfd8893.png",
+                          "skilldesc": "Miya's Basic Attacks shoot 2 extra <font color=\"a6aafb\">Split Arrows</font>, dealing 10<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the primary target and 30% damage to other targets.\nThis effect lasts 4s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de41566ded345f89064e32da9dfd8893.png",
                           "skillid": 110,
                           "skillname": "Moon Arrow",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 90",
-                          "skilldesc": "Miya calls upon the power of <font color=\"a6aafb\">Moon Eclipse</font> in the target area, dealing 270<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and immobilizing them for 1.2s.\n\nThe attack then splits into 6 arrows that scatter in different directions. Each arrow deals 40<font color=\"fba51f\"> (+20% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies hit by 30% for 2s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5771dd5686278640dabfaa26839545c.png",
+                          "skilldesc": "Miya calls upon the power of <font color=\"a6aafb\">Moon Eclipse</font> in the target area, dealing 270<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and immobilizing them for 1.2s.\n\nThe attack then splits into 6 arrows that scatter in different directions. Each arrow deals 40<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies hit by 30% for 2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5771dd5686278640dabfaa26839545c.png",
                           "skillid": 120,
                           "skillname": "Arrow of Eclipse",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 30   Mana Cost: 120",
                           "skilldesc": "Miya removes all debuffs and enters the <font color=\"a6aafb\">Conceal</font> state, gaining 65% Movement Speed for up to 2s (attacking ends the state early).\n\nUpon exiting the <font color=\"a6aafb\">Conceal</font> state, Miya gains maximum stacks of <font color=\"a6aafb\">Moon Blessing</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_361546d795e6df7029a1cf1252e57ac8.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_361546d795e6df7029a1cf1252e57ac8.png",
                           "skillid": 130,
                           "skillname": "Hidden Moonlight",
-                          "skilltag": [
-                            {
-                              "tagid": 74,
-                              "tagname": "Conceal",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 64,
-                              "tagname": "Remove CC",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -396,7 +318,7 @@
                   ],
                   "heroskin": null,
                   "name": "Miya",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f6d3f7f102e1f0fb9dc92b971d1128ec.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -430,14 +352,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32c0d9d3a727a9052754296af6251435.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32c0d9d3a727a9052754296af6251435.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -471,8 +393,8 @@
                     "Finisher",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7c5b221cf1f95a1f06da1b7b644adfec.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5264c2a7b30fee59a25fc2133ff001ac.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The Priestess of the Moon and protector of the Moonlit Forest.",
                   "tale": ""
                 },
@@ -486,12 +408,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     0
@@ -507,17 +429,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
                       }
                     }
                   ],
@@ -532,12 +454,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
                       }
                     },
                     0

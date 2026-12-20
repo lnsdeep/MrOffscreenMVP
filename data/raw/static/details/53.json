@@ -8,7 +8,7 @@
       "value": 53
     }
   ],
-  "fetched_at": "2026-11-28T17:20:36.324270+00:00",
+  "fetched_at": "2026-12-20T09:03:21.028333+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009bb",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "10",
@@ -40,74 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
           "heroid": 53,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "If Lesley doesn't take damage for 5s, her next Basic Attack gains extra range and 50% Crit Chance and deals 100<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> (20% extra damage against minions).\nEach point of fixed Physical Penetration and each 1% Physical Penetration Lesley acquires is converted into 1% Crit Damage, but her base Crit Damage is reduced to 130%.\nLesley's Basic Attack restores 5 points of energy and her <font color=\"a6aafb\">Lethal Shot</font> doubles the amount of energy restored. The <font color=\"a6aafb\">Lethal Shot</font> effect will activate immediately after Lesley uses a skill.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_296a3745ef0ec7c978400b3e7f481030.png",
+                  "skilldesc": "If Lesley takes no damage for 5s, her next Basic Attack gains extra attack range and 50% crit chance. It deals 100<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> (increased to 120% against minions).\n\nFor every point of fixed Physical Penetration and every 1% Physical Penetration she gains, Lesley gains 1% crit damage. Her base crit damage is reduced to 130%.\n\nEach Basic Attack restores 5 energy, doubled for <font color=\"a6aafb\">Lethal Shot</font>. Using a skill resets <font color=\"a6aafb\">Lethal Shot</font>'s cooldown.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_296a3745ef0ec7c978400b3e7f481030.png",
                   "skillid": 5340,
                   "skillname": "Lethal Shot",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 3.5   Energy Cost: 30",
-                  "skilldesc": "Lesley enters the <font color=\"a6aafb\">Camouflage</font> state, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra <font color=\"fba51f\"><1020></font>.\nThe state lasts 3s or until Lesley takes or deals damage. Enemies can detect Lesley's position through distortions of their surroundings.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a8caf30fc02cfaa2f500311936dbfc31.png",
+                  "skilldesc": "Lesley enters the <font color=\"a6aafb\">Camouflage</font> state for 3s, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra <font color=\"fba51f\">Physical Attack</font>.\n\n<font color=\"a6aafb\">Camouflage</font> ends when Lesley deals or takes damage. Enemies can spot her through distortions around her.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a8caf30fc02cfaa2f500311936dbfc31.png",
                   "skillid": 5310,
                   "skillname": "Master of Camouflage",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Energy Cost: 40",
-                  "skilldesc": "Lesley throws a tactical grenade in the target direction while jumping back slightly, dealing 150<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and knocking them back.\n\nLesley can cast this skill during <font color=\"a6aafb\">Ultimate Snipe</font> to cancel the state and immediately fire a Fatal Bullet at the target. The attack is only triggered when there are unfired Fatal Bullets left.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18a15ed9f8facd0926ea8a8ecd200e25.png",
+                  "skilldesc": "Lesley throws a tactical grenade in the target direction while jumping back slightly, dealing 150<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and knocking them back.\n\nLesley can cast this skill during <font color=\"a6aafb\">Ultimate Snipe</font> to cancel the state and immediately fire a Fatal Bullet at the target. The attack is only triggered when there are unfired Fatal Bullets left.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18a15ed9f8facd0926ea8a8ecd200e25.png",
                   "skillid": 5320,
                   "skillname": "Tactical Grenade",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 40",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Lesley's Crit Chance is increased by 10%.\n<font color=\"a6aafb\">Active</font>: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> (+ 5% of the target's <font color=\"26e407\">lost <1997></font>) <font color=\"fb1f1f\">Physical Damage</font> and restores 10 Energy on hit. Bullets can be blocked by other enemy heroes.\n\nIf this skill is interrupted, each remaining bullet reduces this skill's cooldown by 10%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6126c3a551ed56f43e76df1f21510d2.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Lesley's Crit Chance is increased by 10%.\n<font color=\"a6aafb\">Active</font>: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> (+ 5% target's <font color=\"26e407\">Lost HP</font>) <font color=\"fb1f1f\">Physical Damage</font>. Each hit restores 10 Energy to Lesley. Bullets can be blocked by other enemy heroes.\nIf this skill is interrupted, each remaining bullet reduces its cooldown by 10%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6126c3a551ed56f43e76df1f21510d2.png",
                   "skillid": 5330,
                   "skillname": "Ultimate Snipe",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -116,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Lesley",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fe343ddb9097b53f2d1e27d1c342add7.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -148,15 +119,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2bd608ac82a1af4783c5d0fff0c280dc.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2bd608ac82a1af4783c5d0fff0c280dc.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698c04f613093b976b4a978",
@@ -209,9 +180,9 @@
             "Finisher",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5bbcf52dc317a3f64f8baabb577c00d0.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_632a7bc2e4c58d216747313f254fe717.jpg",
-          "story": "Adopted daughter of House Vance, a clandestine sniper.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A young sniper wielding her late father's gun to protect her adoptive younger brother and family from the shadows.",
           "tale": ""
         },
         "id": 100427,
@@ -224,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80e408203869ca99302af195ac4f756c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png"
               }
             },
             0
@@ -245,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             0,
@@ -268,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             0,
@@ -308,7 +279,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009bb",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "10",
@@ -317,74 +288,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
                   "heroid": 53,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "If Lesley doesn't take damage for 5s, her next Basic Attack gains extra range and 50% Crit Chance and deals 100<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> (20% extra damage against minions).\nEach point of fixed Physical Penetration and each 1% Physical Penetration Lesley acquires is converted into 1% Crit Damage, but her base Crit Damage is reduced to 130%.\nLesley's Basic Attack restores 5 points of energy and her <font color=\"a6aafb\">Lethal Shot</font> doubles the amount of energy restored. The <font color=\"a6aafb\">Lethal Shot</font> effect will activate immediately after Lesley uses a skill.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_296a3745ef0ec7c978400b3e7f481030.png",
+                          "skilldesc": "If Lesley takes no damage for 5s, her next Basic Attack gains extra attack range and 50% crit chance. It deals 100<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> (increased to 120% against minions).\n\nFor every point of fixed Physical Penetration and every 1% Physical Penetration she gains, Lesley gains 1% crit damage. Her base crit damage is reduced to 130%.\n\nEach Basic Attack restores 5 energy, doubled for <font color=\"a6aafb\">Lethal Shot</font>. Using a skill resets <font color=\"a6aafb\">Lethal Shot</font>'s cooldown.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_296a3745ef0ec7c978400b3e7f481030.png",
                           "skillid": 5340,
                           "skillname": "Lethal Shot",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 3.5   Energy Cost: 30",
-                          "skilldesc": "Lesley enters the <font color=\"a6aafb\">Camouflage</font> state, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra <font color=\"fba51f\"><1020></font>.\nThe state lasts 3s or until Lesley takes or deals damage. Enemies can detect Lesley's position through distortions of their surroundings.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a8caf30fc02cfaa2f500311936dbfc31.png",
+                          "skilldesc": "Lesley enters the <font color=\"a6aafb\">Camouflage</font> state for 3s, gaining double Energy Regen, 40% extra Movement Speed, and 85 extra <font color=\"fba51f\">Physical Attack</font>.\n\n<font color=\"a6aafb\">Camouflage</font> ends when Lesley deals or takes damage. Enemies can spot her through distortions around her.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a8caf30fc02cfaa2f500311936dbfc31.png",
                           "skillid": 5310,
                           "skillname": "Master of Camouflage",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Energy Cost: 40",
-                          "skilldesc": "Lesley throws a tactical grenade in the target direction while jumping back slightly, dealing 150<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and knocking them back.\n\nLesley can cast this skill during <font color=\"a6aafb\">Ultimate Snipe</font> to cancel the state and immediately fire a Fatal Bullet at the target. The attack is only triggered when there are unfired Fatal Bullets left.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18a15ed9f8facd0926ea8a8ecd200e25.png",
+                          "skilldesc": "Lesley throws a tactical grenade in the target direction while jumping back slightly, dealing 150<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and knocking them back.\n\nLesley can cast this skill during <font color=\"a6aafb\">Ultimate Snipe</font> to cancel the state and immediately fire a Fatal Bullet at the target. The attack is only triggered when there are unfired Fatal Bullets left.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18a15ed9f8facd0926ea8a8ecd200e25.png",
                           "skillid": 5320,
                           "skillname": "Tactical Grenade",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 40",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Lesley's Crit Chance is increased by 10%.\n<font color=\"a6aafb\">Active</font>: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> (+ 5% of the target's <font color=\"26e407\">lost <1997></font>) <font color=\"fb1f1f\">Physical Damage</font> and restores 10 Energy on hit. Bullets can be blocked by other enemy heroes.\n\nIf this skill is interrupted, each remaining bullet reduces this skill's cooldown by 10%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6126c3a551ed56f43e76df1f21510d2.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Lesley's Crit Chance is increased by 10%.\n<font color=\"a6aafb\">Active</font>: Lesley locks onto an enemy hero and fires 4 Fatal Bullets in succession. Each bullet deals 250<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> (+ 5% target's <font color=\"26e407\">Lost HP</font>) <font color=\"fb1f1f\">Physical Damage</font>. Each hit restores 10 Energy to Lesley. Bullets can be blocked by other enemy heroes.\nIf this skill is interrupted, each remaining bullet reduces its cooldown by 10%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6126c3a551ed56f43e76df1f21510d2.png",
                           "skillid": 5330,
                           "skillname": "Ultimate Snipe",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +335,7 @@
                   ],
                   "heroskin": null,
                   "name": "Lesley",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fe343ddb9097b53f2d1e27d1c342add7.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -425,15 +367,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2bd608ac82a1af4783c5d0fff0c280dc.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2bd608ac82a1af4783c5d0fff0c280dc.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698c04f613093b976b4a978",
@@ -486,9 +428,9 @@
                     "Finisher",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5bbcf52dc317a3f64f8baabb577c00d0.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_632a7bc2e4c58d216747313f254fe717.jpg",
-                  "story": "Adopted daughter of House Vance, a clandestine sniper.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A young sniper wielding her late father's gun to protect her adoptive younger brother and family from the shadows.",
                   "tale": ""
                 },
                 "id": 100427,
@@ -501,12 +443,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80e408203869ca99302af195ac4f756c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png"
                       }
                     },
                     0
@@ -522,12 +464,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     0,
@@ -545,12 +487,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     0,

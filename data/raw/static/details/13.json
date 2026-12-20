@@ -8,7 +8,7 @@
       "value": 13
     }
   ],
-  "fetched_at": "2026-11-28T17:19:46.461215+00:00",
+  "fetched_at": "2026-12-20T09:02:23.700475+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500996",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fd120c3e9261a233442ee88a1d7c9f58.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png",
           "heroid": 13,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "After each skill cast, Clint's next Basic Attack within 4s penetrates a line of enemies, dealing 150<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This damage can trigger Attack Effects, and the part affected by <font color=\"fba51f\"><1020></font> can Crit.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7adb0a322810b79addc40db494bd1b83.png",
+                  "skilldesc": "After each skill cast, Clint's next Basic Attack within 4s penetrates a line of enemies, dealing 150<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This damage can trigger Attack Effects, and the part affected by <font color=\"fba51f\">Physical Attack</font> can Crit.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7adb0a322810b79addc40db494bd1b83.png",
                   "skillid": 1340,
                   "skillname": "Double Shot",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 50",
-                  "skilldesc": "Clint rapidly fires 5 bullets in the target direction, each dealing 250<font color=\"fba51f\"> (+85% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe bullets spread evenly across a fan-shaped area. Enemies hit by multiple bullets take reduced damage from each bullet after the first.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbbd239b3a6e2f359cc1fb766377bf7f.png",
+                  "skilldesc": "Clint rapidly fires 5 bullets in the target direction, each dealing 250<font color=\"fba51f\"> (+0.85 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe bullets spread evenly across a fan-shaped area. Enemies hit by multiple bullets take reduced damage from each bullet after the first.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbbd239b3a6e2f359cc1fb766377bf7f.png",
                   "skillid": 1310,
                   "skillname": "Quick Draw",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 80",
-                  "skilldesc": "Clint shoots a trap net in the target direction, slightly jumping back while dealing 140<font color=\"fba51f\"> (+30% Total Physical Attack)</font><font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and immobilizing them for 1.2s.\n\nSuccessfully hitting an enemy reduces the cooldown of this skill by 40%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_62e86d24c231fae9cb2dafab798ec766.png",
+                  "skilldesc": "Clint shoots a trap net in the target direction, dashing backward while dealing 140<font color=\"fba51f\"> (+0.3 Total Physical Attack)</font><font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and immobilizing them for 1.2s.\n\nSuccessfully hitting an enemy reduces the cooldown of this skill by 40%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_62e86d24c231fae9cb2dafab798ec766.png",
                   "skillid": 1320,
                   "skillname": "Trapping Recoil",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 1.5   Mana Cost: 50",
-                  "skilldesc": "Clint launches a grenade in the target direction that explodes on the first enemy hit, dealing 280<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 50% for 0.5s.\n\nClint gains a grenade charge every 10s (up to 3).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_587d5cc00661e817572607eca6e27e83.png",
+                  "skilldesc": "Clint launches a grenade in the target direction. It explodes upon hitting the first enemy, dealing 280<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 50% for 0.5s.\n\nClint gains 1 grenade charge every 10s (up to 3 charges).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_587d5cc00661e817572607eca6e27e83.png",
                   "skillid": 1330,
                   "skillname": "Grenade Bombardment",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Clint",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3f5ffe36b6e07ded46dac0ce665d971b.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -153,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a8a8fa3b5eed761a86d8f98740a4325.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9a8a8fa3b5eed761a86d8f98740a4325.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -194,8 +160,8 @@
             "Finisher",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f7716a349ae9c5119841031df22210ed.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8136b5ece3387dfe347956f797a14a5d.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "A fearless gunslinger and sheriff, carving his own justice into the sands with grit and unwavering resolve.",
           "tale": ""
         },
@@ -209,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             }
           ],
@@ -228,12 +194,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a60a866ab6752a7f66766e720da987ea.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
               }
             }
           ],
@@ -247,12 +213,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
               }
             }
           ],
@@ -284,7 +250,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500996",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -293,79 +259,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fd120c3e9261a233442ee88a1d7c9f58.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png",
                   "heroid": 13,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "After each skill cast, Clint's next Basic Attack within 4s penetrates a line of enemies, dealing 150<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This damage can trigger Attack Effects, and the part affected by <font color=\"fba51f\"><1020></font> can Crit.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7adb0a322810b79addc40db494bd1b83.png",
+                          "skilldesc": "After each skill cast, Clint's next Basic Attack within 4s penetrates a line of enemies, dealing 150<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. This damage can trigger Attack Effects, and the part affected by <font color=\"fba51f\">Physical Attack</font> can Crit.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7adb0a322810b79addc40db494bd1b83.png",
                           "skillid": 1340,
                           "skillname": "Double Shot",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 50",
-                          "skilldesc": "Clint rapidly fires 5 bullets in the target direction, each dealing 250<font color=\"fba51f\"> (+85% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe bullets spread evenly across a fan-shaped area. Enemies hit by multiple bullets take reduced damage from each bullet after the first.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbbd239b3a6e2f359cc1fb766377bf7f.png",
+                          "skilldesc": "Clint rapidly fires 5 bullets in the target direction, each dealing 250<font color=\"fba51f\"> (+0.85 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.\nThe bullets spread evenly across a fan-shaped area. Enemies hit by multiple bullets take reduced damage from each bullet after the first.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbbd239b3a6e2f359cc1fb766377bf7f.png",
                           "skillid": 1310,
                           "skillname": "Quick Draw",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 80",
-                          "skilldesc": "Clint shoots a trap net in the target direction, slightly jumping back while dealing 140<font color=\"fba51f\"> (+30% Total Physical Attack)</font><font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and immobilizing them for 1.2s.\n\nSuccessfully hitting an enemy reduces the cooldown of this skill by 40%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_62e86d24c231fae9cb2dafab798ec766.png",
+                          "skilldesc": "Clint shoots a trap net in the target direction, dashing backward while dealing 140<font color=\"fba51f\"> (+0.3 Total Physical Attack)</font><font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and immobilizing them for 1.2s.\n\nSuccessfully hitting an enemy reduces the cooldown of this skill by 40%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_62e86d24c231fae9cb2dafab798ec766.png",
                           "skillid": 1320,
                           "skillname": "Trapping Recoil",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 1.5   Mana Cost: 50",
-                          "skilldesc": "Clint launches a grenade in the target direction that explodes on the first enemy hit, dealing 280<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 50% for 0.5s.\n\nClint gains a grenade charge every 10s (up to 3).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_587d5cc00661e817572607eca6e27e83.png",
+                          "skilldesc": "Clint launches a grenade in the target direction. It explodes upon hitting the first enemy, dealing 280<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 50% for 0.5s.\n\nClint gains 1 grenade charge every 10s (up to 3 charges).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_587d5cc00661e817572607eca6e27e83.png",
                           "skillid": 1330,
                           "skillname": "Grenade Bombardment",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -374,7 +306,7 @@
                   ],
                   "heroskin": null,
                   "name": "Clint",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3f5ffe36b6e07ded46dac0ce665d971b.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -406,14 +338,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a8a8fa3b5eed761a86d8f98740a4325.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9a8a8fa3b5eed761a86d8f98740a4325.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -447,8 +379,8 @@
                     "Finisher",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f7716a349ae9c5119841031df22210ed.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8136b5ece3387dfe347956f797a14a5d.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "A fearless gunslinger and sheriff, carving his own justice into the sands with grit and unwavering resolve.",
                   "tale": ""
                 },
@@ -462,12 +394,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     }
                   ],
@@ -481,12 +413,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a60a866ab6752a7f66766e720da987ea.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
                       }
                     }
                   ],
@@ -500,12 +432,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
                       }
                     }
                   ],

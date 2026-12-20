@@ -8,7 +8,7 @@
       "value": 20
     }
   ],
-  "fetched_at": "2026-11-28T17:19:54.865574+00:00",
+  "fetched_at": "2026-12-20T09:02:34.087887+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500998",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "100",
@@ -40,84 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
           "heroid": 20,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Every 6s to 3s (scales with <font color=\"a6aafb\">Noumenon Blast</font> level), the Noumenon Energy Core grants Lolita 20<font color=\"26e407\"> (+2.5% Max HP)</font> <font color=\"62f8fe\">(+20% Total Magic Power)</font> shield. When Lolita casts a skill, the Noumenon Energy Core grants Lolita and nearby allied heroes an extra shield. This shield can stack up to 3 times and lasts 30s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8c26e0d0018fb46934ec1e079ddbe695.png",
+                  "skilldesc": "Every 6s to 3s (scales with <font color=\"a6aafb\">Noumenon Blast</font> level), the <font color=\"a6aafb\">Noumenon Energy Core</font> grants Lolita a 20<font color=\"26e407\"> (+0.025 Max HP)</font> <font color=\"62f8fe\">(+0.20 Total Magic Power)</font> shield for 30s (up to 3 stacks).\n\nWhen Lolita casts an active skill, the <font color=\"a6aafb\">Noumenon Energy Core</font> grants her and nearby allied heroes 1 shield stack(s).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8c26e0d0018fb46934ec1e079ddbe695.png",
                   "skillid": 2040,
                   "skillname": "Noumenon Energy Core",
-                  "skilltag": [
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 70",
-                  "skilldesc": "Lolita dashes in the target direction. Her next Basic Attack within 4s will perform a short dash to the target, dealing 400<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s. This damage is doubled against Minions.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1554a16e239a56ab24a59ed06542a07.png",
+                  "skilldesc": "Lolita dashes in the target direction. Her next Basic Attack within 4s causes her to dash toward the target, dealing 400<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s.\n\nThis skill deals 200% damage to minions.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1554a16e239a56ab24a59ed06542a07.png",
                   "skillid": 2010,
                   "skillname": "Power Charge",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15   Mana Cost: 90",
-                  "skilldesc": "Lolita raises her shield and reflects all incoming ranged Basic Attacks and <font color=\"a6aafb\">Projectiles</font> in the direction of the shield for 3s. The shield will break after taking 1000<font color=\"26e407\"> (+15% Max HP)</font> damage.\n\nThe damage and effects from the Unique Passives of an attacker's equipment will not apply to the shield and will not be reflected. This skill can be interrupted by high level control effects.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c667899aa7f531fa5b199327be638d54.png",
+                  "skilldesc": "Lolita raises her shield, reflecting incoming ranged Basic Attacks and <font color=\"a6aafb\">Projectiles</font> in the direction of the shield for 3s. The shield breaks after absorbing 1000<font color=\"26e407\"> (+0.15 Max HP)</font> damage.\n\nDamage and effects from the unique passives of attackers' equipment do not affect the shield and cannot be reflected. This skill can only be interrupted by high-level control effects.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c667899aa7f531fa5b199327be638d54.png",
                   "skillid": 2020,
                   "skillname": "Guardian's Reflection",
-                  "skilltag": [
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 55   Mana Cost: 100",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Reduces the interval of <font color=\"a6aafb\">Noumenon Energy Core</font> by 1s each time this skill is upgraded.\n\n<font color=\"a6aafb\">Active</font>: Lolita begins charging for 2s while slowing enemies in a fan-shaped area by 60%. When the charging is complete or is stopped, Lolita slams her hammer on the ground, dealing up to 600<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time).\n\n<font color=\"a6aafb\">Use Again</font>: Lolita immediately stops charging and slams her hammer on the ground.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_139bfe9c5e5ab063c0988222a5a3c456.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Each upgrade reduces the trigger interval of <font color=\"a6aafb\">Noumenon Energy Core</font> by 1s.\n<font color=\"a6aafb\">Active</font>: Lolita charges for up to 2s while slowing enemies in a fan-shaped area by 60%. When she finishes or stops charging, she slams her hammer into the ground, dealing up to 600<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time).\n\n<font color=\"a6aafb\">Use Again</font>: Ends the charging early.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_139bfe9c5e5ab063c0988222a5a3c456.png",
                   "skillid": 2030,
                   "skillname": "Noumenon Blast",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Lolita",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c58952634f940136c125ba17aad8376e.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,15 +119,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698c06a613093b976b4a97c",
@@ -219,8 +180,8 @@
             "Guard",
             "Crowd Control"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_c5c2d90810a4130242ae2aa5b5eb6257.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1bc4973e512cf4958fe639e12391666e.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "Member of the Eruditio Rangers and protector of the Leviathan workshop.",
           "tale": ""
         },
@@ -234,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             }
           ],
@@ -253,12 +214,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
               }
             }
           ],
@@ -272,12 +233,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
               }
             }
           ],
@@ -309,7 +270,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500998",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "100",
@@ -318,84 +279,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
                   "heroid": 20,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Every 6s to 3s (scales with <font color=\"a6aafb\">Noumenon Blast</font> level), the Noumenon Energy Core grants Lolita 20<font color=\"26e407\"> (+2.5% Max HP)</font> <font color=\"62f8fe\">(+20% Total Magic Power)</font> shield. When Lolita casts a skill, the Noumenon Energy Core grants Lolita and nearby allied heroes an extra shield. This shield can stack up to 3 times and lasts 30s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8c26e0d0018fb46934ec1e079ddbe695.png",
+                          "skilldesc": "Every 6s to 3s (scales with <font color=\"a6aafb\">Noumenon Blast</font> level), the <font color=\"a6aafb\">Noumenon Energy Core</font> grants Lolita a 20<font color=\"26e407\"> (+0.025 Max HP)</font> <font color=\"62f8fe\">(+0.20 Total Magic Power)</font> shield for 30s (up to 3 stacks).\n\nWhen Lolita casts an active skill, the <font color=\"a6aafb\">Noumenon Energy Core</font> grants her and nearby allied heroes 1 shield stack(s).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8c26e0d0018fb46934ec1e079ddbe695.png",
                           "skillid": 2040,
                           "skillname": "Noumenon Energy Core",
-                          "skilltag": [
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 70",
-                          "skilldesc": "Lolita dashes in the target direction. Her next Basic Attack within 4s will perform a short dash to the target, dealing 400<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s. This damage is doubled against Minions.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1554a16e239a56ab24a59ed06542a07.png",
+                          "skilldesc": "Lolita dashes in the target direction. Her next Basic Attack within 4s causes her to dash toward the target, dealing 400<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.5s.\n\nThis skill deals 200% damage to minions.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1554a16e239a56ab24a59ed06542a07.png",
                           "skillid": 2010,
                           "skillname": "Power Charge",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15   Mana Cost: 90",
-                          "skilldesc": "Lolita raises her shield and reflects all incoming ranged Basic Attacks and <font color=\"a6aafb\">Projectiles</font> in the direction of the shield for 3s. The shield will break after taking 1000<font color=\"26e407\"> (+15% Max HP)</font> damage.\n\nThe damage and effects from the Unique Passives of an attacker's equipment will not apply to the shield and will not be reflected. This skill can be interrupted by high level control effects.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c667899aa7f531fa5b199327be638d54.png",
+                          "skilldesc": "Lolita raises her shield, reflecting incoming ranged Basic Attacks and <font color=\"a6aafb\">Projectiles</font> in the direction of the shield for 3s. The shield breaks after absorbing 1000<font color=\"26e407\"> (+0.15 Max HP)</font> damage.\n\nDamage and effects from the unique passives of attackers' equipment do not affect the shield and cannot be reflected. This skill can only be interrupted by high-level control effects.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c667899aa7f531fa5b199327be638d54.png",
                           "skillid": 2020,
                           "skillname": "Guardian's Reflection",
-                          "skilltag": [
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 55   Mana Cost: 100",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Reduces the interval of <font color=\"a6aafb\">Noumenon Energy Core</font> by 1s each time this skill is upgraded.\n\n<font color=\"a6aafb\">Active</font>: Lolita begins charging for 2s while slowing enemies in a fan-shaped area by 60%. When the charging is complete or is stopped, Lolita slams her hammer on the ground, dealing up to 600<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time).\n\n<font color=\"a6aafb\">Use Again</font>: Lolita immediately stops charging and slams her hammer on the ground.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_139bfe9c5e5ab063c0988222a5a3c456.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Each upgrade reduces the trigger interval of <font color=\"a6aafb\">Noumenon Energy Core</font> by 1s.\n<font color=\"a6aafb\">Active</font>: Lolita charges for up to 2s while slowing enemies in a fan-shaped area by 60%. When she finishes or stops charging, she slams her hammer into the ground, dealing up to 600<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time).\n\n<font color=\"a6aafb\">Use Again</font>: Ends the charging early.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_139bfe9c5e5ab063c0988222a5a3c456.png",
                           "skillid": 2030,
                           "skillname": "Noumenon Blast",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -404,7 +326,7 @@
                   ],
                   "heroskin": null,
                   "name": "Lolita",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c58952634f940136c125ba17aad8376e.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -436,15 +358,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698c06a613093b976b4a97c",
@@ -497,8 +419,8 @@
                     "Guard",
                     "Crowd Control"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_c5c2d90810a4130242ae2aa5b5eb6257.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1bc4973e512cf4958fe639e12391666e.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "Member of the Eruditio Rangers and protector of the Leviathan workshop.",
                   "tale": ""
                 },
@@ -512,12 +434,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     }
                   ],
@@ -531,12 +453,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
                       }
                     }
                   ],
@@ -550,12 +472,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
                       }
                     }
                   ],

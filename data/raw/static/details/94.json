@@ -8,7 +8,7 @@
       "value": 94
     }
   ],
-  "fetched_at": "2026-11-28T17:21:30.459338+00:00",
+  "fetched_at": "2026-12-20T09:04:21.369750+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009ed",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "40",
@@ -40,99 +40,54 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
           "heroid": 94,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When Kupa dies, Popol can <font color=\"a6aafb\">Pray</font> for 3s to revive it. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 77 <font color=\"ffe63c\">(+3*Hero Level)</font> extra <font color=\"ffe63c\">True Damage</font> to creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+                  "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can <font color=\"a6aafb\">Pray</font> for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra <font color=\"ffe63c\">True Damage</font> to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
                   "skillid": 9450,
                   "skillname": "We Are Friends",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 50",
-                  "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 80<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 7% Attack Speed and 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e061dac50a6a3c47538d8fe18bdb946.png",
+                  "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e061dac50a6a3c47538d8fe18bdb946.png",
                   "skillid": 9410,
                   "skillname": "Bite 'em, Kupa!",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 50",
-                  "skilldesc": "Popol calls Kupa back and gains a 240<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b95c4c6d140d39665a43805a62f5da61.png",
+                  "skilldesc": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95c4c6d140d39665a43805a62f5da61.png",
                   "skillid": 9420,
                   "skillname": "Kupa, Help!",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 1.5   Mana Cost: 50",
                   "skilldesc": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7db33104991653d4a6263db544dedc53.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
                   "skillid": 9430,
                   "skillname": "Popol's Surprise",
-                  "skilltag": [
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 38   Mana Cost: 100",
-                  "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining <Num3> extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18221b4e0906a111bfba53c143a9b624.png",
+                  "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining 1500 extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
                   "skillid": 9440,
                   "skillname": "We Are Angry!",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -142,92 +97,47 @@
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When Kupa dies, Popol can <font color=\"a6aafb\">Pray</font> for 3s to revive it. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 77 <font color=\"ffe63c\">(+3*Hero Level)</font> extra <font color=\"ffe63c\">True Damage</font> to creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+                  "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can <font color=\"a6aafb\">Pray</font> for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra <font color=\"ffe63c\">True Damage</font> to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
                   "skillid": 9450,
                   "skillname": "We Are Friends",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 50",
-                  "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 80<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 7% Attack Speed and 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ca94a1f265c0647d6006fad24b2d60d1.png",
+                  "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ca94a1f265c0647d6006fad24b2d60d1.png",
                   "skillid": 9413,
                   "skillname": "Bite 'em, Kupa!",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 50",
-                  "skilldesc": "Popol calls Kupa back and gains a 240<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ce9a13fd6691b1eb1fe4a14eca1a615a.png",
+                  "skilldesc": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ce9a13fd6691b1eb1fe4a14eca1a615a.png",
                   "skillid": 9423,
                   "skillname": "Kupa, Help!",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 1.5   Mana Cost: 50",
                   "skilldesc": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7db33104991653d4a6263db544dedc53.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
                   "skillid": 9430,
                   "skillname": "Popol's Surprise",
-                  "skilltag": [
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 38   Mana Cost: 100",
-                  "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining <Num3> extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18221b4e0906a111bfba53c143a9b624.png",
+                  "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining 1500 extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
                   "skillid": 9440,
                   "skillname": "We Are Angry!",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -236,7 +146,7 @@
           ],
           "heroskin": null,
           "name": "Popol and Kupa",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08f8fb30b35d029e172e0ed9be3be09d.png",
+          "painting": "",
           "recommendlevel": [
             "4",
             "1",
@@ -289,14 +199,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Gold Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -330,9 +240,9 @@
             "Control",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4e209cd7493f719891e723627e91628b.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_555eb8df475f57d6f01a1f2a2675671c.jpg",
-          "story": "Boy and an Icefield Wolf, partners who understand each other well.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The bravest young hunter and the fiercest Frost Wolf King were once mortal enemies. Now they roam the snowy plains as inseparable hunting partners.",
           "tale": ""
         },
         "id": 100477,
@@ -345,17 +255,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
               }
             }
           ],
@@ -370,17 +280,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
               }
             },
             0
@@ -397,17 +307,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6cd232de60da5372a7101a203e56554.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_71224844b111f09367df00e4f9b97753.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png"
               }
             },
             0
@@ -442,7 +352,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009ed",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "40",
@@ -451,99 +361,54 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
                   "heroid": 94,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When Kupa dies, Popol can <font color=\"a6aafb\">Pray</font> for 3s to revive it. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 77 <font color=\"ffe63c\">(+3*Hero Level)</font> extra <font color=\"ffe63c\">True Damage</font> to creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+                          "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can <font color=\"a6aafb\">Pray</font> for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra <font color=\"ffe63c\">True Damage</font> to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
                           "skillid": 9450,
                           "skillname": "We Are Friends",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 50",
-                          "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 80<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 7% Attack Speed and 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e061dac50a6a3c47538d8fe18bdb946.png",
+                          "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e061dac50a6a3c47538d8fe18bdb946.png",
                           "skillid": 9410,
                           "skillname": "Bite 'em, Kupa!",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 50",
-                          "skilldesc": "Popol calls Kupa back and gains a 240<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b95c4c6d140d39665a43805a62f5da61.png",
+                          "skilldesc": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95c4c6d140d39665a43805a62f5da61.png",
                           "skillid": 9420,
                           "skillname": "Kupa, Help!",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 1.5   Mana Cost: 50",
                           "skilldesc": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7db33104991653d4a6263db544dedc53.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
                           "skillid": 9430,
                           "skillname": "Popol's Surprise",
-                          "skilltag": [
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 38   Mana Cost: 100",
-                          "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining <Num3> extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18221b4e0906a111bfba53c143a9b624.png",
+                          "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining 1500 extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
                           "skillid": 9440,
                           "skillname": "We Are Angry!",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -553,92 +418,47 @@
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When Kupa dies, Popol can <font color=\"a6aafb\">Pray</font> for 3s to revive it. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 77 <font color=\"ffe63c\">(+3*Hero Level)</font> extra <font color=\"ffe63c\">True Damage</font> to creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+                          "skilldesc": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can <font color=\"a6aafb\">Pray</font> for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500<font color=\"ffe63c\"> (+350*Hero Level)</font> Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra <font color=\"ffe63c\">True Damage</font> to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
                           "skillid": 9450,
                           "skillname": "We Are Friends",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 50",
-                          "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 80<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 7% Attack Speed and 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ca94a1f265c0647d6006fad24b2d60d1.png",
+                          "skilldesc": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Kupa then bites the target, dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Kupa strikes fiercely, dealing 120<font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and knocking them airborne for 0.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ca94a1f265c0647d6006fad24b2d60d1.png",
                           "skillid": 9413,
                           "skillname": "Bite 'em, Kupa!",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 50",
-                          "skilldesc": "Popol calls Kupa back and gains a 240<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ce9a13fd6691b1eb1fe4a14eca1a615a.png",
+                          "skilldesc": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the <font color=\"a6aafb\">Mounted</font> state early. After returning, Kupa follows Popol until Popol attacks an enemy.\n<font color=\"a6aafb\">Alpha Wolf Form</font>: Shield effect increases to 125%, and Kupa recovers full HP while <font color=\"a6aafb\">Mounted</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ce9a13fd6691b1eb1fe4a14eca1a615a.png",
                           "skillid": 9423,
                           "skillname": "Kupa, Help!",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 1.5   Mana Cost: 50",
                           "skilldesc": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7db33104991653d4a6263db544dedc53.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
                           "skillid": 9430,
                           "skillname": "Popol's Surprise",
-                          "skilltag": [
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 38   Mana Cost: 100",
-                          "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining <Num3> extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18221b4e0906a111bfba53c143a9b624.png",
+                          "skilldesc": "Popol and Kupa enter the <font color=\"a6aafb\">Enraged</font> state for 9s.\nDuring this time, Kupa turns into <font color=\"a6aafb\">Alpha Wolf Form</font>, immediately recovering full HP and gaining 1500 extra Max HP, while <font color=\"a6aafb\">enhancing</font> its other skills.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
                           "skillid": 9440,
                           "skillname": "We Are Angry!",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -647,7 +467,7 @@
                   ],
                   "heroskin": null,
                   "name": "Popol and Kupa",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08f8fb30b35d029e172e0ed9be3be09d.png",
+                  "painting": "",
                   "recommendlevel": [
                     "4",
                     "1",
@@ -700,14 +520,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Gold Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -741,9 +561,9 @@
                     "Control",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4e209cd7493f719891e723627e91628b.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_555eb8df475f57d6f01a1f2a2675671c.jpg",
-                  "story": "Boy and an Icefield Wolf, partners who understand each other well.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The bravest young hunter and the fiercest Frost Wolf King were once mortal enemies. Now they roam the snowy plains as inseparable hunting partners.",
                   "tale": ""
                 },
                 "id": 100477,
@@ -756,17 +576,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
                       }
                     }
                   ],
@@ -781,17 +601,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
                       }
                     },
                     0
@@ -808,17 +628,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6cd232de60da5372a7101a203e56554.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_71224844b111f09367df00e4f9b97753.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png"
                       }
                     },
                     0

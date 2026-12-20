@@ -8,7 +8,7 @@
       "value": 59
     }
   ],
-  "fetched_at": "2026-11-28T17:20:44.786051+00:00",
+  "fetched_at": "2026-12-20T09:03:29.014910+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009ec",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "100",
@@ -40,84 +40,45 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
           "heroid": 59,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Each time Uranus takes damage, he gains a stack of <font color=\"a6aafb\">Radiance</font>. Each stack recovers 1.2-11.2 HP (increases with level) every 0.8s for 10s, up to 20 stacks.\nUranus's Basic Attacks deal <font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"a6aafb\">(+ 4-8 × Radiance stacks)</font> <font color=\"7f62fe\">Magic Damage</font> (increases with level).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_90324508ebba14fda61e55dfcf44b366.png",
+                  "skilldesc": "Each time Uranus is attacked, he gains 1 stack of <font color=\"a6aafb\">Radiance</font>, up to 20 stacks. Each stack lasts 10s and recovers 1.2-11.2 HP every 0.8s (increases with level).\n\nUranus's Basic Attacks deal <font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"7f62fe\">Magic Damage</font>, plus 4-8 <font color=\"7f62fe\">Magic Damage</font> per <font color=\"a6aafb\">Radiance</font> stack (increases with level).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_90324508ebba14fda61e55dfcf44b366.png",
                   "skillid": 5940,
                   "skillname": "Radiance",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Mana Cost: 60",
-                  "skilldesc": "Uranus releases 2 energy blades that orbit around him, dealing 155<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"a6aafb\">(+6 × Radiance stacks)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit and slowing them by 30% for 2s.\nEach blade can only damage the same target once.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6a35f29615510ea57f24f4bb68273ac.png",
+                  "skilldesc": "Uranus releases 2 energy blades that orbit around him, dealing 140<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> (+ 6 * <font color=\"a6aafb\">Radiance</font> stacks) <font color=\"7f62fe\">Magic Damage</font> to enemies hit and slowing them by 30% for 2s.\n\nEach blade can only damage the same target once.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e6a35f29615510ea57f24f4bb68273ac.png",
                   "skillid": 5910,
                   "skillname": "Ionic Edge",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 80",
-                  "skilldesc": "Uranus charges to the target location, dealing 80<font color=\"62f8fe\"> (+20% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, and 160<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies at the target location and slowing them by 25%. Uranus also generates a 300<font color=\"62f8fe\"> (+200% Total Magic Power)</font> shield for 4s.\n\nThe shield explodes at the end of its duration or when destroyed, dealing 300<font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies nearby.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a67db8e144ebcad419b61a347d0cfd2.png",
+                  "skilldesc": "Uranus charges to the target area, dealing 80<font color=\"62f8fe\"> (+0.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the way. He deals 160<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and slows them by 25%. Uranus also generates a 300<font color=\"62f8fe\"> (+2 Total Magic Power)</font> energy shield for 4s.\nThe shield explodes at the end of its duration or when destroyed, dealing 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a67db8e144ebcad419b61a347d0cfd2.png",
                   "skillid": 5920,
                   "skillname": "Transcendent Ward",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 42   Mana Cost: 100",
-                  "skilldesc": "Uranus unleashes the energy stored within his body, removing slow effects on himself, recovering 200 HP, and gaining 60% Movement Speed for 8s (decays over time).\n\nUranus directly gains 5 stacks of Radiance, increasing shields received and HP Regen by 20% for 8s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1f92cbcc716af295b0e8702936fb19b7.png",
+                  "skilldesc": "Uranus unleashes stored energy, removing slow effects and immediately recovering 200 HP. He also gains 60% Movement Speed for 8s (decays over time).\n\nUranus gains 5 stacks of <font color=\"a6aafb\">Radiance</font> and increases shields received and <font color=\"26e407\">HP Regen</font> by 20% for 8s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1f92cbcc716af295b0e8702936fb19b7.png",
                   "skillid": 5930,
                   "skillname": "Consecration",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Uranus",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8d6008a84213058d99ce54a7d445f9d3.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,8 +160,8 @@
             "Regen",
             ""
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5304cfee29d52b0623adcce7062c6f9a.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1e52a042e596bd333ccab46d00bb8c72.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "Guardian made from lightning and air, guards the Celestial Palace.",
           "tale": ""
         },
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4687eca874feec9017b448a0b9110d65.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
               }
             },
             0,
@@ -298,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009ec",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "100",
@@ -307,84 +268,45 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
                   "heroid": 59,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Each time Uranus takes damage, he gains a stack of <font color=\"a6aafb\">Radiance</font>. Each stack recovers 1.2-11.2 HP (increases with level) every 0.8s for 10s, up to 20 stacks.\nUranus's Basic Attacks deal <font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"a6aafb\">(+ 4-8 × Radiance stacks)</font> <font color=\"7f62fe\">Magic Damage</font> (increases with level).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_90324508ebba14fda61e55dfcf44b366.png",
+                          "skilldesc": "Each time Uranus is attacked, he gains 1 stack of <font color=\"a6aafb\">Radiance</font>, up to 20 stacks. Each stack lasts 10s and recovers 1.2-11.2 HP every 0.8s (increases with level).\n\nUranus's Basic Attacks deal <font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"7f62fe\">Magic Damage</font>, plus 4-8 <font color=\"7f62fe\">Magic Damage</font> per <font color=\"a6aafb\">Radiance</font> stack (increases with level).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_90324508ebba14fda61e55dfcf44b366.png",
                           "skillid": 5940,
                           "skillname": "Radiance",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Mana Cost: 60",
-                          "skilldesc": "Uranus releases 2 energy blades that orbit around him, dealing 155<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"a6aafb\">(+6 × Radiance stacks)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit and slowing them by 30% for 2s.\nEach blade can only damage the same target once.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e6a35f29615510ea57f24f4bb68273ac.png",
+                          "skilldesc": "Uranus releases 2 energy blades that orbit around him, dealing 140<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> (+ 6 * <font color=\"a6aafb\">Radiance</font> stacks) <font color=\"7f62fe\">Magic Damage</font> to enemies hit and slowing them by 30% for 2s.\n\nEach blade can only damage the same target once.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e6a35f29615510ea57f24f4bb68273ac.png",
                           "skillid": 5910,
                           "skillname": "Ionic Edge",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 80",
-                          "skilldesc": "Uranus charges to the target location, dealing 80<font color=\"62f8fe\"> (+20% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the way, and 160<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies at the target location and slowing them by 25%. Uranus also generates a 300<font color=\"62f8fe\"> (+200% Total Magic Power)</font> shield for 4s.\n\nThe shield explodes at the end of its duration or when destroyed, dealing 300<font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies nearby.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a67db8e144ebcad419b61a347d0cfd2.png",
+                          "skilldesc": "Uranus charges to the target area, dealing 80<font color=\"62f8fe\"> (+0.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the way. He deals 160<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and slows them by 25%. Uranus also generates a 300<font color=\"62f8fe\"> (+2 Total Magic Power)</font> energy shield for 4s.\nThe shield explodes at the end of its duration or when destroyed, dealing 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a67db8e144ebcad419b61a347d0cfd2.png",
                           "skillid": 5920,
                           "skillname": "Transcendent Ward",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 42   Mana Cost: 100",
-                          "skilldesc": "Uranus unleashes the energy stored within his body, removing slow effects on himself, recovering 200 HP, and gaining 60% Movement Speed for 8s (decays over time).\n\nUranus directly gains 5 stacks of Radiance, increasing shields received and HP Regen by 20% for 8s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1f92cbcc716af295b0e8702936fb19b7.png",
+                          "skilldesc": "Uranus unleashes stored energy, removing slow effects and immediately recovering 200 HP. He also gains 60% Movement Speed for 8s (decays over time).\n\nUranus gains 5 stacks of <font color=\"a6aafb\">Radiance</font> and increases shields received and <font color=\"26e407\">HP Regen</font> by 20% for 8s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1f92cbcc716af295b0e8702936fb19b7.png",
                           "skillid": 5930,
                           "skillname": "Consecration",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Uranus",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8d6008a84213058d99ce54a7d445f9d3.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -425,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -466,8 +388,8 @@
                     "Regen",
                     ""
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5304cfee29d52b0623adcce7062c6f9a.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1e52a042e596bd333ccab46d00bb8c72.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "Guardian made from lightning and air, guards the Celestial Palace.",
                   "tale": ""
                 },
@@ -481,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4687eca874feec9017b448a0b9110d65.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
                       }
                     },
                     0
@@ -502,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     0,
@@ -525,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
                       }
                     },
                     0,

@@ -8,7 +8,7 @@
       "value": 113
     }
   ],
-  "fetched_at": "2026-11-28T17:21:54.297704+00:00",
+  "fetched_at": "2026-12-20T09:04:49.612840+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009f9",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "50",
@@ -40,7 +40,7 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png",
           "heroid": 113,
           "heroskilllist": [
             {
@@ -48,76 +48,37 @@
                 {
                   "skillcd&cost": "",
                   "skilldesc": "If there are no allied heroes within 4 units of Yin, his damage is increased to 120% and he gains 8% Spell Vamp.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
                   "skillid": 11340,
                   "skillname": "Leave It to Me",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10",
-                  "skilldesc": "Yin gains 60% extra Movement Speed (decays over 3s).\nDuring this time, his next Basic Attack will be enhanced, dealing 25<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If the enhanced Basic Attack hits an enemy, Yin throws a charged punch forward, dealing 360<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.\nSuccessfully throwing the charged punch reduces the skill's cooldown by 35%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_927d2396bfbe124ced32fec90158a316.png",
+                  "skilldesc": "Yin gains 60% extra Movement Speed (decays over 3s).\nDuring this time, his next Basic Attack will be enhanced, dealing 25<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If the enhanced Basic Attack hits an enemy, Yin throws a charged punch forward, dealing 360<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.\nSuccessfully throwing the charged punch reduces the skill's cooldown by 35%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_927d2396bfbe124ced32fec90158a316.png",
                   "skillid": 11310,
                   "skillname": "Charged Punch",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
-                  "skilldesc": "Yin dashes forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+35% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Yin, dealing 150<font color=\"fba51f\"> (+70% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9840f60d6b05aa1cb9513397d574df12.png",
+                  "skilldesc": "Yin dashes forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+0.35 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Yin, dealing 150<font color=\"fba51f\"> (+0.7 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9840f60d6b05aa1cb9513397d574df12.png",
                   "skillid": 11320,
                   "skillname": "Instant Blast",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 52",
-                  "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\"><1060></font> and <font color=\"62f8fe\"><1070></font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
+                  "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\">Physical Defense</font> and <font color=\"62f8fe\">Magic Defense</font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
                   "skillid": 11330,
                   "skillname": "My Turn",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -128,71 +89,37 @@
                 {
                   "skillcd&cost": "",
                   "skilldesc": "If there are no allied heroes within 4 units of Yin, his damage is increased to 120% and he gains 8% Spell Vamp.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
                   "skillid": 11340,
                   "skillname": "Leave It to Me",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Lieh smashes enemies forward 9 times. During this time, he is immune to control effects, and his smashing speed gradually increases. Each smash deals 120<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies by 75% for 0.2s.\nAfter 0.8s, Lieh can move or cast skills to cancel the skill early.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e34f614b0fe2d29abc6364e3a2ab4969.png",
+                  "skilldesc": "Lieh smashes enemies forward 9 times. During this time, he is immune to control effects, and his smashing speed gradually increases. Each smash deals 120<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies by 75% for 0.2s.\nAfter 0.8s, Lieh can move or cast skills to cancel the skill early.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e34f614b0fe2d29abc6364e3a2ab4969.png",
                   "skillid": 2011310,
                   "skillname": "Frenzy Strike",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
-                  "skilldesc": "Lieh strikes a flying kick forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+35% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. Enemies hit will also be knocked back slightly. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Lieh, dealing 150<font color=\"fba51f\"> (+70% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd208d41c28fbdc474d8381a52a5048b.png",
+                  "skilldesc": "Lieh strikes a flying kick forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+0.35 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. Enemies hit will also be knocked back slightly. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Lieh, dealing 150<font color=\"fba51f\"> (+0.7 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd208d41c28fbdc474d8381a52a5048b.png",
                   "skillid": 2011320,
                   "skillname": "Instant Blast",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 52",
-                  "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\"><1060></font> and <font color=\"62f8fe\"><1070></font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
+                  "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\">Physical Defense</font> and <font color=\"62f8fe\">Magic Defense</font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
                   "skillid": 11330,
                   "skillname": "My Turn",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -201,7 +128,7 @@
           ],
           "heroskin": null,
           "name": "Yin",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c0452c120fee6e5b762d7a2dd1c24cb8.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -253,15 +180,15 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_95836476311e2026077d87eb2373a281.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_95836476311e2026077d87eb2373a281.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfe8613093b976b4a96c",
@@ -314,8 +241,8 @@
             "Burst",
             "Control"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a33bb8889533a8104dd3b84f5e89f5a5.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5324c7bcbfd9932aca9b8d2e7b8e307a.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "A young martial artist on a journey to defeat the Evil God that dwells within him.",
           "tale": ""
         },
@@ -329,12 +256,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             0
@@ -350,12 +277,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             },
             0
@@ -371,12 +298,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
               }
             },
             0
@@ -410,7 +337,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009f9",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "50",
@@ -419,7 +346,7 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png",
                   "heroid": 113,
                   "heroskilllist": [
                     {
@@ -427,76 +354,37 @@
                         {
                           "skillcd&cost": "",
                           "skilldesc": "If there are no allied heroes within 4 units of Yin, his damage is increased to 120% and he gains 8% Spell Vamp.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
                           "skillid": 11340,
                           "skillname": "Leave It to Me",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10",
-                          "skilldesc": "Yin gains 60% extra Movement Speed (decays over 3s).\nDuring this time, his next Basic Attack will be enhanced, dealing 25<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If the enhanced Basic Attack hits an enemy, Yin throws a charged punch forward, dealing 360<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.\nSuccessfully throwing the charged punch reduces the skill's cooldown by 35%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_927d2396bfbe124ced32fec90158a316.png",
+                          "skilldesc": "Yin gains 60% extra Movement Speed (decays over 3s).\nDuring this time, his next Basic Attack will be enhanced, dealing 25<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If the enhanced Basic Attack hits an enemy, Yin throws a charged punch forward, dealing 360<font color=\"fba51f\"> (+2.0 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path.\nSuccessfully throwing the charged punch reduces the skill's cooldown by 35%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_927d2396bfbe124ced32fec90158a316.png",
                           "skillid": 11310,
                           "skillname": "Charged Punch",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
-                          "skilldesc": "Yin dashes forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+35% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Yin, dealing 150<font color=\"fba51f\"> (+70% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9840f60d6b05aa1cb9513397d574df12.png",
+                          "skilldesc": "Yin dashes forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+0.35 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Yin, dealing 150<font color=\"fba51f\"> (+0.7 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9840f60d6b05aa1cb9513397d574df12.png",
                           "skillid": 11320,
                           "skillname": "Instant Blast",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 52",
-                          "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\"><1060></font> and <font color=\"62f8fe\"><1070></font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
+                          "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\">Physical Defense</font> and <font color=\"62f8fe\">Magic Defense</font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
                           "skillid": 11330,
                           "skillname": "My Turn",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -507,71 +395,37 @@
                         {
                           "skillcd&cost": "",
                           "skilldesc": "If there are no allied heroes within 4 units of Yin, his damage is increased to 120% and he gains 8% Spell Vamp.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10e337fa6398a8ea4a471155c8c22c1c.png",
                           "skillid": 11340,
                           "skillname": "Leave It to Me",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Lieh smashes enemies forward 9 times. During this time, he is immune to control effects, and his smashing speed gradually increases. Each smash deals 120<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies by 75% for 0.2s.\nAfter 0.8s, Lieh can move or cast skills to cancel the skill early.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e34f614b0fe2d29abc6364e3a2ab4969.png",
+                          "skilldesc": "Lieh smashes enemies forward 9 times. During this time, he is immune to control effects, and his smashing speed gradually increases. Each smash deals 120<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slows enemies by 75% for 0.2s.\nAfter 0.8s, Lieh can move or cast skills to cancel the skill early.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e34f614b0fe2d29abc6364e3a2ab4969.png",
                           "skillid": 2011310,
                           "skillname": "Frenzy Strike",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
-                          "skilldesc": "Lieh strikes a flying kick forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+35% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. Enemies hit will also be knocked back slightly. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Lieh, dealing 150<font color=\"fba51f\"> (+70% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd208d41c28fbdc474d8381a52a5048b.png",
+                          "skilldesc": "Lieh strikes a flying kick forward, leaving a <font color=\"a6aafb\">Golden Ring</font> behind while dealing 75<font color=\"fba51f\"> (+0.35 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way. Enemies hit will also be knocked back slightly. He gains 30% extra Damage Reduction for 4s if an enemy hero is hit.\nAfter 1s, the <font color=\"a6aafb\">Golden Ring</font> will catch up with Lieh, dealing 150<font color=\"fba51f\"> (+0.7 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies it passes through and stunning them for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd208d41c28fbdc474d8381a52a5048b.png",
                           "skillid": 2011320,
                           "skillname": "Instant Blast",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 52",
-                          "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\"><1060></font> and <font color=\"62f8fe\"><1070></font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
+                          "skilldesc": "After a short delay, Yin locks onto an enemy hero (<font color=\"a6aafb\">cannot lock onto pets or clones</font>) and pulls them into a domain for up to 8s and turns into <font color=\"a6aafb\">Lieh</font>. When in the domain, the two cannot be affected by other heroes' skills.\n\n<font color=\"a6aafb\">Lieh</font> has stronger skills and 50 extra <font color=\"fba51f\">Physical Defense</font> and <font color=\"62f8fe\">Magic Defense</font> that last 8s.\nThe domain will end early if either of the two is killed. If <font color=\"a6aafb\">Lieh</font> successfully kills the enemy, he'll recover 20% of his Max HP, leave the domain with the cooldowns of <font color=\"a6aafb\">Frenzy Strike</font> and <font color=\"a6aafb\">Instant Blast</font> reset, and continue to fight as <font color=\"a6aafb\">Lieh</font> for 8s.\nIf Yin fails to pull his target into the domain, the skill will enter a 3s cooldown.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_772f992a2b08481a7d0f876e1c1ace56.png",
                           "skillid": 11330,
                           "skillname": "My Turn",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -580,7 +434,7 @@
                   ],
                   "heroskin": null,
                   "name": "Yin",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c0452c120fee6e5b762d7a2dd1c24cb8.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -632,15 +486,15 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_95836476311e2026077d87eb2373a281.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_95836476311e2026077d87eb2373a281.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfe8613093b976b4a96c",
@@ -693,8 +547,8 @@
                     "Burst",
                     "Control"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a33bb8889533a8104dd3b84f5e89f5a5.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5324c7bcbfd9932aca9b8d2e7b8e307a.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "A young martial artist on a journey to defeat the Evil God that dwells within him.",
                   "tale": ""
                 },
@@ -708,12 +562,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     0
@@ -729,12 +583,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     },
                     0
@@ -750,12 +604,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
                       }
                     },
                     0

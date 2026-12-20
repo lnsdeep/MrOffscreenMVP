@@ -8,7 +8,7 @@
       "value": 21
     }
   ],
-  "fetched_at": "2026-11-28T17:19:56.516547+00:00",
+  "fetched_at": "2026-12-20T09:02:35.132854+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c50099b",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "40",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
           "heroid": 21,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Hayabusa's attacks apply a stack of <font color=\"a6aafb\">Shadow Mark</font> on hit (up to 4 stacks). Each stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1255ed2b33be690a777dce8a797557c1.png",
+                  "skilldesc": "Hayabusa's attacks apply 1 stack of <font color=\"a6aafb\">Shadow Mark</font> on hit (up to 4 stacks).\nEach stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1255ed2b33be690a777dce8a797557c1.png",
                   "skillid": 2140,
                   "skillname": "Ninjutsu: Trace of Shadow",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Energy Cost: 30",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Hayabusa permanently gains 3% Spell Vamp.\n<font color=\"a6aafb\">Active</font>: Hayabusa throws three returning shurikens in the target direction, each dealing 220<font color=\"fba51f\"> (+75% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2291f23ec06da9b9f312dd985bfd47a9.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Hayabusa permanently gains 3% Spell Vamp.\n\n<font color=\"a6aafb\">Active</font>: Hayabusa throws 3 returning shurikens in the target direction, each dealing 220<font color=\"fba51f\"> (+0.75 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2291f23ec06da9b9f312dd985bfd47a9.png",
                   "skillid": 2110,
                   "skillname": "Ninjutsu: Phantom Shuriken",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 16   Energy Cost: 25",
-                  "skilldesc": "Hayabusa dashes in the target direction and releases four phantoms that travel in separate directions. The phantoms will remain at the end of their paths or attach themselves to the first enemy hero hit, dealing 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 40% for 2s. Hayabusa will immediately stop if he hits an enemy hero during the dash.\n\n<font color=\"a6aafb\">Use Again</font>: Hayabusa teleports to a phantom's location and reduces the cooldown of <font color=\"a6aafb\">Ninjutsu: Phantom Shuriken</font> by 1s. If the phantom is attached to an enemy hero, he also deals 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_76a4c1e8322ddec04759efa14a3ab3ff.png",
+                  "skilldesc": "Hayabusa dashes in the target direction and releases 4 phantoms that travel in separate directions. Each phantom remains at the end of its path or attaches to the first enemy hero it hits, dealing 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 40% for 2s. Hayabusa stops upon hitting an enemy hero during the dash.\n\n<font color=\"a6aafb\">Use Again</font>: Hayabusa teleports to a phantom's location, reducing <font color=\"a6aafb\">Ninjutsu: Phantom Shuriken</font>'s cooldown by 1s. If the phantom is attached to an enemy hero, he deals 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to that enemy.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_76a4c1e8322ddec04759efa14a3ab3ff.png",
                   "skillid": 2120,
                   "skillname": "Ninjutsu: Quad Shadow",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 40",
-                  "skilldesc": "Hayabusa blends into the shadows and launches 6 single-target attacks on enemies in the area, each dealing 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nThe attacks prioritize enemies with <font color=\"a6aafb\">Shadow Mark</font> and each will consume a mark to deal 90<font color=\"fba51f\"> (+40% Extra Physical Attack)</font> extra <font color=\"fb1f1f\">Physical Damage</font>. Shadow Kill does not apply <font color=\"a6aafb\">Shadow Mark</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_725ee5582eb697e37896e8a6b81442d9.png",
+                  "skilldesc": "Hayabusa blends into the shadows and launches 6 single-target attacks at enemies in the area, each dealing 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nThe attacks prioritize enemies with <font color=\"a6aafb\">Shadow Mark</font>. Each attack consumes 1 mark from its target to deal 90<font color=\"fba51f\"> (+0.4 Extra Physical Attack)</font> extra <font color=\"fb1f1f\">Physical Damage</font>. Shadow Kill does not apply additional <font color=\"a6aafb\">Shadow Mark</font> or benefit from <font color=\"a6aafb\">Shadow Mark</font>'s damage bonus.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_725ee5582eb697e37896e8a6b81442d9.png",
                   "skillid": 2130,
                   "skillname": "Ougi: Shadow Kill",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Hayabusa",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_261209d8154dbe2bf6d4292076b0437f.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -153,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_63cb1f44bf906b71767a000e38d8ab14.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63cb1f44bf906b71767a000e38d8ab14.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -194,8 +160,8 @@
             "Chase",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_41f3b77867e66780da9b5890dfb9964a.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_82560b092a98bcb328def807a2a48cfe.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The young leader of the Shadow Sect who wields his blade through moonless nights, walking the path of nindo without fear.",
           "tale": ""
         },
@@ -209,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
               }
             }
           ],
@@ -228,12 +194,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             }
           ],
@@ -247,12 +213,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
               }
             }
           ],
@@ -284,7 +250,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c50099b",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "40",
@@ -293,79 +259,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
                   "heroid": 21,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Hayabusa's attacks apply a stack of <font color=\"a6aafb\">Shadow Mark</font> on hit (up to 4 stacks). Each stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1255ed2b33be690a777dce8a797557c1.png",
+                          "skilldesc": "Hayabusa's attacks apply 1 stack of <font color=\"a6aafb\">Shadow Mark</font> on hit (up to 4 stacks).\nEach stack lasts 6s and increases Hayabusa's damage to the enemy by 5%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1255ed2b33be690a777dce8a797557c1.png",
                           "skillid": 2140,
                           "skillname": "Ninjutsu: Trace of Shadow",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Energy Cost: 30",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Hayabusa permanently gains 3% Spell Vamp.\n<font color=\"a6aafb\">Active</font>: Hayabusa throws three returning shurikens in the target direction, each dealing 220<font color=\"fba51f\"> (+75% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2291f23ec06da9b9f312dd985bfd47a9.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Hayabusa permanently gains 3% Spell Vamp.\n\n<font color=\"a6aafb\">Active</font>: Hayabusa throws 3 returning shurikens in the target direction, each dealing 220<font color=\"fba51f\"> (+0.75 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 35% for 2s. Subsequent hits on the same enemy deal 70% less damage (only 50% less to creeps). He also restores 10 Energy when hitting non-minion enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2291f23ec06da9b9f312dd985bfd47a9.png",
                           "skillid": 2110,
                           "skillname": "Ninjutsu: Phantom Shuriken",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 16   Energy Cost: 25",
-                          "skilldesc": "Hayabusa dashes in the target direction and releases four phantoms that travel in separate directions. The phantoms will remain at the end of their paths or attach themselves to the first enemy hero hit, dealing 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 40% for 2s. Hayabusa will immediately stop if he hits an enemy hero during the dash.\n\n<font color=\"a6aafb\">Use Again</font>: Hayabusa teleports to a phantom's location and reduces the cooldown of <font color=\"a6aafb\">Ninjutsu: Phantom Shuriken</font> by 1s. If the phantom is attached to an enemy hero, he also deals 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_76a4c1e8322ddec04759efa14a3ab3ff.png",
+                          "skilldesc": "Hayabusa dashes in the target direction and releases 4 phantoms that travel in separate directions. Each phantom remains at the end of its path or attaches to the first enemy hero it hits, dealing 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 40% for 2s. Hayabusa stops upon hitting an enemy hero during the dash.\n\n<font color=\"a6aafb\">Use Again</font>: Hayabusa teleports to a phantom's location, reducing <font color=\"a6aafb\">Ninjutsu: Phantom Shuriken</font>'s cooldown by 1s. If the phantom is attached to an enemy hero, he deals 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to that enemy.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_76a4c1e8322ddec04759efa14a3ab3ff.png",
                           "skillid": 2120,
                           "skillname": "Ninjutsu: Quad Shadow",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 40",
-                          "skilldesc": "Hayabusa blends into the shadows and launches 6 single-target attacks on enemies in the area, each dealing 130<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nThe attacks prioritize enemies with <font color=\"a6aafb\">Shadow Mark</font> and each will consume a mark to deal 90<font color=\"fba51f\"> (+40% Extra Physical Attack)</font> extra <font color=\"fb1f1f\">Physical Damage</font>. Shadow Kill does not apply <font color=\"a6aafb\">Shadow Mark</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_725ee5582eb697e37896e8a6b81442d9.png",
+                          "skilldesc": "Hayabusa blends into the shadows and launches 6 single-target attacks at enemies in the area, each dealing 130<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n\nThe attacks prioritize enemies with <font color=\"a6aafb\">Shadow Mark</font>. Each attack consumes 1 mark from its target to deal 90<font color=\"fba51f\"> (+0.4 Extra Physical Attack)</font> extra <font color=\"fb1f1f\">Physical Damage</font>. Shadow Kill does not apply additional <font color=\"a6aafb\">Shadow Mark</font> or benefit from <font color=\"a6aafb\">Shadow Mark</font>'s damage bonus.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_725ee5582eb697e37896e8a6b81442d9.png",
                           "skillid": 2130,
                           "skillname": "Ougi: Shadow Kill",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -374,7 +306,7 @@
                   ],
                   "heroskin": null,
                   "name": "Hayabusa",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_261209d8154dbe2bf6d4292076b0437f.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -406,14 +338,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_63cb1f44bf906b71767a000e38d8ab14.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63cb1f44bf906b71767a000e38d8ab14.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -447,8 +379,8 @@
                     "Chase",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_41f3b77867e66780da9b5890dfb9964a.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_82560b092a98bcb328def807a2a48cfe.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The young leader of the Shadow Sect who wields his blade through moonless nights, walking the path of nindo without fear.",
                   "tale": ""
                 },
@@ -462,12 +394,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
                       }
                     }
                   ],
@@ -481,12 +413,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     }
                   ],
@@ -500,12 +432,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
                       }
                     }
                   ],

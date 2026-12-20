@@ -8,7 +8,7 @@
       "value": 126
     }
   ],
-  "fetched_at": "2026-11-28T17:22:12.121526+00:00",
+  "fetched_at": "2026-12-20T09:05:06.173876+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1726745697727,
         "_id": "66ec0c61328f1c9ef8397c9f",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,84 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png",
           "heroid": 126,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Tap-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Mortal Form</font>, granting 40 Movement Speed and reducing the interval between his Basic Attacks.\n<font color=\"a6aafb\">Hold-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Immortal Form</font>, increasing his Basic Attack damage to 125% and granting 20% Physical Damage Reduction.\nIn this form, Suyou gains 1% Physical Damage Reduction for every 20 <font color=\"fba51f\">extra <1020></font> he has, up to 40%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b4882f70a3c4538683a2cb8739c7027.png",
+                  "skilldesc": "<font color=\"a6aafb\">Tap-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Mortal Form</font>, granting 40 Movement Speed and reducing the interval between his Basic Attacks.\n<font color=\"a6aafb\">Hold-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Immortal Form</font>, increasing his Basic Attack damage to 125% and granting 20% Physical Damage Reduction.\nIn this form, Suyou gains 1% Physical Damage Reduction for every 20 <font color=\"fba51f\">extra Physical Attack</font> he has, up to 40%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b4882f70a3c4538683a2cb8739c7027.png",
                   "skillid": 12670,
                   "skillname": "Transient Immortal",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou throws his weapon in the target direction, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. Suyou then blinks to the weapon's location, catches it, and performs a slash in the opposite direction, dealing 375<font color=\"fba51f\"> (+150% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Hold</font>: Suyou channels the Immortal's power and charges in the target direction, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path. When hitting an enemy hero, he stops and stuns enemies in a rectangular area in front for 0.6s. The charge distance increases with the hold time.\n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f19d61842474b4be077095114cb7a2bd.png",
+                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou throws his weapon in the target direction, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. Suyou then blinks to the weapon's location, catches it, and performs a slash in the opposite direction, dealing 375<font color=\"fba51f\"> (+1.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Hold</font>: Suyou channels the Immortal's power and charges in the target direction, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path. When hitting an enemy hero, he stops and stuns enemies in a rectangular area in front for 0.6s. The charge distance increases with the hold time.\n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f19d61842474b4be077095114cb7a2bd.png",
                   "skillid": 12610,
                   "skillname": "Blade Surge",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou performs a sweeping attack with his weapon, dealing <font color=\"fb1f1f\">Physical Damage</font> equal to 280<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> (+ 15% of target's <font color=\"26e407\">lost <1997></font>) to enemies in a fan-shaped area.\n\n<font color=\"a6aafb\">Hold</font>: Suyou channels the power of the Immortal to perform 3 cleaves in a fan-shaped area. The first two strikes deal 225<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each, while the final strike deals 360<font color=\"fba51f\"> (+128% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovers 150<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> HP for himself.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a0a58432d841803b33982fe1918bfe2.png",
+                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou performs a sweeping attack with his weapon, dealing <font color=\"fb1f1f\">Physical Damage</font> equal to 280<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> (+ 15% of target's <font color=\"26e407\">lost HP</font>) to enemies in a fan-shaped area.\n\n<font color=\"a6aafb\">Hold</font>: Suyou channels the power of the Immortal to perform 3 cleaves in a fan-shaped area. The first two strikes deal 225<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each, while the final strike deals 360<font color=\"fba51f\"> (+1.28 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovers 150<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> HP for himself.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a0a58432d841803b33982fe1918bfe2.png",
                   "skillid": 12630,
                   "skillname": "Soul Sever",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou glides backward and swings his weapon in the target direction, dealing 420<font color=\"fba51f\"> (+120% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area and on his path backward, and reducing their Movement Speed by 30% for 1.5s.\n<font color=\"a6aafb\">Hold</font>: Suyou uses the Immortal's power to shoot a deadly arrow in the target direction, dealing 580<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target hit. The range increases with the hold time. \n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_34cdeedb104693a99738e1cad6dda2ec.png",
+                  "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou glides backward and swings his weapon in the target direction, dealing 420<font color=\"fba51f\"> (+1.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area and on his path backward, and reducing their Movement Speed by 30% for 1.5s.\n<font color=\"a6aafb\">Hold</font>: Suyou uses the Immortal's power to shoot a deadly arrow in the target direction, dealing 580<font color=\"fba51f\"> (+1.65 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target hit. The range increases with the hold time. \n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_34cdeedb104693a99738e1cad6dda2ec.png",
                   "skillid": 12650,
                   "skillname": "Evil Queller",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -160,15 +121,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_422ffc7849e8bb01629d2423054ed410.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_422ffc7849e8bb01629d2423054ed410.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bffd613093b976b4a970",
@@ -237,12 +198,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             }
           ],
@@ -256,12 +217,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
               }
             }
           ],
@@ -275,12 +236,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
               }
             }
           ],
@@ -311,7 +272,7 @@
               "hero": {
                 "_createdAt": 1726745697727,
                 "_id": "66ec0c61328f1c9ef8397c9f",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -320,84 +281,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png",
                   "heroid": 126,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Tap-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Mortal Form</font>, granting 40 Movement Speed and reducing the interval between his Basic Attacks.\n<font color=\"a6aafb\">Hold-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Immortal Form</font>, increasing his Basic Attack damage to 125% and granting 20% Physical Damage Reduction.\nIn this form, Suyou gains 1% Physical Damage Reduction for every 20 <font color=\"fba51f\">extra <1020></font> he has, up to 40%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b4882f70a3c4538683a2cb8739c7027.png",
+                          "skilldesc": "<font color=\"a6aafb\">Tap-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Mortal Form</font>, granting 40 Movement Speed and reducing the interval between his Basic Attacks.\n<font color=\"a6aafb\">Hold-casting</font> any skill puts Suyou in <font color=\"a6aafb\">Immortal Form</font>, increasing his Basic Attack damage to 125% and granting 20% Physical Damage Reduction.\nIn this form, Suyou gains 1% Physical Damage Reduction for every 20 <font color=\"fba51f\">extra Physical Attack</font> he has, up to 40%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b4882f70a3c4538683a2cb8739c7027.png",
                           "skillid": 12670,
                           "skillname": "Transient Immortal",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou throws his weapon in the target direction, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. Suyou then blinks to the weapon's location, catches it, and performs a slash in the opposite direction, dealing 375<font color=\"fba51f\"> (+150% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Hold</font>: Suyou channels the Immortal's power and charges in the target direction, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path. When hitting an enemy hero, he stops and stuns enemies in a rectangular area in front for 0.6s. The charge distance increases with the hold time.\n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f19d61842474b4be077095114cb7a2bd.png",
+                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou throws his weapon in the target direction, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path. Suyou then blinks to the weapon's location, catches it, and performs a slash in the opposite direction, dealing 375<font color=\"fba51f\"> (+1.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.\n<font color=\"a6aafb\">Hold</font>: Suyou channels the Immortal's power and charges in the target direction, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path. When hitting an enemy hero, he stops and stuns enemies in a rectangular area in front for 0.6s. The charge distance increases with the hold time.\n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f19d61842474b4be077095114cb7a2bd.png",
                           "skillid": 12610,
                           "skillname": "Blade Surge",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou performs a sweeping attack with his weapon, dealing <font color=\"fb1f1f\">Physical Damage</font> equal to 280<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> (+ 15% of target's <font color=\"26e407\">lost <1997></font>) to enemies in a fan-shaped area.\n\n<font color=\"a6aafb\">Hold</font>: Suyou channels the power of the Immortal to perform 3 cleaves in a fan-shaped area. The first two strikes deal 225<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each, while the final strike deals 360<font color=\"fba51f\"> (+128% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovers 150<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> HP for himself.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4a0a58432d841803b33982fe1918bfe2.png",
+                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou performs a sweeping attack with his weapon, dealing <font color=\"fb1f1f\">Physical Damage</font> equal to 280<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> (+ 15% of target's <font color=\"26e407\">lost HP</font>) to enemies in a fan-shaped area.\n\n<font color=\"a6aafb\">Hold</font>: Suyou channels the power of the Immortal to perform 3 cleaves in a fan-shaped area. The first two strikes deal 225<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> each, while the final strike deals 360<font color=\"fba51f\"> (+1.28 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and recovers 150<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> HP for himself.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a0a58432d841803b33982fe1918bfe2.png",
                           "skillid": 12630,
                           "skillname": "Soul Sever",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou glides backward and swings his weapon in the target direction, dealing 420<font color=\"fba51f\"> (+120% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area and on his path backward, and reducing their Movement Speed by 30% for 1.5s.\n<font color=\"a6aafb\">Hold</font>: Suyou uses the Immortal's power to shoot a deadly arrow in the target direction, dealing 580<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target hit. The range increases with the hold time. \n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_34cdeedb104693a99738e1cad6dda2ec.png",
+                          "skilldesc": "<font color=\"a6aafb\">Tap</font>: Suyou glides backward and swings his weapon in the target direction, dealing 420<font color=\"fba51f\"> (+1.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a rectangular area and on his path backward, and reducing their Movement Speed by 30% for 1.5s.\n<font color=\"a6aafb\">Hold</font>: Suyou uses the Immortal's power to shoot a deadly arrow in the target direction, dealing 580<font color=\"fba51f\"> (+1.65 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target hit. The range increases with the hold time. \n<font color=\"A4AAC7\">Suyou can be controlled while charging, but the skill cannot be interrupted</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_34cdeedb104693a99738e1cad6dda2ec.png",
                           "skillid": 12650,
                           "skillname": "Evil Queller",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -440,15 +362,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_422ffc7849e8bb01629d2423054ed410.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_422ffc7849e8bb01629d2423054ed410.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bffd613093b976b4a970",
@@ -517,12 +439,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     }
                   ],
@@ -536,12 +458,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
                       }
                     }
                   ],
@@ -555,12 +477,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
                       }
                     }
                   ],

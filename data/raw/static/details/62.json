@@ -8,7 +8,7 @@
       "value": 62
     }
   ],
-  "fetched_at": "2026-11-28T17:20:49.380055+00:00",
+  "fetched_at": "2026-12-20T09:03:32.846221+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c5009e9",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "80",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
           "heroid": 62,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Kaja's skill damage applies the <font color=\"a6aafb\">Paralysis</font> effect to enemy units, briefly slowing heroes or summoned units and reducing their damage by 8% for 5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46a56934f63740c2a0eced6c4adc9879.png",
+                  "skilldesc": "Kaja's skill damage applies <font color=\"a6aafb\">Paralysis</font> to heroes and summoned units. This briefly slows them and reduces their damage output by 8% for 5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46a56934f63740c2a0eced6c4adc9879.png",
                   "skillid": 6240,
                   "skillname": "Wings of Lightning",
-                  "skilltag": [
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5.5",
-                  "skilldesc": "Kaja summons a ring of Primal Lightning that expands and returns to him.\nEnemies hit take 160<font color=\"62f8fe\"> (+70% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and recover 78<font color=\"62f8fe\"> (+45% Total Magic Power)</font> HP to Kaja. Healing from subsequent hits is reduced to 33%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_53c8df4d8c71bb08be446676013e5dea.png",
+                  "skilldesc": "Kaja summons a ring of Primal Lightning that expands and returns to him.\nEnemies hit take 160<font color=\"62f8fe\"> (+0.7 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, and Kaja recovers 78<font color=\"62f8fe\"> (+0.45 Total Magic Power)</font> HP after each hit. Healing from subsequent hits is reduced to 33%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_53c8df4d8c71bb08be446676013e5dea.png",
                   "skillid": 6210,
                   "skillname": "Ring of Order",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 14",
-                  "skilldesc": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, knocking back and stunning nearby enemies for 0.5s, then enters the <font color=\"a6aafb\">Soaring</font> state.\nThe <font color=\"a6aafb\">Soaring</font> state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100<font color=\"62f8fe\"> (+25% Total Magic Power)</font> (+ 2% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to surrounding enemies. Each Basic Attack hit extends the <font color=\"a6aafb\">Soaring</font> state by 0.2s.\nUpon entering the <font color=\"a6aafb\">Soaring</font> state, the cooldown of <font color=\"a6aafb\">Soaring Wings</font> is reduced to 4s (unaffected by Cooldown Reduction). Hitting an enemy with <font color=\"a6aafb\">Soaring Wings</font> extends the <font color=\"a6aafb\">Soaring</font> state by 2.6s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb8ea730be287b5380201dc3db632e6.png",
+                  "skilldesc": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, knocking back and stunning nearby enemies for 0.5s, then enters the <font color=\"a6aafb\">Soaring</font> state.\nThe <font color=\"a6aafb\">Soaring</font> state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100<font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> (+ 2% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to surrounding enemies.\nUpon entering the <font color=\"a6aafb\">Soaring</font> state, the cooldown of <font color=\"a6aafb\">Soaring Wings</font> is reduced to 4s (unaffected by Cooldown Reduction). Hitting a hero or creep extends the <font color=\"a6aafb\">Soaring</font> state by 2.6s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb8ea730be287b5380201dc3db632e6.png",
                   "skillid": 6220,
                   "skillname": "Soaring Wings",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 70",
-                  "skilldesc": "Kaja hurls a <font color=\"a6aafb\">Primal Lightning Lasso</font> at the target area. After a 0.5s delay, all enemy heroes remaining in the area take 360<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and are trapped for 2.5s.\n\nWhile active, Kaja can drag the lasso, shrinking its radius and pulling enemies at the boundary along with him (does not interrupt their skills).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0a05ccc4f8f00cfab7185ed5405e01cf.png",
+                  "skilldesc": "Kaja hurls a <font color=\"a6aafb\">Primal Lightning Lasso</font> at the target area. After a 0.5s delay, all enemy heroes remaining in the area take 360<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and are trapped for 2.5s.\nWhile active, Kaja can drag the lasso, shrinking its radius and pulling enemies at the boundary along with him (does not interrupt their skills).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0a05ccc4f8f00cfab7185ed5405e01cf.png",
                   "skillid": 6230,
                   "skillname": "Divine Binding",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Kaja",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_92b841a4898314b3a4f1996492bb0b24.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -153,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd2dce5f2da92dd0fa3a4bb8b45f685e.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd2dce5f2da92dd0fa3a4bb8b45f685e.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -194,9 +160,9 @@
             "Initiator",
             "Charge"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_10e88c83ee50f042543e6bf497285028.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1a0b70adda2acee8c950dd0982b45e5c.jpg",
-          "story": "Leader of Nazar who guards the Celestial Palace.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The thunder-born Nazar King once served as the Ancient Ones' most loyal blade in the skies. After the gods fell and the city collapsed, he awoke from a long slumber and discovered the true meaning of protection. Now he vows to let justice resound like thunder across the land once more.",
           "tale": ""
         },
         "id": 100473,
@@ -209,17 +175,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             }
           ],
@@ -234,17 +200,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
               }
             }
           ],
@@ -259,17 +225,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_961378be3f498d42c25b3defd1635ad1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_961378be3f498d42c25b3defd1635ad1.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
               }
             }
           ],
@@ -301,7 +267,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c5009e9",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "80",
@@ -310,79 +276,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
                   "heroid": 62,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Kaja's skill damage applies the <font color=\"a6aafb\">Paralysis</font> effect to enemy units, briefly slowing heroes or summoned units and reducing their damage by 8% for 5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46a56934f63740c2a0eced6c4adc9879.png",
+                          "skilldesc": "Kaja's skill damage applies <font color=\"a6aafb\">Paralysis</font> to heroes and summoned units. This briefly slows them and reduces their damage output by 8% for 5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46a56934f63740c2a0eced6c4adc9879.png",
                           "skillid": 6240,
                           "skillname": "Wings of Lightning",
-                          "skilltag": [
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5.5",
-                          "skilldesc": "Kaja summons a ring of Primal Lightning that expands and returns to him.\nEnemies hit take 160<font color=\"62f8fe\"> (+70% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and recover 78<font color=\"62f8fe\"> (+45% Total Magic Power)</font> HP to Kaja. Healing from subsequent hits is reduced to 33%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_53c8df4d8c71bb08be446676013e5dea.png",
+                          "skilldesc": "Kaja summons a ring of Primal Lightning that expands and returns to him.\nEnemies hit take 160<font color=\"62f8fe\"> (+0.7 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, and Kaja recovers 78<font color=\"62f8fe\"> (+0.45 Total Magic Power)</font> HP after each hit. Healing from subsequent hits is reduced to 33%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_53c8df4d8c71bb08be446676013e5dea.png",
                           "skillid": 6210,
                           "skillname": "Ring of Order",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 14",
-                          "skilldesc": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250<font color=\"62f8fe\"> (+120% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, knocking back and stunning nearby enemies for 0.5s, then enters the <font color=\"a6aafb\">Soaring</font> state.\nThe <font color=\"a6aafb\">Soaring</font> state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100<font color=\"62f8fe\"> (+25% Total Magic Power)</font> (+ 2% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to surrounding enemies. Each Basic Attack hit extends the <font color=\"a6aafb\">Soaring</font> state by 0.2s.\nUpon entering the <font color=\"a6aafb\">Soaring</font> state, the cooldown of <font color=\"a6aafb\">Soaring Wings</font> is reduced to 4s (unaffected by Cooldown Reduction). Hitting an enemy with <font color=\"a6aafb\">Soaring Wings</font> extends the <font color=\"a6aafb\">Soaring</font> state by 2.6s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb8ea730be287b5380201dc3db632e6.png",
+                          "skilldesc": "Kaja dashes to the target area, gaining Control Immunity during the dash. On arrival, he deals 250<font color=\"62f8fe\"> (+1.2 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, knocking back and stunning nearby enemies for 0.5s, then enters the <font color=\"a6aafb\">Soaring</font> state.\nThe <font color=\"a6aafb\">Soaring</font> state lasts 6.6s. During this time, he ignores obstacles and gains 15% Movement Speed, but his turn radius is restricted. He can use Basic Attacks while moving, dealing 100<font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> (+ 2% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to surrounding enemies.\nUpon entering the <font color=\"a6aafb\">Soaring</font> state, the cooldown of <font color=\"a6aafb\">Soaring Wings</font> is reduced to 4s (unaffected by Cooldown Reduction). Hitting a hero or creep extends the <font color=\"a6aafb\">Soaring</font> state by 2.6s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb8ea730be287b5380201dc3db632e6.png",
                           "skillid": 6220,
                           "skillname": "Soaring Wings",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 70",
-                          "skilldesc": "Kaja hurls a <font color=\"a6aafb\">Primal Lightning Lasso</font> at the target area. After a 0.5s delay, all enemy heroes remaining in the area take 360<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and are trapped for 2.5s.\n\nWhile active, Kaja can drag the lasso, shrinking its radius and pulling enemies at the boundary along with him (does not interrupt their skills).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0a05ccc4f8f00cfab7185ed5405e01cf.png",
+                          "skilldesc": "Kaja hurls a <font color=\"a6aafb\">Primal Lightning Lasso</font> at the target area. After a 0.5s delay, all enemy heroes remaining in the area take 360<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and are trapped for 2.5s.\nWhile active, Kaja can drag the lasso, shrinking its radius and pulling enemies at the boundary along with him (does not interrupt their skills).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0a05ccc4f8f00cfab7185ed5405e01cf.png",
                           "skillid": 6230,
                           "skillname": "Divine Binding",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -391,7 +323,7 @@
                   ],
                   "heroskin": null,
                   "name": "Kaja",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_92b841a4898314b3a4f1996492bb0b24.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -423,14 +355,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd2dce5f2da92dd0fa3a4bb8b45f685e.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd2dce5f2da92dd0fa3a4bb8b45f685e.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -464,9 +396,9 @@
                     "Initiator",
                     "Charge"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_10e88c83ee50f042543e6bf497285028.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1a0b70adda2acee8c950dd0982b45e5c.jpg",
-                  "story": "Leader of Nazar who guards the Celestial Palace.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The thunder-born Nazar King once served as the Ancient Ones' most loyal blade in the skies. After the gods fell and the city collapsed, he awoke from a long slumber and discovered the true meaning of protection. Now he vows to let justice resound like thunder across the land once more.",
                   "tale": ""
                 },
                 "id": 100473,
@@ -479,17 +411,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     }
                   ],
@@ -504,17 +436,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
                       }
                     }
                   ],
@@ -529,17 +461,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_961378be3f498d42c25b3defd1635ad1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_961378be3f498d42c25b3defd1635ad1.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
                       }
                     }
                   ],

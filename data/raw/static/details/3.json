@@ -8,7 +8,7 @@
       "value": 3
     }
   ],
-  "fetched_at": "2026-11-28T17:19:34.200112+00:00",
+  "fetched_at": "2026-12-20T09:02:07.941167+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500989",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "20",
@@ -40,79 +40,45 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
           "heroid": 3,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\"><1060></font> by 3-8 for 5s (up to 5 stacks).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1ec282b532be7af31153ce75b206f112.png",
+                  "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\">Physical Defense</font> by 3-8 for 5s (up to 5 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1ec282b532be7af31153ce75b206f112.png",
                   "skillid": 340,
                   "skillname": "Enemy's Bane",
-                  "skilltag": [
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 60",
-                  "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+25% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
+                  "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+0.25 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
                   "skillid": 310,
                   "skillname": "Orbiting Swords",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 40",
-                  "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
+                  "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
                   "skillid": 320,
                   "skillname": "Charge",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 44   Mana Cost: 100",
-                  "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+160% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
+                  "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+1.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
                   "skillid": 330,
                   "skillname": "Triple Sweep",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Saber",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3171fbce7f67586df05233bfa1635c5.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -173,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Roaming"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5980d535886303ad116fba3463c76ce.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5980d535886303ad116fba3463c76ce.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -214,9 +180,9 @@
             "Charge",
             "Finisher"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a34d4efbc83556361b484f5d3d6cd463.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_15e49c7cc5398ca2d903a485145c0702.jpg",
-          "story": "A swordsman in pursuit of invincibility, used by Laboratory 1718.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A cyborg swordsman devoted to the way of the sword, searching for his identity and memories.",
           "tale": ""
         },
         "id": 100377,
@@ -229,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
               }
             },
             0
@@ -250,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             0
@@ -271,12 +237,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
               }
             },
             0
@@ -310,7 +276,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500989",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "20",
@@ -319,79 +285,45 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
                   "heroid": 3,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\"><1060></font> by 3-8 for 5s (up to 5 stacks).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1ec282b532be7af31153ce75b206f112.png",
+                          "skilldesc": "Each time Saber deals damage, he reduces the target's <font color=\"fba51f\">Physical Defense</font> by 3-8 for 5s (up to 5 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1ec282b532be7af31153ce75b206f112.png",
                           "skillid": 340,
                           "skillname": "Enemy's Bane",
-                          "skilltag": [
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 60",
-                          "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+25% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
+                          "skilldesc": "Saber releases 5 swords that orbit around him and deal 75<font color=\"fba51f\"> (+0.25 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies on hit. The swords will retract back to him after the duration.\n\nWhile active, Sword attacks deal 200<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and 50% damage to enemies along the path (damage reduced to 50% against minions). Each sword attack reduces the cooldowns of <font color=\"a6aafb\">Orbiting Swords</font> by 0.5s and <font color=\"a6aafb\">Charge</font> by 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6294839bbadfa6f203cd57bdc15efe2.png",
                           "skillid": 310,
                           "skillname": "Orbiting Swords",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 40",
-                          "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+50% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
+                          "skilldesc": "Saber dashes in the target direction, dealing 75<font color=\"fba51f\"> (+0.5 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the path.\n\nAfter the dash, he gains an <font color=\"a6aafb\">Enhanced Basic Attack</font> that allows him to charge at the target, dealing 75<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them by 60% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8607d91bbdff281d5bba7618f3ed4c98.png",
                           "skillid": 320,
                           "skillname": "Charge",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 44   Mana Cost: 100",
-                          "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+160% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
+                          "skilldesc": "Saber charges at the target enemy hero, knocking them airborne for 1.2s (unaffected by Resilience). He strikes them 3 times over the duration, dealing 120<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the first 2 strikes and 240<font color=\"fba51f\"> (+1.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> with the third.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fc47930fd50e062bf6e8c8c0398e237c.png",
                           "skillid": 330,
                           "skillname": "Triple Sweep",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -400,7 +332,7 @@
                   ],
                   "heroskin": null,
                   "name": "Saber",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e3171fbce7f67586df05233bfa1635c5.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -452,14 +384,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Roaming"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5980d535886303ad116fba3463c76ce.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5980d535886303ad116fba3463c76ce.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -493,9 +425,9 @@
                     "Charge",
                     "Finisher"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a34d4efbc83556361b484f5d3d6cd463.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_15e49c7cc5398ca2d903a485145c0702.jpg",
-                  "story": "A swordsman in pursuit of invincibility, used by Laboratory 1718.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A cyborg swordsman devoted to the way of the sword, searching for his identity and memories.",
                   "tale": ""
                 },
                 "id": 100377,
@@ -508,12 +440,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
                       }
                     },
                     0
@@ -529,12 +461,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     0
@@ -550,12 +482,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
                       }
                     },
                     0

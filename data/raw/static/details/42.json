@@ -8,7 +8,7 @@
       "value": 42
     }
   ],
-  "fetched_at": "2026-11-28T17:20:24.220027+00:00",
+  "fetched_at": "2026-12-20T09:03:05.773625+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009ae",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
           "heroid": 42,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's <font color=\"62f8fe\"><1070></font> by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times.\nHarley's Basic Attacks deal 60<font color=\"fba51f\"> (+50% Total Physical Attack)</font><font color=\"62f8fe\">(+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3e9d943a0869ad60139cba7c8d3a3f0f.png",
+                  "skilldesc": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's <font color=\"62f8fe\">Magic Defense</font> by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times.\n\nHarley's Basic Attacks deal 60<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> - <font color=\"62f8fe\">(+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e9d943a0869ad60139cba7c8d3a3f0f.png",
                   "skillid": 4240,
                   "skillname": "Magic Master",
-                  "skilltag": [
-                    {
-                      "tagid": 23,
-                      "tagname": "Debuff",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6   Mana Cost: 55",
-                  "skilldesc": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120<font color=\"62f8fe\"> (+25% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies.\nAfter the same target is hit 3 time(s), the damage will decay to 50% on subsequent hits.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b585f6e1f81d05d3fe3461082ce1805b.png",
+                  "skilldesc": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120<font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies.\nAfter 3 hits on the same target, subsequent damage is reduced to 50%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b585f6e1f81d05d3fe3461082ce1805b.png",
                   "skillid": 4210,
                   "skillname": "Poker Trick",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 9   Mana Cost: 75",
-                  "skilldesc": "Harley blinks in the designated direction, leaving a magic hat at his starting location. His Movement Speed increases by 60% for 2s, then rapidly decays to normal over 4s.\n\n<font color=\"a6aafb\">Use Again</font>: Return to the hat's location.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_700b842bae382a89c330491ee17ccd3b.png",
+                  "skilldesc": "Harley blinks in the target direction, leaving a magic hat at his starting location. He gains 60% Movement Speed for 4s, which rapidly decays to 15% over 2s.\n\n<font color=\"a6aafb\">Use Again</font>: Harley returns to the hat's location.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_700b842bae382a89c330491ee17ccd3b.png",
                   "skillid": 4220,
                   "skillname": "Space Escape",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 36   Mana Cost: 120",
-                  "skilldesc": "Harley casts a magic ring of fire at an enemy hero, dealing 200<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and a 40% slow effect that decays to 15% after 1.5s. The ring will stay around the target, during which Harley can hit the ring to damage the target. The ring will explode after 4s, dealing <font color=\"7f62fe\">Magic Damage</font> equal to 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> plus 30% of the damage taken by the target while the ring was active.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0057a5d751c27f6e56d3f105e27e989b.png",
+                  "skilldesc": "Harley casts a magic ring of fire on an enemy hero, dealing 200<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 40%. The effect decays to 15% after 1.5s. The ring surrounds the target, and Harley's skills can hit it to damage the target.\n\nAfter 4s, the ring explodes, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> plus 30% of the damage the target took while the ring was active as <font color=\"7f62fe\">Magic Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0057a5d751c27f6e56d3f105e27e989b.png",
                   "skillid": 4230,
                   "skillname": "Deadly Magic",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Harley",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3197492c35e6a2918d9196e4989cfda9.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -178,15 +139,15 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Mid Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_503566ddaa4727778929dee4b3a01807.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_47b324aec8bdcb49d318f6b019cf47f8.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bffd613093b976b4a970",
@@ -239,8 +200,8 @@
             "Burst",
             "Poke"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_262404fbd4d857939d88ef144f35aa27.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7b867b2f05de71466a0e98ea6898eff2.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The young mage whose powers awakened once thrust into danger and who now arrives at the Magic Academy to study.",
           "tale": ""
         },
@@ -254,12 +215,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28f223447f0174336ff0922d364d81d3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
               }
             },
             0
@@ -275,12 +236,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             },
             0,
@@ -298,12 +259,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
               }
             },
             0,
@@ -339,7 +300,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009ae",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -348,84 +309,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
                   "heroid": 42,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's <font color=\"62f8fe\"><1070></font> by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times.\nHarley's Basic Attacks deal 60<font color=\"fba51f\"> (+50% Total Physical Attack)</font><font color=\"62f8fe\">(+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3e9d943a0869ad60139cba7c8d3a3f0f.png",
+                          "skilldesc": "Harley's mastery of magic allows his Basic Attacks and skills to reduce the enemy's <font color=\"62f8fe\">Magic Defense</font> by 2 and increase his Attack Speed by 5% - 10% (scales with hero level) for 3s on hit. This effect stacks up to 10 times.\n\nHarley's Basic Attacks deal 60<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> - <font color=\"62f8fe\">(+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e9d943a0869ad60139cba7c8d3a3f0f.png",
                           "skillid": 4240,
                           "skillname": "Magic Master",
-                          "skilltag": [
-                            {
-                              "tagid": 23,
-                              "tagname": "Debuff",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6   Mana Cost: 55",
-                          "skilldesc": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120<font color=\"62f8fe\"> (+25% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies.\nAfter the same target is hit 3 time(s), the damage will decay to 50% on subsequent hits.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b585f6e1f81d05d3fe3461082ce1805b.png",
+                          "skilldesc": "Harley throws 3 waves of cards, 3 cards per wave. Each card deals 120<font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies.\nAfter 3 hits on the same target, subsequent damage is reduced to 50%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b585f6e1f81d05d3fe3461082ce1805b.png",
                           "skillid": 4210,
                           "skillname": "Poker Trick",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 9   Mana Cost: 75",
-                          "skilldesc": "Harley blinks in the designated direction, leaving a magic hat at his starting location. His Movement Speed increases by 60% for 2s, then rapidly decays to normal over 4s.\n\n<font color=\"a6aafb\">Use Again</font>: Return to the hat's location.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_700b842bae382a89c330491ee17ccd3b.png",
+                          "skilldesc": "Harley blinks in the target direction, leaving a magic hat at his starting location. He gains 60% Movement Speed for 4s, which rapidly decays to 15% over 2s.\n\n<font color=\"a6aafb\">Use Again</font>: Harley returns to the hat's location.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_700b842bae382a89c330491ee17ccd3b.png",
                           "skillid": 4220,
                           "skillname": "Space Escape",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 36   Mana Cost: 120",
-                          "skilldesc": "Harley casts a magic ring of fire at an enemy hero, dealing 200<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and a 40% slow effect that decays to 15% after 1.5s. The ring will stay around the target, during which Harley can hit the ring to damage the target. The ring will explode after 4s, dealing <font color=\"7f62fe\">Magic Damage</font> equal to 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> plus 30% of the damage taken by the target while the ring was active.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0057a5d751c27f6e56d3f105e27e989b.png",
+                          "skilldesc": "Harley casts a magic ring of fire on an enemy hero, dealing 200<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slowing them by 40%. The effect decays to 15% after 1.5s. The ring surrounds the target, and Harley's skills can hit it to damage the target.\n\nAfter 4s, the ring explodes, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> plus 30% of the damage the target took while the ring was active as <font color=\"7f62fe\">Magic Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0057a5d751c27f6e56d3f105e27e989b.png",
                           "skillid": 4230,
                           "skillname": "Deadly Magic",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -434,7 +356,7 @@
                   ],
                   "heroskin": null,
                   "name": "Harley",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3197492c35e6a2918d9196e4989cfda9.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -486,15 +408,15 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Mid Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_503566ddaa4727778929dee4b3a01807.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_47b324aec8bdcb49d318f6b019cf47f8.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bffd613093b976b4a970",
@@ -547,8 +469,8 @@
                     "Burst",
                     "Poke"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_262404fbd4d857939d88ef144f35aa27.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7b867b2f05de71466a0e98ea6898eff2.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The young mage whose powers awakened once thrust into danger and who now arrives at the Magic Academy to study.",
                   "tale": ""
                 },
@@ -562,12 +484,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28f223447f0174336ff0922d364d81d3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
                       }
                     },
                     0
@@ -583,12 +505,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     },
                     0,
@@ -606,12 +528,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
                       }
                     },
                     0,

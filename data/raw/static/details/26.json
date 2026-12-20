@@ -8,7 +8,7 @@
       "value": 26
     }
   ],
-  "fetched_at": "2026-11-28T17:20:02.656167+00:00",
+  "fetched_at": "2026-12-20T09:02:42.406421+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c50099e",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "50",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png",
           "heroid": 26,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "After traveling 5 units, Chou deals 180% damage on his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their <font color=\"fba51f\"><1060></font> by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_aca76a3a3dda44b6a0c3a72ff9bbcb94.png",
+                  "skilldesc": "After traveling 5 units, Chou deals 100<font color=\"ffe63c\"> (+16*Hero Level)</font><font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> damage with his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their <font color=\"fba51f\">Physical Defense</font> by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_aca76a3a3dda44b6a0c3a72ff9bbcb94.png",
                   "skillid": 2640,
                   "skillname": "Only Fast",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 9.5",
-                  "skilldesc": "Chou strikes in the target direction, dealing 180<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. This skill can be cast 3 times before it goes on cooldown. On the 3rd cast, Chou also knocks enemies hit airborne.\n\nHitting an enemy hero with the 3rd cast resets the cooldown of <font color=\"a6aafb\">Shunpo</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_70b2990486b562415dac32dac01bdb16.png",
+                  "skilldesc": "Chou strikes forward, dealing 165<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. This skill can be cast 3 times before going on cooldown. The 3rd cast also knocks enemies hit airborne.\n\nHitting an enemy hero with the 3rd cast resets the cooldown of <font color=\"a6aafb\">Shunpo</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_70b2990486b562415dac32dac01bdb16.png",
                   "skillid": 2610,
                   "skillname": "Jeet Kune Do",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5",
-                  "skilldesc": "Chou charges in the target direction, gaining Control Immunity and a 200<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d784b75324318b23edb29b1fdd06bea0.png",
+                  "skilldesc": "Chou charges in the target direction, gaining Control Immunity and a 200<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> shield.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d784b75324318b23edb29b1fdd06bea0.png",
                   "skillid": 2620,
                   "skillname": "Shunpo",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 36",
-                  "skilldesc": "Chou strikes a roundhouse kick at the target enemy hero, dealing them 400<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back.\n\nCast the skill again to chase up the target, dealing a total of 480<font color=\"fba51f\"> (+240% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_05083715344213a996ab3ebf04381e93.png",
+                  "skilldesc": "Chou roundhouse kicks the target enemy hero, dealing 175<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back.\n\n<font color=\"a6aafb\">Use Again</font>: Chou chases the target, dealing 215<font color=\"fba51f\"> (+2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_05083715344213a996ab3ebf04381e93.png",
                   "skillid": 2630,
                   "skillname": "The Way of Dragon",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Chou",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_57d7c6285b0aeb615f8b4e8865e6dc7b.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -173,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             "Roaming"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_850c4b51e3dbab3fd12a718917eaaf44.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_850c4b51e3dbab3fd12a718917eaaf44.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -214,9 +180,9 @@
             "Chase",
             "Control"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5a72a356046a7345112c52b79b7372e3.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_011409dfe1a2cf4cf5f879ea07fb3a8e.jpg",
-          "story": "A talented fighter with a heart of chivalry.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A young martial artist who fights evil, stands up for what's right, and lives by the principles of kung fu.",
           "tale": ""
         },
         "id": 100398,
@@ -229,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
               }
             }
           ],
@@ -248,12 +214,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
               }
             }
           ],
@@ -267,12 +233,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             }
           ],
@@ -303,7 +269,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c50099e",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "50",
@@ -312,79 +278,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png",
                   "heroid": 26,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "After traveling 5 units, Chou deals 180% damage on his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their <font color=\"fba51f\"><1060></font> by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_aca76a3a3dda44b6a0c3a72ff9bbcb94.png",
+                          "skilldesc": "After traveling 5 units, Chou deals 100<font color=\"ffe63c\"> (+16*Hero Level)</font><font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> damage with his next Basic Attack (cannot Crit), briefly slows the target by 90%, and reduces their <font color=\"fba51f\">Physical Defense</font> by 10 (+1*Hero Level) for 3s (up to 2 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_aca76a3a3dda44b6a0c3a72ff9bbcb94.png",
                           "skillid": 2640,
                           "skillname": "Only Fast",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 9.5",
-                          "skilldesc": "Chou strikes in the target direction, dealing 180<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. This skill can be cast 3 times before it goes on cooldown. On the 3rd cast, Chou also knocks enemies hit airborne.\n\nHitting an enemy hero with the 3rd cast resets the cooldown of <font color=\"a6aafb\">Shunpo</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_70b2990486b562415dac32dac01bdb16.png",
+                          "skilldesc": "Chou strikes forward, dealing 165<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. This skill can be cast 3 times before going on cooldown. The 3rd cast also knocks enemies hit airborne.\n\nHitting an enemy hero with the 3rd cast resets the cooldown of <font color=\"a6aafb\">Shunpo</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_70b2990486b562415dac32dac01bdb16.png",
                           "skillid": 2610,
                           "skillname": "Jeet Kune Do",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5",
-                          "skilldesc": "Chou charges in the target direction, gaining Control Immunity and a 200<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> shield.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d784b75324318b23edb29b1fdd06bea0.png",
+                          "skilldesc": "Chou charges in the target direction, gaining Control Immunity and a 200<font color=\"fba51f\"> (+2 Extra Physical Attack)</font> shield.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d784b75324318b23edb29b1fdd06bea0.png",
                           "skillid": 2620,
                           "skillname": "Shunpo",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 36",
-                          "skilldesc": "Chou strikes a roundhouse kick at the target enemy hero, dealing them 400<font color=\"fba51f\"> (+200% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back.\n\nCast the skill again to chase up the target, dealing a total of 480<font color=\"fba51f\"> (+240% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_05083715344213a996ab3ebf04381e93.png",
+                          "skilldesc": "Chou roundhouse kicks the target enemy hero, dealing 175<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking them back.\n\n<font color=\"a6aafb\">Use Again</font>: Chou chases the target, dealing 215<font color=\"fba51f\"> (+2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_05083715344213a996ab3ebf04381e93.png",
                           "skillid": 2630,
                           "skillname": "The Way of Dragon",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +325,7 @@
                   ],
                   "heroskin": null,
                   "name": "Chou",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_57d7c6285b0aeb615f8b4e8865e6dc7b.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -445,14 +377,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     "Roaming"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_850c4b51e3dbab3fd12a718917eaaf44.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_850c4b51e3dbab3fd12a718917eaaf44.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -486,9 +418,9 @@
                     "Chase",
                     "Control"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5a72a356046a7345112c52b79b7372e3.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_011409dfe1a2cf4cf5f879ea07fb3a8e.jpg",
-                  "story": "A talented fighter with a heart of chivalry.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A young martial artist who fights evil, stands up for what's right, and lives by the principles of kung fu.",
                   "tale": ""
                 },
                 "id": 100398,
@@ -501,12 +433,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
                       }
                     }
                   ],
@@ -520,12 +452,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
                       }
                     }
                   ],
@@ -539,12 +471,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     }
                   ],

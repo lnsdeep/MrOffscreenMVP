@@ -8,7 +8,7 @@
       "value": 15
     }
   ],
-  "fetched_at": "2026-11-28T17:19:48.411284+00:00",
+  "fetched_at": "2026-12-20T09:02:26.493699+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500994",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "10",
@@ -40,74 +40,45 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png",
           "heroid": 15,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Eudora's skills inflict <font color=\"a6aafb\">Superconductor</font> for 5s on non-minion units hit and can trigger additional effects against enemies affected by <font color=\"a6aafb\">Superconductor</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4ac316bbaf343836fdc741c84ca5da45.png",
+                  "skilldesc": "Eudora's skills inflict <font color=\"a6aafb\">Superconductor</font> for 5s on non-minion units hit.\n\nHer skills can trigger additional effects against enemies affected by <font color=\"a6aafb\">Superconductor</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4ac316bbaf343836fdc741c84ca5da45.png",
                   "skillid": 1540,
                   "skillname": "Superconductor",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5   Mana Cost: 40",
-                  "skilldesc": "Eudora casts Forked Lightning in a fan-shaped area, dealing 275<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (increased to 200% against minions) to enemies within.\n\nWhen hitting targets affected by <font color=\"a6aafb\">Superconductor</font>, Eudora forms a lightning chain with the target, gaining 40% Movement Speed during the chain for up to 1s.\nThe lightning chain deals 10<font color=\"62f8fe\"> (+4% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> over time and an additional 275<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> when it ends. If this hit lands, it reduces this skill's cooldown by 50%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_17018b4270f7fd04eb235499eb629861.png",
+                  "skilldesc": "Eudora casts <font color=\"a6aafb\">Forked Lightning</font> in a fan-shaped area, dealing 275<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies within (increased to 200% against minions).\nWhen hitting a target affected by <font color=\"a6aafb\">Superconductor</font>, Eudora links herself to the target with a lightning chain and gains 40% Movement Speed for up to 1s.\nThe lightning chain deals 10<font color=\"62f8fe\"> (+0.04 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> over time and an additional 275<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> when it ends. If the final hit lands, this skill's cooldown is reduced by 50%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
                   "skillid": 1510,
                   "skillname": "Forked Lightning",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 11   Mana Cost: 80",
-                  "skilldesc": "Eudora hurls an orb of lightning at the target enemy, reducing their <font color=\"62f8fe\"><1070></font> by 10 for 1.8s, dealing 300<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, and stunning them for 1s.\n\nIf the target is affected by <font color=\"a6aafb\">Superconductor</font>, the lightning orb reduces nearby enemies' <font color=\"62f8fe\"><1070></font>, deals AOE damage centered on the target, and stuns all nearby enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee8360b2b38255f04226a627561564fe.png",
+                  "skilldesc": "Eudora hurls an orb of lightning at the target enemy, dealing 300<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, stunning them for 1s, and reducing their <font color=\"62f8fe\">Magic Defense</font> by 10 for 1.8s.\n\nIf the target is affected by <font color=\"a6aafb\">Superconductor</font>, the lightning orb explodes, dealing 300<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target and nearby enemies, stunning them for 1s, and reducing their <font color=\"62f8fe\">Magic Defense</font> by 10 for 1.8s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
                   "skillid": 1520,
                   "skillname": "Ball Lightning",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 32   Mana Cost: 130",
-                  "skilldesc": "Eudora calls down lightning on the target area, dealing 540<font color=\"62f8fe\"> (+145% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to targets at the center. A second strike then deals 270<font color=\"62f8fe\"> (+90% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the outer area.\n\nWhen <font color=\"a6aafb\">Thunder's Wrath</font> hits a target affected by <font color=\"a6aafb\">Superconductor</font>, it triggers a <font color=\"a6aafb\">Thunderburst</font> at the target's location after a short delay, dealing 300<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to them.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+                  "skilldesc": "Eudora calls down lightning on the target area, dealing 540<font color=\"62f8fe\"> (+1.45 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to targets at the center. A second strike then deals 270<font color=\"62f8fe\"> (+0.9 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the outer area.\n\nWhen <font color=\"a6aafb\">Thunder's Wrath</font> hits a target affected by <font color=\"a6aafb\">Superconductor</font>, it triggers a <font color=\"a6aafb\">Thunderburst</font> at the target's location after a short delay, dealing 300<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to them.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
                   "skillid": 1530,
                   "skillname": "Thunder’s Wrath",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -116,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Eudora",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c82f8ea9c76bfb38f5fa83320928e6.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -148,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Mid Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1384ce93e5bdb142ea4e5e6b9f941ff1.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1384ce93e5bdb142ea4e5e6b9f941ff1.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -189,8 +160,8 @@
             "Control",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_00844bbb210fe0884826629fb2ad5f27.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_495f8e41a10d75d893f13e24ae97846a.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "The elven mage who commands lightning at her fingertips to pierce prejudice and illuminate the path forward.",
           "tale": ""
         },
@@ -204,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             }
           ],
@@ -223,12 +194,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8143d7bbd4318d7c699908e808de885e.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a60a866ab6752a7f66766e720da987ea.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png"
               }
             }
           ],
@@ -242,12 +213,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
               }
             }
           ],
@@ -279,7 +250,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500994",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "10",
@@ -288,74 +259,45 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png",
                   "heroid": 15,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Eudora's skills inflict <font color=\"a6aafb\">Superconductor</font> for 5s on non-minion units hit and can trigger additional effects against enemies affected by <font color=\"a6aafb\">Superconductor</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4ac316bbaf343836fdc741c84ca5da45.png",
+                          "skilldesc": "Eudora's skills inflict <font color=\"a6aafb\">Superconductor</font> for 5s on non-minion units hit.\n\nHer skills can trigger additional effects against enemies affected by <font color=\"a6aafb\">Superconductor</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4ac316bbaf343836fdc741c84ca5da45.png",
                           "skillid": 1540,
                           "skillname": "Superconductor",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5   Mana Cost: 40",
-                          "skilldesc": "Eudora casts Forked Lightning in a fan-shaped area, dealing 275<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (increased to 200% against minions) to enemies within.\n\nWhen hitting targets affected by <font color=\"a6aafb\">Superconductor</font>, Eudora forms a lightning chain with the target, gaining 40% Movement Speed during the chain for up to 1s.\nThe lightning chain deals 10<font color=\"62f8fe\"> (+4% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> over time and an additional 275<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> when it ends. If this hit lands, it reduces this skill's cooldown by 50%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_17018b4270f7fd04eb235499eb629861.png",
+                          "skilldesc": "Eudora casts <font color=\"a6aafb\">Forked Lightning</font> in a fan-shaped area, dealing 275<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies within (increased to 200% against minions).\nWhen hitting a target affected by <font color=\"a6aafb\">Superconductor</font>, Eudora links herself to the target with a lightning chain and gains 40% Movement Speed for up to 1s.\nThe lightning chain deals 10<font color=\"62f8fe\"> (+0.04 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> over time and an additional 275<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> when it ends. If the final hit lands, this skill's cooldown is reduced by 50%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
                           "skillid": 1510,
                           "skillname": "Forked Lightning",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 11   Mana Cost: 80",
-                          "skilldesc": "Eudora hurls an orb of lightning at the target enemy, reducing their <font color=\"62f8fe\"><1070></font> by 10 for 1.8s, dealing 300<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, and stunning them for 1s.\n\nIf the target is affected by <font color=\"a6aafb\">Superconductor</font>, the lightning orb reduces nearby enemies' <font color=\"62f8fe\"><1070></font>, deals AOE damage centered on the target, and stuns all nearby enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee8360b2b38255f04226a627561564fe.png",
+                          "skilldesc": "Eudora hurls an orb of lightning at the target enemy, dealing 300<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>, stunning them for 1s, and reducing their <font color=\"62f8fe\">Magic Defense</font> by 10 for 1.8s.\n\nIf the target is affected by <font color=\"a6aafb\">Superconductor</font>, the lightning orb explodes, dealing 300<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target and nearby enemies, stunning them for 1s, and reducing their <font color=\"62f8fe\">Magic Defense</font> by 10 for 1.8s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
                           "skillid": 1520,
                           "skillname": "Ball Lightning",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 32   Mana Cost: 130",
-                          "skilldesc": "Eudora calls down lightning on the target area, dealing 540<font color=\"62f8fe\"> (+145% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to targets at the center. A second strike then deals 270<font color=\"62f8fe\"> (+90% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the outer area.\n\nWhen <font color=\"a6aafb\">Thunder's Wrath</font> hits a target affected by <font color=\"a6aafb\">Superconductor</font>, it triggers a <font color=\"a6aafb\">Thunderburst</font> at the target's location after a short delay, dealing 300<font color=\"62f8fe\"> (+100% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to them.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+                          "skilldesc": "Eudora calls down lightning on the target area, dealing 540<font color=\"62f8fe\"> (+1.45 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to targets at the center. A second strike then deals 270<font color=\"62f8fe\"> (+0.9 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the outer area.\n\nWhen <font color=\"a6aafb\">Thunder's Wrath</font> hits a target affected by <font color=\"a6aafb\">Superconductor</font>, it triggers a <font color=\"a6aafb\">Thunderburst</font> at the target's location after a short delay, dealing 300<font color=\"62f8fe\"> (+1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to them.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
                           "skillid": 1530,
                           "skillname": "Thunder’s Wrath",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -364,7 +306,7 @@
                   ],
                   "heroskin": null,
                   "name": "Eudora",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c82f8ea9c76bfb38f5fa83320928e6.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -396,14 +338,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Mid Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1384ce93e5bdb142ea4e5e6b9f941ff1.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1384ce93e5bdb142ea4e5e6b9f941ff1.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -437,8 +379,8 @@
                     "Control",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_00844bbb210fe0884826629fb2ad5f27.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_495f8e41a10d75d893f13e24ae97846a.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "The elven mage who commands lightning at her fingertips to pierce prejudice and illuminate the path forward.",
                   "tale": ""
                 },
@@ -452,12 +394,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     }
                   ],
@@ -471,12 +413,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8143d7bbd4318d7c699908e808de885e.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a60a866ab6752a7f66766e720da987ea.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png"
                       }
                     }
                   ],
@@ -490,12 +432,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
                       }
                     }
                   ],

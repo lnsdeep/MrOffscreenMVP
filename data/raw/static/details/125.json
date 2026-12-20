@@ -8,7 +8,7 @@
       "value": 125
     }
   ],
-  "fetched_at": "2026-11-28T17:22:10.919800+00:00",
+  "fetched_at": "2026-12-20T09:05:05.155330+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef42af5771f18c500a02",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "40",
@@ -40,84 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
           "heroid": 125,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Every time Zhuxin channels <font color=\"a6aafb\">Lantern Flare</font>, she converts the Mana spent into up to 15 <font color=\"a6aafb\">Crimson Butterflies</font> to follow her <font color=\"a6aafb\">Spirit Lantern</font>. After Zhuxin stops channeling <font color=\"a6aafb\">Lantern Flare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> will gradually disappear, each restoring 5% of her Max Mana.\nZhuxin has a naturally high base Max Mana, but it doesn't scale with her level.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_43020fccd51aa7420c2c8b76a2cdb4fe.png",
+                  "skilldesc": "Each time Zhuxin hits a target while channeling <font color=\"a6aafb\">Lantern Flare</font>, the Mana spent is converted into <font color=\"a6aafb\">Crimson Butterflies</font> that follow her <font color=\"a6aafb\">Spirit Lantern</font> (up to 15).\nWhen she stops channeling <font color=\"a6aafb\">Lantern Flare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> gradually disappear, each restoring 5% of her Max Mana.\n\nZhuxin has high base Max Mana, but it does not increase with level.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_43020fccd51aa7420c2c8b76a2cdb4fe.png",
                   "skillid": 12540,
                   "skillname": "Crimson Butterflies",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12   Mana Cost: 100",
-                  "skilldesc": "Zhuxin deals 150<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in a fan-shaped area and applies 1 stack(s) of <font color=\"a6aafb\">Soul Snare</font>. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_155343c85c52dfccbf7697d353e115bd.png",
+                  "skilldesc": "Zhuxin deals 150<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in a fan-shaped area and applies 1 stack(s) of <font color=\"a6aafb\">Soul Snare</font>. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_155343c85c52dfccbf7697d353e115bd.png",
                   "skillid": 12550,
                   "skillname": "Fluttering Grace",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 0.5",
-                  "skilldesc": "<font color=\"a6aafb\">Hold</font>: Hold the skill button to move the <font color=\"a6aafb\">Spirit Lantern</font>. It deals 35<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in range every 0.33s (Magic Bonus increases to 60% against minions) and applies <font color=\"a6aafb\">Soul Snare</font> to enemy heroes hit. When an enemy hero reaches 10 stacks of <font color=\"a6aafb\">Soul Snare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> capture them, pulling them airborne for 1s.\n\n<font color=\"a6aafb\">Release</font>: Throw all captured enemies to the target location, dealing 200<font color=\"62f8fe\"> (+150% Total Magic Power)</font> (+ 10% captured target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to all enemies in the area. If an enemy is hit multiple times, subsequent damage decays by 80%.\n\nAfter a target is captured, <font color=\"a6aafb\">Soul Snare</font> cannot stack on them again for 4s. During this time, this skill deals 15% extra damage to that target.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0eb6ec4236fd89a8ea6041edf0868569.png",
+                  "skilldesc": "<font color=\"a6aafb\">Hold</font>: Hold the skill button to move the <font color=\"a6aafb\">Spirit Lantern</font>. It deals 35<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in range every 0.33s (Magic Bonus increases to 60% against minions) and applies <font color=\"a6aafb\">Soul Snare</font> to enemy heroes hit. When an enemy hero reaches 10 stacks of <font color=\"a6aafb\">Soul Snare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> capture them, pulling them airborne for 1s.\n\n<font color=\"a6aafb\">Release</font>: Throw all captured enemies to the target location, dealing 200<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> (+ 10% captured target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to all enemies in the area. If an enemy is hit multiple times, subsequent damage decays by 80%.\n\nAfter a target is captured, <font color=\"a6aafb\">Soul Snare</font> cannot stack on them again for 4s. During this time, this skill deals 15% extra damage to that target.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb6ec4236fd89a8ea6041edf0868569.png",
                   "skillid": 12510,
                   "skillname": "Lantern Flare",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 60   Mana Cost: 200",
-                  "skilldesc": "Zhuxin blinks to the target location, gaining a 400<font color=\"62f8fe\"> (+100% Total Magic Power)</font> shield and creating a field for 6s. The field deals 30<font color=\"62f8fe\"> (+10% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and applies 1 stack of <font color=\"a6aafb\">Soul Snare</font> to nearby enemies every 0.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a6ca23dff19dee8f2f26740ce29b47a9.png",
+                  "skilldesc": "Zhuxin blinks to the target location, gaining a 400<font color=\"62f8fe\"> (+1 Total Magic Power)</font> shield and creating a field for 6s. The field deals 30<font color=\"62f8fe\"> (+0.1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and applies 1 stack of <font color=\"a6aafb\">Soul Snare</font> to nearby enemies every 0.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a6ca23dff19dee8f2f26740ce29b47a9.png",
                   "skillid": 12530,
                   "skillname": "Crimson Beacon",
-                  "skilltag": [
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Zhuxin",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8991b456c4482e7170422f3d77d16b00.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Mid Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,8 +160,8 @@
             "Damage",
             "Crowd Control"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8b6a9cadd1c781a56ae68b2a1ebe8d8f.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_999ac33ac284f6dc38a5f5ae7a6921b8.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "A mysterious young woman who guides the ember butterflies using her Lantern of Spirits.",
           "tale": ""
         },
@@ -215,17 +176,17 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             }
           ],
@@ -240,12 +201,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
               }
             }
           ],
@@ -259,12 +220,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
               }
             }
           ],
@@ -296,7 +257,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef42af5771f18c500a02",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "40",
@@ -305,84 +266,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
                   "heroid": 125,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Every time Zhuxin channels <font color=\"a6aafb\">Lantern Flare</font>, she converts the Mana spent into up to 15 <font color=\"a6aafb\">Crimson Butterflies</font> to follow her <font color=\"a6aafb\">Spirit Lantern</font>. After Zhuxin stops channeling <font color=\"a6aafb\">Lantern Flare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> will gradually disappear, each restoring 5% of her Max Mana.\nZhuxin has a naturally high base Max Mana, but it doesn't scale with her level.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_43020fccd51aa7420c2c8b76a2cdb4fe.png",
+                          "skilldesc": "Each time Zhuxin hits a target while channeling <font color=\"a6aafb\">Lantern Flare</font>, the Mana spent is converted into <font color=\"a6aafb\">Crimson Butterflies</font> that follow her <font color=\"a6aafb\">Spirit Lantern</font> (up to 15).\nWhen she stops channeling <font color=\"a6aafb\">Lantern Flare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> gradually disappear, each restoring 5% of her Max Mana.\n\nZhuxin has high base Max Mana, but it does not increase with level.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_43020fccd51aa7420c2c8b76a2cdb4fe.png",
                           "skillid": 12540,
                           "skillname": "Crimson Butterflies",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12   Mana Cost: 100",
-                          "skilldesc": "Zhuxin deals 150<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in a fan-shaped area and applies 1 stack(s) of <font color=\"a6aafb\">Soul Snare</font>. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_155343c85c52dfccbf7697d353e115bd.png",
+                          "skilldesc": "Zhuxin deals 150<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in a fan-shaped area and applies 1 stack(s) of <font color=\"a6aafb\">Soul Snare</font>. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_155343c85c52dfccbf7697d353e115bd.png",
                           "skillid": 12550,
                           "skillname": "Fluttering Grace",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 0.5",
-                          "skilldesc": "<font color=\"a6aafb\">Hold</font>: Hold the skill button to move the <font color=\"a6aafb\">Spirit Lantern</font>. It deals 35<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in range every 0.33s (Magic Bonus increases to 60% against minions) and applies <font color=\"a6aafb\">Soul Snare</font> to enemy heroes hit. When an enemy hero reaches 10 stacks of <font color=\"a6aafb\">Soul Snare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> capture them, pulling them airborne for 1s.\n\n<font color=\"a6aafb\">Release</font>: Throw all captured enemies to the target location, dealing 200<font color=\"62f8fe\"> (+150% Total Magic Power)</font> (+ 10% captured target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to all enemies in the area. If an enemy is hit multiple times, subsequent damage decays by 80%.\n\nAfter a target is captured, <font color=\"a6aafb\">Soul Snare</font> cannot stack on them again for 4s. During this time, this skill deals 15% extra damage to that target.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0eb6ec4236fd89a8ea6041edf0868569.png",
+                          "skilldesc": "<font color=\"a6aafb\">Hold</font>: Hold the skill button to move the <font color=\"a6aafb\">Spirit Lantern</font>. It deals 35<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to all enemies in range every 0.33s (Magic Bonus increases to 60% against minions) and applies <font color=\"a6aafb\">Soul Snare</font> to enemy heroes hit. When an enemy hero reaches 10 stacks of <font color=\"a6aafb\">Soul Snare</font>, the <font color=\"a6aafb\">Crimson Butterflies</font> capture them, pulling them airborne for 1s.\n\n<font color=\"a6aafb\">Release</font>: Throw all captured enemies to the target location, dealing 200<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> (+ 10% captured target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to all enemies in the area. If an enemy is hit multiple times, subsequent damage decays by 80%.\n\nAfter a target is captured, <font color=\"a6aafb\">Soul Snare</font> cannot stack on them again for 4s. During this time, this skill deals 15% extra damage to that target.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb6ec4236fd89a8ea6041edf0868569.png",
                           "skillid": 12510,
                           "skillname": "Lantern Flare",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 60   Mana Cost: 200",
-                          "skilldesc": "Zhuxin blinks to the target location, gaining a 400<font color=\"62f8fe\"> (+100% Total Magic Power)</font> shield and creating a field for 6s. The field deals 30<font color=\"62f8fe\"> (+10% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and applies 1 stack of <font color=\"a6aafb\">Soul Snare</font> to nearby enemies every 0.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a6ca23dff19dee8f2f26740ce29b47a9.png",
+                          "skilldesc": "Zhuxin blinks to the target location, gaining a 400<font color=\"62f8fe\"> (+1 Total Magic Power)</font> shield and creating a field for 6s. The field deals 30<font color=\"62f8fe\"> (+0.1 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and applies 1 stack of <font color=\"a6aafb\">Soul Snare</font> to nearby enemies every 0.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a6ca23dff19dee8f2f26740ce29b47a9.png",
                           "skillid": 12530,
                           "skillname": "Crimson Beacon",
-                          "skilltag": [
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -391,7 +313,7 @@
                   ],
                   "heroskin": null,
                   "name": "Zhuxin",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8991b456c4482e7170422f3d77d16b00.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -423,14 +345,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Mid Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -464,8 +386,8 @@
                     "Damage",
                     "Crowd Control"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8b6a9cadd1c781a56ae68b2a1ebe8d8f.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_999ac33ac284f6dc38a5f5ae7a6921b8.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "A mysterious young woman who guides the ember butterflies using her Lantern of Spirits.",
                   "tale": ""
                 },
@@ -480,17 +402,17 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     }
                   ],
@@ -505,12 +427,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
                       }
                     }
                   ],
@@ -524,12 +446,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
                       }
                     }
                   ],

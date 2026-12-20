@@ -8,7 +8,7 @@
       "value": 55
     }
   ],
-  "fetched_at": "2026-11-28T17:20:39.294541+00:00",
+  "fetched_at": "2026-12-20T09:03:24.871852+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009bf",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
           "heroid": 55,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%). When she's attached to an allied hero, the Movement Speed boost is transferred to the allied hero.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a43559c89c118c816b669fa49b45e76f.png",
+                  "skilldesc": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%).\nWhile attached to an allied hero, this Movement Speed boost applies to that hero.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a43559c89c118c816b669fa49b45e76f.png",
                   "skillid": 5540,
                   "skillname": "Smart Heart",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 2   Mana Cost: 60",
-                  "skilldesc": "Angela sends <font color=\"a6aafb\">Love Waves</font> in the target direction, dealing 170<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, revealing their positions briefly, and applying a stack of <font color=\"a6aafb\">Lover's Mark</font> (up to 5 stacks). Each stack of <font color=\"a6aafb\">Lover's Mark</font> increases the damage by 20% and slows enemies hit by 8% for 3s.\n<font color=\"a6aafb\">Love Waves</font> also restore 150<font color=\"62f8fe\"> (+75% Total Magic Power)</font> HP to allied heroes hit. Angela can store up to 5 charges of this skill, and the charge time is affected by Cooldown Reduction.\n<font color=\"a6aafb\">When attached to allies, this skill's cooldown is reduced by 50%.</font>",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6f7b56ae09ae397b07ad30d8c94164ae.png",
+                  "skilldesc": "Angela sends <font color=\"a6aafb\">Love Waves</font> in the target direction, dealing 170<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, briefly revealing their positions, and applying a stack of <font color=\"a6aafb\">Lover's Mark</font> (up to 5 stacks). Each <font color=\"a6aafb\">Lover's Mark</font> stack lasts 3s, increases damage by 20% and slows enemies hit by 8%. The wave also recovers 150<font color=\"62f8fe\"> (+0.75 Total Magic Power)</font> HP for allied heroes hit. Each recharge grants 1 charge, with up to 5 charges stored. Recharge time is affected by Cooldown Reduction.\n\nWhen <font color=\"a6aafb\">attached</font> to allies, this skill's cooldown is reduced by 50%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6f7b56ae09ae397b07ad30d8c94164ae.png",
                   "skillid": 5510,
                   "skillname": "Love Waves",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 13   Mana Cost: 90",
-                  "skilldesc": "Angela launches a <font color=\"a6aafb\">Puppet String</font> at the target enemy (excluding minions), dealing 300<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and gradually slowing them by up to 80%. If the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n\nEach stack of <font color=\"a6aafb\">Lover's Mark</font> increases the final damage by 20%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0f32c780347021165ab869944f1c981c.png",
+                  "skilldesc": "Angela launches a <font color=\"a6aafb\">Puppet String</font> at the target enemy (excluding minions), dealing 300<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. The string gradually slows the target by up to 80%.\nIf the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nEach stack of <font color=\"a6aafb\">Lover's Mark</font> increases the final damage by 20%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f32c780347021165ab869944f1c981c.png",
                   "skillid": 5520,
                   "skillname": "Puppet-on-a-String",
-                  "skilltag": [
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 60   Mana Cost: 100",
-                  "skilldesc": "Angela begins channeling, applying a 600<font color=\"62f8fe\"> (+150% Total Magic Power)</font> shield to the target allied hero regardless of distance. <font color=\"a6aafb\">Once attached to an ally, the shield remains until detached.</font> After the channeling is complete, she attaches herself to the allied hero for 20s, <font color=\"a6aafb\">during which she can cast skills at zero Mana cost</font>.\nAngela can cast this skill again to cancel the channeling or detach herself from the allied hero. The attaching state will end early if the allied hero is killed.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1c3f421da66e26aa3e0d8749f9f39de.png",
+                  "skilldesc": "Angela begins channeling, applying a 600<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield to the target allied hero regardless of distance. Once attached to an ally, the shield remains until detached. After channeling, she attaches herself to the allied hero for 20s, during which she can cast all skills at zero Mana cost.\n\n<font color=\"a6aafb\">Use Again</font>: Angela detaches from the allied hero. The attaching state ends early if the allied hero is killed.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1c3f421da66e26aa3e0d8749f9f39de.png",
                   "skillid": 5530,
                   "skillname": "Heartguard",
-                  "skilltag": [
-                    {
-                      "tagid": 73,
-                      "tagname": "Attach",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Angela",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_07643d046530288eb0ff56f13b5e31dd.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -160,14 +121,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a815a3adad8df99481700c84abaf3c41.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a815a3adad8df99481700c84abaf3c41.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -201,9 +162,9 @@
             "Guard",
             "Support"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_de614a9c4390c722d08ff6c8902025d2.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_187b8452435b469e8867e8fb2d387a5b.jpg",
-          "story": "Artificial human made in Laboratory 1718.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A kindhearted, self-aware android girl determined to find the creator she calls her father.",
           "tale": ""
         },
         "id": 100431,
@@ -216,12 +177,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
               }
             },
             0
@@ -237,12 +198,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             0,
@@ -260,12 +221,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
               }
             },
             0,
@@ -300,7 +261,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009bf",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -309,84 +270,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
                   "heroid": 55,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%). When she's attached to an allied hero, the Movement Speed boost is transferred to the allied hero.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a43559c89c118c816b669fa49b45e76f.png",
+                          "skilldesc": "Angela gains 5% extra Movement Speed for 4s each time she casts a skill (up to 20%).\nWhile attached to an allied hero, this Movement Speed boost applies to that hero.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a43559c89c118c816b669fa49b45e76f.png",
                           "skillid": 5540,
                           "skillname": "Smart Heart",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 2   Mana Cost: 60",
-                          "skilldesc": "Angela sends <font color=\"a6aafb\">Love Waves</font> in the target direction, dealing 170<font color=\"62f8fe\"> (+80% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, revealing their positions briefly, and applying a stack of <font color=\"a6aafb\">Lover's Mark</font> (up to 5 stacks). Each stack of <font color=\"a6aafb\">Lover's Mark</font> increases the damage by 20% and slows enemies hit by 8% for 3s.\n<font color=\"a6aafb\">Love Waves</font> also restore 150<font color=\"62f8fe\"> (+75% Total Magic Power)</font> HP to allied heroes hit. Angela can store up to 5 charges of this skill, and the charge time is affected by Cooldown Reduction.\n<font color=\"a6aafb\">When attached to allies, this skill's cooldown is reduced by 50%.</font>",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6f7b56ae09ae397b07ad30d8c94164ae.png",
+                          "skilldesc": "Angela sends <font color=\"a6aafb\">Love Waves</font> in the target direction, dealing 170<font color=\"62f8fe\"> (+0.8 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, briefly revealing their positions, and applying a stack of <font color=\"a6aafb\">Lover's Mark</font> (up to 5 stacks). Each <font color=\"a6aafb\">Lover's Mark</font> stack lasts 3s, increases damage by 20% and slows enemies hit by 8%. The wave also recovers 150<font color=\"62f8fe\"> (+0.75 Total Magic Power)</font> HP for allied heroes hit. Each recharge grants 1 charge, with up to 5 charges stored. Recharge time is affected by Cooldown Reduction.\n\nWhen <font color=\"a6aafb\">attached</font> to allies, this skill's cooldown is reduced by 50%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6f7b56ae09ae397b07ad30d8c94164ae.png",
                           "skillid": 5510,
                           "skillname": "Love Waves",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 13   Mana Cost: 90",
-                          "skilldesc": "Angela launches a <font color=\"a6aafb\">Puppet String</font> at the target enemy (excluding minions), dealing 300<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and gradually slowing them by up to 80%. If the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\n\nEach stack of <font color=\"a6aafb\">Lover's Mark</font> increases the final damage by 20%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0f32c780347021165ab869944f1c981c.png",
+                          "skilldesc": "Angela launches a <font color=\"a6aafb\">Puppet String</font> at the target enemy (excluding minions), dealing 300<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. The string gradually slows the target by up to 80%.\nIf the enemy is still connected to the string after 3s, they'll be immobilized for 1.5s and take 450<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>.\nEach stack of <font color=\"a6aafb\">Lover's Mark</font> increases the final damage by 20%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f32c780347021165ab869944f1c981c.png",
                           "skillid": 5520,
                           "skillname": "Puppet-on-a-String",
-                          "skilltag": [
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 60   Mana Cost: 100",
-                          "skilldesc": "Angela begins channeling, applying a 600<font color=\"62f8fe\"> (+150% Total Magic Power)</font> shield to the target allied hero regardless of distance. <font color=\"a6aafb\">Once attached to an ally, the shield remains until detached.</font> After the channeling is complete, she attaches herself to the allied hero for 20s, <font color=\"a6aafb\">during which she can cast skills at zero Mana cost</font>.\nAngela can cast this skill again to cancel the channeling or detach herself from the allied hero. The attaching state will end early if the allied hero is killed.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1c3f421da66e26aa3e0d8749f9f39de.png",
+                          "skilldesc": "Angela begins channeling, applying a 600<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield to the target allied hero regardless of distance. Once attached to an ally, the shield remains until detached. After channeling, she attaches herself to the allied hero for 20s, during which she can cast all skills at zero Mana cost.\n\n<font color=\"a6aafb\">Use Again</font>: Angela detaches from the allied hero. The attaching state ends early if the allied hero is killed.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1c3f421da66e26aa3e0d8749f9f39de.png",
                           "skillid": 5530,
                           "skillname": "Heartguard",
-                          "skilltag": [
-                            {
-                              "tagid": 73,
-                              "tagname": "Attach",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -395,7 +317,7 @@
                   ],
                   "heroskin": null,
                   "name": "Angela",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_07643d046530288eb0ff56f13b5e31dd.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -429,14 +351,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a815a3adad8df99481700c84abaf3c41.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d478b40eec7ae1c15a03c2ef5db20f05.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a815a3adad8df99481700c84abaf3c41.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -470,9 +392,9 @@
                     "Guard",
                     "Support"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_de614a9c4390c722d08ff6c8902025d2.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_187b8452435b469e8867e8fb2d387a5b.jpg",
-                  "story": "Artificial human made in Laboratory 1718.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A kindhearted, self-aware android girl determined to find the creator she calls her father.",
                   "tale": ""
                 },
                 "id": 100431,
@@ -485,12 +407,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
                       }
                     },
                     0
@@ -506,12 +428,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     0,
@@ -529,12 +451,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
                       }
                     },
                     0,

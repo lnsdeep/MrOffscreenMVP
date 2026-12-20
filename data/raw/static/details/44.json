@@ -8,7 +8,7 @@
       "value": 44
     }
   ],
-  "fetched_at": "2026-11-28T17:20:26.211932+00:00",
+  "fetched_at": "2026-12-20T09:03:08.568646+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009b1",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "90",
@@ -40,84 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
           "heroid": 44,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Grock gains a shield equal to 14% <font color=\"26e407\"><1005></font> and empowers the next Basic Attack to deal 4<font color=\"26e407\"> (+2% Total Physical Defense)</font>% target's <font color=\"26e407\"><1005></font> <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain.\nGrock's skills cannot be interrupted, and he gains 30<font color=\"ffe63c\"> (+6*Hero Level)</font>% extra <font color=\"fba51f\"><1060></font> while the shield is active.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bb06fa77cd649eff0cc061706e029182.png",
+                  "skilldesc": "Grock gains a shield equal to 14% of his <font color=\"26e407\">Max HP</font> and empowers his next Basic Attack to deal 4<font color=\"26e407\"> (+0.02 Total Physical Defense)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain.\n\nGrock's skills cannot be interrupted by any control effects, and he gains 30<font color=\"ffe63c\"> (+6*Hero Level)</font> extra <font color=\"fba51f\">Physical Defense</font> while the shield is active.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bb06fa77cd649eff0cc061706e029182.png",
                   "skillid": 4440,
                   "skillname": "Bastion of Stone",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Grock strikes forward with massive force, dealing 240<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Enemies with obstacles behind them are knocked back into the obstacle, knocked airborne, and take 4<font color=\"26e407\"> (+2% Total Physical Defense)</font>% <font color=\"26e407\"><1005></font> extra <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). If there are no obstacles behind, enemies are only knocked back slightly.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4b1b8b21935b3455b44981f2a01404d.png",
+                  "skilldesc": "Grock strikes forward with massive force, dealing 240<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies.\n\nEnemies with an obstacle behind them are knocked back into it, knocked airborne, and take 4<font color=\"26e407\"> (+0.02 Total Physical Defense)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units).\n\nWithout an obstacle behind them, enemies are only knocked back slightly.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4b1b8b21935b3455b44981f2a01404d.png",
                   "skillid": 4410,
                   "skillname": "Mighty Swing",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 14",
-                  "skilldesc": "After a brief delay, Grock summons a stone wall in the target area, dealing 100<font color=\"fba51f\"> (+60% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies towards him.\n<font color=\"a6aafb\">Use Again</font>: Cancel the wall early.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e19cfc03bbe289fccbfc89a1ef6668be.png",
+                  "skilldesc": "After a brief delay, Grock summons a stone wall in the target area, dealing 100<font color=\"fba51f\"> (+0.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and knocking them toward him.\n\n<font color=\"a6aafb\">Use Again</font>: Grock removes the wall early.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e19cfc03bbe289fccbfc89a1ef6668be.png",
                   "skillid": 4420,
                   "skillname": "Earthen Rampart",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 55",
-                  "skilldesc": "Grock charges forward and gains Control Immunity, dealing 100<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path. Upon hitting terrain, he immediately stops and triggers a massive explosion that knocks nearby enemies airborne for 1s and deals 650<font color=\"fba51f\"> (+300% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If this skill doesn't hit terrain, 50% of its cooldown is refunded.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5226d8dc97b10a6a1a2416b3957dfc7f.png",
+                  "skilldesc": "Grock charges forward with Control Immunity, dealing 100<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path.\n\nUpon hitting terrain, he immediately stops and triggers a massive explosion, dealing 650<font color=\"fba51f\"> (+3 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for 1s.\n\nIf this skill does not hit terrain, 50% of its cooldown is refunded.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5226d8dc97b10a6a1a2416b3957dfc7f.png",
                   "skillid": 4430,
                   "skillname": "Tectonic Charge",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Grock",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b6bfa6adbe8c282a0b83f3f3a5bd85c7.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,15 +119,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_517b20f98bf1859bc57f5cc1b477b0e8.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_517b20f98bf1859bc57f5cc1b477b0e8.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfbc613093b976b4a949",
@@ -219,8 +180,8 @@
             "Crowd Control",
             "Initiator"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_b1963659b31149ae0d4640ff2ad6a6cd.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f064f515b11a4ceb3490124d2b08bd86.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "Stone man awakened from sleep.",
           "tale": ""
         },
@@ -234,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             }
           ],
@@ -253,12 +214,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             }
           ],
@@ -272,12 +233,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
               }
             }
           ],
@@ -308,7 +269,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009b1",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "90",
@@ -317,84 +278,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
                   "heroid": 44,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Grock gains a shield equal to 14% <font color=\"26e407\"><1005></font> and empowers the next Basic Attack to deal 4<font color=\"26e407\"> (+2% Total Physical Defense)</font>% target's <font color=\"26e407\"><1005></font> <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain.\nGrock's skills cannot be interrupted, and he gains 30<font color=\"ffe63c\"> (+6*Hero Level)</font>% extra <font color=\"fba51f\"><1060></font> while the shield is active.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bb06fa77cd649eff0cc061706e029182.png",
+                          "skilldesc": "Grock gains a shield equal to 14% of his <font color=\"26e407\">Max HP</font> and empowers his next Basic Attack to deal 4<font color=\"26e407\"> (+0.02 Total Physical Defense)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). Cooldown: 18s - 12s (decreases with level). This cooldown is reduced by 200% when near terrain.\n\nGrock's skills cannot be interrupted by any control effects, and he gains 30<font color=\"ffe63c\"> (+6*Hero Level)</font> extra <font color=\"fba51f\">Physical Defense</font> while the shield is active.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bb06fa77cd649eff0cc061706e029182.png",
                           "skillid": 4440,
                           "skillname": "Bastion of Stone",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Grock strikes forward with massive force, dealing 240<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. Enemies with obstacles behind them are knocked back into the obstacle, knocked airborne, and take 4<font color=\"26e407\"> (+2% Total Physical Defense)</font>% <font color=\"26e407\"><1005></font> extra <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units). If there are no obstacles behind, enemies are only knocked back slightly.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4b1b8b21935b3455b44981f2a01404d.png",
+                          "skilldesc": "Grock strikes forward with massive force, dealing 240<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies.\n\nEnemies with an obstacle behind them are knocked back into it, knocked airborne, and take 4<font color=\"26e407\"> (+0.02 Total Physical Defense)</font>% of the target's <font color=\"26e407\">Max HP</font> as <font color=\"fb1f1f\">Physical Damage</font> (capped at 300<font color=\"ffe63c\"> (+20*Hero Level)</font> against non-hero units).\n\nWithout an obstacle behind them, enemies are only knocked back slightly.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4b1b8b21935b3455b44981f2a01404d.png",
                           "skillid": 4410,
                           "skillname": "Mighty Swing",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 14",
-                          "skilldesc": "After a brief delay, Grock summons a stone wall in the target area, dealing 100<font color=\"fba51f\"> (+60% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and knocking enemies towards him.\n<font color=\"a6aafb\">Use Again</font>: Cancel the wall early.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e19cfc03bbe289fccbfc89a1ef6668be.png",
+                          "skilldesc": "After a brief delay, Grock summons a stone wall in the target area, dealing 100<font color=\"fba51f\"> (+0.6 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within and knocking them toward him.\n\n<font color=\"a6aafb\">Use Again</font>: Grock removes the wall early.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e19cfc03bbe289fccbfc89a1ef6668be.png",
                           "skillid": 4420,
                           "skillname": "Earthen Rampart",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 55",
-                          "skilldesc": "Grock charges forward and gains Control Immunity, dealing 100<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path. Upon hitting terrain, he immediately stops and triggers a massive explosion that knocks nearby enemies airborne for 1s and deals 650<font color=\"fba51f\"> (+300% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>. If this skill doesn't hit terrain, 50% of its cooldown is refunded.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5226d8dc97b10a6a1a2416b3957dfc7f.png",
+                          "skilldesc": "Grock charges forward with Control Immunity, dealing 100<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in his path.\n\nUpon hitting terrain, he immediately stops and triggers a massive explosion, dealing 650<font color=\"fba51f\"> (+3 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for 1s.\n\nIf this skill does not hit terrain, 50% of its cooldown is refunded.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5226d8dc97b10a6a1a2416b3957dfc7f.png",
                           "skillid": 4430,
                           "skillname": "Tectonic Charge",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -403,7 +325,7 @@
                   ],
                   "heroskin": null,
                   "name": "Grock",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b6bfa6adbe8c282a0b83f3f3a5bd85c7.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -435,15 +357,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_517b20f98bf1859bc57f5cc1b477b0e8.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_517b20f98bf1859bc57f5cc1b477b0e8.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfbc613093b976b4a949",
@@ -496,8 +418,8 @@
                     "Crowd Control",
                     "Initiator"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_b1963659b31149ae0d4640ff2ad6a6cd.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_f064f515b11a4ceb3490124d2b08bd86.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "Stone man awakened from sleep.",
                   "tale": ""
                 },
@@ -511,12 +433,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     }
                   ],
@@ -530,12 +452,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     }
                   ],
@@ -549,12 +471,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
                       }
                     }
                   ],

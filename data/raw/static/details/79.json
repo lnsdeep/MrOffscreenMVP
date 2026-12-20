@@ -8,7 +8,7 @@
       "value": 79
     }
   ],
-  "fetched_at": "2026-11-28T17:21:12.106535+00:00",
+  "fetched_at": "2026-12-20T09:03:57.365109+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009d6",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7729262d5b4abdc34ae5181e964c235.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png",
           "heroid": 79,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Granger's unique Demon Hunting <font color=\"a6aafb\">Gun</font> and <font color=\"a6aafb\">Cannon</font> are powered by Demonic Energy. Both his weapons start with 800 max Energy. His <font color=\"a6aafb\">Gun</font> restores 8% Energy per second while his <font color=\"a6aafb\">Cannon</font> restores 2% Energy per second. Killing a Minion / Creep permanently increases their max Energy by 6 / 6, and instantly restores their Energy by 5% / 5%, respectively. Each kill or assist on an enemy hero permanently increases both weapons' max Energy by 12 and instantly restores 10% Energy.\n\nEvery 1% Cooldown Reduction converts to 2 <font color=\"fba51f\"><1020></font>. Demonic Energy costs are not affected by Energy Cost Reduction.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bc047a2c81d46bab9fbb33613806eb2d.png",
+                  "skilldesc": "Granger's unique Demon Hunting <font color=\"a6aafb\">Gun</font> and <font color=\"a6aafb\">Cannon</font> are powered by Demonic Energy. Both his weapons start with 800 max Energy. His <font color=\"a6aafb\">Gun</font> restores 8% Energy per second while his <font color=\"a6aafb\">Cannon</font> restores 2% Energy per second. Killing a Minion / Creep permanently increases their max Energy by 6 / 6, and instantly restores their Energy by 5% / 5%, respectively. Each kill or assist on an enemy hero permanently increases both weapons' max Energy by 12 and instantly restores 10% Energy.\n\nEvery 1% Cooldown Reduction converts to 2 <font color=\"fba51f\">Physical Attack</font>. Demonic Energy costs are not affected by Energy Cost Reduction.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bc047a2c81d46bab9fbb33613806eb2d.png",
                   "skillid": 7940,
                   "skillname": "Capriccio",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 0.3",
-                  "skilldesc": "Granger rapidly fires 6 shot(s) with his <font color=\"a6aafb\">Gun</font>, with each shot dealing 60<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and consuming 70 <font color=\"a6aafb\">Gun</font> Energy. The last shot is guaranteed to Crit. While firing, Granger's Movement Speed is increased by 10%.\n\nGranger stops firing when he runs out of Energy, or when the skill is cast again. <font color=\"a6aafb\">Rhapsody</font> has no cooldown and can be cast once his <font color=\"a6aafb\">Gun</font> Energy is over 420.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d4dbe5a7f0b4f112e719be3024cf8b0.png",
+                  "skilldesc": "Granger rapidly fires 6 shot(s) with his <font color=\"a6aafb\">Gun</font>, with each shot dealing 60<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and consuming 70 <font color=\"a6aafb\">Gun</font> Energy. The last shot is guaranteed to Crit. While firing, Granger's Movement Speed is increased by 10%.\n\nGranger stops firing when he runs out of Energy, or when the skill is cast again. <font color=\"a6aafb\">Rhapsody</font> has no cooldown and can be cast once his <font color=\"a6aafb\">Gun</font> Energy is over 420.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d4dbe5a7f0b4f112e719be3024cf8b0.png",
                   "skillid": 7910,
                   "skillname": "Rhapsody",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
                   "skilldesc": "Granger uses his Demon Hunter agility to dash in the target direction, instantly restoring 15% Energy for his <font color=\"a6aafb\">Gun</font>.\n\n<font color=\"a6aafb\">Rondo</font> can be cast while channeling <font color=\"a6aafb\">Rhapsody</font>. Each time <font color=\"a6aafb\">Rhapsody</font> hits an enemy, <font color=\"a6aafb\">Rondo's</font> Cooldown is reduced by 0.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a33c876aa83af3bed09b1e6a8d16f638.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a33c876aa83af3bed09b1e6a8d16f638.png",
                   "skillid": 7920,
                   "skillname": "Rondo",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 0.6   Energy Cost: 250",
-                  "skilldesc": "Granger fires his <font color=\"a6aafb\">Cannon</font> in the target direction, dealing 150<font color=\"fba51f\"> (+110% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and other targets in the blast radius. Targets hit will be briefly slowed. Granger can roll in the Joystick's direction after each shot.\n<font color=\"a6aafb\">Death Sonata</font> can be cast while firing <font color=\"a6aafb\">Rhapsody</font>. <font color=\"a6aafb\">Death Sonata</font> has a brief cooldown and consumes 250 of Granger's <font color=\"a6aafb\">Cannon</font> Energy per shot.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_228164a926a169586aec6f69aa68a128.png",
+                  "skilldesc": "Granger fires his <font color=\"a6aafb\">Cannon</font> in the target direction, dealing 150<font color=\"fba51f\"> (+1.1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and other targets in the blast radius. Targets hit will be briefly slowed. Granger can roll in the Joystick's direction after each shot.\n<font color=\"a6aafb\">Death Sonata</font> can be cast while firing <font color=\"a6aafb\">Rhapsody</font>. <font color=\"a6aafb\">Death Sonata</font> has a brief cooldown and consumes 250 of Granger's <font color=\"a6aafb\">Cannon</font> Energy per shot.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_228164a926a169586aec6f69aa68a128.png",
                   "skillid": 7930,
                   "skillname": "Death Sonata",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Granger",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f44e2457fb0f3539937c6a181e5dcbc4.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9ed57f48f91012fd110935258cd1ab61.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9ed57f48f91012fd110935258cd1ab61.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Burst",
             "Finisher"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_3342c4916fa8afc548bf6f5dc137ef26.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_210fbb68eac6f90b1b14b05e8334cca8.jpg",
-          "story": "A mysterious demon hunter that operates outside the conventions of the Church of Light. Always seen with a violin case in hand, he hunts down demons with his two soul-devouring weapons.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A demon hunter who turns monsters' screams into a requiem.",
           "tale": ""
         },
         "id": 100454,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
               }
             },
             0,
@@ -298,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009d6",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -307,84 +268,45 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7729262d5b4abdc34ae5181e964c235.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png",
                   "heroid": 79,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Granger's unique Demon Hunting <font color=\"a6aafb\">Gun</font> and <font color=\"a6aafb\">Cannon</font> are powered by Demonic Energy. Both his weapons start with 800 max Energy. His <font color=\"a6aafb\">Gun</font> restores 8% Energy per second while his <font color=\"a6aafb\">Cannon</font> restores 2% Energy per second. Killing a Minion / Creep permanently increases their max Energy by 6 / 6, and instantly restores their Energy by 5% / 5%, respectively. Each kill or assist on an enemy hero permanently increases both weapons' max Energy by 12 and instantly restores 10% Energy.\n\nEvery 1% Cooldown Reduction converts to 2 <font color=\"fba51f\"><1020></font>. Demonic Energy costs are not affected by Energy Cost Reduction.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bc047a2c81d46bab9fbb33613806eb2d.png",
+                          "skilldesc": "Granger's unique Demon Hunting <font color=\"a6aafb\">Gun</font> and <font color=\"a6aafb\">Cannon</font> are powered by Demonic Energy. Both his weapons start with 800 max Energy. His <font color=\"a6aafb\">Gun</font> restores 8% Energy per second while his <font color=\"a6aafb\">Cannon</font> restores 2% Energy per second. Killing a Minion / Creep permanently increases their max Energy by 6 / 6, and instantly restores their Energy by 5% / 5%, respectively. Each kill or assist on an enemy hero permanently increases both weapons' max Energy by 12 and instantly restores 10% Energy.\n\nEvery 1% Cooldown Reduction converts to 2 <font color=\"fba51f\">Physical Attack</font>. Demonic Energy costs are not affected by Energy Cost Reduction.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bc047a2c81d46bab9fbb33613806eb2d.png",
                           "skillid": 7940,
                           "skillname": "Capriccio",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 0.3",
-                          "skilldesc": "Granger rapidly fires 6 shot(s) with his <font color=\"a6aafb\">Gun</font>, with each shot dealing 60<font color=\"fba51f\"> (+45% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and consuming 70 <font color=\"a6aafb\">Gun</font> Energy. The last shot is guaranteed to Crit. While firing, Granger's Movement Speed is increased by 10%.\n\nGranger stops firing when he runs out of Energy, or when the skill is cast again. <font color=\"a6aafb\">Rhapsody</font> has no cooldown and can be cast once his <font color=\"a6aafb\">Gun</font> Energy is over 420.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d4dbe5a7f0b4f112e719be3024cf8b0.png",
+                          "skilldesc": "Granger rapidly fires 6 shot(s) with his <font color=\"a6aafb\">Gun</font>, with each shot dealing 60<font color=\"fba51f\"> (+0.45 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and consuming 70 <font color=\"a6aafb\">Gun</font> Energy. The last shot is guaranteed to Crit. While firing, Granger's Movement Speed is increased by 10%.\n\nGranger stops firing when he runs out of Energy, or when the skill is cast again. <font color=\"a6aafb\">Rhapsody</font> has no cooldown and can be cast once his <font color=\"a6aafb\">Gun</font> Energy is over 420.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d4dbe5a7f0b4f112e719be3024cf8b0.png",
                           "skillid": 7910,
                           "skillname": "Rhapsody",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
                           "skilldesc": "Granger uses his Demon Hunter agility to dash in the target direction, instantly restoring 15% Energy for his <font color=\"a6aafb\">Gun</font>.\n\n<font color=\"a6aafb\">Rondo</font> can be cast while channeling <font color=\"a6aafb\">Rhapsody</font>. Each time <font color=\"a6aafb\">Rhapsody</font> hits an enemy, <font color=\"a6aafb\">Rondo's</font> Cooldown is reduced by 0.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a33c876aa83af3bed09b1e6a8d16f638.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a33c876aa83af3bed09b1e6a8d16f638.png",
                           "skillid": 7920,
                           "skillname": "Rondo",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 0.6   Energy Cost: 250",
-                          "skilldesc": "Granger fires his <font color=\"a6aafb\">Cannon</font> in the target direction, dealing 150<font color=\"fba51f\"> (+110% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and other targets in the blast radius. Targets hit will be briefly slowed. Granger can roll in the Joystick's direction after each shot.\n<font color=\"a6aafb\">Death Sonata</font> can be cast while firing <font color=\"a6aafb\">Rhapsody</font>. <font color=\"a6aafb\">Death Sonata</font> has a brief cooldown and consumes 250 of Granger's <font color=\"a6aafb\">Cannon</font> Energy per shot.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_228164a926a169586aec6f69aa68a128.png",
+                          "skilldesc": "Granger fires his <font color=\"a6aafb\">Cannon</font> in the target direction, dealing 150<font color=\"fba51f\"> (+1.1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and other targets in the blast radius. Targets hit will be briefly slowed. Granger can roll in the Joystick's direction after each shot.\n<font color=\"a6aafb\">Death Sonata</font> can be cast while firing <font color=\"a6aafb\">Rhapsody</font>. <font color=\"a6aafb\">Death Sonata</font> has a brief cooldown and consumes 250 of Granger's <font color=\"a6aafb\">Cannon</font> Energy per shot.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_228164a926a169586aec6f69aa68a128.png",
                           "skillid": 7930,
                           "skillname": "Death Sonata",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Granger",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f44e2457fb0f3539937c6a181e5dcbc4.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -425,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9ed57f48f91012fd110935258cd1ab61.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9ed57f48f91012fd110935258cd1ab61.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -466,9 +388,9 @@
                     "Burst",
                     "Finisher"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_3342c4916fa8afc548bf6f5dc137ef26.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_210fbb68eac6f90b1b14b05e8334cca8.jpg",
-                  "story": "A mysterious demon hunter that operates outside the conventions of the Church of Light. Always seen with a violin case in hand, he hunts down demons with his two soul-devouring weapons.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A demon hunter who turns monsters' screams into a requiem.",
                   "tale": ""
                 },
                 "id": 100454,
@@ -481,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
                       }
                     },
                     0
@@ -502,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     },
                     0,
@@ -525,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
                       }
                     },
                     0,

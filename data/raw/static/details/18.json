@@ -8,7 +8,7 @@
       "value": 18
     }
   ],
-  "fetched_at": "2026-11-28T17:19:52.189438+00:00",
+  "fetched_at": "2026-12-20T09:02:30.890173+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500997",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "10",
@@ -40,7 +40,7 @@
             "20"
           ],
           "difficulty": "20",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png",
           "heroid": 18,
           "heroskilllist": [
             {
@@ -48,76 +48,37 @@
                 {
                   "skillcd&cost": "",
                   "skilldesc": "Layla's damage increases with distance, from 100% to 115% at 6 units or farther. This effect does not apply to Turrets.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ba25b082b2a373138d398a32499e0544.png",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ba25b082b2a373138d398a32499e0544.png",
                   "skillid": 1840,
                   "skillname": "Malefic Gun",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6   Mana Cost: 35",
-                  "skilldesc": "Layla fires a <font color=\"a6aafb\">Malefic Bomb</font> in the target direction, dealing 200<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit (can Crit).\n\nIf <font color=\"a6aafb\">Malefic Bomb</font> hits an enemy, Layla's Basic Attacks and <font color=\"a6aafb\">Void Projectile</font> gain extra range for 3s. She also gains 60% Movement Speed that decays over 1.2s. The Movement Speed boost lasts twice as long if an enemy hero is hit.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b00ff9edafd44eeee4af815f24c14653.png",
+                  "skilldesc": "Layla fires a <font color=\"a6aafb\">Malefic Bomb</font> in the target direction, dealing 200<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit (can Crit).\n\nIf <font color=\"a6aafb\">Malefic Bomb</font> hits an enemy, Layla's Basic Attacks and <font color=\"a6aafb\">Void Projectile</font> gain extra range for 3s. She also gains 60% Movement Speed that decays over 1.2s. The Movement Speed boost lasts twice as long if an enemy hero is hit.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b00ff9edafd44eeee4af815f24c14653.png",
                   "skillid": 1810,
                   "skillname": "Malefic Bomb",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7.5   Mana Cost: 70",
-                  "skilldesc": "Layla fires an orb of Malefic Energy at the target, dealing 170<font color=\"fba51f\"> (+65% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and applying a <font color=\"a6aafb\">Magic Mark</font> to the target for 3s.\nWhen Layla hits an enemy with a <font color=\"a6aafb\">Magic Mark</font>, she deals 100<font color=\"fba51f\"> (+35% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies, stunning them for 0.25s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_03f3b37b699108735c77c0197acac646.png",
+                  "skilldesc": "Layla fires an orb of Malefic Energy at the target, dealing 170<font color=\"fba51f\"> (+0.65 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and applying a <font color=\"a6aafb\">Magic Mark</font> to the target for 3s.\nWhen Layla hits an enemy with a <font color=\"a6aafb\">Magic Mark</font>, she deals 100<font color=\"fba51f\"> (+0.35 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies, stunning them for 0.25s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_03f3b37b699108735c77c0197acac646.png",
                   "skillid": 1820,
                   "skillname": "Void Projectile",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 37   Mana Cost: 130",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: The range of <font color=\"a6aafb\">Void Projectile</font> and Basic Attacks is increased by 0.6 units. Layla's sight range is slightly increased each time this skill is upgraded. \n<font color=\"a6aafb\">Active</font>: Layla fires a blast of Malefic Energy in the target direction, dealing 500<font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8410070e72f25785078a91c793a39cc0.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: The range of <font color=\"a6aafb\">Void Projectile</font> and Basic Attacks is increased by 0.6 units. Layla's sight range is slightly increased each time this skill is upgraded.\n\n<font color=\"a6aafb\">Active</font>: Layla fires a blast of <font color=\"a6aafb\">Malefic Energy</font> in the target direction, dealing 500<font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8410070e72f25785078a91c793a39cc0.png",
                   "skillid": 1830,
                   "skillname": "Destruction Rush",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Layla",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a532838b7358fed58458c612da3d59b.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6efe9abc2047f59d45fa1c88fb1261b7.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6efe9abc2047f59d45fa1c88fb1261b7.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Finisher",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_995227993612d04468f763d6c66dcd1a.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0db5131842bec1fdbdf5f8533ebada2c.jpg",
-          "story": "The backbone of the Eruditio Rangers who is also known as the Shining Star.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The star of the Eruditio Rangers, packing some serious firepower.",
           "tale": ""
         },
         "id": 100391,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             }
           ],
@@ -233,12 +194,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             }
           ],
@@ -252,12 +213,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             }
           ],
@@ -289,7 +250,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500997",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "10",
@@ -298,7 +259,7 @@
                     "20"
                   ],
                   "difficulty": "20",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png",
                   "heroid": 18,
                   "heroskilllist": [
                     {
@@ -306,76 +267,37 @@
                         {
                           "skillcd&cost": "",
                           "skilldesc": "Layla's damage increases with distance, from 100% to 115% at 6 units or farther. This effect does not apply to Turrets.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ba25b082b2a373138d398a32499e0544.png",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ba25b082b2a373138d398a32499e0544.png",
                           "skillid": 1840,
                           "skillname": "Malefic Gun",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6   Mana Cost: 35",
-                          "skilldesc": "Layla fires a <font color=\"a6aafb\">Malefic Bomb</font> in the target direction, dealing 200<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit (can Crit).\n\nIf <font color=\"a6aafb\">Malefic Bomb</font> hits an enemy, Layla's Basic Attacks and <font color=\"a6aafb\">Void Projectile</font> gain extra range for 3s. She also gains 60% Movement Speed that decays over 1.2s. The Movement Speed boost lasts twice as long if an enemy hero is hit.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b00ff9edafd44eeee4af815f24c14653.png",
+                          "skilldesc": "Layla fires a <font color=\"a6aafb\">Malefic Bomb</font> in the target direction, dealing 200<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit (can Crit).\n\nIf <font color=\"a6aafb\">Malefic Bomb</font> hits an enemy, Layla's Basic Attacks and <font color=\"a6aafb\">Void Projectile</font> gain extra range for 3s. She also gains 60% Movement Speed that decays over 1.2s. The Movement Speed boost lasts twice as long if an enemy hero is hit.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b00ff9edafd44eeee4af815f24c14653.png",
                           "skillid": 1810,
                           "skillname": "Malefic Bomb",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7.5   Mana Cost: 70",
-                          "skilldesc": "Layla fires an orb of Malefic Energy at the target, dealing 170<font color=\"fba51f\"> (+65% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and applying a <font color=\"a6aafb\">Magic Mark</font> to the target for 3s.\nWhen Layla hits an enemy with a <font color=\"a6aafb\">Magic Mark</font>, she deals 100<font color=\"fba51f\"> (+35% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies, stunning them for 0.25s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_03f3b37b699108735c77c0197acac646.png",
+                          "skilldesc": "Layla fires an orb of Malefic Energy at the target, dealing 170<font color=\"fba51f\"> (+0.65 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies and applying a <font color=\"a6aafb\">Magic Mark</font> to the target for 3s.\nWhen Layla hits an enemy with a <font color=\"a6aafb\">Magic Mark</font>, she deals 100<font color=\"fba51f\"> (+0.35 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and nearby enemies, stunning them for 0.25s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_03f3b37b699108735c77c0197acac646.png",
                           "skillid": 1820,
                           "skillname": "Void Projectile",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 37   Mana Cost: 130",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: The range of <font color=\"a6aafb\">Void Projectile</font> and Basic Attacks is increased by 0.6 units. Layla's sight range is slightly increased each time this skill is upgraded. \n<font color=\"a6aafb\">Active</font>: Layla fires a blast of Malefic Energy in the target direction, dealing 500<font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8410070e72f25785078a91c793a39cc0.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: The range of <font color=\"a6aafb\">Void Projectile</font> and Basic Attacks is increased by 0.6 units. Layla's sight range is slightly increased each time this skill is upgraded.\n\n<font color=\"a6aafb\">Active</font>: Layla fires a blast of <font color=\"a6aafb\">Malefic Energy</font> in the target direction, dealing 500<font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a line.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8410070e72f25785078a91c793a39cc0.png",
                           "skillid": 1830,
                           "skillname": "Destruction Rush",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -384,7 +306,7 @@
                   ],
                   "heroskin": null,
                   "name": "Layla",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a532838b7358fed58458c612da3d59b.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -416,14 +338,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6efe9abc2047f59d45fa1c88fb1261b7.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6efe9abc2047f59d45fa1c88fb1261b7.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -457,9 +379,9 @@
                     "Finisher",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_995227993612d04468f763d6c66dcd1a.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0db5131842bec1fdbdf5f8533ebada2c.jpg",
-                  "story": "The backbone of the Eruditio Rangers who is also known as the Shining Star.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The star of the Eruditio Rangers, packing some serious firepower.",
                   "tale": ""
                 },
                 "id": 100391,
@@ -472,12 +394,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     }
                   ],
@@ -491,12 +413,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     }
                   ],
@@ -510,12 +432,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     }
                   ],

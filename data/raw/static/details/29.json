@@ -8,7 +8,7 @@
       "value": 29
     }
   ],
-  "fetched_at": "2026-11-28T17:20:05.784336+00:00",
+  "fetched_at": "2026-12-20T09:02:46.023526+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009a4",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "90",
@@ -40,84 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4b96c75b136290576d849309722d4d20.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png",
           "heroid": 29,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Ruby's skills have a 75% Spell Vamp Ratio (her Basic Attacks cannot trigger Lifesteal). For every 1% HP lost, her Spell Vamp Ratio increases by 1%, up to 150%.\n\nAfter each skill cast, Ruby can dash to another location and gain 8-25 <font color=\"26e407\"><1999></font> (scales with level) for 4s (stacks up to 3 times).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_262dcfb1e67c19e273ac2409098c8b5d.png",
+                  "skilldesc": "Ruby's skills have a 75% Spell Vamp Ratio, while her Basic Attacks cannot trigger Lifesteal. For every 1% <font color=\"26e407\">Lost HP</font>, her Spell Vamp Ratio increases by 1%, up to 150%.\nAfter casting a skill, Ruby can dash in the target direction, gaining 8-25 <font color=\"26e407\">Hybrid Defense</font> (scales with level) for 4s, up to 3 stacks.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_262dcfb1e67c19e273ac2409098c8b5d.png",
                   "skillid": 2940,
                   "skillname": "Let's Dance!",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Mana Cost: 25",
-                  "skilldesc": "Ruby swings her scythe, dealing 280<font color=\"fba51f\"> (+110% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. She then unleashes a shockwave in the same direction, dealing 140<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 40% for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ada6c7426a96d2d9b00fbaf7a0068d4.png",
+                  "skilldesc": "Ruby swings her scythe, dealing 250<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. She then unleashes a shockwave in the same direction, dealing 125<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 40% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ada6c7426a96d2d9b00fbaf7a0068d4.png",
                   "skillid": 2910,
                   "skillname": "Be Good!",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7   Mana Cost: 50",
-                  "skilldesc": "Ruby swings her scythe around herself twice, each swing dealing 60<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, stunning them for 0.5s, and slowly pulling them toward her.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eaf4da37b9211deccc9c0452c0853887.png",
+                  "skilldesc": "Ruby swings her scythe in a circle 2 times. Each swing deals 85<font color=\"fba51f\"> (+0.35 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, stuns them for 0.5s, and gradually pulls them toward her.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eaf4da37b9211deccc9c0452c0853887.png",
                   "skillid": 2920,
                   "skillname": "Don't Run, Wolf King!",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
-                  "skillcd&cost": "CD: 40   Mana Cost: 80",
-                  "skilldesc": "Ruby sweeps her scythe in the target direction, dealing 600<font color=\"fba51f\"> (+200% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit, pulling them toward her, and stunning them for 0.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de4c25c06cc0816c7be8638d52d2dfce.png",
+                  "skillcd&cost": "CD: 36   Mana Cost: 80",
+                  "skilldesc": "Ruby sweeps her scythe in the target direction, dealing 600<font color=\"fba51f\"> (+2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit, pulling them toward her, and stunning them for 0.5s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de4c25c06cc0816c7be8638d52d2dfce.png",
                   "skillid": 2930,
                   "skillname": "I'm Offended!",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Ruby",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87a6b382c3e5b864cdcd8f7752151a96.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5b9d38f9f2e7ca03f9f489de19656bc9.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5b9d38f9f2e7ca03f9f489de19656bc9.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Crowd Control",
             "Regen"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_48351f7507f74f98c8d2299b410fe2ff.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2cfc71331f6e2435394bfa44c322405c.jpg",
-          "story": "A girl who grew up with Roger's help.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A girl driven mad with rage after losing her family to a wolf pack's attack, now bent on revenge against the wolves.",
           "tale": ""
         },
         "id": 100404,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0eb32187d08f14779585a8be53b83f01.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb32187d08f14779585a8be53b83f01.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
               }
             },
             0,
@@ -298,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009a4",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "90",
@@ -307,84 +268,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4b96c75b136290576d849309722d4d20.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png",
                   "heroid": 29,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Ruby's skills have a 75% Spell Vamp Ratio (her Basic Attacks cannot trigger Lifesteal). For every 1% HP lost, her Spell Vamp Ratio increases by 1%, up to 150%.\n\nAfter each skill cast, Ruby can dash to another location and gain 8-25 <font color=\"26e407\"><1999></font> (scales with level) for 4s (stacks up to 3 times).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_262dcfb1e67c19e273ac2409098c8b5d.png",
+                          "skilldesc": "Ruby's skills have a 75% Spell Vamp Ratio, while her Basic Attacks cannot trigger Lifesteal. For every 1% <font color=\"26e407\">Lost HP</font>, her Spell Vamp Ratio increases by 1%, up to 150%.\nAfter casting a skill, Ruby can dash in the target direction, gaining 8-25 <font color=\"26e407\">Hybrid Defense</font> (scales with level) for 4s, up to 3 stacks.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_262dcfb1e67c19e273ac2409098c8b5d.png",
                           "skillid": 2940,
                           "skillname": "Let's Dance!",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Mana Cost: 25",
-                          "skilldesc": "Ruby swings her scythe, dealing 280<font color=\"fba51f\"> (+110% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. She then unleashes a shockwave in the same direction, dealing 140<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 40% for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ada6c7426a96d2d9b00fbaf7a0068d4.png",
+                          "skilldesc": "Ruby swings her scythe, dealing 250<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit. She then unleashes a shockwave in the same direction, dealing 125<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and slowing them by 40% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ada6c7426a96d2d9b00fbaf7a0068d4.png",
                           "skillid": 2910,
                           "skillname": "Be Good!",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7   Mana Cost: 50",
-                          "skilldesc": "Ruby swings her scythe around herself twice, each swing dealing 60<font color=\"fba51f\"> (+55% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, stunning them for 0.5s, and slowly pulling them toward her.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_eaf4da37b9211deccc9c0452c0853887.png",
+                          "skilldesc": "Ruby swings her scythe in a circle 2 times. Each swing deals 85<font color=\"fba51f\"> (+0.35 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies, stuns them for 0.5s, and gradually pulls them toward her.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eaf4da37b9211deccc9c0452c0853887.png",
                           "skillid": 2920,
                           "skillname": "Don't Run, Wolf King!",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
-                          "skillcd&cost": "CD: 40   Mana Cost: 80",
-                          "skilldesc": "Ruby sweeps her scythe in the target direction, dealing 600<font color=\"fba51f\"> (+200% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit, pulling them toward her, and stunning them for 0.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_de4c25c06cc0816c7be8638d52d2dfce.png",
+                          "skillcd&cost": "CD: 36   Mana Cost: 80",
+                          "skilldesc": "Ruby sweeps her scythe in the target direction, dealing 600<font color=\"fba51f\"> (+2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit, pulling them toward her, and stunning them for 0.5s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_de4c25c06cc0816c7be8638d52d2dfce.png",
                           "skillid": 2930,
                           "skillname": "I'm Offended!",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Ruby",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87a6b382c3e5b864cdcd8f7752151a96.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -425,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5b9d38f9f2e7ca03f9f489de19656bc9.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5b9d38f9f2e7ca03f9f489de19656bc9.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -466,9 +388,9 @@
                     "Crowd Control",
                     "Regen"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_48351f7507f74f98c8d2299b410fe2ff.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2cfc71331f6e2435394bfa44c322405c.jpg",
-                  "story": "A girl who grew up with Roger's help.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A girl driven mad with rage after losing her family to a wolf pack's attack, now bent on revenge against the wolves.",
                   "tale": ""
                 },
                 "id": 100404,
@@ -481,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
                       }
                     },
                     0
@@ -502,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0eb32187d08f14779585a8be53b83f01.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb32187d08f14779585a8be53b83f01.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
                       }
                     },
                     0,
@@ -525,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
                       }
                     },
                     0,

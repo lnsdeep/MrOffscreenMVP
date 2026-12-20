@@ -8,7 +8,7 @@
       "value": 11
     }
   ],
-  "fetched_at": "2026-11-28T17:19:44.144317+00:00",
+  "fetched_at": "2026-12-20T09:02:20.662371+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500992",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "50",
@@ -40,79 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
           "heroid": 11,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Bane infuses his weapon with a stack of <font color=\"a6aafb\">Power of Tide</font> each time he uses a skill (up to 2 stacks). Each of his subsequent Basic Attacks consumes a stack to deal <font color=\"fba51f\"> (+95% Total Physical Attack)</font> (+ 4 (+0.4*Hero Level)% target's <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6458e01eb437665b82e4cd27c10a4344.png",
+                  "skilldesc": "Bane infuses his weapon with 1 stack of <font color=\"a6aafb\">Power of Tide</font> each time he uses a skill, up to 2 stacks. His next Basic Attack consumes 1 stack(s) to deal <font color=\"fb1f1f\">Physical Damage</font> equal to <font color=\"fba51f\"> (+0.95 Total Physical Attack)</font> + 4 (+0.4*Hero Level)% target's <font color=\"26e407\">Max HP</font> to nearby enemies.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6458e01eb437665b82e4cd27c10a4344.png",
                   "skillid": 1140,
                   "skillname": "Shark Bite",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 30",
-                  "skilldesc": "Bane fires his Crab Claw Cannon in the target direction, dealing 150<font color=\"fba51f\"> (+160% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and then 150% damage to a random enemy behind them (prioritizes enemy heroes). Enemies hit are slowed by 10<font color=\"62f8fe\"> (+10% Total Magic Power)</font>% for 1s.\nEvery 100 <font color=\"fba51f\"><1020></font> Bane possesses reduces this skill's cooldown by an additional 8%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c0b05da138f56fff0f5876884c8a2036.png",
+                  "skilldesc": "Bane fires his Crab Claw Cannon in the target direction, dealing 150<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and then 150% damage to a random enemy behind them (prioritizes enemy heroes). Enemies hit are slowed by 10<font color=\"62f8fe\"> (+0.1 Total Magic Power)</font>% for 1s.\n\nEvery 100 <font color=\"fba51f\">Physical Attack</font> Bane possesses reduces this skill's cooldown by an additional 8%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c0b05da138f56fff0f5876884c8a2036.png",
                   "skillid": 1110,
                   "skillname": "Crab Claw Cannon",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7.5   Mana Cost: 50",
-                  "skilldesc": "Bane swallows a cup of sea ink, recovering HP equal to 200<font color=\"62f8fe\"> (+150% Total Magic Power)</font> + 5<font color=\"62f8fe\"> (+1.5% Total Magic Power)</font>% of his <font color=\"26e407\"><1998></font>, and gaining 50% Movement Speed that decays over 2.5s.\n\n<font color=\"a6aafb\">Use Again</font>: Bane spits corrosive ink in a fan-shaped area, dealing 140<font color=\"62f8fe\"> (+130% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (up to 200% with charging time).\nEvery 100 <font color=\"62f8fe\"><1030></font> Bane possesses reduces this skill's cooldown by an additional 7%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c202bb567a0c80d5707288e75fdacfb8.png",
+                  "skilldesc": "Bane swallows a cup of sea ink, recovering HP equal to 200<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> + 5<font color=\"62f8fe\"> (+0.015 Total Magic Power)</font>% of his <font color=\"26e407\">Lost HP</font>, and gaining 50% Movement Speed that decays over 2.5s.\n\n<font color=\"a6aafb\">Use Again</font>: Bane spits corrosive ink in a fan-shaped area, dealing 140<font color=\"62f8fe\"> (+1.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (up to 200% with charging time).\nEvery 100 <font color=\"62f8fe\">Magic Power</font> Bane possesses reduces this skill's cooldown by an additional 7%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c202bb567a0c80d5707288e75fdacfb8.png",
                   "skillid": 1120,
                   "skillname": "Sea Ink",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 40   Mana Cost: 120",
-                  "skilldesc": "Bane summons a school of sharks to charge in the target direction, dealing 700<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"62f8fe\">(+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s).\nThis skill deals 40% damage to turrets.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fe8c4a45d27cc7d56b893a31138b8a4d.png",
+                  "skilldesc": "Bane summons a school of sharks to charge in the target direction, dealing 700<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"62f8fe\">(+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s).\nThis skill deals only 40% of its normal damage to Turrets.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fe8c4a45d27cc7d56b893a31138b8a4d.png",
                   "skillid": 1130,
                   "skillname": "Deadly Catch",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Bane",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_384c3e16350f91e191de2351d73a9980.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -173,15 +139,15 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_846a816f7905f17c81cb35e7f3ff1c3e.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_846a816f7905f17c81cb35e7f3ff1c3e.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bfe8613093b976b4a96c",
@@ -234,9 +200,9 @@
             "Push",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_95b0637731ea94edbc6c4da5ed20d75c.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7060e1c063474bb8ff9472d61f7ce4c3.jpg",
-          "story": "Cruel pirate leader, Franco's sworn enemy.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "An ambitious, ruthless pirate captain who fused with a deep-sea monster during a life-or-death battle and was reborn as the Frozen King.",
           "tale": ""
         },
         "id": 100386,
@@ -249,12 +215,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_26e03fd72532d11c7b32911b95b8d559.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png"
               }
             }
           ],
@@ -268,12 +234,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             }
           ],
@@ -287,12 +253,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
               }
             }
           ],
@@ -324,7 +290,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500992",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "50",
@@ -333,79 +299,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
                   "heroid": 11,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Bane infuses his weapon with a stack of <font color=\"a6aafb\">Power of Tide</font> each time he uses a skill (up to 2 stacks). Each of his subsequent Basic Attacks consumes a stack to deal <font color=\"fba51f\"> (+95% Total Physical Attack)</font> (+ 4 (+0.4*Hero Level)% target's <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6458e01eb437665b82e4cd27c10a4344.png",
+                          "skilldesc": "Bane infuses his weapon with 1 stack of <font color=\"a6aafb\">Power of Tide</font> each time he uses a skill, up to 2 stacks. His next Basic Attack consumes 1 stack(s) to deal <font color=\"fb1f1f\">Physical Damage</font> equal to <font color=\"fba51f\"> (+0.95 Total Physical Attack)</font> + 4 (+0.4*Hero Level)% target's <font color=\"26e407\">Max HP</font> to nearby enemies.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6458e01eb437665b82e4cd27c10a4344.png",
                           "skillid": 1140,
                           "skillname": "Shark Bite",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 30",
-                          "skilldesc": "Bane fires his Crab Claw Cannon in the target direction, dealing 150<font color=\"fba51f\"> (+160% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and then 150% damage to a random enemy behind them (prioritizes enemy heroes). Enemies hit are slowed by 10<font color=\"62f8fe\"> (+10% Total Magic Power)</font>% for 1s.\nEvery 100 <font color=\"fba51f\"><1020></font> Bane possesses reduces this skill's cooldown by an additional 8%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c0b05da138f56fff0f5876884c8a2036.png",
+                          "skilldesc": "Bane fires his Crab Claw Cannon in the target direction, dealing 150<font color=\"fba51f\"> (+1.6 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hit and then 150% damage to a random enemy behind them (prioritizes enemy heroes). Enemies hit are slowed by 10<font color=\"62f8fe\"> (+0.1 Total Magic Power)</font>% for 1s.\n\nEvery 100 <font color=\"fba51f\">Physical Attack</font> Bane possesses reduces this skill's cooldown by an additional 8%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c0b05da138f56fff0f5876884c8a2036.png",
                           "skillid": 1110,
                           "skillname": "Crab Claw Cannon",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7.5   Mana Cost: 50",
-                          "skilldesc": "Bane swallows a cup of sea ink, recovering HP equal to 200<font color=\"62f8fe\"> (+150% Total Magic Power)</font> + 5<font color=\"62f8fe\"> (+1.5% Total Magic Power)</font>% of his <font color=\"26e407\"><1998></font>, and gaining 50% Movement Speed that decays over 2.5s.\n\n<font color=\"a6aafb\">Use Again</font>: Bane spits corrosive ink in a fan-shaped area, dealing 140<font color=\"62f8fe\"> (+130% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (up to 200% with charging time).\nEvery 100 <font color=\"62f8fe\"><1030></font> Bane possesses reduces this skill's cooldown by an additional 7%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c202bb567a0c80d5707288e75fdacfb8.png",
+                          "skilldesc": "Bane swallows a cup of sea ink, recovering HP equal to 200<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> + 5<font color=\"62f8fe\"> (+0.015 Total Magic Power)</font>% of his <font color=\"26e407\">Lost HP</font>, and gaining 50% Movement Speed that decays over 2.5s.\n\n<font color=\"a6aafb\">Use Again</font>: Bane spits corrosive ink in a fan-shaped area, dealing 140<font color=\"62f8fe\"> (+1.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (up to 200% with charging time).\nEvery 100 <font color=\"62f8fe\">Magic Power</font> Bane possesses reduces this skill's cooldown by an additional 7%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c202bb567a0c80d5707288e75fdacfb8.png",
                           "skillid": 1120,
                           "skillname": "Sea Ink",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 40   Mana Cost: 120",
-                          "skilldesc": "Bane summons a school of sharks to charge in the target direction, dealing 700<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"62f8fe\">(+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s).\nThis skill deals 40% damage to turrets.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fe8c4a45d27cc7d56b893a31138b8a4d.png",
+                          "skilldesc": "Bane summons a school of sharks to charge in the target direction, dealing 700<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"62f8fe\">(+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies hit, knocking them airborne for 0.6s, and slowing them by 75% (decays over 3s).\nThis skill deals only 40% of its normal damage to Turrets.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fe8c4a45d27cc7d56b893a31138b8a4d.png",
                           "skillid": 1130,
                           "skillname": "Deadly Catch",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -414,7 +346,7 @@
                   ],
                   "heroskin": null,
                   "name": "Bane",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_384c3e16350f91e191de2351d73a9980.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -466,15 +398,15 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_846a816f7905f17c81cb35e7f3ff1c3e.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_846a816f7905f17c81cb35e7f3ff1c3e.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bfe8613093b976b4a96c",
@@ -527,9 +459,9 @@
                     "Push",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_95b0637731ea94edbc6c4da5ed20d75c.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_7060e1c063474bb8ff9472d61f7ce4c3.jpg",
-                  "story": "Cruel pirate leader, Franco's sworn enemy.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "An ambitious, ruthless pirate captain who fused with a deep-sea monster during a life-or-death battle and was reborn as the Frozen King.",
                   "tale": ""
                 },
                 "id": 100386,
@@ -542,12 +474,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_26e03fd72532d11c7b32911b95b8d559.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png"
                       }
                     }
                   ],
@@ -561,12 +493,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     }
                   ],
@@ -580,12 +512,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
                       }
                     }
                   ],

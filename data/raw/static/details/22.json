@@ -8,7 +8,7 @@
       "value": 22
     }
   ],
-  "fetched_at": "2026-11-28T17:19:57.910342+00:00",
+  "fetched_at": "2026-12-20T09:02:36.212571+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c500999",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,84 +40,45 @@
             "40"
           ],
           "difficulty": "40",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
           "heroid": 22,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Freya gains 1 <font color=\"a6aafb\">Sacred Orb</font> stack(s) with each Basic Attack (up to 6 stacks). Consuming 1 stack(s) of <font color=\"a6aafb\">Sacred Orb</font> grants Freya 100% Attack Speed for her next Basic Attack and recovers 20 (+3*Hero Level)<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP (up to 6 stacks).\n\nWhile out of combat, <font color=\"a6aafb\">Sacred Orb</font> stacks are gradually restored.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dcd7beb4c0cef38f848a6cf26e51b105.png",
+                  "skilldesc": "Freya gains 1 <font color=\"a6aafb\">Sacred Orb</font> stack(s) with each Basic Attack (up to 6 stacks). Consuming 1 stack(s) of <font color=\"a6aafb\">Sacred Orb</font> grants Freya 100% Attack Speed for her next Basic Attack and recovers 20 (+3*Hero Level)<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> HP (up to 6 stacks).\n\nWhile out of combat, <font color=\"a6aafb\">Sacred Orb</font> stacks are gradually restored.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dcd7beb4c0cef38f848a6cf26e51b105.png",
                   "skillid": 2260,
                   "skillname": "Power of Einherjar",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8",
-                  "skilldesc": "Freya leaps to the target area and strikes the ground with her shield, gaining 500<font color=\"fba51f\"> (+100% Total Physical Attack)</font> shield and dealing 200<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within while knocking them airborne for 0.4s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2350b4a4d8b8526e9e19c4daba69155.png",
+                  "skilldesc": "Freya leaps to the target area and strikes the ground with her shield, gaining 500<font color=\"fba51f\"> (+1 Total Physical Attack)</font> shield and dealing 200<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within while knocking them airborne for 0.4s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2350b4a4d8b8526e9e19c4daba69155.png",
                   "skillid": 2299,
                   "skillname": "Leap of Faith",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 0.396",
-                  "skilldesc": "Freya charges forward and slashes, dealing 150<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 <font color=\"a6aafb\">Sacred Orbs</font> per cast.\n\nThis skill deals 50% damage to creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e14d289ed1917b89945f8d502c05d9c6.png",
+                  "skilldesc": "Freya charges forward and slashes, dealing 130<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 <font color=\"a6aafb\">Sacred Orbs</font> per cast.\n\nThis skill deals 70% damage to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e14d289ed1917b89945f8d502c05d9c6.png",
                   "skillid": 2298,
                   "skillname": "Valkyrie Slash",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 60",
-                  "skilldesc": "Freya dives toward the target area, gaining Control Immunity. She deals 300<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s.\nUpon landing, Freya enters the <font color=\"a6aafb\">Valkyrie</font> state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100<font color=\"fba51f\"> (+70% Total Physical Attack)</font> Splash Damage (only the bonus Physical Damage can Crit).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_49a8b4de271d0162ab9e26e06819840e.png",
+                  "skilldesc": "Freya dives toward the target area, gaining Control Immunity. She deals 300<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s.\nUpon landing, Freya enters the <font color=\"a6aafb\">Valkyrie</font> state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> Splash Damage (only the bonus Physical Damage can Crit).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_49a8b4de271d0162ab9e26e06819840e.png",
                   "skillid": 2250,
                   "skillname": "Valkyrie Descent",
-                  "skilltag": [
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Freya",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_703d1d626507f05ff72c799f53b123b9.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -178,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             "Jungling"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b95ffc5769380f10a409d864d4162433.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95ffc5769380f10a409d864d4162433.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -219,9 +180,9 @@
             "Chase",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0059b3d4c9f5db098fa053074d27e7ec.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_faa871fa6647c56fd73b40b06cfc5412.jpg",
-          "story": "The Valkyrie who guards the Northern Vale.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The sword that splits through the eternal frost, the shield that pursues the dawn: a true Valkyrie.",
           "tale": ""
         },
         "id": 100393,
@@ -234,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
               }
             }
           ],
@@ -253,12 +214,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             }
           ],
@@ -272,12 +233,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
               }
             }
           ],
@@ -309,7 +270,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c500999",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -318,84 +279,45 @@
                     "40"
                   ],
                   "difficulty": "40",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
                   "heroid": 22,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Freya gains 1 <font color=\"a6aafb\">Sacred Orb</font> stack(s) with each Basic Attack (up to 6 stacks). Consuming 1 stack(s) of <font color=\"a6aafb\">Sacred Orb</font> grants Freya 100% Attack Speed for her next Basic Attack and recovers 20 (+3*Hero Level)<font color=\"fba51f\"> (+20% Total Physical Attack)</font> HP (up to 6 stacks).\n\nWhile out of combat, <font color=\"a6aafb\">Sacred Orb</font> stacks are gradually restored.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dcd7beb4c0cef38f848a6cf26e51b105.png",
+                          "skilldesc": "Freya gains 1 <font color=\"a6aafb\">Sacred Orb</font> stack(s) with each Basic Attack (up to 6 stacks). Consuming 1 stack(s) of <font color=\"a6aafb\">Sacred Orb</font> grants Freya 100% Attack Speed for her next Basic Attack and recovers 20 (+3*Hero Level)<font color=\"fba51f\"> (+0.2 Total Physical Attack)</font> HP (up to 6 stacks).\n\nWhile out of combat, <font color=\"a6aafb\">Sacred Orb</font> stacks are gradually restored.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dcd7beb4c0cef38f848a6cf26e51b105.png",
                           "skillid": 2260,
                           "skillname": "Power of Einherjar",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8",
-                          "skilldesc": "Freya leaps to the target area and strikes the ground with her shield, gaining 500<font color=\"fba51f\"> (+100% Total Physical Attack)</font> shield and dealing 200<font color=\"fba51f\"> (+80% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within while knocking them airborne for 0.4s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2350b4a4d8b8526e9e19c4daba69155.png",
+                          "skilldesc": "Freya leaps to the target area and strikes the ground with her shield, gaining 500<font color=\"fba51f\"> (+1 Total Physical Attack)</font> shield and dealing 200<font color=\"fba51f\"> (+0.8 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies within while knocking them airborne for 0.4s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2350b4a4d8b8526e9e19c4daba69155.png",
                           "skillid": 2299,
                           "skillname": "Leap of Faith",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 0.396",
-                          "skilldesc": "Freya charges forward and slashes, dealing 150<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 <font color=\"a6aafb\">Sacred Orbs</font> per cast.\n\nThis skill deals 50% damage to creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e14d289ed1917b89945f8d502c05d9c6.png",
+                          "skilldesc": "Freya charges forward and slashes, dealing 130<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 0.5s. This skill has no base cooldown but consumes 2 <font color=\"a6aafb\">Sacred Orbs</font> per cast.\n\nThis skill deals 70% damage to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e14d289ed1917b89945f8d502c05d9c6.png",
                           "skillid": 2298,
                           "skillname": "Valkyrie Slash",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 60",
-                          "skilldesc": "Freya dives toward the target area, gaining Control Immunity. She deals 300<font color=\"fba51f\"> (+75% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s.\nUpon landing, Freya enters the <font color=\"a6aafb\">Valkyrie</font> state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100<font color=\"fba51f\"> (+70% Total Physical Attack)</font> Splash Damage (only the bonus Physical Damage can Crit).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_49a8b4de271d0162ab9e26e06819840e.png",
+                          "skilldesc": "Freya dives toward the target area, gaining Control Immunity. She deals 300<font color=\"fba51f\"> (+0.75 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along her path and in the landing area. Enemies hit are slowed by 40% for 2s.\nUpon landing, Freya enters the <font color=\"a6aafb\">Valkyrie</font> state for 10s and gains 30 Movement Speed. Her Basic Attacks deal 100<font color=\"fba51f\"> (+0.6 Total Physical Attack)</font> Splash Damage (only the bonus Physical Damage can Crit).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_49a8b4de271d0162ab9e26e06819840e.png",
                           "skillid": 2250,
                           "skillname": "Valkyrie Descent",
-                          "skilltag": [
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -404,7 +326,7 @@
                   ],
                   "heroskin": null,
                   "name": "Freya",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_703d1d626507f05ff72c799f53b123b9.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -456,14 +378,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     "Jungling"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b95ffc5769380f10a409d864d4162433.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95ffc5769380f10a409d864d4162433.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -497,9 +419,9 @@
                     "Chase",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0059b3d4c9f5db098fa053074d27e7ec.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_faa871fa6647c56fd73b40b06cfc5412.jpg",
-                  "story": "The Valkyrie who guards the Northern Vale.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The sword that splits through the eternal frost, the shield that pursues the dawn: a true Valkyrie.",
                   "tale": ""
                 },
                 "id": 100393,
@@ -512,12 +434,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
                       }
                     }
                   ],
@@ -531,12 +453,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     }
                   ],
@@ -550,12 +472,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
                       }
                     }
                   ],

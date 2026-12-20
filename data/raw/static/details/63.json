@@ -8,7 +8,7 @@
       "value": 63
     }
   ],
-  "fetched_at": "2026-11-28T17:20:50.712961+00:00",
+  "fetched_at": "2026-12-20T09:03:34.641737+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c6",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "80"
           ],
           "difficulty": "80",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
           "heroid": 63,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills deal damage. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"62f8fe\"> (+25% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+40% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against Creeps and Minions.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
+                  "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills hit a target. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against creeps and minions.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
                   "skillid": 6340,
                   "skillname": "Symbiosis",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 70",
-                  "skilldesc": "Selena summons an Abyssal Devil to lurk underground. The Abyssal Devil will attach itself to any enemy that approaches, inflicting a stack of <font color=\"a6aafb\">Abyssal Mark</font> and reducing their Movement Speed by 50% for 1s. The Abyssal Devil then explodes, dealing 350<font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and reducing their Movement Speed by 50% for 1s.\n\nEach additional Abyssal Devil on an enemy increases the final damage by 50%.\n\nEach Abyssal Devil can lurk up to 60s and up to 3 Abyssal Devils can exist at the same time.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_62637c2435b75abec80321bb1544fc30.png",
+                  "skilldesc": "Selena summons an Abyssal Devil to lurk underground. The Abyssal Devil attaches itself to any enemy that approaches, inflicting a stack of <font color=\"a6aafb\">Abyssal Mark</font> and slowing them by 50% for 1s. The Abyssal Devil then explodes, dealing 350<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and slowing them by 50% for 1s.\nEach Abyssal Devil on an enemy increases the final damage by 50%.\nEach Abyssal Devil can lurk up to 60s, and up to 3 Abyssal Devils can exist at the same time.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_62637c2435b75abec80321bb1544fc30.png",
                   "skillid": 6310,
                   "skillname": "Abyssal Trap",
-                  "skilltag": [
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12   Mana Cost: 80",
-                  "skilldesc": "Selena fires an abyssal wraith in the target direction that stops when it hits an enemy hero, Creep, or Summon, dealing 250<font color=\"62f8fe\"> (+20% Total Magic Power)</font> to 500<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target hit and stunning them for 0.5s to 2.5s while revealing their locations (the damage and stun duration increase with the wraith's travel distance).\n\nThe wraith will pick up <font color=\"a6aafb\">Abyssal Trap</font> as it travels over it and will apply the <font color=\"a6aafb\">trap</font> to the enemy target upon stunning them.\n\nIf the wraith stuns an enemy for 0.9s or longer, Selena will gain 60% Movement Speed for 2s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e672c608df7806e99148d0176149a316.png",
+                  "skilldesc": "Selena fires an abyssal wraith in the target direction that stops when it hits an enemy hero, Creep, or Summon, dealing 250<font color=\"62f8fe\"> (+0.2 Total Magic Power)</font> to 500<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target hit and stunning them for 0.5s to 2.5s while revealing their locations (the damage and stun duration increase with the wraith's travel distance).\nThe wraith will pick up <font color=\"a6aafb\">Abyssal Trap</font> as it travels over it and will apply the <font color=\"a6aafb\">trap</font> to the enemy target upon stunning them.\nIf the wraith stuns an enemy for 0.9s or longer, Selena will gain 60% Movement Speed for 2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e672c608df7806e99148d0176149a316.png",
                   "skillid": 6320,
                   "skillname": "Abyssal Arrow",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5.5",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\"><1030></font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Abyssal Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Soul Eater</font> and <font color=\"a6aafb\">Garotte</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abd29236983e4d3d1bfd361b2e242111.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\">Magic Power</font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Abyssal Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Soul Eater</font> and <font color=\"a6aafb\">Garotte</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_abd29236983e4d3d1bfd361b2e242111.png",
                   "skillid": 6330,
                   "skillname": "Primal Darkness",
-                  "skilltag": [
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -127,77 +88,38 @@
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills deal damage. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"62f8fe\"> (+25% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+40% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against Creeps and Minions.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
+                  "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills hit a target. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against creeps and minions.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
                   "skillid": 6340,
                   "skillname": "Symbiosis",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6",
-                  "skilldesc": "Selena strengthens her claws with the power of the Abyss, causing the next Basic Attack to dash to a target and deal an additional 200<font color=\"62f8fe\"> (+130% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> while granting her a 300<font color=\"62f8fe\"> (+150% Total Magic Power)</font> shield.\n\nIf this damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, <font color=\"a6aafb\">Garotte's</font> cooldown will reset.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_beba48ddc774a4267f72ba8a93666998.png",
+                  "skilldesc": "Selena empowers her claws with Abyssal power. Her next Basic Attack makes her dash to the target, dealing an additional 200<font color=\"62f8fe\"> (+1.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and granting her a 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield.\n\nIf this damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, <font color=\"a6aafb\">Garotte's</font> cooldown is reset.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_beba48ddc774a4267f72ba8a93666998.png",
                   "skillid": 6312,
                   "skillname": "Soul Eater",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
-                  "skilldesc": "Selena charges in the target direction, dealing 150<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in her path.\n\nIf this skill's damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, its cooldown will reset.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2a0d728e05af9460c1cfa97bd0acd56.png",
+                  "skilldesc": "Selena charges in the target direction, dealing 150<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in her path.\n\nIf this skill's damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, its cooldown is reset.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2a0d728e05af9460c1cfa97bd0acd56.png",
                   "skillid": 6326,
                   "skillname": "Garotte",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5.5",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\"><1030></font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Elven Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Abyssal Trap</font> and <font color=\"a6aafb\">Abyssal Arrow</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3dbdc17e11dddcec7a3547f79de6f42c.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\">Magic Power</font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Elven Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Abyssal Trap</font> and <font color=\"a6aafb\">Abyssal Arrow</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3dbdc17e11dddcec7a3547f79de6f42c.png",
                   "skillid": 6331,
                   "skillname": "Blessing of the Moon Goddess",
-                  "skilltag": [
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -206,7 +128,7 @@
           ],
           "heroskin": null,
           "name": "Selena",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0e2fbc7a5f2e4ba45f7a740daf1910f6.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -238,15 +160,15 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Mid Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_547ce6e3351ef7a46c02b51d0c4e452c.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-          "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_547ce6e3351ef7a46c02b51d0c4e452c.png",
+          "sorticon1": "",
+          "sorticon2": "",
           "sortid": [
             {
               "_id": "6698bffd613093b976b4a970",
@@ -299,9 +221,9 @@
             "Initiator",
             "Finisher"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_c1eed4818def633691e406d12d51650c.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4ce7dbe0cbcbaf4c2fcc47bd96780b35.jpg",
-          "story": "Dark Elf girl who fell into the Abyss.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "Sacrificed to the Abyss by her people, she was chosen by the God of Darkness for the power in her blood. Now the Abyssal Witch commands demons of the Abyss, shifting between innocence and cruelty in an instant.",
           "tale": ""
         },
         "id": 100438,
@@ -314,12 +236,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4687eca874feec9017b448a0b9110d65.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
               }
             },
             0
@@ -335,12 +257,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             0,
@@ -358,12 +280,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
               }
             },
             0,
@@ -398,7 +320,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c6",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -407,84 +329,45 @@
                     "80"
                   ],
                   "difficulty": "80",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
                   "heroid": 63,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills deal damage. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"62f8fe\"> (+25% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+40% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against Creeps and Minions.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
+                          "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills hit a target. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against creeps and minions.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
                           "skillid": 6340,
                           "skillname": "Symbiosis",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 70",
-                          "skilldesc": "Selena summons an Abyssal Devil to lurk underground. The Abyssal Devil will attach itself to any enemy that approaches, inflicting a stack of <font color=\"a6aafb\">Abyssal Mark</font> and reducing their Movement Speed by 50% for 1s. The Abyssal Devil then explodes, dealing 350<font color=\"62f8fe\"> (+150% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and reducing their Movement Speed by 50% for 1s.\n\nEach additional Abyssal Devil on an enemy increases the final damage by 50%.\n\nEach Abyssal Devil can lurk up to 60s and up to 3 Abyssal Devils can exist at the same time.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_62637c2435b75abec80321bb1544fc30.png",
+                          "skilldesc": "Selena summons an Abyssal Devil to lurk underground. The Abyssal Devil attaches itself to any enemy that approaches, inflicting a stack of <font color=\"a6aafb\">Abyssal Mark</font> and slowing them by 50% for 1s. The Abyssal Devil then explodes, dealing 350<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area and slowing them by 50% for 1s.\nEach Abyssal Devil on an enemy increases the final damage by 50%.\nEach Abyssal Devil can lurk up to 60s, and up to 3 Abyssal Devils can exist at the same time.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_62637c2435b75abec80321bb1544fc30.png",
                           "skillid": 6310,
                           "skillname": "Abyssal Trap",
-                          "skilltag": [
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12   Mana Cost: 80",
-                          "skilldesc": "Selena fires an abyssal wraith in the target direction that stops when it hits an enemy hero, Creep, or Summon, dealing 250<font color=\"62f8fe\"> (+20% Total Magic Power)</font> to 500<font color=\"62f8fe\"> (+40% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target hit and stunning them for 0.5s to 2.5s while revealing their locations (the damage and stun duration increase with the wraith's travel distance).\n\nThe wraith will pick up <font color=\"a6aafb\">Abyssal Trap</font> as it travels over it and will apply the <font color=\"a6aafb\">trap</font> to the enemy target upon stunning them.\n\nIf the wraith stuns an enemy for 0.9s or longer, Selena will gain 60% Movement Speed for 2s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e672c608df7806e99148d0176149a316.png",
+                          "skilldesc": "Selena fires an abyssal wraith in the target direction that stops when it hits an enemy hero, Creep, or Summon, dealing 250<font color=\"62f8fe\"> (+0.2 Total Magic Power)</font> to 500<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target hit and stunning them for 0.5s to 2.5s while revealing their locations (the damage and stun duration increase with the wraith's travel distance).\nThe wraith will pick up <font color=\"a6aafb\">Abyssal Trap</font> as it travels over it and will apply the <font color=\"a6aafb\">trap</font> to the enemy target upon stunning them.\nIf the wraith stuns an enemy for 0.9s or longer, Selena will gain 60% Movement Speed for 2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e672c608df7806e99148d0176149a316.png",
                           "skillid": 6320,
                           "skillname": "Abyssal Arrow",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5.5",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\"><1030></font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Abyssal Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Soul Eater</font> and <font color=\"a6aafb\">Garotte</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abd29236983e4d3d1bfd361b2e242111.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\">Magic Power</font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Abyssal Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Soul Eater</font> and <font color=\"a6aafb\">Garotte</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_abd29236983e4d3d1bfd361b2e242111.png",
                           "skillid": 6330,
                           "skillname": "Primal Darkness",
-                          "skilltag": [
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -494,77 +377,38 @@
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills deal damage. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"62f8fe\"> (+25% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+40% Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against Creeps and Minions.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
+                          "skilldesc": "Selena can switch freely between her two forms.\n<font color=\"a6aafb\">Elven Form</font>: Selena applies <font color=\"a6aafb\">Abyssal Mark</font> when her skills hit a target. Marks last 8s and can stack up to 2 times.\n<font color=\"a6aafb\">Abyssal Form</font>: Selena's Basic Attacks become melee and deal <font color=\"fba51f\"> (+1 Total Physical Attack)</font><font color=\"62f8fe\"> (+0.25 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font>. Her skills deal 240-450<font color=\"62f8fe\"> (+0.4 Total Magic Power)</font> additional <font color=\"7f62fe\">Magic Damage</font> to enemies with <font color=\"a6aafb\">Abyssal Mark</font> and consume their mark stacks by 1. This damage is increased to 250% against creeps and minions.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32860acd4d3f0f6e34c80e70db4f3963.png",
                           "skillid": 6340,
                           "skillname": "Symbiosis",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6",
-                          "skilldesc": "Selena strengthens her claws with the power of the Abyss, causing the next Basic Attack to dash to a target and deal an additional 200<font color=\"62f8fe\"> (+130% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> while granting her a 300<font color=\"62f8fe\"> (+150% Total Magic Power)</font> shield.\n\nIf this damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, <font color=\"a6aafb\">Garotte's</font> cooldown will reset.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_beba48ddc774a4267f72ba8a93666998.png",
+                          "skilldesc": "Selena empowers her claws with Abyssal power. Her next Basic Attack makes her dash to the target, dealing an additional 200<font color=\"62f8fe\"> (+1.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and granting her a 300<font color=\"62f8fe\"> (+1.5 Total Magic Power)</font> shield.\n\nIf this damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, <font color=\"a6aafb\">Garotte's</font> cooldown is reset.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_beba48ddc774a4267f72ba8a93666998.png",
                           "skillid": 6312,
                           "skillname": "Soul Eater",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
-                          "skilldesc": "Selena charges in the target direction, dealing 150<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in her path.\n\nIf this skill's damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, its cooldown will reset.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c2a0d728e05af9460c1cfa97bd0acd56.png",
+                          "skilldesc": "Selena charges in the target direction, dealing 150<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in her path.\n\nIf this skill's damage detonates an <font color=\"a6aafb\">Abyssal Mark</font>, its cooldown is reset.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2a0d728e05af9460c1cfa97bd0acd56.png",
                           "skillid": 6326,
                           "skillname": "Garotte",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5.5",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\"><1030></font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Elven Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Abyssal Trap</font> and <font color=\"a6aafb\">Abyssal Arrow</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3dbdc17e11dddcec7a3547f79de6f42c.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Selena gains 5 <font color=\"62f8fe\">Magic Power</font>.\n<font color=\"a6aafb\">Active</font>: Selena enters <font color=\"a6aafb\">Elven Form</font> and gains 20% Movement Speed for 0.8s. This also immediately resets the cooldown of <font color=\"a6aafb\">Abyssal Trap</font> and <font color=\"a6aafb\">Abyssal Arrow</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3dbdc17e11dddcec7a3547f79de6f42c.png",
                           "skillid": 6331,
                           "skillname": "Blessing of the Moon Goddess",
-                          "skilltag": [
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -573,7 +417,7 @@
                   ],
                   "heroskin": null,
                   "name": "Selena",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0e2fbc7a5f2e4ba45f7a740daf1910f6.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -605,15 +449,15 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1b414d1631fc57199315b998064c6722.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Mid Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_547ce6e3351ef7a46c02b51d0c4e452c.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_933dce3f6078bc4eeaa97caaaa81875f.png",
-                  "sorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_50fbe091cc66ff01cef0fa6b82872510.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_547ce6e3351ef7a46c02b51d0c4e452c.png",
+                  "sorticon1": "",
+                  "sorticon2": "",
                   "sortid": [
                     {
                       "_id": "6698bffd613093b976b4a970",
@@ -666,9 +510,9 @@
                     "Initiator",
                     "Finisher"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_c1eed4818def633691e406d12d51650c.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_4ce7dbe0cbcbaf4c2fcc47bd96780b35.jpg",
-                  "story": "Dark Elf girl who fell into the Abyss.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "Sacrificed to the Abyss by her people, she was chosen by the God of Darkness for the power in her blood. Now the Abyssal Witch commands demons of the Abyss, shifting between innocence and cruelty in an instant.",
                   "tale": ""
                 },
                 "id": 100438,
@@ -681,12 +525,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4687eca874feec9017b448a0b9110d65.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
                       }
                     },
                     0
@@ -702,12 +546,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     0,
@@ -725,12 +569,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
                       }
                     },
                     0,

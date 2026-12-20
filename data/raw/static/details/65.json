@@ -8,7 +8,7 @@
       "value": 65
     }
   ],
-  "fetched_at": "2026-11-28T17:20:53.327381+00:00",
+  "fetched_at": "2026-12-20T09:03:38.104146+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c5",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "30",
@@ -40,84 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
           "heroid": 65,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "<font color=\"a6aafb\">Dexter</font> assists Claude on each of his Basic Attacks, dealing 25<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the same target (inherits a portion of Attack Effects).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e7d29db8de0b94e9eba7f11ccc9ba5fe.png",
+                  "skilldesc": "<font color=\"a6aafb\">Dexter</font> assists Claude on each of his Basic Attacks, dealing 25<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the same target (inherits a portion of Attack Effects).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e7d29db8de0b94e9eba7f11ccc9ba5fe.png",
                   "skillid": 6540,
                   "skillname": "Battle Side-by-side",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5   Mana Cost: 35",
-                  "skilldesc": "Claude emits a disruption wave in the target direction, dealing 250<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area, reducing their Movement Speed by 20% and Attack Speed by 10%.\nFor each enemy hit, he gains 4% Movement and Attack Speed (doubled if hitting enemy heroes) for 6s (up to 5 stacks).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85c4a7d85b9e8cce8abd73103b799211.png",
+                  "skilldesc": "Claude emits a disruption wave in the target direction, dealing 250<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area, reducing their Movement Speed by 20% and Attack Speed by 10%.\nFor each enemy hit, he gains 4% Movement and Attack Speed (doubled if hitting enemy heroes) for 6s (up to 5 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85c4a7d85b9e8cce8abd73103b799211.png",
                   "skillid": 6510,
                   "skillname": "Art of Thievery",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 13   Mana Cost: 90",
-                  "skilldesc": "Claude conjures a mirror image of <font color=\"a6aafb\">Dexter</font> at the target location that automatically attacks nearby enemies for 5.5s. The mirror image's Basic Attacks deal 25<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and trigger Claude's Attack Effects.\n<font color=\"a6aafb\">Use Again</font>: Claude switches places with the mirror image.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f4ed9a12bdc87446ede283c2565818af.png",
+                  "skilldesc": "Claude conjures a mirror image of <font color=\"a6aafb\">Dexter</font> at the target location that automatically attacks nearby enemies for 5.5s. The <font color=\"a6aafb\">Dexter</font> mirror image's Basic Attacks deal 25<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and trigger Claude's Attack Effects.\n\n<font color=\"a6aafb\">Use Again</font>: Claude switches places with the <font color=\"a6aafb\">Dexter</font> mirror image.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f4ed9a12bdc87446ede283c2565818af.png",
                   "skillid": 6520,
                   "skillname": "Battle Mirror Image",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 50   Mana Cost: 100",
-                  "skilldesc": "Claude and <font color=\"a6aafb\">Dexter</font> rapidly fire at nearby enemies for 3s, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to two enemies with each shot (counts as Basic Attack Damage). Claude also gains a 20<font color=\"fba51f\"> (+3% Total Physical Attack)</font> shield each time the Ultimate deals damage to an enemy.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2f39bddfb464a59b108e8985af0bd57.png",
+                  "skilldesc": "Claude and <font color=\"a6aafb\">Dexter</font> rapidly fire at nearby enemies for 3s, dealing 40<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to two enemies with each shot (counts as Basic Attack Damage).\nClaude also gains a 20<font color=\"fba51f\"> (+0.03 Total Physical Attack)</font>shield each time the Ultimate deals damage to an enemy.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2f39bddfb464a59b108e8985af0bd57.png",
                   "skillid": 6530,
                   "skillname": "Blazing Duet",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Claude",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_526c87ad0a41e34499fedefdc90357c6.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_808e898e89986b917e146a9b5dcbbb57.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_808e898e89986b917e146a9b5dcbbb57.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Burst",
             "Chase"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2321faee1f32b66b4bfa82f1cd7ce129.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1edf19b0839ffd2bffb60b4ee4953239.jpg",
-          "story": "An excellent thief who comes and goes without a trace.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "An elusive thief from Los Pecados who trained under a legendary thief and now travels with Dexter the monkey, determined to exact revenge.",
           "tale": ""
         },
         "id": 100437,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             0,
@@ -299,7 +260,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c5",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "30",
@@ -308,84 +269,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
                   "heroid": 65,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "<font color=\"a6aafb\">Dexter</font> assists Claude on each of his Basic Attacks, dealing 25<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the same target (inherits a portion of Attack Effects).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e7d29db8de0b94e9eba7f11ccc9ba5fe.png",
+                          "skilldesc": "<font color=\"a6aafb\">Dexter</font> assists Claude on each of his Basic Attacks, dealing 25<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the same target (inherits a portion of Attack Effects).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e7d29db8de0b94e9eba7f11ccc9ba5fe.png",
                           "skillid": 6540,
                           "skillname": "Battle Side-by-side",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5   Mana Cost: 35",
-                          "skilldesc": "Claude emits a disruption wave in the target direction, dealing 250<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area, reducing their Movement Speed by 20% and Attack Speed by 10%.\nFor each enemy hit, he gains 4% Movement and Attack Speed (doubled if hitting enemy heroes) for 6s (up to 5 stacks).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85c4a7d85b9e8cce8abd73103b799211.png",
+                          "skilldesc": "Claude emits a disruption wave in the target direction, dealing 250<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area, reducing their Movement Speed by 20% and Attack Speed by 10%.\nFor each enemy hit, he gains 4% Movement and Attack Speed (doubled if hitting enemy heroes) for 6s (up to 5 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85c4a7d85b9e8cce8abd73103b799211.png",
                           "skillid": 6510,
                           "skillname": "Art of Thievery",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 13   Mana Cost: 90",
-                          "skilldesc": "Claude conjures a mirror image of <font color=\"a6aafb\">Dexter</font> at the target location that automatically attacks nearby enemies for 5.5s. The mirror image's Basic Attacks deal 25<font color=\"fba51f\"> (+25% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and trigger Claude's Attack Effects.\n<font color=\"a6aafb\">Use Again</font>: Claude switches places with the mirror image.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f4ed9a12bdc87446ede283c2565818af.png",
+                          "skilldesc": "Claude conjures a mirror image of <font color=\"a6aafb\">Dexter</font> at the target location that automatically attacks nearby enemies for 5.5s. The <font color=\"a6aafb\">Dexter</font> mirror image's Basic Attacks deal 25<font color=\"fba51f\"> (+0.25 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and trigger Claude's Attack Effects.\n\n<font color=\"a6aafb\">Use Again</font>: Claude switches places with the <font color=\"a6aafb\">Dexter</font> mirror image.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f4ed9a12bdc87446ede283c2565818af.png",
                           "skillid": 6520,
                           "skillname": "Battle Mirror Image",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 50   Mana Cost: 100",
-                          "skilldesc": "Claude and <font color=\"a6aafb\">Dexter</font> rapidly fire at nearby enemies for 3s, dealing 40<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to two enemies with each shot (counts as Basic Attack Damage). Claude also gains a 20<font color=\"fba51f\"> (+3% Total Physical Attack)</font> shield each time the Ultimate deals damage to an enemy.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2f39bddfb464a59b108e8985af0bd57.png",
+                          "skilldesc": "Claude and <font color=\"a6aafb\">Dexter</font> rapidly fire at nearby enemies for 3s, dealing 40<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to up to two enemies with each shot (counts as Basic Attack Damage).\nClaude also gains a 20<font color=\"fba51f\"> (+0.03 Total Physical Attack)</font>shield each time the Ultimate deals damage to an enemy.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2f39bddfb464a59b108e8985af0bd57.png",
                           "skillid": 6530,
                           "skillname": "Blazing Duet",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -394,7 +316,7 @@
                   ],
                   "heroskin": null,
                   "name": "Claude",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_526c87ad0a41e34499fedefdc90357c6.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -426,14 +348,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_808e898e89986b917e146a9b5dcbbb57.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_808e898e89986b917e146a9b5dcbbb57.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -467,9 +389,9 @@
                     "Burst",
                     "Chase"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_2321faee1f32b66b4bfa82f1cd7ce129.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_1edf19b0839ffd2bffb60b4ee4953239.jpg",
-                  "story": "An excellent thief who comes and goes without a trace.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "An elusive thief from Los Pecados who trained under a legendary thief and now travels with Dexter the monkey, determined to exact revenge.",
                   "tale": ""
                 },
                 "id": 100437,
@@ -482,12 +404,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
                       }
                     },
                     0
@@ -503,12 +425,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
                       }
                     },
                     0,
@@ -526,12 +448,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     0,

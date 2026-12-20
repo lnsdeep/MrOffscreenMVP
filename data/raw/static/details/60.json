@@ -8,7 +8,7 @@
       "value": 60
     }
   ],
-  "fetched_at": "2026-11-28T17:20:45.956244+00:00",
+  "fetched_at": "2026-12-20T09:03:29.933616+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c1",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "20",
@@ -40,79 +40,45 @@
             "10"
           ],
           "difficulty": "10",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
           "heroid": 60,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Hanabi's Basic Attacks and skills launch <font color=\"a6aafb\">Petal Blades</font> upon hitting a target, dealing 30% damage and bouncing up to 4 times to nearby enemies. <font color=\"a6aafb\">Petal Blades</font> launched by Basic Attacks inherit Attack Effects.\nIf bounces from the same Basic Attack or skill hit the same target multiple times, subsequent bounces deal 30% less damage.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_062555a0aac422ba461293262f8092e0.png",
+                  "skilldesc": "Hanabi's Basic Attacks and skills launch <font color=\"a6aafb\">Petal Blades</font> upon hitting an enemy. The blades bounce to nearby enemies up to 4 times, dealing 30% damage per bounce (Basic Attack bounces can trigger attack effects).\nIf bounces from the same Basic Attack or skill hit the same target multiple times, each subsequent hit deals 30% less damage to that target.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_062555a0aac422ba461293262f8092e0.png",
                   "skillid": 6040,
                   "skillname": "Ninjutsu: Petal Barrage",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15   Mana Cost: 75",
-                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Whenever Hanabi has a shield from any source, she is immune to control effects.\n<font color=\"a6aafb\">Active</font>: Hanabi gains a 300<font color=\"fba51f\"> (+40% Total Physical Attack)</font> shield for 5s. When the shield is active, she gains 20% Movement Speed and 25% Attack Speed, and 20% of her damage dealt to enemy heroes is added to this shield (only 10% of the damage dealt to non-hero units is added). This shield cannot exceed 50% of her <font color=\"26e407\"><1005></font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6a2d89d1131e3a9a8f7df3b3fc9503c2.png",
+                  "skilldesc": "<font color=\"a6aafb\">Passive</font>: Whenever Hanabi has a shield from any source, she is immune to control effects.\n<font color=\"a6aafb\">Active</font>: Hanabi gains a 300<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> shield for 5s. When the shield is active, she gains 20% Movement Speed and 25% Attack Speed, and 20% of her damage dealt to enemy heroes is added to this shield (only 10% of the damage dealt to non-hero units is added). This shield cannot exceed 50% of her <font color=\"26e407\">Max HP</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6a2d89d1131e3a9a8f7df3b3fc9503c2.png",
                   "skillid": 6010,
                   "skillname": "Ninjutsu: Equinox",
-                  "skilltag": [
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 50",
-                  "skilldesc": "Hanabi fires the energy Kunai in the targeted direction, dealing 350<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and reducing their Movement Speed by 60% for 1s. Enemy units hit will also be marked, allowing Hanabi's next Bounce Damage from Basic Attacks to deal 30<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> on them with no damage decay.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cf15eea1a094676d6b4dafd87bc2adf.png",
+                  "skilldesc": "Hanabi fires an energy Kunai in the target direction, dealing 350<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and slowing them by 60% for 1s. Enemy units hit are also marked. Hanabi's next Basic Attack bounce deals 30<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to marked targets without damage decay.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cf15eea1a094676d6b4dafd87bc2adf.png",
                   "skillid": 6020,
                   "skillname": "Ninjutsu: Soul Scroll",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 40   Mana Cost: 120",
-                  "skilldesc": "Hanabi throws Higanbana in the targeted direction, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and immobilizing them for 0.8s. After 1s, Higanbana will bloom at the location of the first hit, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies. Subsequent hits on the same target decay to 30% damage.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7d52b73b23ce9feabf62c1dd40fce331.png",
+                  "skilldesc": "Hanabi throws Higanbana in the target direction, dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemy heroes hit and immobilizing them for 0.8s.\n\nAfter 1s, Higanbana blooms at the location of each target hit. The first bloom deals 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area. Damage from each subsequent bloom is reduced to 30%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7d52b73b23ce9feabf62c1dd40fce331.png",
                   "skillid": 6030,
                   "skillname": "Forbidden Jutsu: Higanbana",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Hanabi",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_aa86eb7d1c6db212d6cfd3921a8dfab2.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -153,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85d213390613bbc09220cf1d9f64c5c0.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85d213390613bbc09220cf1d9f64c5c0.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -194,9 +160,9 @@
             "Finisher",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_85db6d25e366e6b97f1e37a6d5e96ea9.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5566e9ed17e8ea698038b93b74c469fc.jpg",
-          "story": "Leader of the Scarlet Sect, in the Scarlet Shadow of the Cadia Riverlands.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "The Scarlet Sect leader who once dreamed of becoming the strongest ninja, but learned that winning wasn't everything and embraced her true self.",
           "tale": ""
         },
         "id": 100433,
@@ -209,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
               }
             },
             0
@@ -230,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             0,
@@ -253,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
               }
             },
             0,
@@ -294,7 +260,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c1",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "20",
@@ -303,79 +269,45 @@
                     "10"
                   ],
                   "difficulty": "10",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
                   "heroid": 60,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Hanabi's Basic Attacks and skills launch <font color=\"a6aafb\">Petal Blades</font> upon hitting a target, dealing 30% damage and bouncing up to 4 times to nearby enemies. <font color=\"a6aafb\">Petal Blades</font> launched by Basic Attacks inherit Attack Effects.\nIf bounces from the same Basic Attack or skill hit the same target multiple times, subsequent bounces deal 30% less damage.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_062555a0aac422ba461293262f8092e0.png",
+                          "skilldesc": "Hanabi's Basic Attacks and skills launch <font color=\"a6aafb\">Petal Blades</font> upon hitting an enemy. The blades bounce to nearby enemies up to 4 times, dealing 30% damage per bounce (Basic Attack bounces can trigger attack effects).\nIf bounces from the same Basic Attack or skill hit the same target multiple times, each subsequent hit deals 30% less damage to that target.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_062555a0aac422ba461293262f8092e0.png",
                           "skillid": 6040,
                           "skillname": "Ninjutsu: Petal Barrage",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15   Mana Cost: 75",
-                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Whenever Hanabi has a shield from any source, she is immune to control effects.\n<font color=\"a6aafb\">Active</font>: Hanabi gains a 300<font color=\"fba51f\"> (+40% Total Physical Attack)</font> shield for 5s. When the shield is active, she gains 20% Movement Speed and 25% Attack Speed, and 20% of her damage dealt to enemy heroes is added to this shield (only 10% of the damage dealt to non-hero units is added). This shield cannot exceed 50% of her <font color=\"26e407\"><1005></font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6a2d89d1131e3a9a8f7df3b3fc9503c2.png",
+                          "skilldesc": "<font color=\"a6aafb\">Passive</font>: Whenever Hanabi has a shield from any source, she is immune to control effects.\n<font color=\"a6aafb\">Active</font>: Hanabi gains a 300<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> shield for 5s. When the shield is active, she gains 20% Movement Speed and 25% Attack Speed, and 20% of her damage dealt to enemy heroes is added to this shield (only 10% of the damage dealt to non-hero units is added). This shield cannot exceed 50% of her <font color=\"26e407\">Max HP</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6a2d89d1131e3a9a8f7df3b3fc9503c2.png",
                           "skillid": 6010,
                           "skillname": "Ninjutsu: Equinox",
-                          "skilltag": [
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 50",
-                          "skilldesc": "Hanabi fires the energy Kunai in the targeted direction, dealing 350<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and reducing their Movement Speed by 60% for 1s. Enemy units hit will also be marked, allowing Hanabi's next Bounce Damage from Basic Attacks to deal 30<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> on them with no damage decay.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cf15eea1a094676d6b4dafd87bc2adf.png",
+                          "skilldesc": "Hanabi fires an energy Kunai in the target direction, dealing 350<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and slowing them by 60% for 1s. Enemy units hit are also marked. Hanabi's next Basic Attack bounce deals 30<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to marked targets without damage decay.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cf15eea1a094676d6b4dafd87bc2adf.png",
                           "skillid": 6020,
                           "skillname": "Ninjutsu: Soul Scroll",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 40   Mana Cost: 120",
-                          "skilldesc": "Hanabi throws Higanbana in the targeted direction, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the first enemy hero hit and immobilizing them for 0.8s. After 1s, Higanbana will bloom at the location of the first hit, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies. Subsequent hits on the same target decay to 30% damage.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7d52b73b23ce9feabf62c1dd40fce331.png",
+                          "skilldesc": "Hanabi throws Higanbana in the target direction, dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemy heroes hit and immobilizing them for 0.8s.\n\nAfter 1s, Higanbana blooms at the location of each target hit. The first bloom deals 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area. Damage from each subsequent bloom is reduced to 30%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7d52b73b23ce9feabf62c1dd40fce331.png",
                           "skillid": 6030,
                           "skillname": "Forbidden Jutsu: Higanbana",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -384,7 +316,7 @@
                   ],
                   "heroskin": null,
                   "name": "Hanabi",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_aa86eb7d1c6db212d6cfd3921a8dfab2.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -416,14 +348,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85d213390613bbc09220cf1d9f64c5c0.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85d213390613bbc09220cf1d9f64c5c0.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -457,9 +389,9 @@
                     "Finisher",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_85db6d25e366e6b97f1e37a6d5e96ea9.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_5566e9ed17e8ea698038b93b74c469fc.jpg",
-                  "story": "Leader of the Scarlet Sect, in the Scarlet Shadow of the Cadia Riverlands.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "The Scarlet Sect leader who once dreamed of becoming the strongest ninja, but learned that winning wasn't everything and embraced her true self.",
                   "tale": ""
                 },
                 "id": 100433,
@@ -472,12 +404,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
                       }
                     },
                     0
@@ -493,12 +425,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     0,
@@ -516,12 +448,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
                       }
                     },
                     0,

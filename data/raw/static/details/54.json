@@ -8,7 +8,7 @@
       "value": 54
     }
   ],
-  "fetched_at": "2026-11-28T17:20:37.665389+00:00",
+  "fetched_at": "2026-12-20T09:03:23.020599+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009b8",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,79 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
           "heroid": 54,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Each time Jawhead deals damage to an enemy hero or a Creep, he inflicts a stack of Mecha Suppression on them for 3s (up to 6 stacks). Each stack of Mecha Suppression increases all damage dealt to the target by 2% (limited to 50% for Creeps).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_be1d9f5cde5273770efe9549f6d374e0.png",
+                  "skilldesc": "Each time Jawhead deals damage to an enemy hero or a creep, he applies a stack of <font color=\"a6aafb\">Mecha Suppression</font> for 3s (up to 6 stacks).\n\nEach stack increases all damage dealt to the target by 2% (reduced to 50% against creeps).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_be1d9f5cde5273770efe9549f6d374e0.png",
                   "skillid": 5440,
                   "skillname": "Mecha Suppression",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5   Mana Cost: 60",
-                  "skilldesc": "Jawhead launches up to 12 missiles at random nearby enemies over 5s, each missile dealing 135<font color=\"fba51f\"> (+30% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24e71b01ad4b25441dc2874018c16771.png",
+                  "skilldesc": "Jawhead launches up to 12 missiles at random nearby enemies over 5s.\n\nEach missile deals 115<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24e71b01ad4b25441dc2874018c16771.png",
                   "skillid": 5410,
                   "skillname": "Smart Missiles",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15   Mana Cost: 80",
-                  "skilldesc": "Jawhead gains 30% Movement Speed and a 500<font color=\"fba51f\"> (+100% Total Physical Attack)</font> shield for 5s.\n\n<font color=\"a6aafb\">Use Again</font>: Jawhead flings the nearest unit (prioritizes heroes) to the target location, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 0.5s. Can be used on allied heroes and they will not take damage.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b8e015be6d7c3f44d07c7821c86d340e.png",
+                  "skilldesc": "Jawhead gains 30% Movement Speed and a 500<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> shield for 5s.\n\n<font color=\"a6aafb\">Use Again</font>: Jawhead flings the nearest unit (prioritizes heroes) to the target location. This deals 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and enemies around it, stunning them for 0.5s. Can be used on allied heroes, who will not take damage.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b8e015be6d7c3f44d07c7821c86d340e.png",
                   "skillid": 5420,
                   "skillname": "Ejector",
-                  "skilltag": [
-                    {
-                      "tagid": 52,
-                      "tagname": "Shield",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 35   Mana Cost: 120",
-                  "skilldesc": "Jawhead charges into the target enemy hero, dealing 350<font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and briefly stunning them. Enemies around the target are knocked back and dealt the same amount of damage. Jawhead is immune to control effects during the charge.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b206f68d351dbf04a3e211903b345985.png",
+                  "skilldesc": "Jawhead charges into the target enemy hero, dealing 350<font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Enemies around the target are knocked back and dealt the same amount of damage.\n\nJawhead is immune to control effects during the charge",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b206f68d351dbf04a3e211903b345985.png",
                   "skillid": 5430,
                   "skillname": "Unstoppable Force",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -121,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Jawhead",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6761b204394f78d20d60c8bd707a28b2.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -173,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Exp Lane",
             "Roaming"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4448132d3f9d89dc706883d148e50884.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4448132d3f9d89dc706883d148e50884.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -214,9 +180,9 @@
             "Charge",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_fb3df6d1b46ff9329745dab3bc2cd45b.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a48e93159c30c31e05dcd6cf7f53c07c.jpg",
-          "story": "Intelligent robot used to protect little Ailee.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A little girl and her robot companion set out together on a journey to find her family.",
           "tale": ""
         },
         "id": 100424,
@@ -229,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
               }
             },
             0
@@ -250,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             0,
@@ -273,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
               }
             },
             0,
@@ -313,7 +279,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009b8",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -322,79 +288,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
                   "heroid": 54,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Each time Jawhead deals damage to an enemy hero or a Creep, he inflicts a stack of Mecha Suppression on them for 3s (up to 6 stacks). Each stack of Mecha Suppression increases all damage dealt to the target by 2% (limited to 50% for Creeps).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_be1d9f5cde5273770efe9549f6d374e0.png",
+                          "skilldesc": "Each time Jawhead deals damage to an enemy hero or a creep, he applies a stack of <font color=\"a6aafb\">Mecha Suppression</font> for 3s (up to 6 stacks).\n\nEach stack increases all damage dealt to the target by 2% (reduced to 50% against creeps).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_be1d9f5cde5273770efe9549f6d374e0.png",
                           "skillid": 5440,
                           "skillname": "Mecha Suppression",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5   Mana Cost: 60",
-                          "skilldesc": "Jawhead launches up to 12 missiles at random nearby enemies over 5s, each missile dealing 135<font color=\"fba51f\"> (+30% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24e71b01ad4b25441dc2874018c16771.png",
+                          "skilldesc": "Jawhead launches up to 12 missiles at random nearby enemies over 5s.\n\nEach missile deals 115<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the enemy hit.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24e71b01ad4b25441dc2874018c16771.png",
                           "skillid": 5410,
                           "skillname": "Smart Missiles",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15   Mana Cost: 80",
-                          "skilldesc": "Jawhead gains 30% Movement Speed and a 500<font color=\"fba51f\"> (+100% Total Physical Attack)</font> shield for 5s.\n\n<font color=\"a6aafb\">Use Again</font>: Jawhead flings the nearest unit (prioritizes heroes) to the target location, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the area and stunning them for 0.5s. Can be used on allied heroes and they will not take damage.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b8e015be6d7c3f44d07c7821c86d340e.png",
+                          "skilldesc": "Jawhead gains 30% Movement Speed and a 500<font color=\"fba51f\"> (+1.0 Total Physical Attack)</font> shield for 5s.\n\n<font color=\"a6aafb\">Use Again</font>: Jawhead flings the nearest unit (prioritizes heroes) to the target location. This deals 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target and enemies around it, stunning them for 0.5s. Can be used on allied heroes, who will not take damage.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b8e015be6d7c3f44d07c7821c86d340e.png",
                           "skillid": 5420,
                           "skillname": "Ejector",
-                          "skilltag": [
-                            {
-                              "tagid": 52,
-                              "tagname": "Shield",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 35   Mana Cost: 120",
-                          "skilldesc": "Jawhead charges into the target enemy hero, dealing 350<font color=\"fba51f\"> (+150% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and briefly stunning them. Enemies around the target are knocked back and dealt the same amount of damage. Jawhead is immune to control effects during the charge.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b206f68d351dbf04a3e211903b345985.png",
+                          "skilldesc": "Jawhead charges into the target enemy hero, dealing 350<font color=\"fba51f\"> (+1.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and stunning them for 0.2s. Enemies around the target are knocked back and dealt the same amount of damage.\n\nJawhead is immune to control effects during the charge",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b206f68d351dbf04a3e211903b345985.png",
                           "skillid": 5430,
                           "skillname": "Unstoppable Force",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -403,7 +335,7 @@
                   ],
                   "heroskin": null,
                   "name": "Jawhead",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6761b204394f78d20d60c8bd707a28b2.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -455,14 +387,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Exp Lane",
                     "Roaming"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4448132d3f9d89dc706883d148e50884.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4448132d3f9d89dc706883d148e50884.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -496,9 +428,9 @@
                     "Charge",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_fb3df6d1b46ff9329745dab3bc2cd45b.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_a48e93159c30c31e05dcd6cf7f53c07c.jpg",
-                  "story": "Intelligent robot used to protect little Ailee.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A little girl and her robot companion set out together on a journey to find her family.",
                   "tale": ""
                 },
                 "id": 100424,
@@ -511,12 +443,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
                       }
                     },
                     0
@@ -532,12 +464,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     0,
@@ -555,12 +487,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
                       }
                     },
                     0,

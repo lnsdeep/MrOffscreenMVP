@@ -8,7 +8,7 @@
       "value": 28
     }
   ],
-  "fetched_at": "2026-11-28T17:20:04.590631+00:00",
+  "fetched_at": "2026-12-20T09:02:44.708206+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009a1",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "60",
@@ -40,89 +40,45 @@
             "10"
           ],
           "difficulty": "10",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
           "heroid": 28,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "When Alpha uses a skill, Beta will be summoned to attack. Enemies that are hit by Beta 2 time(s) will be <font color=\"a6aafb\">Locked On</font>.\n\n<font color=\"a6aafb\">Locked On</font>: After Alpha deals damage to the target, Beta will fire a laser at them, dealing 60<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font> and briefly applying a powerful slow effect.\nThis skill only deals 75% damage to Creeps.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b3c9aef499eeb19ec98dfbac22bb33c.png",
+                  "skilldesc": "When Alpha uses a skill, he summons Beta to attack. Enemies hit by Beta 2 time(s) become <font color=\"a6aafb\">Locked On</font>.\n\n<font color=\"a6aafb\">Locked On</font>: Whenever Alpha damages a locked-on target, Beta fires a laser at them, dealing 60<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font> and slowing them by 90% for 0.2s.\n\nThe laser deals only 75% damage to creeps.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b3c9aef499eeb19ec98dfbac22bb33c.png",
                   "skillid": 2840,
                   "skillname": "Beta, Advance!",
-                  "skilltag": [
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Mana Cost: 50",
-                  "skilldesc": "Alpha unleashes an energy wave in the target direction, dealing 100<font color=\"fba51f\"> (+90% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path and slowing them by 40% for 1s.\n\nBeta then strafes enemies along the same path, dealing 60<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8feb5b13b48b71de18f1490269cb1623.png",
+                  "skilldesc": "Alpha unleashes an energy wave in the target direction, dealing 100<font color=\"fba51f\"> (+0.9 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path and slowing them by 40% for 1s.\n\nBeta then strafes enemies along the same path, dealing 60<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8feb5b13b48b71de18f1490269cb1623.png",
                   "skillid": 2810,
                   "skillname": "Rotary Impact",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6   Mana Cost: 45",
-                  "skilldesc": "After a short delay, Alpha swings his blade in the target direction, dealing 180<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and recovering 80<font color=\"fba51f\"> (+40% Extra Physical Attack)</font> HP for the first enemy hit (healing decays by 40% for each additional enemy hit).\n\nBeta then strafes enemies in the same area, dealing 60<font color=\"fba51f\"> (+30% Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_601fedfb2ef64598acdf449ad2b29216.png",
+                  "skilldesc": "After a short delay, Alpha swings his blade in the target direction, dealing 180<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and recovering 80<font color=\"fba51f\"> (+0.4 Extra Physical Attack)</font> HP for each enemy hit (healing decays by 40% for each additional enemy hit).\n\nBeta then strafes enemies in the same area, dealing 60<font color=\"fba51f\"> (+0.3 Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_601fedfb2ef64598acdf449ad2b29216.png",
                   "skillid": 2820,
                   "skillname": "Force Swing",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Beta dives to the target location, dealing 100<font color=\"fba51f\"> (+20% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and stunning them for 1s. Alpha then leaps towards the same location, knocking enemies in his path airborne and carrying them to the landing location. Alpha then slams down, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing the enemies by 40% for 1.5s.\n\nBeta then attacks the same area 5 times, dealing 15<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> each time.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7f192b19efc5c9dcbd6e5c11e187e86d.png",
+                  "skilldesc": "Beta dives to the target location, dealing 100<font color=\"fba51f\"> (+0.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies and stunning them for 1s. Alpha then leaps to the target location, knocking enemies in his path airborne and carrying them to his landing location. Upon landing, he slams down, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies hit by 40% for 1.5s.\nBeta then attacks the area 5 times, dealing 15<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> to enemies hit with each attack.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7f192b19efc5c9dcbd6e5c11e187e86d.png",
                   "skillid": 2830,
                   "skillname": "Spear of Alpha",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -131,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Alpha",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e7ace719171987280795da2c885daf03.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -183,14 +139,14 @@
               "updatedUser": "nickjin"
             }
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-          "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+          "roadsorticon1": "",
+          "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             "Exp Lane"
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d3993266ec8b303b02c845f2c75d5e6d.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3993266ec8b303b02c845f2c75d5e6d.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -224,9 +180,9 @@
             "Charge",
             "Damage"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_cd0dfb56d9e1b111f5f8d6a2c80a7e46.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0fd2c33fbf0235703b1c936059cf1b8e.jpg",
-          "story": "A pure cyborg made by Laboratory 1718.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "An Android who became self-aware despite his cold programming and now desperately searches for a soul.",
           "tale": ""
         },
         "id": 100401,
@@ -239,12 +195,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
               }
             },
             0
@@ -260,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
               }
             },
             0,
@@ -283,12 +239,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6cd232de60da5372a7101a203e56554.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
               }
             },
             0,
@@ -324,7 +280,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009a1",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "60",
@@ -333,89 +289,45 @@
                     "10"
                   ],
                   "difficulty": "10",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
                   "heroid": 28,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "When Alpha uses a skill, Beta will be summoned to attack. Enemies that are hit by Beta 2 time(s) will be <font color=\"a6aafb\">Locked On</font>.\n\n<font color=\"a6aafb\">Locked On</font>: After Alpha deals damage to the target, Beta will fire a laser at them, dealing 60<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font> and briefly applying a powerful slow effect.\nThis skill only deals 75% damage to Creeps.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b3c9aef499eeb19ec98dfbac22bb33c.png",
+                          "skilldesc": "When Alpha uses a skill, he summons Beta to attack. Enemies hit by Beta 2 time(s) become <font color=\"a6aafb\">Locked On</font>.\n\n<font color=\"a6aafb\">Locked On</font>: Whenever Alpha damages a locked-on target, Beta fires a laser at them, dealing 60<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"ffe63c\">(+8*Hero Level)</font> <font color=\"ffe63c\">True Damage</font> and slowing them by 90% for 0.2s.\n\nThe laser deals only 75% damage to creeps.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b3c9aef499eeb19ec98dfbac22bb33c.png",
                           "skillid": 2840,
                           "skillname": "Beta, Advance!",
-                          "skilltag": [
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Mana Cost: 50",
-                          "skilldesc": "Alpha unleashes an energy wave in the target direction, dealing 100<font color=\"fba51f\"> (+90% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path and slowing them by 40% for 1s.\n\nBeta then strafes enemies along the same path, dealing 60<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8feb5b13b48b71de18f1490269cb1623.png",
+                          "skilldesc": "Alpha unleashes an energy wave in the target direction, dealing 100<font color=\"fba51f\"> (+0.9 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in its path and slowing them by 40% for 1s.\n\nBeta then strafes enemies along the same path, dealing 60<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8feb5b13b48b71de18f1490269cb1623.png",
                           "skillid": 2810,
                           "skillname": "Rotary Impact",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6   Mana Cost: 45",
-                          "skilldesc": "After a short delay, Alpha swings his blade in the target direction, dealing 180<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and recovering 80<font color=\"fba51f\"> (+40% Extra Physical Attack)</font> HP for the first enemy hit (healing decays by 40% for each additional enemy hit).\n\nBeta then strafes enemies in the same area, dealing 60<font color=\"fba51f\"> (+30% Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_601fedfb2ef64598acdf449ad2b29216.png",
+                          "skilldesc": "After a short delay, Alpha swings his blade in the target direction, dealing 180<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in a fan-shaped area and recovering 80<font color=\"fba51f\"> (+0.4 Extra Physical Attack)</font> HP for each enemy hit (healing decays by 40% for each additional enemy hit).\n\nBeta then strafes enemies in the same area, dealing 60<font color=\"fba51f\"> (+0.3 Total Physical Attack)</font> <font color=\"ffe63c\">True Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_601fedfb2ef64598acdf449ad2b29216.png",
                           "skillid": 2820,
                           "skillname": "Force Swing",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Beta dives to the target location, dealing 100<font color=\"fba51f\"> (+20% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit and stunning them for 1s. Alpha then leaps towards the same location, knocking enemies in his path airborne and carrying them to the landing location. Alpha then slams down, dealing 250<font color=\"fba51f\"> (+100% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing the enemies by 40% for 1.5s.\n\nBeta then attacks the same area 5 times, dealing 15<font color=\"fba51f\"> (+30% Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> each time.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7f192b19efc5c9dcbd6e5c11e187e86d.png",
+                          "skilldesc": "Beta dives to the target location, dealing 100<font color=\"fba51f\"> (+0.2 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies and stunning them for 1s. Alpha then leaps to the target location, knocking enemies in his path airborne and carrying them to his landing location. Upon landing, he slams down, dealing 250<font color=\"fba51f\"> (+1 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies hit by 40% for 1.5s.\nBeta then attacks the area 5 times, dealing 15<font color=\"fba51f\"> (+0.3 Extra Physical Attack)</font> <font color=\"ffe63c\">True Damage</font> to enemies hit with each attack.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7f192b19efc5c9dcbd6e5c11e187e86d.png",
                           "skillid": 2830,
                           "skillname": "Spear of Alpha",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -424,7 +336,7 @@
                   ],
                   "heroskin": null,
                   "name": "Alpha",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e7ace719171987280795da2c885daf03.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -476,14 +388,14 @@
                       "updatedUser": "nickjin"
                     }
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
-                  "roadsorticon2": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9a93311ae387f9ffe5a7efa5e341eb9e.png",
+                  "roadsorticon1": "",
+                  "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     "Exp Lane"
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d3993266ec8b303b02c845f2c75d5e6d.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3993266ec8b303b02c845f2c75d5e6d.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -517,9 +429,9 @@
                     "Charge",
                     "Damage"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_cd0dfb56d9e1b111f5f8d6a2c80a7e46.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_0fd2c33fbf0235703b1c936059cf1b8e.jpg",
-                  "story": "A pure cyborg made by Laboratory 1718.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "An Android who became self-aware despite his cold programming and now desperately searches for a soul.",
                   "tale": ""
                 },
                 "id": 100401,
@@ -532,12 +444,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
                       }
                     },
                     0
@@ -553,12 +465,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
                       }
                     },
                     0,
@@ -576,12 +488,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6cd232de60da5372a7101a203e56554.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
                       }
                     },
                     0,

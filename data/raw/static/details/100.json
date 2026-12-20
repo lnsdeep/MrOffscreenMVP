@@ -8,7 +8,7 @@
       "value": 100
     }
   ],
-  "fetched_at": "2026-11-28T17:21:38.867500+00:00",
+  "fetched_at": "2026-12-20T09:04:29.187528+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009e5",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "40",
@@ -40,84 +40,45 @@
             "50"
           ],
           "difficulty": "50",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
           "heroid": 100,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b804cd33697728e8b26d29322ff6b559.png",
+                  "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b804cd33697728e8b26d29322ff6b559.png",
                   "skillid": 10040,
                   "skillname": "Abyss Corrosion",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 4   Mana Cost: 50",
-                  "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+170% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24cd29bfba887495edd4e396d974502f.png",
+                  "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+1.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24cd29bfba887495edd4e396d974502f.png",
                   "skillid": 10010,
                   "skillname": "Abyss Impact",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 90",
-                  "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
+                  "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
                   "skillid": 10020,
                   "skillname": "Corrosive Strike",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 32   Mana Cost: 120",
-                  "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+72% Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost <1997></font>) per stack.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_164e7e1000b258395f9350114636ddac.png",
+                  "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+1.65 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+0.72 Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost HP</font>) per stack.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_164e7e1000b258395f9350114636ddac.png",
                   "skillid": 10030,
                   "skillname": "Torn-Apart Memory",
-                  "skilltag": [
-                    {
-                      "tagid": 31,
-                      "tagname": "Burst",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Brody",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0dd42d343fcd6298ca65eec2a65a6b77.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Gold Lane",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,8 +160,8 @@
             "Burst",
             "Finisher"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59bbe13e82041e67c6b1797b8776a461.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_9a3feb044b76ac87f886a0fdf4ef4f13.jpg",
+          "squarehead": "",
+          "squareheadbig": "",
           "story": "A ranger of the frontier with a right arm seeped in darkness, he channels pain into arrows to strike down invaders; he is the \"Lone Star\" that pierces the nights of the Barren Lands.",
           "tale": ""
         },
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
               }
             },
             0,
@@ -299,7 +260,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009e5",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "40",
@@ -308,84 +269,45 @@
                     "50"
                   ],
                   "difficulty": "50",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
                   "heroid": 100,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+140% Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b804cd33697728e8b26d29322ff6b559.png",
+                          "skilldesc": "With his Basic Attacks resonated with the Abyss Power within his body, Brody is able to move while winding up his Basic Attacks (which will be interrupted when casting skills), at the cost of having longer Basic Attack Animation and lower Attack Speed Bonus. Each Basic Attack deals <font color=\"fba51f\"> (+1.4 Total Physical Attack)</font> <font color=\"ffe63c\">(+45*Hero Level)</font> <font color=\"fb1f1f\">Physical Damage</font> (of which the damage scaling with level cannot be critical), increases Movement Speed by 30% (which will decay rapidly in 1.2s), and applies 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the enemy, capped at 4 stacks.\nEach stack of <font color=\"a6aafb\">Abyss Mark</font> increases Brody's damage against the target by 5% and his Movement Speed by 5%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b804cd33697728e8b26d29322ff6b559.png",
                           "skillid": 10040,
                           "skillname": "Abyss Corrosion",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 4   Mana Cost: 50",
-                          "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+170% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24cd29bfba887495edd4e396d974502f.png",
+                          "skilldesc": "Brody launches a shockwave in the target direction, dealing 200<font color=\"fba51f\"> (+1.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing enemies by 30% for 1.2s while applying one stack of <font color=\"a6aafb\">Abyss Mark</font>.\n\nFor each enemy hit by the shockwave, they take an extra 5% slow and one extra <font color=\"a6aafb\">Abyss Mark</font> stack (capped at 45% slow and 4 stacks).",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24cd29bfba887495edd4e396d974502f.png",
                           "skillid": 10010,
                           "skillname": "Abyss Impact",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 90",
-                          "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+70% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
+                          "skilldesc": "Brody dashes to an enemy, dealing 200<font color=\"fba51f\"> (+0.7 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to the target, stunning the target for 0.8s, and applying 1 stack of <font color=\"a6aafb\">Abyss Mark</font> on the target.\nUpon hitting the target, he is able to move one more time in the movement direction, gaining 45% Movement Speed that will decay rapidly in 1.2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f76c11dbe0589f49627a1bdc3e1f3bf2.png",
                           "skillid": 10020,
                           "skillname": "Corrosive Strike",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 32   Mana Cost: 120",
-                          "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+165% Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+72% Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost <1997></font>) per stack.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_164e7e1000b258395f9350114636ddac.png",
+                          "skilldesc": "Brody locks onto all enemies within 8 unit(s), dealing 216<font color=\"fba51f\"> (+1.65 Extra Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to them.\nFor each target with <font color=\"a6aafb\">Abyss Mark</font> stacks, all stacks are consumed, dealing additional <font color=\"fb1f1f\">Physical Damage</font> equal to 94<font color=\"fba51f\"> (+0.72 Extra Physical Attack)</font> (+ 4% of the target's <font color=\"26e407\">lost HP</font>) per stack.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_164e7e1000b258395f9350114636ddac.png",
                           "skillid": 10030,
                           "skillname": "Torn-Apart Memory",
-                          "skilltag": [
-                            {
-                              "tagid": 31,
-                              "tagname": "Burst",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -394,7 +316,7 @@
                   ],
                   "heroskin": null,
                   "name": "Brody",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0dd42d343fcd6298ca65eec2a65a6b77.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -426,14 +348,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4302450af5d1f55adf07399b4d3ed95.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Gold Lane",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_094c17e22ff5e8086641e9a2c67dd81e.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -467,8 +389,8 @@
                     "Burst",
                     "Finisher"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_59bbe13e82041e67c6b1797b8776a461.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_9a3feb044b76ac87f886a0fdf4ef4f13.jpg",
+                  "squarehead": "",
+                  "squareheadbig": "",
                   "story": "A ranger of the frontier with a right arm seeped in darkness, he channels pain into arrows to strike down invaders; he is the \"Lone Star\" that pierces the nights of the Barren Lands.",
                   "tale": ""
                 },
@@ -482,12 +404,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
                       }
                     },
                     0
@@ -503,12 +425,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png"
                       }
                     },
                     0,
@@ -526,12 +448,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
                       }
                     },
                     0,

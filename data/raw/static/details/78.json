@@ -8,7 +8,7 @@
       "value": 78
     }
   ],
-  "fetched_at": "2026-11-28T17:21:10.577643+00:00",
+  "fetched_at": "2026-12-20T09:03:56.364049+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009d2",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "90",
@@ -40,89 +40,45 @@
             "60"
           ],
           "difficulty": "60",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
           "heroid": 78,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Khufra activates the <font color=\"a6aafb\">Spell Curse</font> left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100<font color=\"fba51f\"> (+120% Total Physical Attack)</font> (+ 6% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font>. He also slows the target by 30% for 1.5s and recovers 8% of his <font color=\"26e407\"><1005></font> on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of <font color=\"a6aafb\">Spell Curse</font> is reduced by 4s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
+                  "skilldesc": "Khufra activates the <font color=\"a6aafb\">Spell Curse</font> left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> (+ 6% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font>. He also slows the target by 30% for 1.5s and recovers 8% of his <font color=\"26e407\">Max HP</font> on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of <font color=\"a6aafb\">Spell Curse</font> is reduced by 4s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
                   "skillid": 7840,
                   "skillname": "Spell Curse",
-                  "skilltag": [
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    },
-                    {
-                      "tagid": 33,
-                      "tagname": "Damage",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 15   Mana Cost: 80",
-                  "skilldesc": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7<font color=\"fba51f\"> (+1.5% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7<font color=\"fba51f\"> (+1.5% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for up to 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
+                  "skilldesc": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7<font color=\"fba51f\"> (+0.015 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"fb1f1f\">Physical Damage</font> to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7<font color=\"fba51f\"> (+0.015 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for up to 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
                   "skillid": 7810,
                   "skillname": "Tyrant's Revenge",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 10   Mana Cost: 70",
-                  "skilldesc": "Khufra uses bandages to wrap himself into a <font color=\"a6aafb\">Bouncing Ball</font>, increasing his <font color=\"26e407\"><1999></font> by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the <font color=\"a6aafb\">Bouncing Ball</font> hits the ground, it deals 50 (+ 3<font color=\"fba51f\"> (+2% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and slows them by 80% for 0.2s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
+                  "skilldesc": "Khufra uses bandages to wrap himself into a <font color=\"a6aafb\">Bouncing Ball</font>, increasing his <font color=\"26e407\">Hybrid Defense</font> by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the <font color=\"a6aafb\">Bouncing Ball</font> hits the ground, it deals 50 (+ 3<font color=\"fba51f\"> (+0.02 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and slows them by 80% for 0.2s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
                   "skillid": 7820,
                   "skillname": "Bouncing Ball",
-                  "skilltag": [
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 50   Mana Cost: 150",
-                  "skilldesc": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them down for 1.25s. If the enemies are knocked against walls, extra <font color=\"fb1f1f\">Physical Damage</font> equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
+                  "skilldesc": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them down for 1.25s. If the enemies are knocked against walls, extra <font color=\"fb1f1f\">Physical Damage</font> equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
                   "skillid": 7830,
                   "skillname": "Tyrant's Rage",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -131,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Khufra",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6541be939404a7e45c28a30bd2f2aa16.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "2",
@@ -163,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -204,9 +160,9 @@
             "Initiator",
             "Crowd Control"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_571398f137ae470543b88b51beabb5b6.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_3ffc413118c62fc17f599cb35172ba9c.jpg",
-          "story": "Sealed ancient tyrant.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A ruthless conqueror who once ruled the Western Expanse has returned. Driven by love and hatred, he vows to reclaim everything he lost.",
           "tale": ""
         },
         "id": 100450,
@@ -219,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             0
@@ -240,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             0,
@@ -263,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
               }
             },
             0,
@@ -303,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009d2",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "90",
@@ -312,89 +268,45 @@
                     "60"
                   ],
                   "difficulty": "60",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
                   "heroid": 78,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Khufra activates the <font color=\"a6aafb\">Spell Curse</font> left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100<font color=\"fba51f\"> (+120% Total Physical Attack)</font> (+ 6% target's <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font>. He also slows the target by 30% for 1.5s and recovers 8% of his <font color=\"26e407\"><1005></font> on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of <font color=\"a6aafb\">Spell Curse</font> is reduced by 4s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
+                          "skilldesc": "Khufra activates the <font color=\"a6aafb\">Spell Curse</font> left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> (+ 6% target's <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font>. He also slows the target by 30% for 1.5s and recovers 8% of his <font color=\"26e407\">Max HP</font> on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of <font color=\"a6aafb\">Spell Curse</font> is reduced by 4s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
                           "skillid": 7840,
                           "skillname": "Spell Curse",
-                          "skilltag": [
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            },
-                            {
-                              "tagid": 33,
-                              "tagname": "Damage",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 15   Mana Cost: 80",
-                          "skilldesc": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7<font color=\"fba51f\"> (+1.5% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7<font color=\"fba51f\"> (+1.5% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for up to 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
+                          "skilldesc": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7<font color=\"fba51f\"> (+0.015 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"fb1f1f\">Physical Damage</font> to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7<font color=\"fba51f\"> (+0.015 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"fb1f1f\">Physical Damage</font> to nearby enemies and knocking them airborne for up to 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
                           "skillid": 7810,
                           "skillname": "Tyrant's Revenge",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 10   Mana Cost: 70",
-                          "skilldesc": "Khufra uses bandages to wrap himself into a <font color=\"a6aafb\">Bouncing Ball</font>, increasing his <font color=\"26e407\"><1999></font> by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the <font color=\"a6aafb\">Bouncing Ball</font> hits the ground, it deals 50 (+ 3<font color=\"fba51f\"> (+2% Extra Physical Attack)</font>% of his <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and slows them by 80% for 0.2s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
+                          "skilldesc": "Khufra uses bandages to wrap himself into a <font color=\"a6aafb\">Bouncing Ball</font>, increasing his <font color=\"26e407\">Hybrid Defense</font> by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the <font color=\"a6aafb\">Bouncing Ball</font> hits the ground, it deals 50 (+ 3<font color=\"fba51f\"> (+0.02 Extra Physical Attack)</font>% of his <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies and slows them by 80% for 0.2s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
                           "skillid": 7820,
                           "skillname": "Bouncing Ball",
-                          "skilltag": [
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 50   Mana Cost: 150",
-                          "skilldesc": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300<font color=\"fba51f\"> (+100% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them down for 1.25s. If the enemies are knocked against walls, extra <font color=\"fb1f1f\">Physical Damage</font> equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
+                          "skilldesc": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300<font color=\"fba51f\"> (+1 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> and slowing them down for 1.25s. If the enemies are knocked against walls, extra <font color=\"fb1f1f\">Physical Damage</font> equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
                           "skillid": 7830,
                           "skillname": "Tyrant's Rage",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -403,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Khufra",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6541be939404a7e45c28a30bd2f2aa16.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "2",
@@ -435,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -476,9 +388,9 @@
                     "Initiator",
                     "Crowd Control"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_571398f137ae470543b88b51beabb5b6.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_3ffc413118c62fc17f599cb35172ba9c.jpg",
-                  "story": "Sealed ancient tyrant.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A ruthless conqueror who once ruled the Western Expanse has returned. Driven by love and hatred, he vows to reclaim everything he lost.",
                   "tale": ""
                 },
                 "id": 100450,
@@ -491,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     0
@@ -512,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     0,
@@ -535,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
                       }
                     },
                     0,

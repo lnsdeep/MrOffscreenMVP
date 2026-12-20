@@ -8,7 +8,7 @@
       "value": 70
     }
   ],
-  "fetched_at": "2026-11-28T17:20:59.588419+00:00",
+  "fetched_at": "2026-12-20T09:03:45.531379+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c9",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "90",
@@ -40,84 +40,45 @@
             "10"
           ],
           "difficulty": "10",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
           "heroid": 70,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Whenever Belerick takes 50 or more damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
+                  "skilldesc": "Whenever Belerick takes more than 50 damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
                   "skillid": 7040,
                   "skillname": "Deadly Thorns",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 8   Mana Cost: 60",
-                  "skilldesc": "Belerick releases vines in a designated direction, dealing 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the path and slowing them by 25%. Ancient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies on the path and taunting them for 1.2s.\n\nDeals 80% extra damage against Minions.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5433e8607e73b325e705ad88ca513c98.png",
+                  "skilldesc": "Belerick releases vines in a designated direction, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the path and slowing them by 25% for 1s.\nAncient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies on the path and taunting them for 1.2s.\nThis skill deals 180% damage against minions.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5433e8607e73b325e705ad88ca513c98.png",
                   "skillid": 7010,
                   "skillname": "Ancient Seed",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 14   Mana Cost: 60",
-                  "skilldesc": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\n\nThe enhanced Basic Attack deals 300<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slows the target by 60% for 1.4s. Belerick also recovers HP equal to <font color=\"26e407\">240 + 10% of his <1998></font>.\n\nEach time <font color=\"a6aafb\">Deadly Thorns</font> is triggered, this skill's cooldown is reduced by 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
+                  "skilldesc": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\nThe enhanced Basic Attack deals 300<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target, slowing them by 60% for 1.4s. Belerick recovers 240 (+ 10% <font color=\"26e407\">Lost HP</font>) HP on hit.\nEach trigger of <font color=\"a6aafb\">Deadly Thorns</font> reduces this skill's cooldown by 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
                   "skillid": 7020,
                   "skillname": "Nature's Strike",
-                  "skilltag": [
-                    {
-                      "tagid": 61,
-                      "tagname": "Speed Up",
-                      "tagrgb": "79,156,184"
-                    },
-                    {
-                      "tagid": 51,
-                      "tagname": "Heal",
-                      "tagrgb": "89,168,111"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 50   Mana Cost: 150",
-                  "skilldesc": "Belerick conjures spreading vines around him, dealing 100<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area 4 times, taunting and slowing them for 1.5s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
+                  "skilldesc": "Belerick conjures spreading vines around him, taunting all enemies hit for 1.5s. While taunted, they lose 30% Movement Speed and take 100<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> 4 times.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
                   "skillid": 7030,
                   "skillname": "Wrath of Dryad",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -126,7 +87,7 @@
           ],
           "heroskin": null,
           "name": "Belerick",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_29fa60e268304ff61fce131a158e0ad2.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -158,14 +119,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Roaming",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -199,9 +160,9 @@
             "Crowd Control",
             "Regen"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8f60380e0242bd89dc298037d8b50dd4.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_64900b3344e166f05645ac5759207897.jpg",
-          "story": "A kind and fraternal elemental creature.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A Nature Spirit created by the Ancient Ones, protecting all vulnerable life through repeated sacrifice and rebirth.",
           "tale": ""
         },
         "id": 100441,
@@ -214,12 +175,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da02742f59013365923b216420bc4082.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
               }
             },
             0
@@ -235,12 +196,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
               }
             },
             0,
@@ -258,12 +219,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bf16690876761b80822df90eb3320d69.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
               }
             },
             0,
@@ -298,7 +259,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c9",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "90",
@@ -307,84 +268,45 @@
                     "10"
                   ],
                   "difficulty": "10",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
                   "heroid": 70,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Whenever Belerick takes 50 or more damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his <font color=\"26e407\"><1005></font>) <font color=\"7f62fe\">Magic Damage</font> (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
+                          "skilldesc": "Whenever Belerick takes more than 50 damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his <font color=\"26e407\">Max HP</font>) <font color=\"7f62fe\">Magic Damage</font> (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
                           "skillid": 7040,
                           "skillname": "Deadly Thorns",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 8   Mana Cost: 60",
-                          "skilldesc": "Belerick releases vines in a designated direction, dealing 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the path and slowing them by 25%. Ancient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies on the path and taunting them for 1.2s.\n\nDeals 80% extra damage against Minions.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5433e8607e73b325e705ad88ca513c98.png",
+                          "skilldesc": "Belerick releases vines in a designated direction, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies along the path and slowing them by 25% for 1s.\nAncient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies on the path and taunting them for 1.2s.\nThis skill deals 180% damage against minions.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5433e8607e73b325e705ad88ca513c98.png",
                           "skillid": 7010,
                           "skillname": "Ancient Seed",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 14   Mana Cost: 60",
-                          "skilldesc": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\n\nThe enhanced Basic Attack deals 300<font color=\"62f8fe\"> (+60% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> and slows the target by 60% for 1.4s. Belerick also recovers HP equal to <font color=\"26e407\">240 + 10% of his <1998></font>.\n\nEach time <font color=\"a6aafb\">Deadly Thorns</font> is triggered, this skill's cooldown is reduced by 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
+                          "skilldesc": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\nThe enhanced Basic Attack deals 300<font color=\"62f8fe\"> (+0.6 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to the target, slowing them by 60% for 1.4s. Belerick recovers 240 (+ 10% <font color=\"26e407\">Lost HP</font>) HP on hit.\nEach trigger of <font color=\"a6aafb\">Deadly Thorns</font> reduces this skill's cooldown by 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
                           "skillid": 7020,
                           "skillname": "Nature's Strike",
-                          "skilltag": [
-                            {
-                              "tagid": 61,
-                              "tagname": "Speed Up",
-                              "tagrgb": "79,156,184"
-                            },
-                            {
-                              "tagid": 51,
-                              "tagname": "Heal",
-                              "tagrgb": "89,168,111"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 50   Mana Cost: 150",
-                          "skilldesc": "Belerick conjures spreading vines around him, dealing 100<font color=\"62f8fe\"> (+30% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> to enemies in the area 4 times, taunting and slowing them for 1.5s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
+                          "skilldesc": "Belerick conjures spreading vines around him, taunting all enemies hit for 1.5s. While taunted, they lose 30% Movement Speed and take 100<font color=\"62f8fe\"> (+0.3 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> 4 times.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
                           "skillid": 7030,
                           "skillname": "Wrath of Dryad",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -393,7 +315,7 @@
                   ],
                   "heroskin": null,
                   "name": "Belerick",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_29fa60e268304ff61fce131a158e0ad2.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -425,14 +347,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_abb6e4a5579bbffa22c9184584e5f155.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Roaming",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e746915cd7826d1d334dc5f4cb5e34a1.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -466,9 +388,9 @@
                     "Crowd Control",
                     "Regen"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_8f60380e0242bd89dc298037d8b50dd4.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_64900b3344e166f05645ac5759207897.jpg",
-                  "story": "A kind and fraternal elemental creature.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A Nature Spirit created by the Ancient Ones, protecting all vulnerable life through repeated sacrifice and rebirth.",
                   "tale": ""
                 },
                 "id": 100441,
@@ -481,12 +403,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da02742f59013365923b216420bc4082.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
                       }
                     },
                     0
@@ -502,12 +424,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
                       }
                     },
                     0,
@@ -525,12 +447,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bf16690876761b80822df90eb3320d69.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
                       }
                     },
                     0,

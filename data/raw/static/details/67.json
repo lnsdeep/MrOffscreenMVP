@@ -8,7 +8,7 @@
       "value": 67
     }
   ],
-  "fetched_at": "2026-11-28T17:20:55.779815+00:00",
+  "fetched_at": "2026-12-20T09:03:40.940701+00:00",
   "record_count": 1,
   "records": [
     {
@@ -31,7 +31,7 @@
       "hero": {
         "_createdAt": 1724837697935,
         "_id": "66ceef41af5771f18c5009c7",
-        "_updatedAt": 1794376498347,
+        "_updatedAt": 1797408665579,
         "data": {
           "abilityshow": [
             "70",
@@ -40,84 +40,45 @@
             "30"
           ],
           "difficulty": "30",
-          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_554cdf13a7587fe08c5deed60132c61c.png",
+          "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_554cdf13a7587fe08c5deed60132c61c.png",
           "heroid": 67,
           "heroskilllist": [
             {
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% Crit Damage and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+15% Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% Crit Damage.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04b94a8560d7cba08238b017a929611e.png",
+                  "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% <font color=\"fb1f1f\">Crit Damage</font> and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+0.15 Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% <font color=\"fb1f1f\">Crit Damage</font>.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04b94a8560d7cba08238b017a929611e.png",
                   "skillid": 6740,
                   "skillname": "The Oath Keeper",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 6",
-                  "skilldesc": "Leomord begins channeling, slowing enemies in the target direction by 25%. When the channeling is complete or interrupted, he thrusts his sword in the same direction, dealing up to 500<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit (scales with channeling time; increased to 140% against creeps except the Turtle and Lord) and slowing them by 40% for 1s.\n\n<font color=\"a6aafb\">Use Again</font>: Cast the skill again to cancel the channeling and immediately perform the thrust.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f95e7440099a5481f3082f48ca6b499d.png",
+                  "skilldesc": "Leomord begins channeling, slowing enemies in the target direction by 25%. When the channeling is complete or interrupted, he thrusts his sword in the same direction, dealing up to 500<font color=\"fba51f\"> (+1.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit (scales with channeling time; increased to 140% against creeps except the Turtle and Lord) and slowing them by 40% for 1s.\n\n<font color=\"a6aafb\">Use Again</font>: Cast the skill again to cancel the channeling and immediately perform the thrust.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f95e7440099a5481f3082f48ca6b499d.png",
                   "skillid": 6710,
                   "skillname": "Momentum",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 12",
-                  "skilldesc": "Leomord charges in a designated direction, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and slowing them by 30% for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_658b998993378d3089b609649ae93270.png",
+                  "skilldesc": "Leomord charges in the target direction, dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and slowing them by 30% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_658b998993378d3089b609649ae93270.png",
                   "skillid": 6720,
                   "skillname": "Decimation Assault",
-                  "skilltag": [
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 30",
-                  "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\"><1999></font>. This lasts 10s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1f7fce40b8a283934077f2481b6d402.png",
+                  "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\">Hybrid Defense</font>. This lasts 10s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1f7fce40b8a283934077f2481b6d402.png",
                   "skillid": 6730,
                   "skillname": "Phantom Steed",
-                  "skilltag": [
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -127,77 +88,38 @@
               "skilllist": [
                 {
                   "skillcd&cost": "",
-                  "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% Crit Damage and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+15% Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% Crit Damage.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04b94a8560d7cba08238b017a929611e.png",
+                  "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% <font color=\"fb1f1f\">Crit Damage</font> and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+0.15 Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% <font color=\"fb1f1f\">Crit Damage</font>.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04b94a8560d7cba08238b017a929611e.png",
                   "skillid": 6740,
                   "skillname": "The Oath Keeper",
-                  "skilltag": [
-                    {
-                      "tagid": 62,
-                      "tagname": "Buff",
-                      "tagrgb": "79,156,184"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 5",
-                  "skilldesc": "Barbiel leaps forward, dealing 325<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and in front of him, while slowing them by 40% for 1s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c8aff6534951b28bb0f4dd032892085a.png",
+                  "skilldesc": "Barbiel leaps forward, dealing 325<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and in front of him, while slowing them by 40% for 1s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c8aff6534951b28bb0f4dd032892085a.png",
                   "skillid": 6750,
                   "skillname": "Phantom Stomp",
-                  "skilltag": [
-                    {
-                      "tagid": 32,
-                      "tagname": "AOE",
-                      "tagrgb": "199,121,85"
-                    },
-                    {
-                      "tagid": 22,
-                      "tagname": "Slow",
-                      "tagrgb": "205,93,109"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 7",
-                  "skilldesc": "Barbiel charges forward in a designated direction, and knocks back all enemies on the path, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e557b2c3334edde0a1029ac434ff3cc.png",
+                  "skilldesc": "Barbiel charges forward in the target direction, and knocks back all enemies on the path, dealing 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e557b2c3334edde0a1029ac434ff3cc.png",
                   "skillid": 6760,
                   "skillname": "Phantom Charge",
-                  "skilltag": [
-                    {
-                      "tagid": 21,
-                      "tagname": "CC",
-                      "tagrgb": "205,93,109"
-                    },
-                    {
-                      "tagid": 81,
-                      "tagname": "Mobility",
-                      "tagrgb": "162,105,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 },
                 {
                   "skillcd&cost": "CD: 30",
-                  "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\"><1999></font>. This lasts 10s.",
-                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1f7fce40b8a283934077f2481b6d402.png",
+                  "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\">Hybrid Defense</font>. This lasts 10s.",
+                  "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1f7fce40b8a283934077f2481b6d402.png",
                   "skillid": 6730,
                   "skillname": "Phantom Steed",
-                  "skilltag": [
-                    {
-                      "tagid": 71,
-                      "tagname": "Summon",
-                      "tagrgb": "97,127,198"
-                    },
-                    {
-                      "tagid": 72,
-                      "tagname": "Morph",
-                      "tagrgb": "97,127,198"
-                    }
-                  ],
+                  "skilltag": [],
                   "skillvideo": ""
                 }
               ],
@@ -206,7 +128,7 @@
           ],
           "heroskin": null,
           "name": "Leomord",
-          "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7527695da7a9a4ef62739861205b57b.png",
+          "painting": "",
           "recommendlevel": [
             "3",
             "1",
@@ -238,14 +160,14 @@
             },
             ""
           ],
-          "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+          "roadsorticon1": "",
           "roadsorticon2": "",
           "roadsortlabel": [
             "Jungling",
             ""
           ],
-          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6c205605c520867a534e4e74588a7208.png",
-          "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+          "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c205605c520867a534e4e74588a7208.png",
+          "sorticon1": "",
           "sorticon2": "",
           "sortid": [
             {
@@ -279,9 +201,9 @@
             "Chase",
             "Burst"
           ],
-          "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ad98bd699e43dda5b217ef39cd1ef260.jpg",
-          "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_77c6d6b5b84b658c8f25e6f371658cbd.jpg",
-          "story": "A sworn knight who vowed to guard Necrokeep until his last breath.",
+          "squarehead": "",
+          "squareheadbig": "",
+          "story": "A loyal knight who slew the lord he held dear with the blade that symbolized his oath. Now he keeps eternal watch over Necrokeep.",
           "tale": ""
         },
         "id": 100439,
@@ -294,12 +216,12 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
               }
             },
             0
@@ -315,22 +237,22 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
               }
             }
           ],
@@ -346,22 +268,22 @@
           "target_hero": [
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28f223447f0174336ff0922d364d81d3.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png"
               }
             },
             {
               "data": {
-                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
+                "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
               }
             }
           ],
@@ -395,7 +317,7 @@
               "hero": {
                 "_createdAt": 1724837697935,
                 "_id": "66ceef41af5771f18c5009c7",
-                "_updatedAt": 1794376498347,
+                "_updatedAt": 1797408665579,
                 "data": {
                   "abilityshow": [
                     "70",
@@ -404,84 +326,45 @@
                     "30"
                   ],
                   "difficulty": "30",
-                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_554cdf13a7587fe08c5deed60132c61c.png",
+                  "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_554cdf13a7587fe08c5deed60132c61c.png",
                   "heroid": 67,
                   "heroskilllist": [
                     {
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% Crit Damage and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+15% Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% Crit Damage.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04b94a8560d7cba08238b017a929611e.png",
+                          "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% <font color=\"fb1f1f\">Crit Damage</font> and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+0.15 Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% <font color=\"fb1f1f\">Crit Damage</font>.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04b94a8560d7cba08238b017a929611e.png",
                           "skillid": 6740,
                           "skillname": "The Oath Keeper",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 6",
-                          "skilldesc": "Leomord begins channeling, slowing enemies in the target direction by 25%. When the channeling is complete or interrupted, he thrusts his sword in the same direction, dealing up to 500<font color=\"fba51f\"> (+180% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit (scales with channeling time; increased to 140% against creeps except the Turtle and Lord) and slowing them by 40% for 1s.\n\n<font color=\"a6aafb\">Use Again</font>: Cast the skill again to cancel the channeling and immediately perform the thrust.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f95e7440099a5481f3082f48ca6b499d.png",
+                          "skilldesc": "Leomord begins channeling, slowing enemies in the target direction by 25%. When the channeling is complete or interrupted, he thrusts his sword in the same direction, dealing up to 500<font color=\"fba51f\"> (+1.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies hit (scales with channeling time; increased to 140% against creeps except the Turtle and Lord) and slowing them by 40% for 1s.\n\n<font color=\"a6aafb\">Use Again</font>: Cast the skill again to cancel the channeling and immediately perform the thrust.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f95e7440099a5481f3082f48ca6b499d.png",
                           "skillid": 6710,
                           "skillname": "Momentum",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 12",
-                          "skilldesc": "Leomord charges in a designated direction, dealing 300<font color=\"fba51f\"> (+50% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and slowing them by 30% for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_658b998993378d3089b609649ae93270.png",
+                          "skilldesc": "Leomord charges in the target direction, dealing 300<font color=\"fba51f\"> (+0.5 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies along the way and slowing them by 30% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_658b998993378d3089b609649ae93270.png",
                           "skillid": 6720,
                           "skillname": "Decimation Assault",
-                          "skilltag": [
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 30",
-                          "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\"><1999></font>. This lasts 10s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1f7fce40b8a283934077f2481b6d402.png",
+                          "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\">Hybrid Defense</font>. This lasts 10s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1f7fce40b8a283934077f2481b6d402.png",
                           "skillid": 6730,
                           "skillname": "Phantom Steed",
-                          "skilltag": [
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -491,77 +374,38 @@
                       "skilllist": [
                         {
                           "skillcd&cost": "",
-                          "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% Crit Damage and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+15% Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% Crit Damage.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04b94a8560d7cba08238b017a929611e.png",
+                          "skilldesc": "Leomord's Basic Attacks and skills grant him 25 <font color=\"a6aafb\">Oath Keeper</font> energy each time they deal damage to targets. When the energy reaches 100, his next Basic Attack deals 200% <font color=\"fb1f1f\">Crit Damage</font> and restores 100<font color=\"ffe63c\"> (+10*Hero Level)</font><font color=\"26e407\"> (+0.15 Extra Max HP)</font> HP.\nLeomord's Basic Attacks cannot normally Crit, and every 1% Crit Chance is converted into 1% <font color=\"fb1f1f\">Crit Damage</font>.\n<font color=\"a6aafb\">Mounted State</font>: Each <font color=\"a6aafb\">Oath Keeper</font> energy gain is increased by 200%.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04b94a8560d7cba08238b017a929611e.png",
                           "skillid": 6740,
                           "skillname": "The Oath Keeper",
-                          "skilltag": [
-                            {
-                              "tagid": 62,
-                              "tagname": "Buff",
-                              "tagrgb": "79,156,184"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 5",
-                          "skilldesc": "Barbiel leaps forward, dealing 325<font color=\"fba51f\"> (+120% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and in front of him, while slowing them by 40% for 1s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c8aff6534951b28bb0f4dd032892085a.png",
+                          "skilldesc": "Barbiel leaps forward, dealing 325<font color=\"fba51f\"> (+1.2 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to enemies in the landing area and in front of him, while slowing them by 40% for 1s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c8aff6534951b28bb0f4dd032892085a.png",
                           "skillid": 6750,
                           "skillname": "Phantom Stomp",
-                          "skilltag": [
-                            {
-                              "tagid": 32,
-                              "tagname": "AOE",
-                              "tagrgb": "199,121,85"
-                            },
-                            {
-                              "tagid": 22,
-                              "tagname": "Slow",
-                              "tagrgb": "205,93,109"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 7",
-                          "skilldesc": "Barbiel charges forward in a designated direction, and knocks back all enemies on the path, dealing 300<font color=\"fba51f\"> (+80% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e557b2c3334edde0a1029ac434ff3cc.png",
+                          "skilldesc": "Barbiel charges forward in the target direction, and knocks back all enemies on the path, dealing 300<font color=\"fba51f\"> (+0.8 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font>.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e557b2c3334edde0a1029ac434ff3cc.png",
                           "skillid": 6760,
                           "skillname": "Phantom Charge",
-                          "skilltag": [
-                            {
-                              "tagid": 21,
-                              "tagname": "CC",
-                              "tagrgb": "205,93,109"
-                            },
-                            {
-                              "tagid": 81,
-                              "tagname": "Mobility",
-                              "tagrgb": "162,105,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         },
                         {
                           "skillcd&cost": "CD: 30",
-                          "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+40% Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\"><1999></font>. This lasts 10s.",
-                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d1f7fce40b8a283934077f2481b6d402.png",
+                          "skilldesc": "Leomord summons <font color=\"a6aafb\">Barbiel</font> to rush to him, knocking back and dealing 100<font color=\"fba51f\"> (+0.4 Total Physical Attack)</font> <font color=\"fb1f1f\">Physical Damage</font> to all enemies in its path.\nIf <font color=\"a6aafb\">Barbiel</font> comes in contact with Leomord, they will enter the Mounted State, gaining 50% Movement Speed that decays over 2s.\n<font color=\"a6aafb\">Mounted State</font>: Leomord gains a brand-new set of skills, and his Basic Attack can be used while moving and hits a circular area to deal AOE damage. Leomord also gains 70 Movement Speed and 30 <font color=\"26e407\">Hybrid Defense</font>. This lasts 10s.",
+                          "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d1f7fce40b8a283934077f2481b6d402.png",
                           "skillid": 6730,
                           "skillname": "Phantom Steed",
-                          "skilltag": [
-                            {
-                              "tagid": 71,
-                              "tagname": "Summon",
-                              "tagrgb": "97,127,198"
-                            },
-                            {
-                              "tagid": 72,
-                              "tagname": "Morph",
-                              "tagrgb": "97,127,198"
-                            }
-                          ],
+                          "skilltag": [],
                           "skillvideo": ""
                         }
                       ],
@@ -570,7 +414,7 @@
                   ],
                   "heroskin": null,
                   "name": "Leomord",
-                  "painting": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7527695da7a9a4ef62739861205b57b.png",
+                  "painting": "",
                   "recommendlevel": [
                     "3",
                     "1",
@@ -602,14 +446,14 @@
                     },
                     ""
                   ],
-                  "roadsorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_741d46ff696f02305139a2d817e67e75.png",
+                  "roadsorticon1": "",
                   "roadsorticon2": "",
                   "roadsortlabel": [
                     "Jungling",
                     ""
                   ],
-                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6c205605c520867a534e4e74588a7208.png",
-                  "sorticon1": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1660a04f7dc87095c97aaf32f44d685c.png",
+                  "smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c205605c520867a534e4e74588a7208.png",
+                  "sorticon1": "",
                   "sorticon2": "",
                   "sortid": [
                     {
@@ -643,9 +487,9 @@
                     "Chase",
                     "Burst"
                   ],
-                  "squarehead": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_ad98bd699e43dda5b217ef39cd1ef260.jpg",
-                  "squareheadbig": "https://akmweb.youngjoygame.com/web/svnres/file/test/homepage_2_2_16_1235_1/100_77c6d6b5b84b658c8f25e6f371658cbd.jpg",
-                  "story": "A sworn knight who vowed to guard Necrokeep until his last breath.",
+                  "squarehead": "",
+                  "squareheadbig": "",
+                  "story": "A loyal knight who slew the lord he held dear with the blade that symbolized his oath. Now he keeps eternal watch over Necrokeep.",
                   "tale": ""
                 },
                 "id": 100439,
@@ -658,12 +502,12 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
                       }
                     },
                     0
@@ -679,22 +523,22 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
                       }
                     }
                   ],
@@ -710,22 +554,22 @@
                   "target_hero": [
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28f223447f0174336ff0922d364d81d3.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png"
                       }
                     },
                     {
                       "data": {
-                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
+                        "head": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
                       }
                     }
                   ],
