@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,6 +22,8 @@ from mlbb_ds.config import (
     FANDOM_USER_AGENT,
     MLBBCORE_BUILDS_URL,
     MLBBCORE_USER_AGENT,
+    MLBBHUB_HERO_URL_TEMPLATE,
+    MLBBHUB_USER_AGENT,
     PacingConfig,
     ProjectPaths,
 )
@@ -62,6 +66,8 @@ class ReferenceSyncSummary:
     third_party_fetched: int = 0
     builds_fetched: int = 0
     builds_heroes: int = 0
+    full_builds_fetched: int = 0
+    full_builds_heroes: int = 0
     skipped: int = 0
     failed: int = 0
     icons_downloaded: int = 0
@@ -70,6 +76,198 @@ class ReferenceSyncSummary:
     recommendmasterplan_heroes: tuple[int, ...] = ()
     aborted_by_circuit_breaker: bool = False
     last_error: str | None = None
+
+
+_MLBBHUB_SLUG_OVERRIDES: dict[str, str] = {
+    "popol and kupa": "popol-and-kupa",
+    "yi sun-shin": "yi-sun-shin",
+    "x.borg": "x-borg",
+    "chang'e": "change",
+    "luo yi": "luo-yi",
+    "yu zhong": "yu-zhong",
+    "lapu-lapu": "lapu-lapu",
+}
+
+
+def mlbbhub_hero_slug(name: str) -> str:
+    """Convert a hero display name into the canonical ``mlbbhub.com/heroes/<slug>`` slug."""
+    low = name.strip().lower()
+    if low in _MLBBHUB_SLUG_OVERRIDES:
+        return _MLBBHUB_SLUG_OVERRIDES[low]
+    norm = unicodedata.normalize("NFKD", low).encode("ascii", "ignore").decode("ascii")
+    norm = norm.replace("'", "").replace("’", "")
+    slug = re.sub(r"[^a-z0-9]+", "-", norm).strip("-")
+    return slug
+
+
+def extract_mlbbhub_builds_from_html(html: str) -> dict[str, Any] | None:
+    """Extract ``currentPatch`` and ``builds[]`` from a ``mlbbhub.com/heroes/<slug>`` page.
+
+    Parses the Next.js RSC payload via balanced JSON decoding without brittle CSS selectors.
+    """
+    if not html:
+        return None
+
+    # Next.js RSC embeds escaped JSON quotes inside script strings (`\"builds\":[`).
+    candidates = [html]
+    if re.search(r'\\"builds\\"\s*:\s*\[', html):
+        candidates.append(html.replace('\\"', '"'))
+
+    decoder = json.JSONDecoder()
+    for text in candidates:
+        patch_match = re.search(r'"currentPatch"\s*:\s*"([^"]+)"', text)
+        current_patch = patch_match.group(1).strip() if patch_match else ""
+
+        for m in re.finditer(r'"builds"\s*:\s*\[', text):
+            arr_start = m.end() - 1
+            try:
+                parsed, _ = decoder.raw_decode(text, arr_start)
+            except json.JSONDecodeError:
+                continue
+            if (
+                isinstance(parsed, list)
+                and parsed
+                and isinstance(parsed[0], dict)
+                and "items" in parsed[0]
+            ):
+                return {
+                    "patch": current_patch,
+                    "builds": parsed,
+                }
+
+    return None
+
+
+def _load_hero_catalog_pairs(paths: ProjectPaths) -> list[tuple[int, str]]:
+    """Return sorted ``(hero_id, name)`` pairs from processed heroes or raw details."""
+    heroes_csv = paths.processed_dir / "heroes.csv"
+    if heroes_csv.exists():
+        import csv
+
+        pairs: list[tuple[int, str]] = []
+        with heroes_csv.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                hid_raw = (row.get("hero_id") or "").strip()
+                name = (row.get("name") or "").strip()
+                if hid_raw.isdigit() and name:
+                    pairs.append((int(hid_raw), name))
+        if pairs:
+            return sorted(pairs, key=lambda x: x[0])
+
+    catalog_file = paths.raw_static_dir / "heroes_catalog.json"
+    if catalog_file.exists():
+        raw = json.loads(catalog_file.read_text(encoding="utf-8"))
+        records = extract_records(raw)
+        out: list[tuple[int, str]] = []
+        for rec in records:
+            hid = rec.get("hero_id") or rec.get("heroid")
+            hero = rec.get("hero") or {}
+            hdata = hero.get("data") if isinstance(hero, dict) else {}
+            name = str((hdata or {}).get("name") or "").strip()
+            if hid is not None and name:
+                out.append((int(hid), name))
+        if out:
+            return sorted(set(out), key=lambda x: x[0])
+    return []
+
+
+async def sync_mlbbhub_full_builds(
+    paths: ProjectPaths,
+    *,
+    force: bool = False,
+    delay_sec: float = 0.4,
+    max_concurrency: int = 2,
+    transport: httpx.AsyncBaseTransport | None = None,
+) -> tuple[int, int, str | None]:
+    """Politely fetch full 6-item + ``flexItems`` builds from ``mlbbhub.com/heroes/<slug>``.
+
+    Strictly obeys ``robots.txt`` (``Allow: /``, zero calls to ``Disallow: /api/``).
+    Soft-fails per hero and preserves cached data on transient errors.
+    """
+    out_file = paths.raw_reference_dir / "mlbbhub_full_builds.json"
+    existing: dict[str, Any] = {}
+    if out_file.exists():
+        try:
+            loaded = json.loads(out_file.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("heroes"), dict):
+                existing = loaded
+        except Exception:
+            existing = {}
+
+    heroes_cache: dict[str, Any] = dict(existing.get("heroes") or {})
+    pairs = _load_hero_catalog_pairs(paths)
+    if not pairs:
+        return 0, len(heroes_cache), "No hero catalog available for mlbbhub sync"
+
+    sem = asyncio.Semaphore(max(1, max_concurrency))
+    fetched = 0
+    last_err: str | None = None
+    patch_seen = str(existing.get("patch") or "")
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
+
+    async with httpx.AsyncClient(
+        timeout=20.0,
+        follow_redirects=True,
+        headers={
+            "User-Agent": MLBBHUB_USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+        transport=transport,
+    ) as client:
+
+        async def _fetch_one(hid: int, name: str) -> None:
+            nonlocal fetched, last_err, patch_seen
+            hkey = str(hid)
+            cached_entry = heroes_cache.get(hkey)
+            if (
+                not force
+                and isinstance(cached_entry, dict)
+                and cached_entry.get("day") == today
+                and cached_entry.get("builds")
+            ):
+                return
+
+            slug = mlbbhub_hero_slug(name)
+            url = MLBBHUB_HERO_URL_TEMPLATE.format(slug=slug)
+            async with sem:
+                try:
+                    resp = await client.get(url)
+                    resp.raise_for_status()
+                    extracted = extract_mlbbhub_builds_from_html(resp.text)
+                    if extracted and extracted.get("builds"):
+                        if extracted.get("patch"):
+                            patch_seen = str(extracted["patch"])
+                        heroes_cache[hkey] = {
+                            "hero_id": hid,
+                            "name": name,
+                            "slug": slug,
+                            "url": url,
+                            "day": today,
+                            "patch": extracted.get("patch") or patch_seen,
+                            "builds": extracted["builds"],
+                        }
+                        fetched += 1
+                    else:
+                        last_err = f"mlbbhub:{slug}: no builds payload found"
+                except Exception as exc:
+                    last_err = f"mlbbhub:{slug}: {exc}"
+                if delay_sec > 0:
+                    await asyncio.sleep(delay_sec)
+
+        await asyncio.gather(*(_fetch_one(hid, name) for hid, name in pairs))
+
+    payload = {
+        "source": "mlbbhub",
+        "source_url": "https://mlbbhub.com",
+        "patch": patch_seen,
+        "updated_at": _utc_now_iso(),
+        "day": today,
+        "hero_count": len(heroes_cache),
+        "heroes": dict(sorted(heroes_cache.items(), key=lambda kv: int(kv[0]))),
+    }
+    write_json_atomic(out_file, payload)
+    return fetched, len(heroes_cache), last_err
 
 
 class ReferenceCollector:
@@ -128,6 +326,7 @@ class ReferenceCollector:
         *,
         include_third_party: bool = True,
         include_builds: bool = True,
+        include_full_builds: bool = True,
         download_icons: bool = True,
         force: bool = False,
         transport: httpx.AsyncBaseTransport | None = None,
@@ -381,6 +580,33 @@ class ReferenceCollector:
                     # Soft fail: preserve existing raw file, official, and Fandom data.
                     summary.failed += 1
                     summary.last_error = f"{builds_key}: {exc}"
+
+        # 3b. Polite mlbbhub.com full 6-item + flexItems builds (Allow: /; avoids Disallow: /api/)
+        if include_full_builds:
+            full_key = "mlbbhub_full_builds"
+            try:
+                fb_fetched, fb_heroes, fb_err = await sync_mlbbhub_full_builds(
+                    self.paths,
+                    force=force,
+                )
+                summary.full_builds_fetched = fb_fetched
+                summary.full_builds_heroes = fb_heroes
+                raw_fb = self.paths.raw_reference_dir / "mlbbhub_full_builds.json"
+                if raw_fb.exists():
+                    fb_bytes = raw_fb.read_bytes()
+                    sources_meta[full_key] = {
+                        "url": "https://mlbbhub.com/heroes/<slug>",
+                        "sha256": _sha256_bytes(fb_bytes),
+                        "bytes": len(fb_bytes),
+                        "heroes": fb_heroes,
+                        "fetched_at": _utc_now_iso(),
+                    }
+                if fb_err and fb_fetched == 0 and fb_heroes == 0:
+                    summary.failed += 1
+                    summary.last_error = fb_err
+            except Exception as exc:
+                summary.failed += 1
+                summary.last_error = f"{full_key}: {exc}"
 
         # 4. Zero-request watcher for Moonton recommendmasterplan
         non_empty_rmp = self.scan_local_recommendmasterplan()

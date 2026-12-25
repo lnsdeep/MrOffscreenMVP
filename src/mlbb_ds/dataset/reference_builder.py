@@ -731,6 +731,16 @@ def build_reference_tables(
         latest_patch_dt=latest_patch_dt,
     )
 
+    # 7. Full 6-item + flexItems hero builds table (mlbbhub.com mapped onto official IDs)
+    full_builds_raw = _read_json(raw_dir / "mlbbhub_full_builds.json")
+    hero_full_builds_df, full_builds_gaps = _build_hero_full_builds_table(
+        full_builds_raw,
+        equipment_df=equipment_df,
+        emblems_df=emblems_df,
+        emblem_talents_df=emblem_talents_df,
+        battle_spells_df=battle_spells_df,
+    )
+
     # Freshness & gap report
     rmp_watch = manifest.get("recommendmasterplan_watch") or {}
     freshness_sources: dict[str, Any] = {}
@@ -751,6 +761,7 @@ def build_reference_tables(
             "battle_spells": len(battle_spells_df),
             "official_patches": len(patches_df),
             "hero_builds": len(hero_builds_df),
+            "hero_full_builds": len(hero_full_builds_df),
             "build_item_mapping": len(build_item_map_df),
         },
         "gaps": {
@@ -763,6 +774,7 @@ def build_reference_tables(
             "recommendmasterplan_nonempty_heroes": list(rmp_watch.get("hero_ids") or []),
             "builds_stale_vs_patch": builds_stale,
             **builds_gaps,
+            **full_builds_gaps,
         },
     }
 
@@ -773,9 +785,265 @@ def build_reference_tables(
         "battle_spells": battle_spells_df,
         "official_patches": patches_df,
         "hero_builds": hero_builds_df,
+        "hero_full_builds": hero_full_builds_df,
         "build_item_mapping": build_item_map_df,
     }
     return tables, freshness
+
+
+_FULL_BUILD_ITEM_ALIASES: dict[str, str] = {
+    "haas s claws": "haas claws",
+    "haass claws": "haas claws",
+    "sky piercer": "sky piercer",
+    "winter truncheon": "winter crown",
+    "courage mask": "roam",
+    "magic shoes": "magic boots",
+    "demon shoes": "demon boots",
+    "warrior boots": "warrior boots",
+    "swift boots": "swift boots",
+    "tough boots": "tough boots",
+    "rapid boots": "rapid boots",
+    "arcane boots": "arcane boots",
+}
+
+
+def _resolve_equip_id_by_name(
+    name: str,
+    equip_by_norm: dict[str, int],
+    equip_by_compact: dict[str, int],
+) -> int | None:
+    norm = _normalize_name(name)
+    if not norm:
+        return None
+    if norm in equip_by_norm:
+        return equip_by_norm[norm]
+    alias = _FULL_BUILD_ITEM_ALIASES.get(norm)
+    if alias and alias in equip_by_norm:
+        return equip_by_norm[alias]
+    # Handle possessive variants like "Haas's Claws" vs "Haas' Claws" or "Queens" vs "Queen's"
+    no_poss = re.sub(r"\bs\b", "", norm).strip()
+    no_poss = re.sub(r"\s+", " ", no_poss)
+    if no_poss in equip_by_norm:
+        return equip_by_norm[no_poss]
+    comp = re.sub(r"[^a-z0-9]", "", norm)
+    if comp in equip_by_compact:
+        return equip_by_compact[comp]
+    return None
+
+
+def _build_hero_full_builds_table(
+    full_raw: dict[str, Any],
+    *,
+    equipment_df: pd.DataFrame,
+    emblems_df: pd.DataFrame,
+    emblem_talents_df: pd.DataFrame,
+    battle_spells_df: pd.DataFrame,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Normalize ``mlbbhub_full_builds.json`` into ``hero_full_builds`` mapped to official IDs."""
+    cols = [
+        "hero_id",
+        "hero_name",
+        "slot",
+        "build_id",
+        "build_name",
+        "role_context",
+        "item_ids",
+        "core_item_ids",
+        "spell_id",
+        "blessing",
+        "emblem_id",
+        "talent_ids",
+        "flex_items_json",
+        "patch",
+        "source_day",
+        "data_source",
+    ]
+    empty_gaps: dict[str, Any] = {
+        "full_builds_heroes_mapped": 0,
+        "full_builds_unmapped_items": [],
+        "full_builds_unmapped_talents": [],
+        "full_builds_unmapped_spells": [],
+        "full_builds_unmapped_emblems": [],
+    }
+    heroes_map = full_raw.get("heroes")
+    if not isinstance(heroes_map, dict) or not heroes_map:
+        return pd.DataFrame(columns=cols), empty_gaps
+
+    equip_by_norm: dict[str, int] = {}
+    equip_by_compact: dict[str, int] = {}
+    if not equipment_df.empty:
+        for rec in equipment_df.to_dict(orient="records"):
+            eid = _safe_int(rec.get("equip_id"))
+            nm = str(rec.get("name") or "")
+            if eid is None or not nm:
+                continue
+            norm = _normalize_name(nm)
+            equip_by_norm.setdefault(norm, eid)
+            equip_by_compact.setdefault(re.sub(r"[^a-z0-9]", "", norm), eid)
+
+    emblem_by_norm: dict[str, int] = {}
+    if not emblems_df.empty:
+        for rec in emblems_df.to_dict(orient="records"):
+            eid = _safe_int(rec.get("emblem_id"))
+            nm = _normalize_name(str(rec.get("name") or ""))
+            if eid is not None and nm:
+                emblem_by_norm[nm] = eid
+
+    spell_by_norm: dict[str, int] = {}
+    if not battle_spells_df.empty:
+        for rec in battle_spells_df.to_dict(orient="records"):
+            sid = _safe_int(rec.get("spell_id"))
+            nm = _normalize_name(str(rec.get("name") or ""))
+            if sid is not None and nm:
+                spell_by_norm[nm] = sid
+
+    talent_by_norm: dict[str, str] = {}
+    if not emblem_talents_df.empty:
+        for rec in emblem_talents_df.to_dict(orient="records"):
+            tid = str(rec.get("talent_id") or "").strip()
+            nm = _normalize_name(str(rec.get("name") or ""))
+            if tid and nm:
+                talent_by_norm[nm] = tid
+
+    unmapped_items: set[str] = set()
+    unmapped_talents: set[str] = set()
+    unmapped_spells: set[str] = set()
+    unmapped_emblems: set[str] = set()
+    mapped_heroes: set[int] = set()
+    rows: list[dict[str, Any]] = []
+
+    default_patch = str(full_raw.get("patch") or "")
+    default_day = str(full_raw.get("day") or "")
+
+    for hid_str, entry in sorted(heroes_map.items(), key=lambda kv: int(kv[0])):
+        if not isinstance(entry, dict):
+            continue
+        hid = _safe_int(entry.get("hero_id") or hid_str)
+        if hid is None:
+            continue
+        hero_name = str(entry.get("name") or f"hero_{hid}")
+        patch = str(entry.get("patch") or default_patch)
+        day = str(entry.get("day") or default_day)
+        builds = entry.get("builds") or []
+        if not isinstance(builds, list) or not builds:
+            continue
+        mapped_heroes.add(hid)
+
+        for idx, b in enumerate(builds[:3], start=1):
+            if not isinstance(b, dict):
+                continue
+            raw_items = b.get("items") or []
+            item_ids: list[str] = []
+            for it in raw_items:
+                nm = str(it.get("name") if isinstance(it, dict) else it or "").strip()
+                if not nm:
+                    continue
+                eid = _resolve_equip_id_by_name(nm, equip_by_norm, equip_by_compact)
+                if eid is not None:
+                    item_ids.append(str(eid))
+                elif _normalize_name(nm) == "lantern of hope":
+                    item_ids.append("10001")
+                else:
+                    unmapped_items.add(nm)
+
+            raw_core = b.get("coreItems") or []
+            core_ids: list[str] = []
+            for it in raw_core:
+                nm = str(it.get("name") if isinstance(it, dict) else it or "").strip()
+                eid = _resolve_equip_id_by_name(nm, equip_by_norm, equip_by_compact)
+                if eid is not None:
+                    core_ids.append(str(eid))
+
+            spell_obj = b.get("spell") or {}
+            spell_name = str(
+                spell_obj.get("name") if isinstance(spell_obj, dict) else spell_obj or ""
+            ).strip()
+            spell_id = spell_by_norm.get(_normalize_name(spell_name)) if spell_name else None
+            if spell_name and spell_id is None:
+                unmapped_spells.add(spell_name)
+
+            em_obj = b.get("emblem") or {}
+            em_name_raw = str(
+                em_obj.get("name") if isinstance(em_obj, dict) else em_obj or ""
+            ).strip()
+            em_norm = _normalize_name(re.sub(r"\bemblem\b", "", em_name_raw, flags=re.I))
+            if em_norm in ("common", "basic", "custom common", "basic common"):
+                em_norm = "all"
+            emblem_id = emblem_by_norm.get(em_norm) if em_norm else None
+            if em_name_raw and emblem_id is None:
+                unmapped_emblems.add(em_name_raw)
+
+            raw_talents = (em_obj.get("talents") if isinstance(em_obj, dict) else None) or []
+            talent_ids: list[str] = []
+            for t in raw_talents:
+                tnm = str(t.get("name") if isinstance(t, dict) else t or "").strip()
+                if not tnm:
+                    continue
+                tnorm = _normalize_name(tnm)
+                tnorm = _TALENT_NAME_ALIASES.get(tnorm, tnorm)
+                tid = talent_by_norm.get(tnorm)
+                if tid:
+                    talent_ids.append(tid)
+                else:
+                    unmapped_talents.add(tnm)
+
+            flex_out: list[dict[str, Any]] = []
+            for fx in b.get("flexItems") or []:
+                if not isinstance(fx, dict):
+                    continue
+                swap_item = fx.get("item") or {}
+                rep_item = fx.get("replace") or {}
+                swap_name = str(
+                    swap_item.get("name") if isinstance(swap_item, dict) else ""
+                ).strip()
+                rep_name = str(rep_item.get("name") if isinstance(rep_item, dict) else "").strip()
+                swap_id = _resolve_equip_id_by_name(swap_name, equip_by_norm, equip_by_compact)
+                if swap_id is None and _normalize_name(swap_name) == "lantern of hope":
+                    swap_id = 10001
+                rep_id = _resolve_equip_id_by_name(rep_name, equip_by_norm, equip_by_compact)
+                if swap_name and swap_id is None:
+                    unmapped_items.add(swap_name)
+                if swap_id is not None:
+                    flex_out.append(
+                        {
+                            "item_id": swap_id,
+                            "replace_id": rep_id,
+                            "trigger": str(fx.get("trigger") or "").strip(),
+                        }
+                    )
+
+            rows.append(
+                {
+                    "hero_id": hid,
+                    "hero_name": hero_name,
+                    "slot": _safe_int(b.get("slot")) or idx,
+                    "build_id": str(b.get("id") or f"build-{idx}"),
+                    "build_name": str(b.get("name") or f"Build #{idx}"),
+                    "role_context": str(b.get("roleContext") or "").strip(),
+                    "item_ids": "|".join(item_ids),
+                    "core_item_ids": "|".join(core_ids),
+                    "spell_id": spell_id,
+                    "blessing": str(b.get("blessing") or "").strip(),
+                    "emblem_id": emblem_id,
+                    "talent_ids": "|".join(talent_ids),
+                    "flex_items_json": json.dumps(
+                        flex_out, separators=(",", ":"), ensure_ascii=False
+                    ),
+                    "patch": patch,
+                    "source_day": day,
+                    "data_source": "mlbbhub",
+                }
+            )
+
+    df = pd.DataFrame(rows, columns=cols)
+    gaps = {
+        "full_builds_heroes_mapped": len(mapped_heroes),
+        "full_builds_unmapped_items": sorted(unmapped_items),
+        "full_builds_unmapped_talents": sorted(unmapped_talents),
+        "full_builds_unmapped_spells": sorted(unmapped_spells),
+        "full_builds_unmapped_emblems": sorted(unmapped_emblems),
+    }
+    return df, gaps
 
 
 def _build_hero_builds_tables(

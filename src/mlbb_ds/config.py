@@ -23,6 +23,9 @@ FANDOM_REFERENCE_PAGES: dict[str, str] = {
 MLBBCORE_SITE_URL = "https://mlbbcore.com"
 MLBBCORE_BUILDS_URL = f"{MLBBCORE_SITE_URL}/assets/data/gms-site/builds.json"
 MLBBCORE_USER_AGENT = "MrOffscreenMVP-Bot/1.0 (+https://github.com/lnsdeep/MrOffscreenMVP)"
+MLBBHUB_SITE_URL = "https://mlbbhub.com"
+MLBBHUB_HERO_URL_TEMPLATE = f"{MLBBHUB_SITE_URL}/heroes/{{slug}}"
+MLBBHUB_USER_AGENT = "MrOffscreenMVP-Bot/1.0 (+https://github.com/lnsdeep/MrOffscreenMVP)"
 
 # Fallback rank brackets (live values are dynamically discovered from Moonton CMS).
 RANK_TIERS: dict[str, int] = {

@@ -1,6 +1,7 @@
 import * as Popover from "@radix-ui/react-popover";
 import {
   AlertTriangle,
+  ArrowLeftRight,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -18,6 +19,7 @@ import type {
   BuildItemRef,
   BuildSpellRef,
   BuildTalentRef,
+  FullHeroBuild,
   HeroBuildTuple,
   HeroBuildsBundle,
   LaneSlug,
@@ -89,14 +91,56 @@ export function RefIcon({
   );
 }
 
+export function TalentIcon({
+  iconUrl,
+  name,
+  tier,
+  sizeClass = "h-7 w-7",
+}: {
+  iconUrl?: string;
+  name: string;
+  tier: number;
+  sizeClass?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [iconUrl]);
+
+  if (!iconUrl || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`flex shrink-0 items-center justify-center rounded-full border border-[#2A3650] bg-[#1B2438] font-mono-nums text-[10px] font-bold text-[#FBBF24] ${sizeClass}`}
+      >
+        T{tier}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={iconUrl}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={`shrink-0 rounded-full border border-[#2A3650] bg-[#0B0F19] object-cover ${sizeClass}`}
+    />
+  );
+}
+
 function ItemPopoverButton({
   item,
   appBasePath,
   showName = false,
+  isCore = false,
 }: {
   item: BuildItemRef;
   appBasePath: string;
   showName?: boolean;
+  isCore?: boolean;
 }) {
   const isExclusive = item.status === "hero_exclusive";
   return (
@@ -107,7 +151,11 @@ function ItemPopoverButton({
           aria-label={`Inspect item ${item.name}`}
           className={`group relative flex min-h-[44px] items-center rounded-lg transition-colors hover:bg-[#1B2438] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
             showName
-              ? "w-full gap-2 border border-[#2A3650] bg-[#0B0F19] px-2 py-1.5 text-left"
+              ? `w-full gap-2 border px-2 py-1.5 text-left ${
+                  isCore
+                    ? "border-[#FBBF24]/50 bg-[#78350F]/15"
+                    : "border-[#2A3650] bg-[#0B0F19]"
+                }`
               : "min-w-[44px] flex-col gap-0.5 p-0.5"
           }`}
         >
@@ -118,10 +166,17 @@ function ItemPopoverButton({
             appBasePath={appBasePath}
             className={showName ? "h-9 w-9" : "h-10 w-10"}
           />
-          {showName ? (
+          {showName && (
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-semibold text-[#F8FAFC]">
-                {item.name}
+              <div className="flex items-center gap-1">
+                <span className="truncate text-[11px] font-semibold text-[#F8FAFC]">
+                  {item.name}
+                </span>
+                {isCore && (
+                  <span className="shrink-0 rounded bg-[#FBBF24]/20 px-1 py-0.5 text-[8px] font-bold uppercase text-[#FBBF24]">
+                    Core
+                  </span>
+                )}
               </div>
               <div className="flex items-center gap-1.5 text-[10px] text-[#94A3B8]">
                 {item.gold !== null && (
@@ -137,15 +192,6 @@ function ItemPopoverButton({
                 )}
               </div>
             </div>
-          ) : (
-            isExclusive && (
-              <span
-                title="Hero-exclusive passive item"
-                className="rounded bg-[#78350F] px-1 text-[9px] font-semibold leading-tight text-[#FEF3C7]"
-              >
-                Passive
-              </span>
-            )
           )}
         </button>
       </Popover.Trigger>
@@ -188,11 +234,6 @@ function ItemPopoverButton({
           {item.passive && (
             <p className="whitespace-pre-line text-[11px] leading-relaxed text-[#CBD5E1]">
               {item.passive}
-            </p>
-          )}
-          {!item.stats && !item.passive && isExclusive && (
-            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">
-              Unique hero passive item (not sold in the standard shop catalog).
             </p>
           )}
           <Popover.Arrow className="fill-[#2A3650]" />
@@ -238,86 +279,6 @@ function EmblemPopoverButton({
             <p className="whitespace-pre-line font-mono-nums text-[11px] leading-relaxed text-[#38BDF8]">
               {emblem.attr}
             </p>
-          )}
-          <Popover.Arrow className="fill-[#2A3650]" />
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
-  );
-}
-
-export function TalentIcon({
-  iconUrl,
-  name,
-  tier,
-  sizeClass = "h-7 w-7",
-}: {
-  iconUrl?: string;
-  name: string;
-  tier: number;
-  sizeClass?: string;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [iconUrl]);
-
-  if (!iconUrl || failed) {
-    return (
-      <span
-        aria-hidden="true"
-        className={`flex shrink-0 items-center justify-center rounded-full border border-[#2A3650] bg-[#1B2438] font-mono-nums text-[10px] font-bold text-[#FBBF24] ${sizeClass}`}
-      >
-        T{tier}
-      </span>
-    );
-  }
-
-  return (
-    <img
-      src={iconUrl}
-      alt={name}
-      loading="lazy"
-      decoding="async"
-      onError={() => setFailed(true)}
-      className={`shrink-0 rounded-full border border-[#2A3650] bg-[#0B0F19] object-cover ${sizeClass}`}
-    />
-  );
-}
-
-function TalentPopoverButton({ talent }: { talent: BuildTalentRef }) {
-  return (
-    <Popover.Root>
-      <Popover.Trigger asChild>
-        <button
-          type="button"
-          aria-label={`Inspect talent ${talent.name}`}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-[11px] font-medium text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
-        >
-          <TalentIcon
-            iconUrl={talent.icon_url}
-            name={talent.name}
-            tier={talent.tier}
-            sizeClass="h-5 w-5"
-          />
-          <span className="max-w-[100px] truncate">{talent.name}</span>
-        </button>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          sideOffset={6}
-          collisionPadding={12}
-          className="z-50 w-64 space-y-1.5 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-bold text-[#F8FAFC]">{talent.name}</span>
-            <span className="rounded bg-[#2A3650] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">
-              T{talent.tier}
-            </span>
-          </div>
-          {talent.desc && (
-            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">{talent.desc}</p>
           )}
           <Popover.Arrow className="fill-[#2A3650]" />
         </Popover.Content>
@@ -382,12 +343,51 @@ function SpellPopoverButton({
   );
 }
 
+function TalentPopoverButton({ talent }: { talent: BuildTalentRef }) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Inspect talent ${talent.name}`}
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-[11px] font-medium text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+        >
+          <TalentIcon
+            iconUrl={talent.icon_url}
+            name={talent.name}
+            tier={talent.tier}
+            sizeClass="h-5 w-5"
+          />
+          <span className="max-w-[100px] truncate">{talent.name}</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-64 space-y-1.5 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-[#F8FAFC]">{talent.name}</span>
+            <span className="rounded bg-[#2A3650] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">
+              T{talent.tier}
+            </span>
+          </div>
+          {talent.desc && (
+            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">{talent.desc}</p>
+          )}
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
 export function HeroBuildsSection({
   heroId,
   heroName,
   preferredLane,
   rankTier,
-  rankLabel,
   appBasePath = "./",
   builds,
   loading,
@@ -395,105 +395,53 @@ export function HeroBuildsSection({
   onRetry,
   onCustomizeBuild,
 }: HeroBuildsSectionProps) {
+  const fullList: FullHeroBuild[] = builds?.full_builds?.heroes?.[String(heroId)] ?? [];
+  const hasFull = fullList.length > 0;
   const heroEntry = builds?.heroes?.[String(heroId)];
-  const lanes = useMemo(() => {
-    if (!heroEntry) return [];
-    return Object.keys(heroEntry);
-  }, [heroEntry]);
+  const lanes = useMemo(() => (heroEntry ? Object.keys(heroEntry) : []), [heroEntry]);
 
+  const [selectedFullIdx, setSelectedFullIdx] = useState(0);
   const [selectedLane, setSelectedLane] = useState<string>("");
-  const [expandedItemsIdx, setExpandedItemsIdx] = useState<number | null>(null);
+  const [expandedDetails, setExpandedDetails] = useState(false);
 
   useEffect(() => {
-    setExpandedItemsIdx(null);
+    setSelectedFullIdx(0);
+    setExpandedDetails(false);
     setSelectedLane(selectBestBuildLane(heroEntry, preferredLane));
   }, [heroId, preferredLane, heroEntry]);
 
+  const activeFull = hasFull ? fullList[selectedFullIdx] ?? fullList[0] : null;
   const activeLane = lanes.includes(selectedLane) ? selectedLane : lanes[0] ?? "";
-  const { tuples: activeTuples, activeRankKey, usedRankFallback } = selectBestBuildTuples(
+  const { tuples: coreTuples, activeRankKey, usedRankFallback } = selectBestBuildTuples(
     heroEntry,
     activeLane,
     rankTier,
   );
 
-  // Aggregate unique recommended Battle Spells across active tuples
-  const recommendedSpells = useMemo(() => {
-    if (!builds) return [];
-    const map = new Map<
-      number,
-      { spell: BuildSpellRef; pickSum: number; wrWeighted: number; count: number }
-    >();
-    for (const [pickRate, winRate, spellId] of activeTuples) {
-      if (spellId === null) continue;
-      const spell = builds.spells[String(spellId)];
-      if (!spell) continue;
-      const prev = map.get(spellId);
-      if (prev) {
-        prev.pickSum += pickRate;
-        prev.wrWeighted += winRate * pickRate;
-        prev.count += 1;
-      } else {
-        map.set(spellId, {
-          spell,
-          pickSum: pickRate,
-          wrWeighted: winRate * pickRate,
-          count: 1,
-        });
+  const buildQueryFromFull = (fb: FullHeroBuild, swapOverride?: { itemId: number; replaceId: number | null }) => {
+    const items: (number | null)[] = [null, null, null, null, null, null];
+    for (let i = 0; i < 6; i += 1) {
+      let id = fb.items[i] ?? null;
+      if (swapOverride && id !== null && swapOverride.replaceId !== null && id === swapOverride.replaceId) {
+        id = swapOverride.itemId;
       }
+      items[i] = id;
     }
-    return Array.from(map.values())
-      .map((entry) => ({
-        spell: entry.spell,
-        pickRate: entry.pickSum,
-        winRate: entry.pickSum > 0 ? entry.wrWeighted / entry.pickSum : 0,
-      }))
-      .sort((a, b) => b.pickRate - a.pickRate);
-  }, [builds, activeTuples]);
+    const roleLane = (fb.role || "").trim().toLowerCase();
+    const mappedLane = ["exp", "mid", "roam", "jungle", "gold"].includes(roleLane)
+      ? (roleLane as LaneSlug)
+      : ((preferredLane || "gold") as LaneSlug);
+    return serializeBuildQuery({
+      heroId,
+      lane: mappedLane,
+      spellId: fb.spell_id,
+      emblemId: fb.emblem_id,
+      talentIds: [fb.talents[0] ?? null, fb.talents[1] ?? null, fb.talents[2] ?? null],
+      itemIds: items,
+    });
+  };
 
-  // Aggregate unique Emblem + Talent combinations across active tuples
-  const emblemCombos = useMemo(() => {
-    if (!builds) return [];
-    const map = new Map<
-      string,
-      {
-        key: string;
-        emblem: BuildEmblemRef;
-        talents: BuildTalentRef[];
-        pickSum: number;
-        wrWeighted: number;
-      }
-    >();
-    for (const [pickRate, winRate, , emblemId, talentIds] of activeTuples) {
-      if (emblemId === null) continue;
-      const emblem = builds.emblems[String(emblemId)];
-      if (!emblem) continue;
-      const talents = talentIds
-        .map((tid) => builds.talents[tid])
-        .filter((t): t is BuildTalentRef => Boolean(t));
-      const key = `${emblemId}:${talentIds.join("|")}`;
-      const prev = map.get(key);
-      if (prev) {
-        prev.pickSum += pickRate;
-        prev.wrWeighted += winRate * pickRate;
-      } else {
-        map.set(key, {
-          key,
-          emblem,
-          talents,
-          pickSum: pickRate,
-          wrWeighted: winRate * pickRate,
-        });
-      }
-    }
-    return Array.from(map.values())
-      .map((entry) => ({
-        ...entry,
-        winRate: entry.pickSum > 0 ? entry.wrWeighted / entry.pickSum : 0,
-      }))
-      .sort((a, b) => b.pickSum - a.pickSum);
-  }, [builds, activeTuples]);
-
-  const makeBuildQuery = (tuple: HeroBuildTuple) =>
+  const makeCoreQuery = (tuple: HeroBuildTuple) =>
     serializeBuildQuery({
       heroId,
       lane: (activeLane || preferredLane || "gold") as LaneSlug,
@@ -521,18 +469,33 @@ export function HeroBuildsSection({
           <span>Builds &amp; Loadouts</span>
         </h3>
         <div className="flex flex-wrap items-center gap-1.5">
-          <a
-            href={builds?.source_url || "https://mlbbcore.com"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-[#FBBF24]/40 bg-[#78350F]/30 px-2 py-0.5 text-[11px] font-semibold leading-none text-[#FEF3C7] hover:border-[#FBBF24]"
-          >
-            <span>MLBB Core (3rd-Party)</span>
-            <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-          </a>
-          {builds?.day && (
+          {hasFull ? (
+            <a
+              href={builds?.full_builds?.source_url || "https://mlbbhub.com"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#38BDF8]/40 bg-[#0C4A6E]/30 px-2 py-0.5 text-[11px] font-semibold leading-none text-[#BAE6FD] hover:border-[#38BDF8]"
+            >
+              <span>
+                MLBB Hub
+                {builds?.full_builds?.patch ? ` · Patch ${builds.full_builds.patch}` : ""}
+              </span>
+              <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+            </a>
+          ) : (
+            <a
+              href={builds?.source_url || "https://mlbbcore.com"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#FBBF24]/40 bg-[#78350F]/30 px-2 py-0.5 text-[11px] font-semibold leading-none text-[#FEF3C7] hover:border-[#FBBF24]"
+            >
+              <span>MLBB Core (3rd-Party)</span>
+              <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+            </a>
+          )}
+          {(builds?.full_builds?.day || builds?.day) && (
             <span className="font-mono-nums text-[10px] text-[#94A3B8]">
-              {builds.day}
+              {hasFull ? builds?.full_builds?.day : builds?.day}
             </span>
           )}
         </div>
@@ -563,178 +526,368 @@ export function HeroBuildsSection({
         </div>
       )}
 
-      {!loading && !error && activeTuples.length === 0 && (
+      {!loading && !error && !hasFull && coreTuples.length === 0 && (
         <p className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-3 text-xs text-[#94A3B8]">
           No measured build snapshot published yet for {heroName}.
         </p>
       )}
 
-      {!loading && !error && activeTuples.length > 0 && builds && (
-        <>
-          {lanes.length > 1 && (
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Build lane">
-              {lanes.map((laneKey) => {
-                const isActive = laneKey === activeLane;
-                return (
-                  <button
-                    key={laneKey}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => {
-                      setSelectedLane(laneKey);
-                      setExpandedItemsIdx(null);
-                    }}
-                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
-                      isActive
-                        ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
-                        : "border-[#2A3650] bg-[#131A2A] text-[#CBD5E1] hover:border-[#38BDF8]/60"
-                    }`}
-                  >
-                    {getLaneLabel(laneKey)}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+      {/* PRIMARY: MLBB Hub Full 6-Item Builds + Situational Flex Swaps */}
+      {!loading && !error && hasFull && activeFull && builds && (() => {
+        const items = activeFull.items
+          .map((eid) => builds.items[String(eid)])
+          .filter((it): it is BuildItemRef => Boolean(it));
+        const coreSet = new Set(activeFull.core);
+        const totalGold = items.reduce((sum, it) => sum + (it.gold ?? 0), 0);
+        const spell = activeFull.spell_id !== null ? builds.spells[String(activeFull.spell_id)] : undefined;
+        const emblem = activeFull.emblem_id !== null ? builds.emblems[String(activeFull.emblem_id)] : undefined;
+        const talents = activeFull.talents
+          .map((tid) => builds.talents[tid])
+          .filter((t): t is BuildTalentRef => Boolean(t));
+        const fullQuery = buildQueryFromFull(activeFull);
 
-          {usedRankFallback && (
-            <p className="text-[11px] text-[#94A3B8]">
-              Showing <strong className="text-[#CBD5E1]">{activeRankKey === "all" ? "All Ranks" : activeRankKey}</strong>{" "}
-              builds (no separate sample for {rankLabel}).
-            </p>
-          )}
+        return (
+          <div className="space-y-3">
+            {/* Build Switcher */}
+            {fullList.length > 1 && (
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Full build preset">
+                {fullList.map((fb, idx) => {
+                  const active = idx === selectedFullIdx;
+                  return (
+                    <button
+                      key={`${fb.slot}-${fb.name}`}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedFullIdx(idx);
+                        setExpandedDetails(false);
+                      }}
+                      className={`min-h-[44px] rounded-lg border px-2.5 text-left text-[11px] font-semibold transition-colors ${
+                        active
+                          ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                          : "border-[#2A3650] bg-[#131A2A] text-[#CBD5E1] hover:border-[#38BDF8]/60"
+                      }`}
+                    >
+                      <span>{fb.name || `Build #${idx + 1}`}</span>
+                      {fb.role && (
+                        <span className="ml-1.5 text-[10px] opacity-75">({fb.role})</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          {/* Dedicated Sub-Panel 1: Recommended Battle Spells */}
-          {recommendedSpells.length > 0 && (
-            <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
-              <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#38BDF8]">
-                <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Recommended Battle Spells</span>
-              </h4>
-              <div className="space-y-1.5">
-                {recommendedSpells.map(({ spell, pickRate, winRate }) => (
-                  <div
-                    key={spell.id}
-                    className="flex items-start gap-2.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2"
-                  >
+            {/* Recommended Battle Spell */}
+            {spell && (
+              <div className="space-y-1.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+                <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#38BDF8]">
+                  <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Recommended Battle Spell</span>
+                </h4>
+                <div className="flex items-start gap-2.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2">
+                  <RefIcon
+                    localPath={spell.icon}
+                    iconUrl={spell.icon_url}
+                    alt={spell.name}
+                    appBasePath={appBasePath}
+                    className="h-9 w-9 rounded-full"
+                  />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#F8FAFC]">{spell.name}</span>
+                      {spell.cd !== null && (
+                        <span className="font-mono-nums rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] font-semibold text-[#38BDF8]">
+                          CD {spell.cd}s
+                        </span>
+                      )}
+                      {activeFull.blessing && (
+                        <span className="rounded border border-[#FBBF24]/40 bg-[#78350F]/30 px-1.5 py-0.5 text-[10px] font-semibold text-[#FEF3C7]">
+                          Blessing: {activeFull.blessing}
+                        </span>
+                      )}
+                    </div>
+                    {spell.desc && (
+                      <p className="text-[11px] leading-snug text-[#94A3B8] line-clamp-2">
+                        {spell.desc}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Recommended Emblem & Talents */}
+            {emblem && (
+              <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+                <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Recommended Emblem &amp; Talent Setup</span>
+                </h4>
+                <div className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+                  <div className="flex items-center gap-2">
                     <RefIcon
-                      localPath={spell.icon}
-                      iconUrl={spell.icon_url}
-                      alt={spell.name}
+                      localPath={emblem.icon}
+                      iconUrl={emblem.icon_url}
+                      alt={emblem.name}
                       appBasePath={appBasePath}
-                      className="h-9 w-9 rounded-full"
+                      className="h-8 w-8 rounded-full"
                     />
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#F8FAFC]">{spell.name}</span>
-                          {spell.cd !== null && (
-                            <span className="font-mono-nums rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] font-semibold text-[#38BDF8]">
-                              CD {spell.cd}s
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-2 font-mono-nums text-[10px]">
-                          <span className="text-[#34D399]">WR {(winRate * 100).toFixed(1)}%</span>
-                          <span className="text-[#CBD5E1]">Pick {(pickRate * 100).toFixed(1)}%</span>
-                        </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#F8FAFC]">
+                        {emblem.name} Emblem (Lv. 60)
                       </div>
-                      {spell.desc && (
-                        <p className="text-[11px] leading-snug text-[#94A3B8] line-clamp-2">
-                          {spell.desc}
-                        </p>
+                      {emblem.attr && (
+                        <div className="font-mono-nums text-[10px] text-[#38BDF8]">
+                          {emblem.attr.split(/\r?\n/).join(" · ")}
+                        </div>
                       )}
                     </div>
                   </div>
+
+                  {talents.length > 0 && (
+                    <div className="grid grid-cols-1 gap-1 pt-0.5">
+                      {talents.map((talent) => (
+                        <div
+                          key={talent.id}
+                          className="flex items-start gap-2 rounded-md border border-[#2A3650]/70 bg-[#131A2A] px-2 py-1.5"
+                        >
+                          <TalentIcon
+                            iconUrl={talent.icon_url}
+                            name={talent.name}
+                            tier={talent.tier}
+                            sizeClass="h-7 w-7"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[11px] font-semibold text-[#F8FAFC]">
+                                {talent.name}
+                              </span>
+                              <span className="rounded bg-[#1B2438] px-1 py-0.5 font-mono-nums text-[9px] font-semibold text-[#FBBF24]">
+                                T{talent.tier}
+                              </span>
+                            </div>
+                            {talent.desc && (
+                              <p className="text-[10px] leading-snug text-[#94A3B8]">
+                                {talent.desc}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Full 6-Item Equipment Card */}
+            <article className="space-y-2.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#F8FAFC]">
+                  {activeFull.name}{" "}
+                  <span className="font-normal text-[#94A3B8]">
+                    ({items.length} items)
+                  </span>
+                </span>
+                {totalGold > 0 && (
+                  <span className="font-mono-nums font-bold text-[#FBBF24]">
+                    {totalGold.toLocaleString("en-US")}g
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {items.map((item, idx) => (
+                  <ItemPopoverButton
+                    key={`${activeFull.slot}-${idx}-${item.id}`}
+                    item={item}
+                    appBasePath={appBasePath}
+                    showName
+                    isCore={coreSet.has(item.id)}
+                  />
                 ))}
               </div>
-            </div>
-          )}
 
-          {/* Dedicated Sub-Panel 2: Recommended Emblem & Talent Setups */}
-          {emblemCombos.length > 0 && (
-            <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
-              <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Recommended Emblem &amp; Talent Setups</span>
-              </h4>
-              <div className="space-y-2">
-                {emblemCombos.map((combo) => (
-                  <div
-                    key={combo.key}
-                    className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <RefIcon
-                          localPath={combo.emblem.icon}
-                          iconUrl={combo.emblem.icon_url}
-                          alt={combo.emblem.name}
-                          appBasePath={appBasePath}
-                          className="h-7 w-7 rounded-full"
-                        />
-                        <div>
-                          <div className="text-xs font-bold text-[#F8FAFC]">
-                            {combo.emblem.name} Emblem (Lv. 60)
-                          </div>
-                          {combo.emblem.attr && (
-                            <div className="font-mono-nums text-[10px] text-[#38BDF8]">
-                              {combo.emblem.attr.split(/\r?\n/).join(" · ")}
-                            </div>
-                          )}
-                        </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <button
+                  type="button"
+                  aria-expanded={expandedDetails}
+                  onClick={() => setExpandedDetails((v) => !v)}
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-[11px] font-semibold text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+                >
+                  {expandedDetails ? (
+                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{expandedDetails ? "Hide Item Details" : "Show Item Details"}</span>
+                </button>
+
+                <a
+                  href={`${appBasePath}build/${fullQuery}`}
+                  onClick={(e) => {
+                    if (!onCustomizeBuild) return;
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onCustomizeBuild(fullQuery);
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-2.5 text-[11px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/20"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Customize in Build Lab</span>
+                </a>
+              </div>
+
+              {expandedDetails && (
+                <div className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+                  {items.map((item, idx) => (
+                    <div
+                      key={`det-${idx}-${item.id}`}
+                      className="space-y-0.5 border-b border-[#2A3650]/60 pb-1.5 last:border-b-0 last:pb-0"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="font-bold text-[#F8FAFC]">{item.name}</span>
+                        {item.gold !== null && (
+                          <span className="font-mono-nums text-[#FBBF24]">
+                            {item.gold.toLocaleString("en-US")}g
+                          </span>
+                        )}
                       </div>
-                      <div className="flex items-center gap-2 font-mono-nums text-[10px]">
-                        <span className="text-[#34D399]">
-                          WR {(combo.winRate * 100).toFixed(1)}%
-                        </span>
-                        <span className="text-[#CBD5E1]">
-                          Pick {(combo.pickSum * 100).toFixed(1)}%
-                        </span>
-                      </div>
+                      {item.stats && (
+                        <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
+                          {item.stats.split(/\r?\n/).join(" · ")}
+                        </p>
+                      )}
+                      {item.passive && (
+                        <p className="text-[10px] leading-snug text-[#94A3B8]">
+                          {item.passive.replace(/\r?\n/g, " ")}
+                        </p>
+                      )}
                     </div>
+                  ))}
+                </div>
+              )}
+            </article>
 
-                    {combo.talents.length > 0 && (
-                      <div className="grid grid-cols-1 gap-1 pt-0.5">
-                        {combo.talents.map((talent) => (
-                          <div
-                            key={`${combo.key}-${talent.id}`}
-                            className="flex items-start gap-2 rounded-md border border-[#2A3650]/70 bg-[#131A2A] px-2 py-1.5"
-                          >
-                            <TalentIcon
-                              iconUrl={talent.icon_url}
-                              name={talent.name}
-                              tier={talent.tier}
-                              sizeClass="h-7 w-7"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-[11px] font-semibold text-[#F8FAFC]">
-                                  {talent.name}
+            {/* Optional Swappable Situational Slots (flexItems) */}
+            {activeFull.flex.length > 0 && (
+              <div className="space-y-2 rounded-xl border border-dashed border-[#FBBF24]/50 bg-[#78350F]/10 p-2.5">
+                <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
+                  <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Optional Situational Swaps ({activeFull.flex.length})</span>
+                </h4>
+                <div className="space-y-2">
+                  {activeFull.flex.map((fx, idx) => {
+                    const swapItem = builds.items[String(fx.item_id)];
+                    const repItem =
+                      fx.replace_id !== null ? builds.items[String(fx.replace_id)] : undefined;
+                    if (!swapItem) return null;
+                    const swapQuery = buildQueryFromFull(activeFull, {
+                      itemId: fx.item_id,
+                      replaceId: fx.replace_id,
+                    });
+                    return (
+                      <div
+                        key={`fx-${idx}-${fx.item_id}`}
+                        className="flex items-start gap-2.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2"
+                      >
+                        <RefIcon
+                          localPath={swapItem.icon}
+                          iconUrl={swapItem.icon_url}
+                          alt={swapItem.name}
+                          appBasePath={appBasePath}
+                          className="h-9 w-9"
+                        />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-xs font-bold text-[#F8FAFC]">
+                                {swapItem.name}
+                              </span>
+                              {swapItem.gold !== null && (
+                                <span className="font-mono-nums text-[10px] font-semibold text-[#FBBF24]">
+                                  {swapItem.gold.toLocaleString("en-US")}g
                                 </span>
-                                <span className="rounded bg-[#1B2438] px-1 py-0.5 font-mono-nums text-[9px] font-semibold text-[#FBBF24]">
-                                  T{talent.tier}
-                                </span>
-                              </div>
-                              {talent.desc && (
-                                <p className="text-[10px] leading-snug text-[#94A3B8]">
-                                  {talent.desc}
-                                </p>
                               )}
                             </div>
+                            {repItem && (
+                              <span className="rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] text-[#CBD5E1]">
+                                Replaces {repItem.name}
+                              </span>
+                            )}
                           </div>
-                        ))}
+                          {fx.trigger && (
+                            <p className="text-[11px] leading-snug text-[#94A3B8]">
+                              {fx.trigger}
+                            </p>
+                          )}
+                          <a
+                            href={`${appBasePath}build/${swapQuery}`}
+                            onClick={(e) => {
+                              if (!onCustomizeBuild) return;
+                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                                return;
+                              }
+                              e.preventDefault();
+                              onCustomizeBuild(swapQuery);
+                            }}
+                            className="inline-flex min-h-[32px] items-center gap-1 text-[10px] font-semibold text-[#38BDF8] hover:underline"
+                          >
+                            <span>Test swap in Build Lab →</span>
+                          </a>
+                        </div>
                       </div>
-                    )}
-                  </div>
-                ))}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
+        );
+      })()}
 
-          {/* Dedicated Sub-Panel 3: Core Equipment Builds (#1..#3) */}
-          <div className="space-y-2.5">
-            {activeTuples.map((tuple, idx) => {
+      {/* SECONDARY (or Fallback): MLBB Core Ranked WR%/Pick% 3-Item Core */}
+      {!loading && !error && coreTuples.length > 0 && builds && (
+        <details open={!hasFull} className="rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+          <summary className="flex min-h-[32px] cursor-pointer flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-[#CBD5E1] hover:text-[#38BDF8]">
+            <span>
+              {hasFull
+                ? "Ranked Core Stats (MLBB Core · WR% / Pick%)"
+                : "Core Builds (3–4 items · MLBB Core)"}
+            </span>
+            {usedRankFallback && (
+              <span className="font-normal normal-case text-[#94A3B8]">
+                {activeRankKey === "all" ? "All Ranks" : activeRankKey}
+              </span>
+            )}
+          </summary>
+
+          <div className="mt-2.5 space-y-2.5">
+            {lanes.length > 1 && (
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Build lane">
+                {lanes.map((laneKey) => {
+                  const isActive = laneKey === activeLane;
+                  return (
+                    <button
+                      key={laneKey}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setSelectedLane(laneKey)}
+                      className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                          : "border-[#2A3650] bg-[#0B0F19] text-[#CBD5E1]"
+                      }`}
+                    >
+                      {getLaneLabel(laneKey)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {coreTuples.map((tuple, idx) => {
               const [pickRate, winRate, spellId, emblemId, talentIds, itemIds] = tuple;
               const spell = spellId !== null ? builds.spells[String(spellId)] : undefined;
               const emblem = emblemId !== null ? builds.emblems[String(emblemId)] : undefined;
@@ -745,13 +898,11 @@ export function HeroBuildsSection({
                 .map((eid) => builds.items[String(eid)])
                 .filter((it): it is BuildItemRef => Boolean(it));
               const totalGold = items.reduce((sum, it) => sum + (it.gold ?? 0), 0);
-              const detailsExpanded = expandedItemsIdx === idx;
-              const buildQuery = makeBuildQuery(tuple);
 
               return (
                 <article
-                  key={`${activeLane}-${activeRankKey}-${idx}`}
-                  className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5"
+                  key={`core-${activeLane}-${activeRankKey}-${idx}`}
+                  className="space-y-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[#F8FAFC]">
@@ -760,7 +911,7 @@ export function HeroBuildsSection({
                         ({items.length} core items)
                       </span>
                     </span>
-                    <div className="flex flex-wrap items-center gap-2 font-mono-nums text-[11px]">
+                    <div className="flex items-center gap-2 font-mono-nums text-[11px]">
                       <span className="text-[#34D399]">
                         WR {(winRate * 100).toFixed(1)}%
                       </span>
@@ -774,21 +925,14 @@ export function HeroBuildsSection({
                       )}
                     </div>
                   </div>
-
-                  {/* Official Mapped Core Equipment with visible names & gold */}
-                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {items.map((item) => (
                       <ItemPopoverButton
-                        key={`${idx}-item-${item.id}`}
+                        key={`c-${idx}-${item.id}`}
                         item={item}
                         appBasePath={appBasePath}
-                        showName
                       />
                     ))}
-                  </div>
-
-                  {/* Inline quick-reference Emblem + Spell + Talents */}
-                  <div className="flex flex-wrap items-center gap-1.5">
                     {emblem && (
                       <EmblemPopoverButton emblem={emblem} appBasePath={appBasePath} />
                     )}
@@ -796,95 +940,52 @@ export function HeroBuildsSection({
                       <SpellPopoverButton spell={spell} appBasePath={appBasePath} />
                     )}
                     {talents.map((talent) => (
-                      <TalentPopoverButton key={`${idx}-tal-${talent.id}`} talent={talent} />
+                      <TalentPopoverButton key={`c-${idx}-${talent.id}`} talent={talent} />
                     ))}
                   </div>
-
-                  {/* Action Row: Expand Inline Stats + Customize in Build Lab */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                    <button
-                      type="button"
-                      aria-expanded={detailsExpanded}
-                      onClick={() => setExpandedItemsIdx(detailsExpanded ? null : idx)}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-[11px] font-semibold text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
-                    >
-                      {detailsExpanded ? (
-                        <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>{detailsExpanded ? "Hide Item Details" : "Show Item Details"}</span>
-                    </button>
-
+                  {!hasFull && (
                     <a
-                      href={`${appBasePath}build/${buildQuery}`}
+                      href={`${appBasePath}build/${makeCoreQuery(tuple)}`}
                       onClick={(e) => {
                         if (!onCustomizeBuild) return;
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                          return;
-                        }
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
-                        onCustomizeBuild(buildQuery);
+                        onCustomizeBuild(makeCoreQuery(tuple));
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-2.5 text-[11px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/20"
+                      className="inline-flex min-h-[36px] items-center gap-1 text-[11px] font-semibold text-[#38BDF8] hover:underline"
                     >
-                      <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Customize in Build Lab</span>
+                      <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+                      <span>Customize in Build Lab →</span>
                     </a>
-                  </div>
-
-                  {detailsExpanded && (
-                    <div className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
-                      {items.map((item) => (
-                        <div
-                          key={`${idx}-detail-${item.id}`}
-                          className="space-y-0.5 border-b border-[#2A3650]/60 pb-1.5 last:border-b-0 last:pb-0"
-                        >
-                          <div className="flex items-center justify-between gap-2 text-[11px]">
-                            <span className="font-bold text-[#F8FAFC]">{item.name}</span>
-                            {item.gold !== null && (
-                              <span className="font-mono-nums text-[#FBBF24]">
-                                {item.gold.toLocaleString("en-US")}g
-                              </span>
-                            )}
-                          </div>
-                          {item.stats && (
-                            <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
-                              {item.stats.split(/\r?\n/).join(" · ")}
-                            </p>
-                          )}
-                          {item.passive && (
-                            <p className="text-[10px] leading-snug text-[#94A3B8]">
-                              {item.passive.replace(/\r?\n/g, " ")}
-                            </p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
                   )}
                 </article>
               );
             })}
           </div>
-
-          <p className="text-[11px] leading-relaxed text-[#94A3B8]">
-            MLBB Core publishes the top 3–4 core items per hero (tap{" "}
-            <strong className="text-[#CBD5E1]">Customize in Build Lab</strong> to add boots
-            &amp; situational items for a full 6-item build). Item stats, gold costs, emblem
-            bonuses &amp; spell cooldowns come from official Moonton + MLBB Wiki (Fandom)
-            catalogs; ranked usage patterns are sourced from{" "}
-            <a
-              href={builds.source_url || "https://mlbbcore.com"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-[#38BDF8]"
-            >
-              mlbbcore.com
-            </a>
-            . Tap any icon for details.
-          </p>
-        </>
+        </details>
       )}
+
+      <p className="text-[11px] leading-relaxed text-[#94A3B8]">
+        Full 6-item builds &amp; situational swaps from{" "}
+        <a
+          href="https://mlbbhub.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-[#38BDF8]"
+        >
+          mlbbhub.com
+        </a>
+        ; ranked WR%/Pick% cores from{" "}
+        <a
+          href={builds?.source_url || "https://mlbbcore.com"}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-[#FBBF24]"
+        >
+          mlbbcore.com
+        </a>
+        ; item stats, gold, emblem bonuses &amp; spell cooldowns © Moonton + MLBB Wiki (Fandom).
+      </p>
     </section>
   );
 }

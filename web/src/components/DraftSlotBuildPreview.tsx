@@ -1,6 +1,5 @@
 import { ExternalLink, RefreshCw, Shield, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { getLaneLabel } from "../data/lanes";
 import { getReferenceIconSrc, loadHeroBuilds } from "../data/loader";
 import type {
   BuildItemRef,
@@ -139,22 +138,33 @@ export function DraftSlotBuildPreview({
     };
   }, [dataBasePath, retryTick]);
 
+  const fullList = builds?.full_builds?.heroes?.[String(hero.id)] ?? [];
+  const fullTop = fullList[0];
   const heroEntry = builds?.heroes?.[String(hero.id)];
   const bestLane = selectBestBuildLane(heroEntry, effectiveLane);
   const { tuples } = selectBestBuildTuples(heroEntry, bestLane, rankTier);
   const topTuple = tuples[0];
 
+  const activeSpellId = fullTop?.spell_id ?? topTuple?.[2] ?? null;
+  const activeEmblemId = fullTop?.emblem_id ?? topTuple?.[3] ?? null;
+  const activeTalentIds = fullTop?.talents ?? topTuple?.[4] ?? [];
+  const activeItemIds = fullTop?.items ?? topTuple?.[5] ?? [];
+
   const spell =
-    builds && topTuple && topTuple[2] !== null ? builds.spells[String(topTuple[2])] : undefined;
+    builds && activeSpellId !== null ? builds.spells[String(activeSpellId)] : undefined;
   const emblem =
-    builds && topTuple && topTuple[3] !== null ? builds.emblems[String(topTuple[3])] : undefined;
+    builds && activeEmblemId !== null ? builds.emblems[String(activeEmblemId)] : undefined;
   const talents =
-    builds && topTuple
-      ? topTuple[4].map((tid) => builds.talents[tid]).filter((t): t is BuildTalentRef => Boolean(t))
+    builds
+      ? activeTalentIds
+          .map((tid) => builds.talents[tid])
+          .filter((t): t is BuildTalentRef => Boolean(t))
       : [];
   const items =
-    builds && topTuple
-      ? topTuple[5].map((eid) => builds.items[String(eid)]).filter((it): it is BuildItemRef => Boolean(it))
+    builds
+      ? activeItemIds
+          .map((eid) => builds.items[String(eid)])
+          .filter((it): it is BuildItemRef => Boolean(it))
       : [];
   const totalGold = items.reduce((sum, it) => sum + (it.gold ?? 0), 0);
 
@@ -162,20 +172,20 @@ export function DraftSlotBuildPreview({
   const buildQuery = serializeBuildQuery({
     heroId: hero.id,
     lane: (bestLane || effectiveLane) as LaneSlug,
-    spellId: topTuple?.[2] ?? null,
-    emblemId: topTuple?.[3] ?? null,
+    spellId: activeSpellId,
+    emblemId: activeEmblemId,
     talentIds: [
-      topTuple?.[4]?.[0] ?? null,
-      topTuple?.[4]?.[1] ?? null,
-      topTuple?.[4]?.[2] ?? null,
+      activeTalentIds[0] ?? null,
+      activeTalentIds[1] ?? null,
+      activeTalentIds[2] ?? null,
     ],
     itemIds: [
-      topTuple?.[5]?.[0] ?? null,
-      topTuple?.[5]?.[1] ?? null,
-      topTuple?.[5]?.[2] ?? null,
-      topTuple?.[5]?.[3] ?? null,
-      topTuple?.[5]?.[4] ?? null,
-      topTuple?.[5]?.[5] ?? null,
+      activeItemIds[0] ?? null,
+      activeItemIds[1] ?? null,
+      activeItemIds[2] ?? null,
+      activeItemIds[3] ?? null,
+      activeItemIds[4] ?? null,
+      activeItemIds[5] ?? null,
     ],
   });
   const buildHref = `${appBasePath}build/${buildQuery}`;
@@ -185,10 +195,11 @@ export function DraftSlotBuildPreview({
       <div className="flex items-center justify-between gap-1.5">
         <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
           <Shield className="h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>Top Core ({items.length})</span>
+          <span>{fullTop ? `Full Build (${items.length})` : `Top Core (${items.length})`}</span>
         </span>
         <span className="text-[10px] text-[#94A3B8]">
-          {bestLane ? getLaneLabel(bestLane, true) : getLaneLabel(effectiveLane, true)} · MLBB Core
+          {fullTop ? "MLBB Hub" : "MLBB Core"}
+          {fullTop && fullTop.flex.length > 0 ? ` · +${fullTop.flex.length} swaps` : ""}
         </span>
       </div>
 
@@ -210,21 +221,27 @@ export function DraftSlotBuildPreview({
         </div>
       )}
 
-      {!loading && !error && !topTuple && (
+      {!loading && !error && !fullTop && !topTuple && (
         <p className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2 text-[11px] text-[#94A3B8]">
           No published build snapshot yet for {hero.name}.
         </p>
       )}
 
-      {!loading && !error && topTuple && builds && (
+      {!loading && !error && (fullTop || topTuple) && builds && (
         <div className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
           <div className="flex flex-wrap items-center justify-between gap-1 font-mono-nums text-[10px]">
-            <span className="font-semibold text-[#34D399]">
-              WR {(topTuple[1] * 100).toFixed(1)}%
-            </span>
-            <span className="text-[#CBD5E1]">
-              Pick {(topTuple[0] * 100).toFixed(1)}%
-            </span>
+            {fullTop ? (
+              <span className="truncate font-semibold text-[#BAE6FD]">{fullTop.name}</span>
+            ) : topTuple ? (
+              <>
+                <span className="font-semibold text-[#34D399]">
+                  WR {(topTuple[1] * 100).toFixed(1)}%
+                </span>
+                <span className="text-[#CBD5E1]">
+                  Pick {(topTuple[0] * 100).toFixed(1)}%
+                </span>
+              </>
+            ) : null}
             {totalGold > 0 && (
               <span className="text-[#FBBF24]">{totalGold.toLocaleString("en-US")}g</span>
             )}

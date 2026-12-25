@@ -508,6 +508,20 @@ export function StatusView({ bundle }: StatusViewProps) {
           </li>
           <li className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
             <a
+              href="https://mlbbhub.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#38BDF8] hover:underline"
+            >
+              MLBB Hub (mlbbhub.com)
+            </a>{" "}
+            — Curated full 6-item hero builds, core highlights, emblems, talents,
+            battle spells &amp; situational flex swaps (<code>flexItems</code> with
+            exact item replacement &amp; trigger explanations) across all{" "}
+            {bundle.manifest.hero_count} heroes.
+          </li>
+          <li className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+            <a
               href="https://mlbbcore.com/"
               target="_blank"
               rel="noopener noreferrer"
@@ -515,8 +529,8 @@ export function StatusView({ bundle }: StatusViewProps) {
             >
               MLBB Core (mlbbcore.com)
             </a>{" "}
-            — Ranked hero build loadouts only (items, emblems, talents &amp;
-            spells), mapped back onto official Moonton and Fandom catalog IDs.
+            — Secondary ranked hero core build win-rate &amp; pick-rate reference
+            stats, mapped back onto official Moonton and Fandom catalog IDs.
           </li>
         </ul>
       </section>

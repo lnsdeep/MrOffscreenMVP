@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-25T18:16:44.128067+00:00",
+  "last_updated_utc": "2026-12-25T19:46:35.972734+00:00",
   "season_start_time_ms": 1789542000000,
   "season_start_iso": "2026-09-16T07:00:00+00:00",
   "ranks": {
@@ -267,6 +267,27 @@
         "source_day": "object",
         "source_updated_at": "object",
         "is_stale_vs_patch": "bool"
+      }
+    },
+    "hero_full_builds": {
+      "rows": 402,
+      "columns": {
+        "hero_id": "int64",
+        "hero_name": "object",
+        "slot": "int64",
+        "build_id": "object",
+        "build_name": "object",
+        "role_context": "object",
+        "item_ids": "object",
+        "core_item_ids": "object",
+        "spell_id": "int64",
+        "blessing": "object",
+        "emblem_id": "int64",
+        "talent_ids": "object",
+        "flex_items_json": "object",
+        "patch": "object",
+        "source_day": "object",
+        "data_source": "object"
       }
     },
     "build_item_mapping": {

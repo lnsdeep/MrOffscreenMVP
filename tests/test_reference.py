@@ -22,7 +22,11 @@ from mlbb_ds.dataset.reference_builder import (
 )
 from mlbb_ds.scraper.client import PoliteGmsClient
 from mlbb_ds.scraper.models import CmsMetadata, EndpointRegistry, EndpointSpec
-from mlbb_ds.scraper.reference import ReferenceCollector
+from mlbb_ds.scraper.reference import (
+    ReferenceCollector,
+    extract_mlbbhub_builds_from_html,
+    mlbbhub_hero_slug,
+)
 
 _SAMPLE_LUA = """return {
 \t["Blade of Despair"] = {
@@ -291,7 +295,12 @@ async def test_reference_collector_revid_skip_force_and_soft_fail(tmp_path) -> N
 
     async with PoliteGmsClient(fast_pacing, transport=transport) as client:
         s1 = await collector.sync(
-            client, registry, include_builds=False, download_icons=False, transport=transport
+            client,
+            registry,
+            include_builds=False,
+            include_full_builds=False,
+            download_icons=False,
+            transport=transport,
         )
         assert s1.official_fetched == 4
         assert s1.third_party_fetched == 3
@@ -301,7 +310,12 @@ async def test_reference_collector_revid_skip_force_and_soft_fail(tmp_path) -> N
 
         # Second run with same revid/sha skips rewriting.
         s2 = await collector.sync(
-            client, registry, include_builds=False, download_icons=False, transport=transport
+            client,
+            registry,
+            include_builds=False,
+            include_full_builds=False,
+            download_icons=False,
+            transport=transport,
         )
         assert s2.skipped >= 6
         assert s2.third_party_fetched == 0
@@ -309,7 +323,12 @@ async def test_reference_collector_revid_skip_force_and_soft_fail(tmp_path) -> N
         # Third run with Fandom 503 fails softly without losing existing data.
         state["fail_fandom"] = True
         s3 = await collector.sync(
-            client, registry, include_builds=False, download_icons=False, transport=transport
+            client,
+            registry,
+            include_builds=False,
+            include_full_builds=False,
+            download_icons=False,
+            transport=transport,
         )
         assert s3.failed == 3
         assert (paths.raw_reference_dir / "fandom_equipment_lua.json").exists()
@@ -323,6 +342,7 @@ async def test_reference_collector_revid_skip_force_and_soft_fail(tmp_path) -> N
         "battle_spells",
         "official_patches",
         "hero_builds",
+        "hero_full_builds",
         "build_item_mapping",
     }
     eq_df = tables["equipment"]
@@ -430,6 +450,7 @@ def test_mlbbcore_builds_collector_and_soft_fail(tmp_path) -> None:
                 reg,
                 include_third_party=False,
                 include_builds=True,
+                include_full_builds=False,
                 download_icons=False,
                 transport=transport,
             )
@@ -443,6 +464,7 @@ def test_mlbbcore_builds_collector_and_soft_fail(tmp_path) -> None:
                 reg,
                 include_third_party=False,
                 include_builds=True,
+                include_full_builds=False,
                 download_icons=False,
                 transport=transport,
             )
@@ -456,6 +478,7 @@ def test_mlbbcore_builds_collector_and_soft_fail(tmp_path) -> None:
                 reg,
                 include_third_party=False,
                 include_builds=True,
+                include_full_builds=False,
                 download_icons=False,
                 force=True,
                 transport=transport,
@@ -586,3 +609,58 @@ def test_build_item_talent_and_hero_slug_mapping(tmp_path) -> None:
             "mapping_status": "hero_exclusive",
         }
     ]
+
+
+def test_mlbbhub_slug_and_rsc_html_extraction() -> None:
+    assert mlbbhub_hero_slug("Miya") == "miya"
+    assert mlbbhub_hero_slug("Chang'e") == "change"
+    assert mlbbhub_hero_slug("X.Borg") == "x-borg"
+
+    payload = {
+        "currentPatch": "2.2.38a",
+        "builds": [
+            {
+                "id": "miya-crit",
+                "slot": 1,
+                "name": "Crit DPS",
+                "roleContext": "Gold Lane",
+                "items": [
+                    {"name": "Swift Boots"},
+                    {"name": "Windtalker"},
+                    {"name": "Berserker's Fury"},
+                    {"name": "Haas's Claws"},
+                    {"name": "Malefic Gun"},
+                    {"name": "Blade of Despair"},
+                ],
+                "coreItems": [{"name": "Windtalker"}, {"name": "Berserker's Fury"}],
+                "spell": {"name": "Inspire"},
+                "blessing": "",
+                "emblem": {"name": "Marksman"},
+                "talents": [
+                    {"name": "Swift"},
+                    {"name": "Weapon Master"},
+                    {"name": "Weakness Finder"},
+                ],
+                "flexItems": [
+                    {
+                        "item": {"name": "Sea Halberd"},
+                        "replace": {"name": "Windtalker"},
+                        "trigger": "Against heavy regen or healers.",
+                    }
+                ],
+            }
+        ],
+    }
+    escaped = json.dumps(payload).replace('"', '\\"')
+    html = f'<script>self.__next_f.push([1,"{escaped}"])</script>'
+    extracted = extract_mlbbhub_builds_from_html(html)
+    assert extracted is not None
+    assert extracted["patch"] == "2.2.38a"
+    assert len(extracted["builds"]) == 1
+    build = extracted["builds"][0]
+    assert len(build["items"]) == 6
+    assert len(build["coreItems"]) == 2
+    assert build["flexItems"][0]["replace"]["name"] == "Windtalker"
+    assert "regen" in build["flexItems"][0]["trigger"]
+    assert extract_mlbbhub_builds_from_html("<html><body>no builds</body></html>") is None
+

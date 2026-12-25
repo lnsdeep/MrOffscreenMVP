@@ -202,6 +202,33 @@ export type HeroBuildTuple = [
   number[],
 ];
 
+export interface FullBuildFlexItem {
+  item_id: number;
+  replace_id: number | null;
+  trigger: string;
+}
+
+export interface FullHeroBuild {
+  slot: number;
+  name: string;
+  role: string;
+  items: number[];
+  core: number[];
+  spell_id: number | null;
+  blessing: string;
+  emblem_id: number | null;
+  talents: string[];
+  flex: FullBuildFlexItem[];
+}
+
+export interface HeroFullBuildsBundle {
+  source: string;
+  source_url: string;
+  patch: string;
+  day: string;
+  heroes: Record<string, FullHeroBuild[]>;
+}
+
 export interface HeroBuildsBundle {
   source: string;
   source_url: string;
@@ -213,6 +240,7 @@ export interface HeroBuildsBundle {
   talents: Record<string, BuildTalentRef>;
   spells: Record<string, BuildSpellRef>;
   heroes: Record<string, Record<string, Record<string, HeroBuildTuple[]>>>;
+  full_builds?: HeroFullBuildsBundle;
 }
 
 export interface ReferenceItem {

@@ -12,7 +12,12 @@ on:
         default: true
         type: boolean
       include_builds:
-        description: "Fetch hero builds from mlbbcore.com (1 GET) mapped onto official equipment/emblem/spell IDs"
+        description: "Fetch hero core builds (WR%/Pick%) from mlbbcore.com (1 GET)"
+        required: false
+        default: true
+        type: boolean
+      include_full_builds:
+        description: "Fetch full 6-item + flexItems builds from mlbbhub.com (polite HTML/RSC)"
         required: false
         default: true
         type: boolean
@@ -65,6 +70,11 @@ jobs:
             ARGS+=(--no-builds)
           else
             ARGS+=(--builds)
+          fi
+          if [ "${{ inputs.include_full_builds }}" = "false" ]; then
+            ARGS+=(--no-full-builds)
+          else
+            ARGS+=(--full-builds)
           fi
           if [ "${{ inputs.sync_icons }}" = "false" ]; then
             ARGS+=(--no-icons)

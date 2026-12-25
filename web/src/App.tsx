@@ -352,7 +352,16 @@ export function App({
               >
                 MLBB Wiki (Fandom)
               </a>{" "}
-              · Builds:{" "}
+              · Full Builds:{" "}
+              <a
+                href="https://mlbbhub.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#38BDF8]"
+              >
+                MLBB Hub
+              </a>{" "}
+              · Ranked Core:{" "}
               <a
                 href="https://mlbbcore.com/"
                 target="_blank"

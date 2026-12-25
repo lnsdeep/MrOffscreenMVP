@@ -152,6 +152,35 @@ export function BuildLabView({
     [selectedItems, selectedEmblem, selectedTalents],
   );
 
+  const fullPresets = useMemo(() => {
+    if (!builds?.full_builds || !selectedHero) return [];
+    return builds.full_builds.heroes[String(selectedHero.id)] ?? [];
+  }, [builds, selectedHero]);
+
+  const applyFullPreset = (fb: NonNullable<HeroBuildsBundle["full_builds"]>["heroes"][string][number]) => {
+    const items: (number | null)[] = [null, null, null, null, null, null];
+    for (let i = 0; i < 6; i += 1) {
+      const id = fb.items[i];
+      items[i] = typeof id === "number" && itemById.has(id) ? id : null;
+    }
+    const roleLane = (fb.role || "").trim().toLowerCase();
+    const mappedLane = ["exp", "mid", "roam", "jungle", "gold"].includes(roleLane)
+      ? (roleLane as LaneSlug)
+      : state.lane;
+    setState((prev) => ({
+      ...prev,
+      lane: mappedLane,
+      spellId: fb.spell_id ?? prev.spellId,
+      emblemId: fb.emblem_id ?? prev.emblemId,
+      talentIds: [
+        fb.talents[0] ?? null,
+        fb.talents[1] ?? null,
+        fb.talents[2] ?? null,
+      ],
+      itemIds: items,
+    }));
+  };
+
   const heroPresets = useMemo(() => {
     if (!builds || !selectedHero) return [];
     const entry = builds.heroes[String(selectedHero.id)];
@@ -407,22 +436,33 @@ export function BuildLabView({
                 </select>
               </div>
 
-              {heroPresets.length > 0 && (
+              {(fullPresets.length > 0 || heroPresets.length > 0) && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] font-medium text-[#94A3B8]">
-                    Load Meta Preset:
+                    Load Preset:
                   </span>
-                  {heroPresets.map(({ idx, lane, tuple }) => (
+                  {fullPresets.map((fb, idx) => (
                     <button
-                      key={`${lane}-${idx}`}
+                      key={`full-${fb.slot}-${idx}`}
                       type="button"
-                      onClick={() => applyPreset(lane, tuple)}
-                      className="min-h-[38px] rounded-lg border border-[#FBBF24]/40 bg-[#78350F]/25 px-2.5 text-[11px] font-semibold text-[#FEF3C7] hover:border-[#FBBF24]"
+                      onClick={() => applyFullPreset(fb)}
+                      className="min-h-[38px] rounded-lg border border-[#38BDF8]/50 bg-[#38BDF8]/15 px-2.5 text-[11px] font-semibold text-[#BAE6FD] hover:border-[#38BDF8]"
                     >
-                      Core #{idx + 1} ({tuple[5]?.length ?? 0} items · WR{" "}
-                      {(tuple[1] * 100).toFixed(1)}%)
+                      {fb.name || `Full #${idx + 1}`} (6 items)
                     </button>
                   ))}
+                  {fullPresets.length === 0 &&
+                    heroPresets.map(({ idx, lane, tuple }) => (
+                      <button
+                        key={`${lane}-${idx}`}
+                        type="button"
+                        onClick={() => applyPreset(lane, tuple)}
+                        className="min-h-[38px] rounded-lg border border-[#FBBF24]/40 bg-[#78350F]/25 px-2.5 text-[11px] font-semibold text-[#FEF3C7] hover:border-[#FBBF24]"
+                      >
+                        Core #{idx + 1} ({tuple[5]?.length ?? 0} items · WR{" "}
+                        {(tuple[1] * 100).toFixed(1)}%)
+                      </button>
+                    ))}
                 </div>
               )}
             </section>

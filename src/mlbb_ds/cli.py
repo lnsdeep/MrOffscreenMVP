@@ -235,7 +235,14 @@ def sync_reference(
         bool,
         typer.Option(
             "--builds/--no-builds",
-            help="Fetch hero builds from mlbbcore.com (1 GET) mapped onto official IDs.",
+            help="Fetch hero core builds (WR%/Pick%) from mlbbcore.com (1 GET).",
+        ),
+    ] = True,
+    full_builds: Annotated[
+        bool,
+        typer.Option(
+            "--full-builds/--no-full-builds",
+            help="Fetch full 6-item + flexItems builds from mlbbhub.com (polite HTML/RSC).",
         ),
     ] = True,
     icons: Annotated[
@@ -268,6 +275,7 @@ def sync_reference(
                 registry,
                 include_third_party=third_party,
                 include_builds=builds,
+                include_full_builds=full_builds,
                 download_icons=icons,
                 force=force,
             )
@@ -276,7 +284,9 @@ def sync_reference(
                 f"official_fetched={summary.official_fetched}, "
                 f"third_party_fetched={summary.third_party_fetched}, "
                 f"builds_fetched={summary.builds_fetched} "
-                f"(heroes={summary.builds_heroes}), skipped={summary.skipped}, "
+                f"(heroes={summary.builds_heroes}), "
+                f"full_builds_fetched={summary.full_builds_fetched} "
+                f"(heroes={summary.full_builds_heroes}), skipped={summary.skipped}, "
                 f"failed={summary.failed}, icons_downloaded={summary.icons_downloaded}, "
                 f"patches={summary.patches_found}"
             )

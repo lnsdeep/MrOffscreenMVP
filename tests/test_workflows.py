@@ -184,12 +184,15 @@ def test_weekly_reference_sync_schedule_and_inputs() -> None:
     assert set(inputs.keys()) == {
         "include_third_party",
         "include_builds",
+        "include_full_builds",
         "sync_icons",
         "force_refresh",
     }
     run_script = _all_step_runs(wf["jobs"]["reference-sync"])
     assert "mlbb-ds discover --force --verify" in run_script
     assert "mlbb-ds sync-reference" in run_script
+    assert "--full-builds" in run_script
+    assert "--no-full-builds" in run_script
     assert "GITHUB_STEP_SUMMARY" in run_script
 
 
