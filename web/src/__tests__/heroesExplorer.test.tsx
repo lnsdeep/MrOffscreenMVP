@@ -64,12 +64,14 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
 
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
     const heroButtons = within(grid).getAllByRole("link");
-    expect(heroButtons).toHaveLength(133);
+    expect(heroButtons).toHaveLength(bundle.manifest.hero_count);
 
-    // Miya (id=1) has squarehead
+    // Miya (id=1) uses squarehead when present, falling back to head
     const miyaBtn = within(grid).getByRole("link", { name: /Miya/i });
     const miyaImg = within(miyaBtn).getByRole("img") as HTMLImageElement;
-    expect(miyaImg.getAttribute("src")).toBe(`./${bundle.heroes["1"].images.squarehead}`);
+    const miyaExpected =
+      bundle.heroes["1"].images.squarehead ?? bundle.heroes["1"].images.head;
+    expect(miyaImg.getAttribute("src")).toBe(`./${miyaExpected}`);
 
     // Obsidia (id=130) lacks squarehead and falls back to head
     const obsidiaBtn = within(grid).getByRole("link", { name: /Obsidia/i });
@@ -96,14 +98,14 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(screen.getByText(/No heroes match/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reset Filters" }));
 
-    expect(within(grid).getAllByRole("link")).toHaveLength(133);
+    expect(within(grid).getAllByRole("link")).toHaveLength(bundle.manifest.hero_count);
 
     // Lane chip filter (Gold Lane)
     const laneGroup = screen.getByRole("group", { name: "Filter by lane" });
     fireEvent.click(within(laneGroup).getByRole("button", { name: "Gold" }));
     const goldCount = within(grid).getAllByRole("link").length;
     expect(goldCount).toBeGreaterThan(5);
-    expect(goldCount).toBeLessThan(133);
+    expect(goldCount).toBeLessThan(bundle.manifest.hero_count);
     expect(within(grid).getByText("Miya")).toBeInTheDocument();
   });
 

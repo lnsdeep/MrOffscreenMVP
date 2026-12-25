@@ -60,7 +60,9 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
       within(freshnessSection).getByText(bundle.manifest.season_start_iso),
     ).toBeInTheDocument();
     expect(within(freshnessSection).getByText(/Season Day \d+/)).toBeInTheDocument();
-    expect(within(freshnessSection).getByText(/133 Heroes/)).toBeInTheDocument();
+    expect(
+      within(freshnessSection).getByText(new RegExp(`${bundle.manifest.hero_count} Heroes`)),
+    ).toBeInTheDocument();
 
     const expectedKib = (bundle.manifest.boot_gzip_bytes / 1024).toFixed(1);
     expect(

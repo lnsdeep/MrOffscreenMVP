@@ -48,7 +48,9 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(rankSelect.value).toBe("glory");
     expect(daysSelect.value).toBe("7");
 
-    expect(screen.getByText("133", { selector: "strong" })).toBeInTheDocument();
+    expect(
+      screen.getByText(String(bundle.manifest.hero_count), { selector: "strong" }),
+    ).toBeInTheDocument();
 
     const expectedRows = getTierRowsForView({
       tierLists: bundle.tierLists,
@@ -151,7 +153,9 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     const resetBtn = screen.getByRole("button", { name: "Reset Filters" });
     fireEvent.click(resetBtn);
 
-    expect(screen.getByText("133", { selector: "strong" })).toBeInTheDocument();
+    expect(
+      screen.getByText(String(bundle.manifest.hero_count), { selector: "strong" }),
+    ).toBeInTheDocument();
   });
 
   it("adds hero via [+ Draft] Radix Popover to localStorage and displays in #/draft preview", () => {

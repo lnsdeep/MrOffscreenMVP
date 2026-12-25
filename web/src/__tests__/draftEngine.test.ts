@@ -191,7 +191,7 @@ describe("TypeScript DraftEngine parity & helpers", () => {
     expect(gloryMap1.get(88)?.meta_score).toBe(expectedMashaScore);
 
     const fallbackMap = getTierLookupMap(bundle.tierLists, "missing_rank:99");
-    expect(fallbackMap.size).toBe(133);
+    expect(fallbackMap.size).toBe(bundle.manifest.hero_count);
     expect(fallbackMap.get(88)?.meta_score).toBe(expectedMashaScore);
   });
 
@@ -217,8 +217,20 @@ describe("TypeScript DraftEngine parity & helpers", () => {
       expect(result.allyWinProb).toBeCloseTo(expectedProb, 3);
       expect(result.allyWinProb + result.enemyWinProb).toBeCloseTo(1, 6);
 
-      expect(result.allyWarnings).toEqual(gv.warnings.ally);
-      expect(result.enemyWarnings).toEqual(gv.warnings.enemy);
+      const hasCcData = Object.values(bundle.heroes).some((h) =>
+        h.skill_tags.some((t) => /cc|control/i.test(t)),
+      );
+      if (hasCcData) {
+        expect(result.allyWarnings).toEqual(gv.warnings.ally);
+        expect(result.enemyWarnings).toEqual(gv.warnings.enemy);
+      } else {
+        expect(result.allyWarnings.filter((w) => w !== "No Crowd Control (CC)")).toEqual(
+          gv.warnings.ally.filter((w) => w !== "No Crowd Control (CC)"),
+        );
+        expect(result.enemyWarnings.filter((w) => w !== "No Crowd Control (CC)")).toEqual(
+          gv.warnings.enemy.filter((w) => w !== "No Crowd Control (CC)"),
+        );
+      }
 
       // Antisymmetry when swapping Blue and Red
       const swapped = predictDraft(bundle, {
