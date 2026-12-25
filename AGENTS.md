@@ -86,6 +86,9 @@ MrOffscreenMVP/
   - Negative (`-0.106`) → anti-synergy / double-role comp penalty (e.g., 2 Marksmen).
 - **Zero-Playwright Primary Discovery**:
   - `EndpointDiscovery.resolve()` calls Moonton CMS (`basev4` + CDN JSONs) first (3 GETs), falling back to JS scan or `--use-browser` only if needed.
+- **Dynamic-Data & Upstream-Drift Rule (Preventing Hero-Release / API-Change CI Breakage)**:
+  - **Never hardcode hero counts** (`133`, `134`, etc.), **specific image kinds** (`squarehead` must always fall back to `head` → `head_url` → SVG monogram), or **upstream `skill_tags` assumptions** in tests, UI copy, or SEO metadata. Always derive counts from `manifest.hero_count` / `Object.keys(heroes).length`.
+  - When rebasing onto automated weekly refresh commits, always re-run `npm test` against the **rebased** `data/web/` snapshot before pushing.
 - **Verification & Independent QA Gate**:
   - Before finishing Python code edits, always run `.\.venv\Scripts\ruff.exe check src tests` (or `ruff check src tests`) and `pytest -v`.
   - Before finishing `web/` edits (with Node 20 LTS on `PATH`), always run `npm run typecheck`, `npm test`, and `npm run build` inside `web/`.
