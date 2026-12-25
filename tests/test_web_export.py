@@ -489,3 +489,47 @@ def test_six_slice_hero_matchups_budget_stress(tmp_path: Path) -> None:
         assert key in mat_json["slice_overrides"]
         ov = mat_json["slice_overrides"][key]
         assert len(ov["counter"]["delta"]) > 0 or len(ov["synergy"]["delta"]) > 0
+
+
+def test_hero_details_skill_desc_strips_font_and_stat_tokens(tmp_path: Path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    _seed_full_web_fixture(paths)
+
+    skills_df = pd.DataFrame(
+        [
+            {
+                "hero_id": 1,
+                "skill_index": "0.0",
+                "skill_name": "Moon Blessing",
+                "skill_cd": "0",
+                "skill_cost": "0",
+                "skill_desc": (
+                    '<font color="#fb1f1f">Deals 100 (+50% <1020>)</font> and '
+                    '<FONT color="#00ff00">gains <1005>, <1030>, <1060>, <1070>, '
+                    "<1997>, <1998>, and <1999>.</FONT>\n\n\nExtra line"
+                ),
+                "skill_icon_url": "https://cdn.example/skill.png",
+                "tags": "Buff|Damage",
+            }
+        ]
+    )
+    skills_df.to_parquet(paths.processed_dir / "hero_skills.parquet", index=False)
+    skills_df.to_csv(paths.processed_dir / "hero_skills.csv", index=False)
+
+    export_web_bundle(paths)
+    details = json.loads((paths.web_dir / "hero_details.min.json").read_text(encoding="utf-8"))
+    desc = details["1"]["skills"][0]["desc"]
+
+    assert "<font" not in desc.lower()
+    assert "</font" not in desc.lower()
+    for token in ("<1005>", "<1020>", "<1030>", "<1060>", "<1070>", "<1997>", "<1998>", "<1999>"):
+        assert token not in desc
+    assert "Max HP" in desc
+    assert "Physical Attack" in desc
+    assert "Magic Power" in desc
+    assert "Physical Defense" in desc
+    assert "Magic Defense" in desc
+    assert "Lost HP" in desc
+    assert "Hybrid Defense" in desc
+    assert "\n\n\n" not in desc
+

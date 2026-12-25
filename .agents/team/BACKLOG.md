@@ -409,3 +409,12 @@ flowchart LR
 
 ### Tier C — Out of Scope for Static GitHub Pages (`Deferred / Post-MVP`)
 - **Personal MLBB ID + Server Match History / KDA Lookup** (`Out of Scope / Deferred / Post-MVP`): Moonton exposes no public, unauthenticated player match-history or KDA API; cannot be supported in a zero-backend static GitHub Pages app without violating official static data boundaries.
+
+
+## Post-MVP Initiative — Organic Search Plan (`ORGANIC_SEARCH_PLAN.md`, `2026-12-25` Done & QA Approved)
+- **Status**: `Done` — QA `APPROVED` in `.agents/team/QA_GATE.md`.
+- **Delivered**:
+  - Python export skill-token cleanup (`web_export.py::_format_skill_desc`, `test_web_export.py`).
+  - Static `HTTP 200` pre-renderer (`148` HTML pages, `147` `sitemap.xml` URLs, quality-gated `/heroes/<slug>/`, `/status/` `noindex, follow`), exact `scoreLaneGroup` parity, `"glory:7"` slice lookup, split Direct Lane vs Teamwide Threats, draft-valid synergies, `Official GMS`-only SEO headlines.
+  - Dual-mount `resolveAppBasePath()`, clean path routing + legacy `#/` `replaceState` redirect, real `<a href>` links across nav/heroes, `TierListView` semantic `<h1>`.
+  - Player-intent-first `README.md` with 6 descriptive HTML hub links (no 133-hero spam), updated `AGENTS.md`, `ARCHITECTURE.md`, `UX_DESIGN.md`, and `QA_GATE.md`.

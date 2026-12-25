@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { ContextBar } from "./components/ContextBar";
 import { GITHUB_REPO_URL, GitHubIcon } from "./components/GitHubIcon";
-import { loadBootBundle } from "./data/loader";
+import { loadBootBundle, resolveAppBasePath } from "./data/loader";
 import type { BanLimit, BootBundle, ContextState, DraftState } from "./data/types";
 import {
   addHeroToDraft,
@@ -20,7 +20,7 @@ import {
   type DraftInsertResult,
   type DraftInsertTarget,
 } from "./state/persistence";
-import { useHashRoute } from "./state/router";
+import { useAppRoute } from "./state/router";
 import { DraftView } from "./views/DraftView";
 import { HeroesView } from "./views/HeroesView";
 import { StatusView } from "./views/StatusView";
@@ -48,15 +48,22 @@ function BootSkeleton() {
 
 export function App({
   initialBundle = null,
-  dataBasePath = "./data/web",
+  dataBasePath,
 }: AppProps) {
+  const [appBasePath] = useState<string>(() => resolveAppBasePath());
+  const effectiveDataBasePath = dataBasePath ?? `${appBasePath}data/web`;
   const [bundle, setBundle] = useState<BootBundle | null>(initialBundle);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!initialBundle);
-  const [route, navigate] = useHashRoute();
-  const [context, setContext] = useState<ContextState>(() =>
-    sanitizeContextState(loadContextState(), initialBundle?.manifest),
-  );
+  const [routeState, navigate] = useAppRoute();
+  const route = routeState.route;
+  const [context, setContext] = useState<ContextState>(() => {
+    const loaded = sanitizeContextState(loadContextState(), initialBundle?.manifest);
+    if (routeState.rank) {
+      return sanitizeContextState({ ...loaded, rank: routeState.rank }, initialBundle?.manifest);
+    }
+    return loaded;
+  });
   const [draft, setDraft] = useState<DraftState>(() => {
     const loaded = loadDraftState(initialBundle?.heroes);
     if (isDraftEmpty(loaded)) {
@@ -76,7 +83,7 @@ export function App({
   const fetchBoot = useCallback(() => {
     setLoading(true);
     setError(null);
-    loadBootBundle(dataBasePath)
+    loadBootBundle(effectiveDataBasePath)
       .then((loaded) => {
         setBundle(loaded);
         const nextContext = sanitizeContextState(
@@ -110,7 +117,7 @@ export function App({
         setError(err instanceof Error ? err.message : "Failed to load data");
         setLoading(false);
       });
-  }, [dataBasePath]);
+  }, [effectiveDataBasePath]);
 
   useEffect(() => {
     if (!initialBundle) {
@@ -173,6 +180,19 @@ export function App({
     draft.enemyIds.filter((x) => x !== null).length +
     draft.bans.slice(0, draft.banLimit).length;
 
+  useEffect(() => {
+    if (routeState.rank && bundle?.manifest) {
+      const next = sanitizeContextState(
+        { ...contextRef.current, rank: routeState.rank },
+        bundle.manifest,
+      );
+      if (next.rank !== contextRef.current.rank) {
+        setContext(next);
+        saveContextState(next);
+      }
+    }
+  }, [routeState.rank, bundle?.manifest]);
+
   if (loading) {
     return <BootSkeleton />;
   }
@@ -206,6 +226,7 @@ export function App({
         context={context}
         route={route}
         draftCount={draftCount}
+        appBasePath={appBasePath}
         onContextChange={handleContextChange}
         onNavigate={navigate}
       />
@@ -216,6 +237,7 @@ export function App({
             bundle={bundle}
             context={context}
             draft={draft}
+            initialLane={routeState.lane}
             onAddToDraft={handleAddToDraft}
             onNavigate={navigate}
           />
@@ -235,13 +257,34 @@ export function App({
             bundle={bundle}
             context={context}
             draft={draft}
-            dataBasePath={dataBasePath}
+            dataBasePath={effectiveDataBasePath}
+            appBasePath={appBasePath}
+            initialHeroSlug={routeState.heroSlug}
             onAddToDraft={handleAddToDraft}
             onNavigate={navigate}
           />
         )}
         {route === "status" && <StatusView bundle={bundle} />}
       </main>
+
+      <section
+        aria-label="Methodology and FAQ"
+        className="mx-auto w-full max-w-[1200px] px-3 pb-2 sm:px-4"
+      >
+        <details className="rounded-xl border border-[#2A3650]/70 bg-[#131A2A]/70 px-3 py-2 text-xs text-[#94A3B8]">
+          <summary className="min-h-[32px] cursor-pointer font-semibold text-[#CBD5E1] hover:text-[#38BDF8]">
+            How DraftLab calculates MLBB tier scores, counters &amp; draft win odds
+          </summary>
+          <p className="mt-2 leading-relaxed">
+            Meta tiers use Empirical Bayes smoothed win rate (52%), log ban rate
+            (30%), and log pick rate (18%) normalized per rank and lane slice.
+            Counter and synergy headlines rely on Official GMS match-type lifts
+            with positive values favoring the selected hero and draft-valid
+            synergies excluding double-Mid, double-Gold, and double-Jungle
+            comps.
+          </p>
+        </details>
+      </section>
 
       <footer
         aria-label="Site footer"
@@ -261,7 +304,7 @@ export function App({
               <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
             <a
-              href="./llms.txt"
+              href={`${appBasePath}llms.txt`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 font-mono-nums text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
@@ -275,6 +318,7 @@ export function App({
       <BottomNav
         route={route}
         draftCount={draftCount}
+        appBasePath={appBasePath}
         onNavigate={navigate}
       />
     </div>

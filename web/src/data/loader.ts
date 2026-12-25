@@ -15,6 +15,22 @@ import type {
 
 let heroDetailsPromise: Promise<HeroDetailsBundle> | null = null;
 
+export function resolveAppBasePath(): string {
+  if (typeof document === "undefined") {
+    return "./";
+  }
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="app-base"]');
+  const raw = meta?.getAttribute("content")?.trim() || "";
+  if (!raw) {
+    return "./";
+  }
+  return raw.endsWith("/") ? raw : `${raw}/`;
+}
+
+function getDefaultDataBasePath(): string {
+  return `${resolveAppBasePath()}data/web`;
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) {
@@ -23,8 +39,8 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-export async function loadBootBundle(basePath = "./data/web"): Promise<BootBundle> {
-  const cleanBase = basePath.replace(/\/+$/, "");
+export async function loadBootBundle(basePath?: string): Promise<BootBundle> {
+  const cleanBase = (basePath ?? getDefaultDataBasePath()).replace(/\/+$/, "");
   const [manifest, heroes, tierLists, matrices] = await Promise.all([
     fetchJson<ManifestData>(`${cleanBase}/manifest.min.json`),
     fetchJson<HeroesBundle>(`${cleanBase}/heroes.min.json`),
@@ -34,9 +50,9 @@ export async function loadBootBundle(basePath = "./data/web"): Promise<BootBundl
   return { manifest, heroes, tierLists, matrices };
 }
 
-export function loadHeroDetails(basePath = "./data/web"): Promise<HeroDetailsBundle> {
+export function loadHeroDetails(basePath?: string): Promise<HeroDetailsBundle> {
   if (!heroDetailsPromise) {
-    const cleanBase = basePath.replace(/\/+$/, "");
+    const cleanBase = (basePath ?? getDefaultDataBasePath()).replace(/\/+$/, "");
     heroDetailsPromise = fetchJson<HeroDetailsBundle>(
       `${cleanBase}/hero_details.min.json`,
     ).catch((err) => {
@@ -453,14 +469,14 @@ export function getMatrixScore(
 
 function toRelativeAssetUrl(pathStr: string): string {
   if (
-    pathStr.startsWith("./") ||
-    pathStr.startsWith("/") ||
     pathStr.startsWith("http://") ||
-    pathStr.startsWith("https://")
+    pathStr.startsWith("https://") ||
+    pathStr.startsWith("/")
   ) {
     return pathStr;
   }
-  return `./${pathStr}`;
+  const stripped = pathStr.replace(/^\.\//, "");
+  return `${resolveAppBasePath()}${stripped}`;
 }
 
 export function getHeroImageChain(

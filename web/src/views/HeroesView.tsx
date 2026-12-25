@@ -40,12 +40,15 @@ import {
   type DraftInsertResult,
   type DraftInsertTarget,
 } from "../state/persistence";
+import { heroSlug } from "../state/router";
 
 interface HeroesViewProps {
   bundle: BootBundle;
   context: ContextState;
   draft: DraftState;
   dataBasePath: string;
+  appBasePath?: string;
+  initialHeroSlug?: string | null;
   onAddToDraft: (
     heroId: number,
     target: DraftInsertTarget,
@@ -193,6 +196,7 @@ interface HeroDetailContentProps {
   detail: HeroDetailRecord | undefined;
   detailsLoading: boolean;
   detailsError: string | null;
+  appBasePath: string;
   onRetryDetails: () => void;
   onSelectHero: (heroId: number) => void;
   onAddToDraft: (
@@ -212,6 +216,7 @@ function HeroDetailContent({
   detail,
   detailsLoading,
   detailsError,
+  appBasePath,
   onRetryDetails,
   onSelectHero,
   onAddToDraft,
@@ -240,13 +245,24 @@ function HeroDetailContent({
 
   const matchups = useMemo(() => {
     const counters: MatchupEntry[] = [];
+    const directCounteredBy: MatchupEntry[] = [];
+    const teamwideThreats: MatchupEntry[] = [];
     const counteredBy: MatchupEntry[] = [];
     const synergies: MatchupEntry[] = [];
+    const heroLaneSet = new Set(
+      hero.lanes.map((l) => normalizeLaneSlug(l) ?? l.trim().toLowerCase()),
+    );
 
     for (const otherId of bundle.matrices.hero_ids) {
       if (otherId === hero.id) {
         continue;
       }
+      const other = bundle.heroes[String(otherId)];
+      const sameLane = other
+        ? other.lanes.some((l) =>
+            heroLaneSet.has(normalizeLaneSlug(l) ?? l.trim().toLowerCase()),
+          )
+        : false;
       const cRes = getMatrixScore(
         bundle.matrices,
         "counter",
@@ -261,11 +277,17 @@ function HeroDetailContent({
           observed: cRes.observed,
         });
       } else if (cRes.score < 0) {
-        counteredBy.push({
+        const entry = {
           heroId: otherId,
           score: cRes.score,
           observed: cRes.observed,
-        });
+        };
+        counteredBy.push(entry);
+        if (sameLane) {
+          directCounteredBy.push(entry);
+        } else {
+          teamwideThreats.push(entry);
+        }
       }
 
       const sAB = getMatrixScore(
@@ -296,14 +318,18 @@ function HeroDetailContent({
 
     counters.sort((a, b) => b.score - a.score || a.heroId - b.heroId);
     counteredBy.sort((a, b) => a.score - b.score || a.heroId - b.heroId);
+    directCounteredBy.sort((a, b) => a.score - b.score || a.heroId - b.heroId);
+    teamwideThreats.sort((a, b) => a.score - b.score || a.heroId - b.heroId);
     synergies.sort((a, b) => b.score - a.score || a.heroId - b.heroId);
 
     return {
       counters: counters.slice(0, 10),
       counteredBy: counteredBy.slice(0, 10),
+      directCounteredBy: directCounteredBy.slice(0, 6),
+      teamwideThreats: teamwideThreats.slice(0, 4),
       synergies: synergies.slice(0, 10),
     };
-  }, [bundle.matrices, hero.id, sliceKey]);
+  }, [bundle.matrices, bundle.heroes, hero.id, hero.lanes, sliceKey]);
 
   const skillLabelMeta = useMemo(() => {
     const skills = detail?.skills ?? [];
@@ -333,11 +359,20 @@ function HeroDetailContent({
         {items.map((item, idx) => {
           const target = bundle.heroes[String(item.heroId)];
           const isPositive = item.score >= 0;
+          const targetHref = target
+            ? `${appBasePath}heroes/${heroSlug(target.name)}/`
+            : `${appBasePath}heroes/`;
           return (
-            <button
+            <a
               key={item.heroId}
-              type="button"
-              onClick={() => onSelectHero(item.heroId)}
+              href={targetHref}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                onSelectHero(item.heroId);
+              }}
               className="flex min-h-[44px] w-full flex-col gap-1 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-2.5 text-left transition-colors hover:border-[#38BDF8] hover:bg-[#1B2438]"
             >
               <div className="flex w-full items-center justify-between gap-2">
@@ -371,7 +406,7 @@ function HeroDetailContent({
                   </span>
                 )}
               </div>
-            </button>
+            </a>
           );
         })}
       </div>
@@ -640,10 +675,26 @@ function HeroDetailContent({
               "No positive counter edges found for this slice.",
             )}
           </Tabs.Content>
-          <Tabs.Content value="counteredBy" className="mt-2">
-            {renderMatchupList(
-              matchups.counteredBy,
-              "No negative counter edges found for this slice.",
+          <Tabs.Content value="counteredBy" className="mt-2 space-y-3">
+            <div className="space-y-1.5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-wide text-[#FDA4AF]">
+                Direct Lane Counters
+              </h4>
+              {renderMatchupList(
+                matchups.directCounteredBy,
+                "No direct lane counter edges found for this slice.",
+              )}
+            </div>
+            {matchups.teamwideThreats.length > 0 && (
+              <div className="space-y-1.5">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+                  Teamwide Threats (Cross-Lane)
+                </h4>
+                {renderMatchupList(
+                  matchups.teamwideThreats,
+                  "No cross-lane threat edges found.",
+                )}
+              </div>
             )}
           </Tabs.Content>
           <Tabs.Content value="synergies" className="mt-2">
@@ -861,6 +912,8 @@ export function HeroesView({
   context,
   draft,
   dataBasePath,
+  appBasePath = "./",
+  initialHeroSlug = null,
   onAddToDraft,
   onNavigate,
 }: HeroesViewProps) {
@@ -868,14 +921,30 @@ export function HeroesView({
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<string>("all");
   const [lane, setLane] = useState<LaneSlug | "all">("all");
-  const [selectedHeroId, setSelectedHeroId] = useState<number | null>(null);
+  const [selectedHeroId, setSelectedHeroId] = useState<number | null>(() => {
+    if (!initialHeroSlug) return null;
+    const match = Object.values(bundle.heroes).find(
+      (h) => heroSlug(h.name) === initialHeroSlug,
+    );
+    return match ? match.id : null;
+  });
   const [details, setDetails] = useState<HeroDetailsBundle | null>(null);
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [detailsRetryTick, setDetailsRetryTick] = useState(0);
 
   const selectedTriggerRef = useRef<HTMLElement | null>(null);
-  const heroBtnRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const heroBtnRefs = useRef<Map<number, HTMLAnchorElement>>(new Map());
+
+  useEffect(() => {
+    if (!initialHeroSlug) return;
+    const match = Object.values(bundle.heroes).find(
+      (h) => heroSlug(h.name) === initialHeroSlug,
+    );
+    if (match) {
+      setSelectedHeroId(match.id);
+    }
+  }, [initialHeroSlug, bundle.heroes]);
 
   const sliceKey = `${context.rank}:${context.days}`;
   const tierMap = useMemo(
@@ -985,7 +1054,7 @@ export function HeroesView({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isDesktopLg, selectedHeroId, handleCloseDetail]);
 
-  const handleSelectHeroFromGrid = (heroId: number, el: HTMLButtonElement) => {
+  const handleSelectHeroFromGrid = (heroId: number, el: HTMLElement) => {
     selectedTriggerRef.current = el;
     setSelectedHeroId(heroId);
   };
@@ -1140,7 +1209,7 @@ export function HeroesView({
                 const tier = (tRow?.tier ?? "B") as TierLetter;
                 const isSelected = selectedHeroId === hero.id;
                 return (
-                  <button
+                  <a
                     key={hero.id}
                     ref={(el) => {
                       if (el) {
@@ -1149,12 +1218,16 @@ export function HeroesView({
                         heroBtnRefs.current.delete(hero.id);
                       }
                     }}
-                    type="button"
+                    href={`${appBasePath}heroes/${heroSlug(hero.name)}/`}
                     data-hero-id={hero.id}
-                    aria-pressed={isSelected}
-                    onClick={(e) =>
-                      handleSelectHeroFromGrid(hero.id, e.currentTarget)
-                    }
+                    aria-current={isSelected ? "true" : undefined}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                        return;
+                      }
+                      e.preventDefault();
+                      handleSelectHeroFromGrid(hero.id, e.currentTarget);
+                    }}
                     className={`group relative flex min-h-[44px] w-full flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-colors ${
                       isSelected
                         ? "border-[#38BDF8] bg-[#1B2438] ring-1 ring-[#38BDF8]"
@@ -1175,7 +1248,7 @@ export function HeroesView({
                     <span className="w-full truncate text-xs font-semibold text-[#F8FAFC]">
                       {hero.name}
                     </span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -1210,6 +1283,7 @@ export function HeroesView({
               detail={selectedDetail}
               detailsLoading={detailsLoading}
               detailsError={detailsError}
+              appBasePath={appBasePath}
               onRetryDetails={() => setDetailsRetryTick((t) => t + 1)}
               onSelectHero={handleSelectTargetHero}
               onAddToDraft={onAddToDraft}
@@ -1287,6 +1361,7 @@ export function HeroesView({
                   detail={selectedDetail}
                   detailsLoading={detailsLoading}
                   detailsError={detailsError}
+                  appBasePath={appBasePath}
                   onRetryDetails={() => setDetailsRetryTick((t) => t + 1)}
                   onSelectHero={handleSelectTargetHero}
                   onAddToDraft={onAddToDraft}

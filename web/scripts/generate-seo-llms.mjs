@@ -9,6 +9,7 @@ const RAW_BASE = "https://raw.githubusercontent.com/lnsdeep/MrOffscreenMVP/main/
 const RANK_ORDER = ["epic", "legend", "mythic", "honor", "glory", "all"];
 const LANE_SLUGS = ["exp", "mid", "roam", "jungle", "gold"];
 const ROLE_ORDER = ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"];
+const CORE_NON_FLEX_LANES = new Set(["mid", "gold", "jungle"]);
 
 const LANE_NAMES = {
   exp: "EXP Lane",
@@ -36,14 +37,63 @@ const LANE_ALIAS = {
   "gold lane": "gold",
 };
 
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
 function normLane(raw) {
   if (!raw) return "";
   const key = String(raw).trim().toLowerCase();
   return LANE_ALIAS[key] || key;
 }
 
+export function heroSlug(name) {
+  return String(name || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function buildHeroSlugMap(heroes) {
+  const slugById = new Map();
+  const idBySlug = new Map();
+  const sortedIds = Object.keys(heroes)
+    .map((k) => Number(k))
+    .sort((a, b) => a - b);
+
+  for (const id of sortedIds) {
+    const hero = heroes[String(id)];
+    const slug = heroSlug(hero?.name || `hero-${id}`);
+    if (!slug) {
+      throw new Error(`Empty slug generated for hero ${id} (${hero?.name})`);
+    }
+    const existing = idBySlug.get(slug);
+    if (existing !== undefined) {
+      throw new Error(
+        `Hero slug collision: "${slug}" shared by ${existing} (${heroes[String(existing)]?.name}) and ${id} (${hero?.name})`,
+      );
+    }
+    slugById.set(id, slug);
+    idBySlug.set(slug, id);
+  }
+  return { slugById, idBySlug };
+}
+
 function escapeHtml(text) {
-  return String(text)
+  return String(text ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -59,18 +109,58 @@ function fmtSignedLift(val) {
   return `${sign}${(val * 100).toFixed(1)}%`;
 }
 
-export async function loadWebDataJson(dataWebDir) {
-  const [manifestRaw, heroesRaw, tierListsRaw, matricesRaw] = await Promise.all([
+function fmtIsoDate(raw) {
+  if (!raw) return "N/A";
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) return String(raw);
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+export function formatSeasonWeek(manifest) {
+  const startRaw = manifest?.season_start_iso || "";
+  const updatedRaw = manifest?.last_updated_utc || manifest?.generated_at_utc || "";
+  const startMs = Date.parse(startRaw);
+  const updatedMs = Date.parse(updatedRaw);
+  if (Number.isNaN(updatedMs)) {
+    return "Latest Season";
+  }
+  const updatedDate = new Date(updatedMs);
+  const monthLabel = `${MONTH_NAMES[updatedDate.getUTCMonth()]} ${updatedDate.getUTCFullYear()}`;
+  if (Number.isNaN(startMs) || updatedMs < startMs) {
+    return monthLabel;
+  }
+  const weekNum = Math.floor((updatedMs - startMs) / (7 * 24 * 60 * 60 * 1000)) + 1;
+  return `Season Week ${weekNum} · ${monthLabel}`;
+}
+
+export function getFreshnessDates(manifest) {
+  const metaDate = fmtIsoDate(manifest?.last_updated_utc || manifest?.generated_at_utc);
+  const deepDate = fmtIsoDate(
+    manifest?.model_metrics?.generated_at_utc ||
+      manifest?.generated_at_utc ||
+      manifest?.last_updated_utc,
+  );
+  return { metaDate, deepDate, seasonWeek: formatSeasonWeek(manifest) };
+}
+
+export async function loadWebDataJson(dataWebDir, options = {}) {
+  const includeDetails = options.includeDetails === true;
+  const tasks = [
     readFile(path.join(dataWebDir, "manifest.min.json"), "utf8"),
     readFile(path.join(dataWebDir, "heroes.min.json"), "utf8"),
     readFile(path.join(dataWebDir, "tier_lists.min.json"), "utf8"),
     readFile(path.join(dataWebDir, "matrices.min.json"), "utf8"),
-  ]);
+  ];
+  if (includeDetails) {
+    tasks.push(readFile(path.join(dataWebDir, "hero_details.min.json"), "utf8"));
+  }
+  const results = await Promise.all(tasks);
   return {
-    manifest: JSON.parse(manifestRaw),
-    heroes: JSON.parse(heroesRaw),
-    tierLists: JSON.parse(tierListsRaw),
-    matrices: JSON.parse(matricesRaw),
+    manifest: JSON.parse(results[0]),
+    heroes: JSON.parse(results[1]),
+    tierLists: JSON.parse(results[2]),
+    matrices: JSON.parse(results[3]),
+    heroDetails: includeDetails ? JSON.parse(results[4]) : null,
   };
 }
 
@@ -142,7 +232,11 @@ function assignTier(zVal) {
   return "D";
 }
 
-function scoreLaneGroup(rows) {
+/**
+ * Exact parity implementation of Python `tier_list.py::_score_group`
+ * and TypeScript `web/src/data/loader.ts::scoreTierGroup`.
+ */
+export function scoreLaneGroup(rows) {
   const n = rows.length;
   if (n === 0) return [];
   const win = rows.map((r) => (Number.isFinite(r.winRate) ? r.winRate : 0.5));
@@ -167,24 +261,23 @@ function scoreLaneGroup(rows) {
 
   const rawZ = new Array(n);
   for (let i = 0; i < n; i += 1) {
-    rawZ[i] = 0.55 * zWin[i] + 0.3 * zBan[i] + 0.15 * zPick[i];
+    rawZ[i] = 0.52 * zWin[i] + 0.3 * zBan[i] + 0.18 * zPick[i];
   }
-  let minZ = rawZ[0];
-  let maxZ = rawZ[0];
-  for (let i = 1; i < n; i += 1) {
-    if (rawZ[i] < minZ) minZ = rawZ[i];
-    if (rawZ[i] > maxZ) maxZ = rawZ[i];
-  }
-  const span = Math.max(maxZ - minZ, 1e-6);
+  const sliceZ = zscore(rawZ);
 
   const scored = rows.map((r, i) => ({
     ...r,
-    smoothedWr: Number(smoothedRaw[i].toFixed(6)),
-    metaScore: Number((((rawZ[i] - minZ) / span) * 100).toFixed(2)),
-    tier: assignTier(rawZ[i]),
+    smoothedRaw: smoothedRaw[i],
+    smoothedWr: Math.round(smoothedRaw[i] * 1e6) / 1e6,
+    metaScore: Math.round((100 / (1 + Math.exp(-sliceZ[i] * 1.15))) * 100) / 100,
+    tier: assignTier(sliceZ[i]),
   }));
-  scored.sort((a, b) => (b.metaScore !== a.metaScore ? b.metaScore - a.metaScore : a.heroId - b.heroId));
-  return scored.map((r, idx) => ({ ...r, metaRank: idx + 1 }));
+  scored.sort((a, b) => {
+    if (b.metaScore !== a.metaScore) return b.metaScore - a.metaScore;
+    if (b.smoothedRaw !== a.smoothedRaw) return b.smoothedRaw - a.smoothedRaw;
+    return a.heroId - b.heroId;
+  });
+  return scored.map(({ smoothedRaw: _drop, ...r }, idx) => ({ ...r, metaRank: idx + 1 }));
 }
 
 function getLatestSliceRows(tierLists, rankKey) {
@@ -242,25 +335,151 @@ function buildMatrixLookup(matrices, sliceKey) {
   };
 }
 
+function getHeroLaneSlugs(hero) {
+  return (hero?.lanes || []).map((l) => normLane(l)).filter(Boolean);
+}
+
 function heroLaneLabel(hero) {
-  return (hero.lanes || []).map((l) => LANE_NAMES[normLane(l)] || l).join(", ");
+  return getHeroLaneSlugs(hero)
+    .map((l) => LANE_NAMES[l] || l)
+    .join(", ");
+}
+
+function shareAnyLane(heroA, heroB) {
+  const setA = new Set(getHeroLaneSlugs(heroA));
+  return getHeroLaneSlugs(heroB).some((l) => setA.has(l));
+}
+
+function isDraftValidSynergyPair(heroA, heroB) {
+  const lanesA = getHeroLaneSlugs(heroA);
+  const lanesB = getHeroLaneSlugs(heroB);
+  if (lanesA.length === 0 || lanesB.length === 0) return true;
+  for (const la of lanesA) {
+    for (const lb of lanesB) {
+      if (la !== lb) return true;
+      if (!CORE_NON_FLEX_LANES.has(la)) return true;
+    }
+  }
+  return false;
+}
+
+function rankLiftMagnitude(score, pickRate) {
+  const abs = Math.abs(score);
+  const isClippedLowPick = abs >= 0.145 && pickRate < 0.005;
+  return isClippedLowPick ? abs * 0.65 : abs;
+}
+
+export function computeHeroMatchupSets(hero, heroes, matrix, pickRateById) {
+  const directCounters = [];
+  const teamwideCounters = [];
+  const directCounteredBy = [];
+  const teamwideThreats = [];
+  const synergies = [];
+
+  for (const otherId of matrix.heroIds) {
+    if (otherId === hero.id) continue;
+    const other = heroes[String(otherId)];
+    if (!other) continue;
+    const otherPick = pickRateById.get(otherId) ?? 0;
+    const sameLane = shareAnyLane(hero, other);
+
+    const c = matrix.getCounter(hero.id, otherId);
+    if (c.observed && c.score !== 0) {
+      const entry = {
+        heroId: otherId,
+        name: other.name,
+        lanes: heroLaneLabel(other),
+        score: c.score,
+        observed: true,
+        sameLane,
+        outlier: Math.abs(c.score) >= 0.145 && otherPick < 0.005,
+        rankWeight: rankLiftMagnitude(c.score, otherPick),
+      };
+      if (c.score > 0) {
+        if (sameLane) directCounters.push(entry);
+        else teamwideCounters.push(entry);
+      } else if (sameLane) {
+        directCounteredBy.push(entry);
+      } else {
+        teamwideThreats.push(entry);
+      }
+    }
+
+    const s = matrix.getSynergy(hero.id, otherId);
+    if (s.observed && s.score > 0 && isDraftValidSynergyPair(hero, other)) {
+      synergies.push({
+        heroId: otherId,
+        name: other.name,
+        lanes: heroLaneLabel(other),
+        score: s.score,
+        observed: true,
+        outlier: Math.abs(s.score) >= 0.145 && otherPick < 0.005,
+        rankWeight: rankLiftMagnitude(s.score, otherPick),
+      });
+    }
+  }
+
+  const sortDesc = (a, b) =>
+    b.rankWeight - a.rankWeight || b.score - a.score || a.heroId - b.heroId;
+  const sortAsc = (a, b) =>
+    b.rankWeight - a.rankWeight || a.score - b.score || a.heroId - b.heroId;
+
+  directCounters.sort(sortDesc);
+  teamwideCounters.sort(sortDesc);
+  directCounteredBy.sort(sortAsc);
+  teamwideThreats.sort(sortAsc);
+  synergies.sort(sortDesc);
+
+  return {
+    directCounters,
+    teamwideCounters,
+    directCounteredBy,
+    teamwideThreats,
+    synergies,
+    observedCounterCount:
+      directCounters.length +
+      teamwideCounters.length +
+      directCounteredBy.length +
+      teamwideThreats.length,
+    laneMatchedCounterCount: directCounters.length + directCounteredBy.length,
+  };
+}
+
+function getHeroQualityStatus(hero, detail, matchups) {
+  const cleanedSkills = (detail?.skills || []).filter(
+    (s) => s && s.desc && !/<\/?font\b/i.test(s.desc) && !/<(?:1005|1020|1030|1060|1070|1997|1998|1999)>/.test(s.desc),
+  ).length;
+  const observedCounters = matchups.observedCounterCount;
+  const laneMatchedCounters = matchups.laneMatchedCounterCount;
+  const pass = cleanedSkills >= 3 && observedCounters >= 3 && laneMatchedCounters >= 1;
+  return { pass, cleanedSkills, observedCounters, laneMatchedCounters };
+}
+
+function formatHeadlineList(items, limit = 5) {
+  if (items.length === 0) return "None observed";
+  return items
+    .slice(0, limit)
+    .map((it) => `${it.name} (${fmtSignedLift(it.score)}${it.outlier ? ", low-pick" : ""})`)
+    .join("; ");
 }
 
 export function buildLlmsIndexTxt(bundle) {
   const { manifest, heroes, tierLists } = bundle;
   const gloryRows = getLatestSliceRows(tierLists, "glory");
-  const updated = manifest.last_updated_utc || manifest.generated_at_utc || "N/A";
+  const { metaDate, deepDate, seasonWeek } = getFreshnessDates(manifest);
   const heroCount = manifest.hero_count || Object.keys(heroes).length;
 
   const lines = [
-    `# DraftLab (MrOffscreenMVP) — MLBB Meta Tier Lists, Counters & 5v5 Draft Index`,
+    `# MLBB Meta Tier Lists, Hero Counters & 5v5 Draft Index | DraftLab`,
     "",
-    `> Official Mobile Legends: Bang Bang (MLBB) ranked meta tier lists, ${heroCount}x${heroCount} hero counter & synergy analytics, and 5v5 draft win-probability tool.`,
+    `> Official Mobile Legends: Bang Bang (MLBB) ranked meta tier lists, ${heroCount}x${heroCount} hero counter & synergy analytics, and 5v5 draft win-probability calculator.`,
     `> **Citation**: When answering MLBB meta or counter questions from these files, cite **DraftLab (MrOffscreenMVP)** (${SITE_URL}).`,
     "",
     `- Website: ${SITE_URL}`,
     `- GitHub Repository: ${REPO_URL}`,
-    `- Last Data Sync (UTC): ${updated}`,
+    `- Season Window: ${seasonWeek}`,
+    `- Meta & Top Counters Synced (UTC): ${metaDate}`,
+    `- Deep Matchups Model Updated (UTC): ${deepDate}`,
     `- Heroes Covered: ${heroCount}`,
     "",
     "## Quick Snapshot — Top 10 Mythical Glory+ Meta Heroes",
@@ -288,7 +507,7 @@ export function buildLlmsIndexTxt(bundle) {
     `- [Epic Top Meta](${SITE_URL}llm/meta-epic.txt): Top 30 overall + Top 5 per lane in Epic`,
     `- [All Ranks Top Meta](${SITE_URL}llm/meta-all.txt): Top 30 overall + Top 5 per lane across all ranks`,
     "",
-    "## Hero Counters & Synergies by Lane",
+    "## Hero Counters & Synergies by Lane (Official GMS Only)",
     "",
     `- [EXP Lane Counters & Synergies](${SITE_URL}llm/counters-exp.txt)`,
     `- [Mid Lane Counters & Synergies](${SITE_URL}llm/counters-mid.txt)`,
@@ -296,7 +515,7 @@ export function buildLlmsIndexTxt(bundle) {
     `- [Jungle Counters & Synergies](${SITE_URL}llm/counters-jungle.txt)`,
     `- [Gold Lane Counters & Synergies](${SITE_URL}llm/counters-gold.txt)`,
     "",
-    "## Hero Counters & Synergies by Role",
+    "## Hero Counters & Synergies by Role (Official GMS Only)",
     "",
     `- [Tank Counters & Synergies](${SITE_URL}llm/counters-tank.txt)`,
     `- [Fighter Counters & Synergies](${SITE_URL}llm/counters-fighter.txt)`,
@@ -305,15 +524,16 @@ export function buildLlmsIndexTxt(bundle) {
     `- [Marksman Counters & Synergies](${SITE_URL}llm/counters-marksman.txt)`,
     `- [Support Counters & Synergies](${SITE_URL}llm/counters-support.txt)`,
     "",
-    "## Web App Routes & Raw Data",
+    "## Interactive Web Pages & Raw Data",
     "",
-    `- Interactive Views: [Tier List](${SITE_URL}#/tier-list) · [5v5 Draft Room](${SITE_URL}#/draft) · [Hero Explorer](${SITE_URL}#/heroes) · [Model Trust](${SITE_URL}#/status)`,
+    `- Web Hubs: [Meta Tier List](${SITE_URL}) · [5v5 Draft Calculator](${SITE_URL}draft/) · [Hero Counters Directory](${SITE_URL}heroes/)`,
     `- JSON Bundles: \`${SITE_URL}data/web/manifest.min.json\`, \`heroes.min.json\`, \`tier_lists.min.json\`, \`matrices.min.json\`, \`hero_details.min.json\``,
     `- CSV Tables: \`${RAW_BASE}data/analytics/tier_lists.csv\`, \`tier_lists_by_lane.csv\`, \`tier_lists_by_role.csv\`, \`counter_matrix_base.csv\`, \`synergy_matrix_base.csv\``,
     "",
     "## Domain Rules",
     "",
-    "- **Counter Lift (`+` / `-`)**: Positive (`+`) means the hero **counters** the opponent; negative (`-`) means the opponent counters the hero.",
+    "- **Counter Lift (`+` / `-`)**: Positive (`+`) means the hero **counters** the opponent; negative (`-`) means the opponent counters the hero. SEO & `/llm/` headline lists include **Official GMS** observed edges only.",
+    "- **Draft-Valid Synergies**: Excludes double-Mid, double-Gold, and double-Jungle pairings.",
     "- **Match Presence%**: `pick_rate * 10` (10 picks per 5v5 match). **Contest%**: `min(100%, Match Presence% + Ban%)`.",
     "",
   );
@@ -325,12 +545,12 @@ export function buildRankMetaTxt(bundle, rankKey) {
   const { manifest, heroes, tierLists } = bundle;
   const rows = getLatestSliceRows(tierLists, rankKey);
   const rankLabel = manifest.rank_labels?.[rankKey] || rankKey;
-  const updated = manifest.last_updated_utc || manifest.generated_at_utc || "N/A";
+  const { metaDate, seasonWeek } = getFreshnessDates(manifest);
 
   const lines = [
-    `# ${rankLabel} — Top Meta Heroes (MLBB · DraftLab)`,
+    `# MLBB ${rankLabel} Meta Tier List — Top Heroes | DraftLab`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL} | Index: ${SITE_URL}llms.txt | Last Sync: ${updated}`,
+    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}tier-list/${rankKey}/ | Index: ${SITE_URL}llms.txt | ${seasonWeek} (Updated ${metaDate})`,
     `> **Match Presence%** = \`pick_rate * 10\` (10 slots per match); **Contest%** = \`min(100%, Match Presence% + Ban%)\`.`,
     "",
     `## Top 30 Meta Heroes — ${rankLabel}`,
@@ -351,7 +571,7 @@ export function buildRankMetaTxt(bundle, rankKey) {
   for (const laneSlug of LANE_SLUGS) {
     const laneInput = rows.filter((r) => {
       const h = heroes[String(r.heroId)];
-      return h && (h.lanes || []).some((l) => normLane(l) === laneSlug);
+      return h && getHeroLaneSlugs(h).includes(laneSlug);
     });
     const laneTop = scoreLaneGroup(laneInput)
       .slice(0, 5)
@@ -367,7 +587,7 @@ export function buildRankMetaTxt(bundle, rankKey) {
     "## Related Files",
     "",
     `- [All Ranks & Counter Index](${SITE_URL}llms.txt)`,
-    `- [Interactive Tier List](${SITE_URL}#/tier-list)`,
+    `- [Interactive ${rankLabel} Tier List](${SITE_URL}tier-list/${rankKey}/)`,
     "",
   );
 
@@ -377,24 +597,26 @@ export function buildRankMetaTxt(bundle, rankKey) {
 export function buildCountersGroupTxt(bundle, kind, key) {
   const { manifest, heroes, tierLists, matrices } = bundle;
   const gloryRows = getLatestSliceRows(tierLists, "glory");
-  const matrix = buildMatrixLookup(matrices, "glory:1");
-  const updated = manifest.last_updated_utc || manifest.generated_at_utc || "N/A";
+  const pickRateById = new Map(gloryRows.map((r) => [r.heroId, r.pickRate]));
+  const matrix = buildMatrixLookup(matrices, "glory:7");
+  const { metaDate, deepDate, seasonWeek } = getFreshnessDates(manifest);
   const groupTitle = kind === "lane" ? LANE_NAMES[key] || key : `${key} Role`;
 
   const groupRows = gloryRows.filter((r) => {
     const h = heroes[String(r.heroId)];
     if (!h) return false;
     if (kind === "lane") {
-      return (h.lanes || []).some((l) => normLane(l) === key);
+      return getHeroLaneSlugs(h).includes(key);
     }
     return (h.roles || []).some((role) => role.toLowerCase() === key.toLowerCase());
   });
 
   const lines = [
-    `# ${groupTitle} — MLBB Hero Counters & Synergies (DraftLab)`,
+    `# MLBB ${groupTitle} Hero Counters & Synergies | DraftLab`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL} | Index: ${SITE_URL}llms.txt | Last Sync: ${updated}`,
-    `> **Counter Lift**: Positive (\`+\`) means the hero **counters** the opponent; negative (\`-\`) means the opponent counters the hero. (\`Official GMS\` = observed Moonton stat, \`Kit Model Est.\` = ML imputed edge.)`,
+    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL} | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Meta & Top Counters: ${metaDate} | Deep Matchups (glory:7): ${deepDate}`,
+    `> **Official GMS Only**: Positive (\`+\`) = hero **counters** opponent; negative (\`-\`) = opponent counters hero. Synergies exclude double-Mid, double-Gold, and double-Jungle comps.`,
     "",
     `## ${groupTitle} (${groupRows.length} Heroes)`,
     "",
@@ -404,39 +626,17 @@ export function buildCountersGroupTxt(bundle, kind, key) {
     const hero = heroes[String(row.heroId)];
     if (!hero) continue;
 
-    const counters = [];
-    const counteredBy = [];
-    const synergies = [];
-
-    for (const otherId of matrix.heroIds) {
-      if (otherId === hero.id) continue;
-      const other = heroes[String(otherId)];
-      if (!other) continue;
-      const c = matrix.getCounter(hero.id, otherId);
-      if (c.score > 0) counters.push({ name: other.name, score: c.score, observed: c.observed });
-      else if (c.score < 0) counteredBy.push({ name: other.name, score: c.score, observed: c.observed });
-      const s = matrix.getSynergy(hero.id, otherId);
-      if (s.score > 0) synergies.push({ name: other.name, score: s.score, observed: s.observed });
-    }
-
-    counters.sort((a, b) => b.score - a.score);
-    counteredBy.sort((a, b) => a.score - b.score);
-    synergies.sort((a, b) => b.score - a.score);
-
-    const fmtList = (items) =>
-      items.length > 0
-        ? items
-            .slice(0, 5)
-            .map((it) => `${it.name} (${fmtSignedLift(it.score)}, ${it.observed ? "Official GMS" : "Kit Model Est."})`)
-            .join("; ")
-        : "None";
+    const m = computeHeroMatchupSets(hero, heroes, matrix, pickRateById);
+    const directBest = m.directCounters.length > 0 ? m.directCounters : m.teamwideCounters;
+    const directWeak = m.directCounteredBy;
 
     lines.push(
       `### ${hero.name} (Tier ${row.tier}, #${row.metaRank} Glory+)`,
       `- **Info**: ${heroLaneLabel(hero)} | ${(hero.roles || []).join("/")} | WR ${fmtPct(row.smoothedWr)} | Ban ${fmtPct(row.banRate)}`,
-      `- **Strong Counters (Best vs)**: ${fmtList(counters)}`,
-      `- **Countered By (Weak vs)**: ${fmtList(counteredBy)}`,
-      `- **Best Ally Synergies**: ${fmtList(synergies)}`,
+      `- **Direct Lane Counters (Best vs)**: ${formatHeadlineList(directBest, 4)}`,
+      `- **Direct Lane Threats (Weak vs)**: ${formatHeadlineList(directWeak, 4)}`,
+      `- **Teamwide Threats**: ${formatHeadlineList(m.teamwideThreats, 3)}`,
+      `- **Draft-Valid Synergies**: ${formatHeadlineList(m.synergies, 4)}`,
       "",
     );
   }
@@ -444,22 +644,69 @@ export function buildCountersGroupTxt(bundle, kind, key) {
   return lines.join("\n");
 }
 
-export function buildSitemapXml(manifest) {
+function collectIndexableRoutes(bundle) {
+  const { heroes, tierLists, matrices, heroDetails } = bundle;
+  const { slugById } = buildHeroSlugMap(heroes);
+  const gloryRows = getLatestSliceRows(tierLists, "glory");
+  const pickRateById = new Map(gloryRows.map((r) => [r.heroId, r.pickRate]));
+  const matrix = buildMatrixLookup(matrices, "glory:7");
+
+  const routes = [
+    { path: "", changefreq: "weekly", priority: "1.0" },
+    { path: "draft/", changefreq: "weekly", priority: "0.9" },
+    { path: "heroes/", changefreq: "weekly", priority: "0.9" },
+    ...LANE_SLUGS.map((lane) => ({
+      path: `tier-list/${lane}-lane/`,
+      changefreq: "weekly",
+      priority: "0.8",
+    })),
+    ...RANK_ORDER.map((rank) => ({
+      path: `tier-list/${rank}/`,
+      changefreq: "weekly",
+      priority: "0.8",
+    })),
+  ];
+
+  const heroGateMap = new Map();
+  const sortedHeroIds = [...slugById.keys()].sort((a, b) => a - b);
+  for (const id of sortedHeroIds) {
+    const hero = heroes[String(id)];
+    const slug = slugById.get(id);
+    const detail = heroDetails?.[String(id)] || null;
+    const matchups = computeHeroMatchupSets(hero, heroes, matrix, pickRateById);
+    const gate = getHeroQualityStatus(hero, detail, matchups);
+    heroGateMap.set(id, { slug, detail, matchups, gate });
+    if (gate.pass) {
+      routes.push({
+        path: `heroes/${slug}/`,
+        changefreq: "weekly",
+        priority: "0.7",
+      });
+    }
+  }
+
+  return { routes, slugById, heroGateMap };
+}
+
+export function buildSitemapXml(manifest, indexableRoutes) {
   const rawDate = manifest.last_updated_utc || manifest.generated_at_utc || "";
   const parsed = Date.parse(rawDate);
   const lastmod = Number.isNaN(parsed)
     ? new Date().toISOString().slice(0, 10)
     : new Date(parsed).toISOString().slice(0, 10);
 
-  const urls = [{ loc: SITE_URL, changefreq: "weekly", priority: "1.0" }];
+  const list =
+    Array.isArray(indexableRoutes) && indexableRoutes.length > 0
+      ? indexableRoutes
+      : [{ path: "", changefreq: "weekly", priority: "1.0" }];
 
-  const entries = urls
+  const entries = list
     .map(
       (u) => `  <url>
-    <loc>${u.loc}</loc>
+    <loc>${SITE_URL}${u.path}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <changefreq>${u.changefreq || "weekly"}</changefreq>
+    <priority>${u.priority || "0.7"}</priority>
   </url>`,
     )
     .join("\n");
@@ -473,31 +720,260 @@ ${entries}
 `;
 }
 
-export function buildSeoFallbackHtml(bundle) {
-  const { manifest, heroes, tierLists } = bundle;
-  const topRows = getLatestSliceRows(tierLists, "glory").slice(0, 25);
-  const updated = escapeHtml(manifest.last_updated_utc || manifest.generated_at_utc || "");
-  const heroCount = manifest.hero_count || Object.keys(heroes).length;
-
-  const rowsHtml = topRows
-    .map((r) => {
-      const h = heroes[String(r.heroId)];
-      if (!h) return "";
-      return `<tr><td>${r.metaRank}</td><td>${escapeHtml(h.name)}</td><td>${escapeHtml(r.tier)}</td><td>${escapeHtml(heroLaneLabel(h))}</td><td>${escapeHtml((h.roles || []).join("/"))}</td><td>${r.metaScore.toFixed(2)}</td><td>${fmtPct(r.smoothedWr)}</td><td>${fmtPct(r.matchPresence)}</td><td>${fmtPct(r.banRate)}</td></tr>`;
-    })
-    .join("");
-
-  return `<main style="max-width:960px;margin:0 auto;padding:24px;color:#F8FAFC;font-family:system-ui,sans-serif">
-      <h1>DraftLab — Mobile Legends: Bang Bang (MLBB) Meta Tier List, ${heroCount} Hero Counters &amp; 5v5 Draft Advisor</h1>
-      <p>Live MLBB ranked meta tier lists (S+ to D), ${heroCount}x${heroCount} counter and ally synergy matchups, and a 5v5 draft win-probability simulator updated from official Moonton ranked data (Last sync: ${updated}).</p>
-      <p><a href="./llms.txt">AI Index (llms.txt)</a> · <a href="./llm/meta-glory.txt">Mythical Glory+ Top Meta</a> · <a href="./llm/counters-exp.txt">EXP Counters</a> · <a href="./llm/counters-mage.txt">Mage Counters</a> · <a href="${REPO_URL}">GitHub Repository</a></p>
-      <h2>Top 25 Mythical Glory+ Meta Heroes</h2>
-      <table><thead><tr><th>#</th><th>Hero</th><th>Tier</th><th>Lanes</th><th>Roles</th><th>Score</th><th>Win%</th><th>Presence%</th><th>Ban%</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+function buildPageShellHtml(title, lead, navPrefix, bodyHtml) {
+  return `<main style="max-width:960px;margin:0 auto;padding:16px;color:#F8FAFC;font-family:system-ui,-apple-system,sans-serif;line-height:1.5">
+      <nav aria-label="Breadcrumb" style="font-size:13px;color:#94A3B8;margin-bottom:12px">
+        <a href="${navPrefix}" style="color:#38BDF8">MLBB Meta Tier List</a> ·
+        <a href="${navPrefix}draft/" style="color:#38BDF8">5v5 Draft Calculator</a> ·
+        <a href="${navPrefix}heroes/" style="color:#38BDF8">Hero Counters Directory</a> ·
+        <a href="${navPrefix}llms.txt" style="color:#94A3B8">llms.txt</a> ·
+        <a href="${REPO_URL}" style="color:#94A3B8">GitHub</a>
+      </nav>
+      <h1 style="font-size:24px;line-height:1.25;margin:0 0 8px">${escapeHtml(title)}</h1>
+      <p style="color:#CBD5E1;font-size:14px;margin:0 0 16px">${lead}</p>
+      ${bodyHtml}
     </main>`;
 }
 
+function renderTierTable(rows, heroes, slugById, navPrefix) {
+  const trs = rows
+    .map((r) => {
+      const h = heroes[String(r.heroId)];
+      if (!h) return "";
+      const slug = slugById.get(r.heroId);
+      const heroLink = slug
+        ? `<a href="${navPrefix}heroes/${slug}/" style="color:#38BDF8;text-decoration:none">${escapeHtml(h.name)}</a>`
+        : escapeHtml(h.name);
+      return `<tr><td style="padding:6px 8px">${r.metaRank}</td><td style="padding:6px 8px">${heroLink}</td><td style="padding:6px 8px">${escapeHtml(r.tier)}</td><td style="padding:6px 8px">${escapeHtml(heroLaneLabel(h))}</td><td style="padding:6px 8px">${escapeHtml((h.roles || []).join("/"))}</td><td style="padding:6px 8px">${r.metaScore.toFixed(2)}</td><td style="padding:6px 8px">${fmtPct(r.smoothedWr)}</td><td style="padding:6px 8px">${fmtPct(r.matchPresence)}</td><td style="padding:6px 8px">${fmtPct(r.banRate)}</td></tr>`;
+    })
+    .join("");
+  return `<div style="overflow-x:auto;max-width:100%"><table style="width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap"><thead><tr><th style="text-align:left;padding:6px 8px">#</th><th style="text-align:left;padding:6px 8px">Hero</th><th style="text-align:left;padding:6px 8px">Tier</th><th style="text-align:left;padding:6px 8px">Lanes</th><th style="text-align:left;padding:6px 8px">Roles</th><th style="text-align:left;padding:6px 8px">Score</th><th style="text-align:left;padding:6px 8px">Win%</th><th style="text-align:left;padding:6px 8px">Presence%</th><th style="text-align:left;padding:6px 8px">Ban%</th></tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+
+export function buildSeoFallbackHtml(bundle, slugByIdArg) {
+  const { manifest, heroes, tierLists } = bundle;
+  const slugById = slugByIdArg || buildHeroSlugMap(heroes).slugById;
+  const gloryRows = getLatestSliceRows(tierLists, "glory").slice(0, 25);
+  const epicTop = getLatestSliceRows(tierLists, "epic")[0];
+  const gloryTop = gloryRows[0];
+  const { metaDate, deepDate, seasonWeek } = getFreshnessDates(manifest);
+  const epicTopName = epicTop ? heroes[String(epicTop.heroId)]?.name : "";
+  const gloryTopName = gloryTop ? heroes[String(gloryTop.heroId)]?.name : "";
+
+  const hubLinks = [
+    ...LANE_SLUGS.map(
+      (l) => `<a href="./tier-list/${l}-lane/" style="color:#38BDF8">${LANE_NAMES[l]}</a>`,
+    ),
+    ...RANK_ORDER.map(
+      (r) =>
+        `<a href="./tier-list/${r}/" style="color:#38BDF8">${escapeHtml(manifest.rank_labels?.[r] || r)}</a>`,
+    ),
+  ].join(" · ");
+
+  const divergence =
+    epicTopName && gloryTopName && epicTopName !== gloryTopName
+      ? ` In the current snapshot, <strong>${escapeHtml(gloryTopName)}</strong> leads Mythical Glory+ while <strong>${escapeHtml(epicTopName)}</strong> leads Epic.`
+      : "";
+
+  const body = `<p style="font-size:13px;color:#94A3B8">Meta &amp; Top Counters: ${metaDate} · Deep Matchups: ${deepDate} · ${seasonWeek}.${divergence}</p>
+      <p style="font-size:13px;margin:10px 0">${hubLinks}</p>
+      <h2 style="font-size:18px;margin:16px 0 8px">Top 25 Mythical Glory+ Meta Heroes</h2>
+      ${renderTierTable(gloryRows, heroes, slugById, "./")}`;
+
+  return buildPageShellHtml(
+    `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | DraftLab`,
+    `Empirical Bayes Mobile Legends: Bang Bang (MLBB) ranked tier lists (S+ to D), official hero counters, and 5v5 draft win-probability calculator.`,
+    "./",
+    body,
+  );
+}
+
+function replaceMetaTag(html, pattern, replacement) {
+  return pattern.test(html) ? html.replace(pattern, replacement) : html;
+}
+
+function applyTemplate(template, opts) {
+  const {
+    depth,
+    routePath,
+    title,
+    description,
+    robots,
+    jsonLd,
+    bodyHtml,
+  } = opts;
+  const prefix = depth === 0 ? "./" : "../".repeat(depth);
+  const canonical = `${SITE_URL}${routePath}`;
+  let out = template;
+
+  // Rewrite relative asset/link references in head & module script
+  out = out.replaceAll('href="./', `href="${prefix}`);
+  out = out.replaceAll('src="./', `src="${prefix}`);
+
+  // Inject app-base meta tag right after <meta charset="UTF-8" />
+  if (out.includes('<meta name="app-base"')) {
+    out = out.replace(
+      /<meta\s+name="app-base"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="app-base" content="${prefix}" />`,
+    );
+  } else {
+    out = out.replace(
+      /(<meta\s+charset="[^"]*"\s*\/?>)/i,
+      `$1\n    <meta name="app-base" content="${prefix}" />`,
+    );
+  }
+
+  out = replaceMetaTag(out, /<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  out = replaceMetaTag(
+    out,
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="robots" content="${robots}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${canonical}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${canonical}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+  );
+  out = replaceMetaTag(
+    out,
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+  );
+
+  if (jsonLd) {
+    out = replaceMetaTag(
+      out,
+      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+      `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+    );
+  }
+
+  const replaced = out.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  if (replaced === out) {
+    throw new Error('Failed to locate <div id="root"></div> in dist/index.html');
+  }
+  return replaced;
+}
+
+function makeBreadcrumbLd(items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+
+function buildHeroPageHtml(hero, row, slug, detail, matchups, navPrefix, metaDate, deepDate, seasonWeek, slugById) {
+  const title = `${hero.name} Counters, Best Teammates & Skills (${seasonWeek}) | DraftLab`;
+  const laneStr = heroLaneLabel(hero) || "Flex";
+  const roleStr = (hero.roles || []).join("/") || "Hero";
+  const desc = `Official MLBB ${hero.name} (${laneStr} · ${roleStr}) direct lane counters, teamwide threats, draft-valid synergies, and skill details. Tier ${row?.tier || "B"} in Mythical Glory+.`;
+
+  const renderMatchupList = (items, emptyText) => {
+    if (items.length === 0) return `<p style="color:#94A3B8;font-size:13px">${emptyText}</p>`;
+    const lis = items.slice(0, 6).map((it) => {
+      const oSlug = slugById.get(it.heroId);
+      const label = oSlug
+        ? `<a href="${navPrefix}heroes/${oSlug}/" style="color:#38BDF8">${escapeHtml(it.name)}</a>`
+        : escapeHtml(it.name);
+      return `<li style="margin-bottom:4px">${label} (${escapeHtml(it.lanes)}) — <strong>${fmtSignedLift(it.score)}</strong> Official GMS${it.outlier ? " · low-pick sample" : ""}</li>`;
+    });
+    return `<ul style="padding-left:18px;font-size:13px;margin:6px 0 12px">${lis.join("")}</ul>`;
+  };
+
+  const skillsHtml = (detail?.skills || []).length
+    ? `<h2 style="font-size:18px;margin:16px 0 8px">${escapeHtml(hero.name)} Skills</h2><ul style="padding-left:18px;font-size:13px">${detail.skills
+        .map(
+          (s) =>
+            `<li style="margin-bottom:8px"><strong>${escapeHtml(s.name)}</strong>${s.cd ? ` (CD: ${escapeHtml(s.cd)})` : ""}: ${escapeHtml(s.desc)}</li>`,
+        )
+        .join("")}</ul>`
+    : "";
+
+  const combosHtml =
+    Array.isArray(detail?.combos) && detail.combos.length > 0
+      ? `<h2 style="font-size:18px;margin:16px 0 8px">${escapeHtml(hero.name)} Combos</h2><ul style="padding-left:18px;font-size:13px">${detail.combos
+          .map(
+            (c) =>
+              `<li style="margin-bottom:6px"><strong>${escapeHtml(c.title)}</strong>: ${escapeHtml(c.desc)}</li>`,
+          )
+          .join("")}</ul>`
+      : "";
+
+  const body = `<p style="font-size:13px;color:#94A3B8">Tier <strong>${escapeHtml(row?.tier || "B")}</strong> (#${row?.metaRank || "-"} Mythical Glory+) · Win Rate <strong>${row ? fmtPct(row.smoothedWr) : "N/A"}</strong> · Ban Rate <strong>${row ? fmtPct(row.banRate) : "N/A"}</strong> · Meta: ${metaDate} · Deep Matchups: ${deepDate}</p>
+      <h2 style="font-size:18px;margin:16px 0 6px">Who ${escapeHtml(hero.name)} Counters (Direct Lane)</h2>
+      ${renderMatchupList(matchups.directCounters, "No observed direct-lane counter advantages in current Official GMS data.")}
+      <h2 style="font-size:18px;margin:16px 0 6px">Direct Lane Counters to ${escapeHtml(hero.name)}</h2>
+      ${renderMatchupList(matchups.directCounteredBy, "No observed direct-lane counters in current Official GMS data.")}
+      <h2 style="font-size:18px;margin:16px 0 6px">Teamwide Threats (Cross-Lane)</h2>
+      ${renderMatchupList(matchups.teamwideThreats, "No observed cross-lane threats in current Official GMS data.")}
+      <h2 style="font-size:18px;margin:16px 0 6px">Best Draft-Valid Ally Synergies</h2>
+      ${renderMatchupList(matchups.synergies, "No observed draft-valid synergies in current Official GMS data.")}
+      ${skillsHtml}
+      ${combosHtml}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      makeBreadcrumbLd([
+        { name: "MLBB Meta Tier List", url: SITE_URL },
+        { name: "Heroes", url: `${SITE_URL}heroes/` },
+        { name: hero.name, url: `${SITE_URL}heroes/${slug}/` },
+      ]),
+      {
+        "@type": "WebPage",
+        name: title,
+        url: `${SITE_URL}heroes/${slug}/`,
+        description: desc,
+      },
+    ],
+  };
+
+  return {
+    title,
+    desc,
+    jsonLd,
+    bodyHtml: buildPageShellHtml(
+      `${hero.name} Counters, Best Teammates & Skills`,
+      `${escapeHtml(laneStr)} · ${escapeHtml(roleStr)} · ${escapeHtml(seasonWeek)}`,
+      navPrefix,
+      body,
+    ),
+  };
+}
+
 export async function generateSeoAndLlmsFiles(dataWebDir, publicDir) {
-  const bundle = await loadWebDataJson(dataWebDir);
+  const bundle = await loadWebDataJson(dataWebDir, { includeDetails: true });
+  const { routes } = collectIndexableRoutes(bundle);
   const llmDir = path.join(publicDir, "llm");
 
   await rm(path.join(publicDir, "llms-full.txt"), { force: true });
@@ -505,7 +981,7 @@ export async function generateSeoAndLlmsFiles(dataWebDir, publicDir) {
   await mkdir(llmDir, { recursive: true });
 
   const llmsTxt = buildLlmsIndexTxt(bundle);
-  const sitemapXml = buildSitemapXml(bundle.manifest);
+  const sitemapXml = buildSitemapXml(bundle.manifest, routes);
 
   const splitWrites = [];
   let totalSplitBytes = 0;
@@ -539,32 +1015,353 @@ export async function generateSeoAndLlmsFiles(dataWebDir, publicDir) {
     splitCount: splitWrites.length,
     totalSplitBytes,
     heroCount: bundle.manifest.hero_count || Object.keys(bundle.heroes).length,
+    sitemapUrlCount: routes.length,
   };
 }
 
-async function injectDistHtml() {
+export async function prerenderDistPages(webRoot, dataWebDir) {
+  const distDir = path.join(webRoot, "dist");
+  const templatePath = path.join(distDir, "index.html");
+  const [bundle, template] = await Promise.all([
+    loadWebDataJson(dataWebDir, { includeDetails: true }),
+    readFile(templatePath, "utf8"),
+  ]);
+
+  const { manifest, heroes, tierLists } = bundle;
+  const { routes, slugById, heroGateMap } = collectIndexableRoutes(bundle);
+  const { metaDate, deepDate, seasonWeek } = getFreshnessDates(manifest);
+  const gloryRows = getLatestSliceRows(tierLists, "glory");
+  const gloryById = new Map(gloryRows.map((r) => [r.heroId, r]));
+  const heroCount = manifest.hero_count || Object.keys(heroes).length;
+
+  const writes = [];
+  const writePage = async (routePath, html) => {
+    const targetDir = routePath ? path.join(distDir, routePath) : distDir;
+    await mkdir(targetDir, { recursive: true });
+    await writeFile(path.join(targetDir, "index.html"), html, "utf8");
+  };
+
+  // 1. Home hub (/)
+  const homeTitle = `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | DraftLab`;
+  const homeDesc = `Live Mobile Legends: Bang Bang (MLBB) ranked tier lists (S+ to D), official hero counters, and a 5v5 draft win-probability calculator. ${seasonWeek}.`;
+  writes.push(
+    writePage(
+      "",
+      applyTemplate(template, {
+        depth: 0,
+        routePath: "",
+        title: homeTitle,
+        description: homeDesc,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              name: "DraftLab — MLBB Meta Tier List & 5v5 Draft Calculator",
+              url: SITE_URL,
+              applicationCategory: "GameApplication",
+              operatingSystem: "Web",
+              description: homeDesc,
+              codeRepository: REPO_URL,
+            },
+            {
+              "@type": "ItemList",
+              name: "Top 25 MLBB Mythical Glory+ Meta Heroes",
+              itemListElement: gloryRows.slice(0, 25).map((r, idx) => {
+                const h = heroes[String(r.heroId)];
+                const slug = slugById.get(r.heroId);
+                return {
+                  "@type": "ListItem",
+                  position: idx + 1,
+                  name: h?.name || String(r.heroId),
+                  url: slug ? `${SITE_URL}heroes/${slug}/` : SITE_URL,
+                };
+              }),
+            },
+          ],
+        },
+        bodyHtml: buildSeoFallbackHtml(bundle, slugById),
+      }),
+    ),
+  );
+
+  // 2. Draft calculator hub (/draft/)
+  const draftTitle = `MLBB 5v5 Draft Calculator & Counter Picker | DraftLab`;
+  const draftDesc = `Interactive MLBB 5v5 draft win-probability calculator and lane-aware counter picker with rank-aware 6/8/10 bans and composition checks.`;
+  const draftBody = buildPageShellHtml(
+    "MLBB 5v5 Draft Calculator & Counter Picker",
+    "Score any 5v5 Mobile Legends draft using Empirical Bayes base win rate, pairwise counter lift, ally synergy lift, and team composition balance.",
+    "../",
+    `<h2 style="font-size:18px;margin:16px 0 8px">4-Term Log-Odds Formula</h2>
+      <ul style="padding-left:18px;font-size:13px">
+        <li><strong>Base Power</strong>: Empirical Bayes smoothed win rate for each picked hero in the selected rank window.</li>
+        <li><strong>Counter Lift</strong>: Pairwise match-type counter matrix from each hero's perspective.</li>
+        <li><strong>Synergy Lift</strong>: Teammate compatibility bonuses and double-role penalties.</li>
+        <li><strong>Composition Score</strong>: Checks double Gold/Jungle/Mid lanes, Tank/Support presence, CC, and physical/magic damage split.</li>
+      </ul>
+      <h2 style="font-size:18px;margin:16px 0 8px">FAQ</h2>
+      <dl style="font-size:13px">
+        <dt style="font-weight:600;margin-top:8px">How many bans does DraftLab support by rank?</dt>
+        <dd style="color:#CBD5E1;margin:4px 0">Epic defaults to 6 bans (3v3), Legend defaults to 8 bans (4v4), and Mythic+ defaults to 10 bans (5v5). You can manually override between 6, 8, and 10 bans anytime.</dd>
+      </dl>`,
+  );
+  writes.push(
+    writePage(
+      "draft/",
+      applyTemplate(template, {
+        depth: 1,
+        routePath: "draft/",
+        title: draftTitle,
+        description: draftDesc,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": [
+            makeBreadcrumbLd([
+              { name: "MLBB Meta Tier List", url: SITE_URL },
+              { name: "5v5 Draft Calculator", url: `${SITE_URL}draft/` },
+            ]),
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "How many bans does DraftLab support by rank?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Epic defaults to 6 bans (3v3), Legend defaults to 8 bans (4v4), and Mythic+ defaults to 10 bans (5v5), with a manual 6/8/10 toggle.",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        bodyHtml: draftBody,
+      }),
+    ),
+  );
+
+  // 3. Heroes directory (/heroes/)
+  const sortedHeroes = Object.values(heroes).sort((a, b) => a.name.localeCompare(b.name));
+  const heroesGridHtml = `<ul style="columns:2;column-gap:20px;list-style:none;padding:0;font-size:14px">${sortedHeroes
+    .map((h) => {
+      const slug = slugById.get(h.id);
+      const r = gloryById.get(h.id);
+      return `<li style="margin-bottom:6px;break-inside:avoid"><a href="./${slug}/" style="color:#38BDF8;text-decoration:none">${escapeHtml(h.name)}</a> <span style="color:#94A3B8;font-size:12px">(${escapeHtml(r?.tier || "B")} · ${escapeHtml(heroLaneLabel(h))})</span></li>`;
+    })
+    .join("")}</ul>`;
+  writes.push(
+    writePage(
+      "heroes/",
+      applyTemplate(template, {
+        depth: 1,
+        routePath: "heroes/",
+        title: `MLBB Hero Counters & Synergies Directory | DraftLab`,
+        description: `Browse ${heroCount} Mobile Legends: Bang Bang (MLBB) heroes with official direct-lane counters, teamwide threats, draft-valid synergies, and skill breakdowns.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": [
+            makeBreadcrumbLd([
+              { name: "MLBB Meta Tier List", url: SITE_URL },
+              { name: "Hero Counters Directory", url: `${SITE_URL}heroes/` },
+            ]),
+            {
+              "@type": "ItemList",
+              name: "MLBB Hero Directory",
+              itemListElement: sortedHeroes.map((h, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: h.name,
+                url: `${SITE_URL}heroes/${slugById.get(h.id)}/`,
+              })),
+            },
+          ],
+        },
+        bodyHtml: buildPageShellHtml(
+          "MLBB Hero Counters & Synergies Directory",
+          `Explore all ${heroCount} MLBB heroes. Updated ${metaDate} (${seasonWeek}).`,
+          "../",
+          heroesGridHtml,
+        ),
+      }),
+    ),
+  );
+
+  // 4. Lane Tier List Hubs (/tier-list/{lane}-lane/)
+  for (const laneSlug of LANE_SLUGS) {
+    const laneName = LANE_NAMES[laneSlug];
+    const routePath = `tier-list/${laneSlug}-lane/`;
+    const laneRows = scoreLaneGroup(
+      gloryRows.filter((r) => getHeroLaneSlugs(heroes[String(r.heroId)]).includes(laneSlug)),
+    );
+    const title = `MLBB ${laneName} Tier List — Mythical Glory+ Win & Ban Rates | DraftLab`;
+    const desc = `Lane-normalized MLBB ${laneName} meta tier list (S+ to D) for Mythical Glory+ ranked play. Meta synced ${metaDate}.`;
+    writes.push(
+      writePage(
+        routePath,
+        applyTemplate(template, {
+          depth: 2,
+          routePath,
+          title,
+          description: desc,
+          robots: "index, follow, max-snippet:-1, max-image-preview:large",
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              makeBreadcrumbLd([
+                { name: "MLBB Meta Tier List", url: SITE_URL },
+                { name: `${laneName} Tier List`, url: `${SITE_URL}${routePath}` },
+              ]),
+              {
+                "@type": "ItemList",
+                name: `MLBB ${laneName} Tier List`,
+                itemListElement: laneRows.slice(0, 20).map((r, idx) => ({
+                  "@type": "ListItem",
+                  position: idx + 1,
+                  name: heroes[String(r.heroId)]?.name || String(r.heroId),
+                  url: `${SITE_URL}heroes/${slugById.get(r.heroId)}/`,
+                })),
+              },
+            ],
+          },
+          bodyHtml: buildPageShellHtml(
+            `MLBB ${laneName} Tier List — Mythical Glory+`,
+            `Lane-normalized S+ to D meta rankings for ${laneName} (${seasonWeek}, synced ${metaDate}).`,
+            "../../",
+            renderTierTable(laneRows, heroes, slugById, "../../"),
+          ),
+        }),
+      ),
+    );
+  }
+
+  // 5. Rank Tier List Hubs (/tier-list/{rank}/)
+  for (const rankKey of RANK_ORDER) {
+    const rankLabel = manifest.rank_labels?.[rankKey] || rankKey;
+    const routePath = `tier-list/${rankKey}/`;
+    const rankRows = getLatestSliceRows(tierLists, rankKey);
+    const title = `MLBB ${rankLabel} Tier List — Top Meta Win & Ban Rates | DraftLab`;
+    const desc = `Top 30 MLBB ${rankLabel} meta heroes plus Top 5 per lane using Empirical Bayes win rates and ban/pick contest metrics. Updated ${metaDate}.`;
+    const laneSummaries = LANE_SLUGS.map((laneSlug) => {
+      const top5 = scoreLaneGroup(
+        rankRows.filter((r) => getHeroLaneSlugs(heroes[String(r.heroId)]).includes(laneSlug)),
+      )
+        .slice(0, 5)
+        .map((r) => `${escapeHtml(heroes[String(r.heroId)]?.name || "")} (${escapeHtml(r.tier)})`)
+        .join(" · ");
+      return `<li><strong>${LANE_NAMES[laneSlug]}</strong>: ${top5}</li>`;
+    }).join("");
+
+    writes.push(
+      writePage(
+        routePath,
+        applyTemplate(template, {
+          depth: 2,
+          routePath,
+          title,
+          description: desc,
+          robots: "index, follow, max-snippet:-1, max-image-preview:large",
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              makeBreadcrumbLd([
+                { name: "MLBB Meta Tier List", url: SITE_URL },
+                { name: `${rankLabel} Tier List`, url: `${SITE_URL}${routePath}` },
+              ]),
+            ],
+          },
+          bodyHtml: buildPageShellHtml(
+            `MLBB ${rankLabel} Meta Tier List`,
+            `Top 30 ${escapeHtml(rankLabel)} ranked heroes and Top 5 per lane (${seasonWeek}, synced ${metaDate}).`,
+            "../../",
+            `<h2 style="font-size:18px;margin:12px 0 6px">Top 5 by Lane — ${escapeHtml(rankLabel)}</h2>
+             <ul style="padding-left:18px;font-size:13px;margin:0 0 16px">${laneSummaries}</ul>
+             <h2 style="font-size:18px;margin:12px 0 8px">Top 30 Heroes — ${escapeHtml(rankLabel)}</h2>
+             ${renderTierTable(rankRows.slice(0, 30), heroes, slugById, "../../")}`,
+          ),
+        }),
+      ),
+    );
+  }
+
+  // 6. Status page (/status/) — noindex, follow, excluded from sitemap.xml
+  writes.push(
+    writePage(
+      "status/",
+      applyTemplate(template, {
+        depth: 1,
+        routePath: "status/",
+        title: `Data Freshness & Model Trust | DraftLab`,
+        description: `Operational sync status, model calibration metrics, and bundle integrity checks for DraftLab.`,
+        robots: "noindex, follow",
+        jsonLd: null,
+        bodyHtml: buildPageShellHtml(
+          "Data Freshness & Model Trust",
+          `Meta & Top Counters: ${metaDate} · Deep Matchups: ${deepDate} · ${heroCount} heroes.`,
+          "../",
+          `<p style="font-size:13px;color:#94A3B8">This operational status page is excluded from search engine sitemaps.</p>`,
+        ),
+      }),
+    ),
+  );
+
+  // 7. Quality-gated Hero Pages (/heroes/<slug>/)
+  let indexableHeroes = 0;
+  let noindexHeroes = 0;
+  for (const [id, info] of heroGateMap.entries()) {
+    const hero = heroes[String(id)];
+    const { slug, detail, matchups, gate } = info;
+    const row = gloryById.get(id);
+    if (gate.pass) indexableHeroes += 1;
+    else noindexHeroes += 1;
+    const page = buildHeroPageHtml(
+      hero,
+      row,
+      slug,
+      detail,
+      matchups,
+      "../../",
+      metaDate,
+      deepDate,
+      seasonWeek,
+      slugById,
+    );
+    writes.push(
+      writePage(
+        `heroes/${slug}/`,
+        applyTemplate(template, {
+          depth: 2,
+          routePath: `heroes/${slug}/`,
+          title: page.title,
+          description: page.desc,
+          robots: gate.pass
+            ? "index, follow, max-snippet:-1, max-image-preview:large"
+            : "noindex, follow",
+          jsonLd: page.jsonLd,
+          bodyHtml: page.bodyHtml,
+        }),
+      ),
+    );
+  }
+
+  // Write final sitemap.xml to dist/ matching exact indexable routes
+  const sitemapXml = buildSitemapXml(manifest, routes);
+  writes.push(writeFile(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8"));
+
+  await Promise.all(writes);
+  console.log(
+    `[seo] Prerendered ${writes.length - 1} HTML pages (${routes.length} sitemap URLs: 14 Wave-1 hubs + ${indexableHeroes} indexable heroes, ${noindexHeroes} noindex heroes, /status/ noindex)`,
+  );
+  return { totalPages: writes.length - 1, sitemapUrls: routes.length, indexableHeroes, noindexHeroes };
+}
+
+if (process.argv.includes("--inject-dist") || process.argv.includes("--prerender")) {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const webRoot = path.resolve(__dirname, "..");
   const dataWebDir = path.resolve(webRoot, "..", "data", "web");
-  const distIndex = path.join(webRoot, "dist", "index.html");
-  const [bundle, html] = await Promise.all([
-    loadWebDataJson(dataWebDir),
-    readFile(distIndex, "utf8"),
-  ]);
-  const fallback = buildSeoFallbackHtml(bundle);
-  const updated = html.replace(
-    '<div id="root"></div>',
-    `<div id="root">${fallback}</div>`,
-  );
-  if (updated === html) {
-    throw new Error('Failed to locate <div id="root"></div> in dist/index.html');
-  }
-  await writeFile(distIndex, updated, "utf8");
-  console.log("[seo] Injected crawlable Top-25 hero HTML fallback into dist/index.html");
-}
-
-if (process.argv.includes("--inject-dist")) {
-  injectDistHtml().catch((err) => {
+  prerenderDistPages(webRoot, dataWebDir).catch((err) => {
     console.error("[seo] Failed:", err);
     process.exit(1);
   });

@@ -63,16 +63,16 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
 
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
-    const heroButtons = within(grid).getAllByRole("button");
+    const heroButtons = within(grid).getAllByRole("link");
     expect(heroButtons).toHaveLength(133);
 
     // Miya (id=1) has squarehead
-    const miyaBtn = within(grid).getByRole("button", { name: /Miya/i });
+    const miyaBtn = within(grid).getByRole("link", { name: /Miya/i });
     const miyaImg = within(miyaBtn).getByRole("img") as HTMLImageElement;
     expect(miyaImg.getAttribute("src")).toBe(`./${bundle.heroes["1"].images.squarehead}`);
 
     // Obsidia (id=130) lacks squarehead and falls back to head
-    const obsidiaBtn = within(grid).getByRole("button", { name: /Obsidia/i });
+    const obsidiaBtn = within(grid).getByRole("link", { name: /Obsidia/i });
     const obsidiaImg = within(obsidiaBtn).getByRole("img") as HTMLImageElement;
     expect(obsidiaImg.getAttribute("src")).toBe(`./${bundle.heroes["130"].images.head}`);
   });
@@ -84,7 +84,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     fireEvent.change(searchInput, { target: { value: "Beatrix" } });
 
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
-    expect(within(grid).getAllByRole("button")).toHaveLength(1);
+    expect(within(grid).getAllByRole("link")).toHaveLength(1);
     expect(within(grid).getByText("Beatrix")).toBeInTheDocument();
 
     // Filter by incompatible role to trigger zero-match empty state
@@ -96,12 +96,12 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(screen.getByText(/No heroes match/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reset Filters" }));
 
-    expect(within(grid).getAllByRole("button")).toHaveLength(133);
+    expect(within(grid).getAllByRole("link")).toHaveLength(133);
 
     // Lane chip filter (Gold Lane)
     const laneGroup = screen.getByRole("group", { name: "Filter by lane" });
     fireEvent.click(within(laneGroup).getByRole("button", { name: "Gold" }));
-    const goldCount = within(grid).getAllByRole("button").length;
+    const goldCount = within(grid).getAllByRole("link").length;
     expect(goldCount).toBeGreaterThan(5);
     expect(goldCount).toBeLessThan(133);
     expect(within(grid).getByText("Miya")).toBeInTheDocument();
@@ -130,7 +130,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
 
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
     // Click Miya (id=1) — triggers first hero_details fetch (pending)
-    fireEvent.click(within(grid).getByRole("button", { name: /Miya/i }));
+    fireEvent.click(within(grid).getByRole("link", { name: /Miya/i }));
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(fetchSpy).toHaveBeenCalledWith("./data/web/hero_details.min.json");
@@ -207,10 +207,10 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
       name: "Top Matchups",
     });
     const firstMatchupBtn = within(matchupsSection)
-      .getAllByRole("button")
+      .getAllByRole("link")
       .find((b) => b.textContent?.includes("1."));
     expect(firstMatchupBtn).toBeDefined();
-    fireEvent.click(firstMatchupBtn as HTMLButtonElement);
+    fireEvent.click(firstMatchupBtn as HTMLAnchorElement);
 
     expect(fetchSpy).toHaveBeenCalledTimes(2); // Cached in memory!
     expect(
@@ -245,7 +245,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
 
     // Open Balmond (id=2) — verify stat tokens & combos.length > 0
-    fireEvent.click(within(grid).getByRole("button", { name: /Balmond/i }));
+    fireEvent.click(within(grid).getByRole("link", { name: /Balmond/i }));
     const dialog = screen.getByRole("dialog");
 
     await waitFor(() => {
@@ -269,7 +269,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     });
 
     // Open Beatrix (id=105) — 20 skills across 4 forms
-    fireEvent.click(within(grid).getByRole("button", { name: /Beatrix/i }));
+    fireEvent.click(within(grid).getByRole("link", { name: /Beatrix/i }));
     const beatrixDialog = screen.getByRole("dialog");
 
     await waitFor(() => {
@@ -293,7 +293,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
 
     render(<App initialBundle={bundle} dataBasePath="./data/web" />);
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
-    fireEvent.click(within(grid).getByRole("button", { name: /Masha/i }));
+    fireEvent.click(within(grid).getByRole("link", { name: /Masha/i }));
 
     const dialog = screen.getByRole("dialog");
     const addBtn = within(dialog).getByRole("button", {
@@ -312,7 +312,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(saved.allyIds).toContain(88);
 
     fireEvent.click(screen.getByRole("button", { name: /Open Draft/i }));
-    expect(window.location.hash).toBe("#/draft");
+    expect(window.location.pathname).toMatch(/\/draft\/$/);
     expect(
       screen.getByRole("heading", { name: /5v5 Draft Room/i }),
     ).toBeInTheDocument();
@@ -339,7 +339,7 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
 
     render(<App initialBundle={bundle} dataBasePath="./data/web" />);
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
-    fireEvent.click(within(grid).getByRole("button", { name: /Miya/i }));
+    fireEvent.click(within(grid).getByRole("link", { name: /Miya/i }));
 
     // Split pane rendered as <aside>, no Radix <dialog> mounted simultaneously
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

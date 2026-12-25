@@ -6,6 +6,7 @@ import base64
 import gzip
 import hashlib
 import json
+import re
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -20,6 +21,31 @@ RATE_SCALE = 10000
 PICK_SCALE = 100000
 SCORE_SCALE = 100
 ALLOWED_WEB_IMAGE_KINDS: tuple[str, ...] = ("head", "squarehead", "head_big", "portrait")
+
+_FONT_TAG_RE = re.compile(r"</?font\b[^>]*>", re.IGNORECASE)
+_STAT_TOKEN_MAP: dict[str, str] = {
+    "<1005>": "Max HP",
+    "<1020>": "Physical Attack",
+    "<1030>": "Magic Power",
+    "<1060>": "Physical Defense",
+    "<1070>": "Magic Defense",
+    "<1997>": "HP",
+    "<1998>": "Lost HP",
+    "<1999>": "Hybrid Defense",
+}
+
+
+def _format_skill_desc(raw: str) -> str:
+    """Strip Moonton `<font>` markup and expand numeric stat tokens."""
+    if not raw:
+        return ""
+    cleaned = _FONT_TAG_RE.sub("", raw)
+    for token, label in _STAT_TOKEN_MAP.items():
+        if token in cleaned:
+            cleaned = cleaned.replace(token, label)
+    cleaned = re.sub(r"[ \t]+\n", "\n", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 @dataclass(slots=True)
@@ -343,7 +369,7 @@ def _build_hero_details_payload(
                     "name": _clean_str(getattr(row, "skill_name", "")),
                     "cd": _clean_str(getattr(row, "skill_cd", "")),
                     "cost": _clean_str(getattr(row, "skill_cost", "")),
-                    "desc": _clean_str(getattr(row, "skill_desc", "")),
+                    "desc": _format_skill_desc(_clean_str(getattr(row, "skill_desc", ""))),
                     "icon_url": _clean_str(getattr(row, "skill_icon_url", "")),
                     "tags": _split_pipe(getattr(row, "tags", "")),
                 }

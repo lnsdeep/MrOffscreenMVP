@@ -213,7 +213,7 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(openDraftBtn);
-    expect(window.location.hash).toBe("#/draft");
+    expect(window.location.pathname).toMatch(/\/draft\/$/);
     expect(
       screen.getByRole("heading", { name: /5v5 Draft Room/i }),
     ).toBeInTheDocument();

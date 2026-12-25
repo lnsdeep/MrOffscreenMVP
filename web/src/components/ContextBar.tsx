@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { BarChart3, Shield, Swords, Users } from "lucide-react";
+import { resolveAppBasePath } from "../data/loader";
 import type { AppRoute, ContextState, ManifestData } from "../data/types";
+import { routeToRelativePath } from "../state/router";
 import { GITHUB_REPO_URL, GitHubIcon } from "./GitHubIcon";
 
 interface ContextBarProps {
@@ -8,6 +10,7 @@ interface ContextBarProps {
   context: ContextState;
   route: AppRoute;
   draftCount: number;
+  appBasePath?: string;
   onContextChange: (next: ContextState) => void;
   onNavigate: (route: AppRoute) => void;
 }
@@ -96,10 +99,20 @@ export function ContextBar({
   context,
   route,
   draftCount,
+  appBasePath,
   onContextChange,
   onNavigate,
 }: ContextBarProps) {
   const isNarrow = useIsNarrow(479);
+  const baseHref = appBasePath ?? resolveAppBasePath();
+  const makeHref = (id: AppRoute) => `${baseHref}${routeToRelativePath(id)}`;
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(id);
+  };
 
   const rankKeys = [
     ...RANK_ORDER.filter((k) => k in manifest.ranks),
@@ -119,8 +132,8 @@ export function ContextBar({
       <div className="mx-auto flex h-full max-w-[1200px] flex-nowrap items-center justify-between gap-1.5 px-2.5 sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <a
-            href="#/tier-list"
-            onClick={() => onNavigate("tier-list")}
+            href={makeHref("tier-list")}
+            onClick={(e) => handleNavClick(e, "tier-list")}
             className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm sm:text-base font-bold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8]"
           >
             <span className="hidden min-[420px]:inline text-[#FBBF24] mr-1">
@@ -138,9 +151,9 @@ export function ContextBar({
               return (
                 <a
                   key={id}
-                  href={`#/${id}`}
+                  href={makeHref(id)}
                   aria-current={active ? "page" : undefined}
-                  onClick={() => onNavigate(id)}
+                  onClick={(e) => handleNavClick(e, id)}
                   className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 lg:px-3 text-sm font-medium transition-colors ${
                     active
                       ? "bg-[#131A2A] text-[#FBBF24] border border-[#2A3650]"
@@ -196,10 +209,10 @@ export function ContextBar({
           </select>
 
           <a
-            href="#/status"
+            href={makeHref("status")}
             title={freshness.label}
             aria-label={freshness.label}
-            onClick={() => onNavigate("status")}
+            onClick={(e) => handleNavClick(e, "status")}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#2A3650] bg-[#131A2A] px-2 text-xs font-medium text-[#F8FAFC] hover:border-[#38BDF8] whitespace-nowrap"
           >
             <span

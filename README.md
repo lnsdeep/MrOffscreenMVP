@@ -1,10 +1,10 @@
 <div align="center">
 
-# ⚔️ MrOffscreenMVP — MLBB Meta Tier List, Hero Counters & 5v5 Draft Companion
+# ⚔️ MLBB Meta Tier List, Hero Counters & 5v5 Draft Simulator — MrOffscreenMVP
 
-**Official Mobile Legends: Bang Bang (MLBB)** hero statistics turned into calibrated **Meta Tier Lists (`S+` to `D`)**, **133 × 133 Hero Counters & Synergies**, and a **Mobile-First 5v5 Draft Pick Simulator**—powered by automated weekly refreshes, split AI knowledge feeds (`/llms.txt` + `/llm/*.txt`), and GitHub Pages.
+**Official Mobile Legends: Bang Bang (MLBB)** hero statistics turned into calibrated **Meta Tier Lists (`S+` to `D`)**, **Hero Counters & Synergies**, and a **Mobile-First 5v5 Draft Calculator**—powered by automated weekly refreshes, pre-rendered HTTP `200` static HTML hubs, split AI knowledge feeds (`/llms.txt` + `/llm/*.txt`), and GitHub Pages.
 
-[![Live App](https://img.shields.io/badge/Live_App-DraftLab_Web-38BDF8?style=for-the-badge&logo=githubpages&logoColor=white)](https://lnsdeep.github.io/MrOffscreenMVP/)
+[![Mythical Glory+ Tier List](https://img.shields.io/badge/MLBB_Meta_Tier_List-Glory%2B-38BDF8?style=for-the-badge&logo=githubpages&logoColor=white)](https://lnsdeep.github.io/MrOffscreenMVP/)
 [![CI](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/ci.yml)
 [![Weekly Refresh](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/weekly_refresh.yml?branch=main&style=for-the-badge&label=Weekly_Refresh)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/weekly_refresh.yml)
 [![Deploy Pages](https://img.shields.io/github/actions/workflow/status/lnsdeep/MrOffscreenMVP/deploy_pages.yml?branch=main&style=for-the-badge&label=Pages_Deploy)](https://github.com/lnsdeep/MrOffscreenMVP/actions/workflows/deploy_pages.yml)
@@ -13,13 +13,13 @@
 ![React + Vite + TS](https://img.shields.io/badge/React_%2B_Vite_%2B_TS-SPA-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Mobile_First-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
-[🌐 **Open Live Web App**](https://lnsdeep.github.io/MrOffscreenMVP/) · [⚡ **Features**](#-what-this-project-does-at-a-glance) · [🧭 **Architecture**](#-how-everything-fits-together) · [📊 **Explore Data**](#-explore-the-data-without-running-code) · [🤖 **Agent Team**](#-meet-the-ai-agent-team) · [💻 **Developer Guide**](#developer-guide-local-setup-cli-commands--automated-workflows-click-to-expand)
+[🏆 **Mythical Glory+ Meta Tier List**](https://lnsdeep.github.io/MrOffscreenMVP/) · [🛣️ **EXP Lane**](https://lnsdeep.github.io/MrOffscreenMVP/tier-list/exp-lane/) · [💰 **Gold Lane**](https://lnsdeep.github.io/MrOffscreenMVP/tier-list/gold-lane/) · [⚔️ **5v5 Draft Calculator**](https://lnsdeep.github.io/MrOffscreenMVP/draft/) · [🔍 **Hero Counters Directory**](https://lnsdeep.github.io/MrOffscreenMVP/heroes/) · [📊 **Epic vs Glory+**](https://lnsdeep.github.io/MrOffscreenMVP/tier-list/epic/)
 
 </div>
 
 > [!TIP]
 > **New here? You don't need to read or write code to explore this project.**  
-> Launch the **[Live Web App](https://lnsdeep.github.io/MrOffscreenMVP/)** on mobile or desktop, or browse the readable hero portraits, tier lists, matchup tables, and plans directly in `data/`, `assets/`, and `.agents/team/`.
+> Explore the **[Mythical Glory+ Meta Tier List](https://lnsdeep.github.io/MrOffscreenMVP/)**, **[5v5 MLBB Draft Calculator](https://lnsdeep.github.io/MrOffscreenMVP/draft/)**, or **[Hero Counters & Synergies Directory](https://lnsdeep.github.io/MrOffscreenMVP/heroes/)** on mobile or desktop, or browse the readable hero portraits, tier lists, matchup tables, and plans directly in `data/`, `assets/`, and `.agents/team/`.
 
 ---
 
@@ -43,11 +43,11 @@
 
 1. **📥 Automated Data Pipeline (`src/mlbb_ds/`)**: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
 2. **🧠 Analytics & Compact Web Export**: Computes Empirical Bayes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, and 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), exporting deterministic `< 200 KB` gzipped browser bundles in [`data/web/`](data/web/) via `mlbb-ds export-web`.
-3. **🌐 DraftLab Web App ([Live App](https://lnsdeep.github.io/MrOffscreenMVP/))**: A mobile-first (`360px`–`390px` primary, desktop-enhanced) React + Vite + TypeScript SPA in [`web/`](web/) with 4 views:
-   - **`#/tier-list` — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, Rank Delta comparisons, and quick `[+ Draft]` actions.
-   - **`#/draft` — 5v5 Draft Room**: 10-slot flex-lane board, rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), keyboard-safe top-anchored Hero Picker, live Win Probability Gauge, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges.
-   - **`#/heroes` — Hero & Matchup Explorer**: 133-hero grid, lazy-loaded skills & combos, kit ratings, and Top 10 Counters / Countered-By / Synergies.
-   - **`#/status` — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, manual refresh trigger, and **View on GitHub** repository link (`llms.txt` discovery also served at `/llms.txt`).
+3. **🌐 DraftLab Web App ([Mythical Glory+ Tier List](https://lnsdeep.github.io/MrOffscreenMVP/))**: A mobile-first (`360px`–`390px` primary, desktop-enhanced) React + Vite + TypeScript SPA in [`web/`](web/) backed by **pre-rendered `HTTP 200` static HTML hubs** (`base: "./"` dual-mount safe via `<meta name="app-base">`) and clean path routing (with legacy `#/` hash redirects):
+   - **`/` (plus `/tier-list/{lane}-lane/` & `/tier-list/{rank}/`) — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, Rank Delta comparisons, and quick `[+ Draft]` actions.
+   - **`/draft/` — 5v5 Draft Calculator & Room**: 10-slot flex-lane board, rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), keyboard-safe top-anchored Hero Picker, live Win Probability Gauge, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges.
+   - **`/heroes/` (plus quality-gated `/heroes/<slug>/`) — Hero & Matchup Explorer**: Complete hero grid with crawlable `<a href>` links, lazy-loaded clean skills & combos, kit ratings, **Direct Lane Counters** vs **Teamwide Threats**, and draft-valid synergies.
+   - **`/status/` (`noindex, follow`) — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, manual refresh trigger, and **View on GitHub** repository link (`llms.txt` discovery also served at `/llms.txt`).
 
 ---
 

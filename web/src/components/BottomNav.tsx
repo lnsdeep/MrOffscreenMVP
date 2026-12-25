@@ -1,9 +1,12 @@
 import { BarChart3, Shield, Swords, Users } from "lucide-react";
+import { resolveAppBasePath } from "../data/loader";
 import type { AppRoute } from "../data/types";
+import { routeToRelativePath } from "../state/router";
 
 interface BottomNavProps {
   route: AppRoute;
   draftCount: number;
+  appBasePath?: string;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -18,7 +21,13 @@ const ITEMS: ReadonlyArray<{
   { id: "status", label: "Trust", Icon: Shield },
 ];
 
-export function BottomNav({ route, draftCount, onNavigate }: BottomNavProps) {
+export function BottomNav({
+  route,
+  draftCount,
+  appBasePath,
+  onNavigate,
+}: BottomNavProps) {
+  const baseHref = appBasePath ?? resolveAppBasePath();
   return (
     <nav
       aria-label="Primary"
@@ -30,9 +39,15 @@ export function BottomNav({ route, draftCount, onNavigate }: BottomNavProps) {
           return (
             <a
               key={id}
-              href={`#/${id}`}
+              href={`${baseHref}${routeToRelativePath(id)}`}
               aria-current={active ? "page" : undefined}
-              onClick={() => onNavigate(id)}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                onNavigate(id);
+              }}
               className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors ${
                 active
                   ? "text-[#FBBF24]"

@@ -340,3 +340,10 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 | **UI/UX Designer** | `360px`–`390px` zero-overflow layout, `>= 44×44px` touch targets, `dvh` sheets, `squarehead`→`head` priority, WCAG AA | `Approved` | **2026-12-02 (`F5-S1-T5`)**: Pre-QA Playwright audit across `360×800`, `390×844`, `1280×800`, subpath `/MrOffscreenMVP/`, lazy `hero_details`, offline SVG fallbacks, `Escape` focus restore, and WCAG AA tokens (`18.3:1`) approved |
 | **Front-End Developer** | Tailwind/Radix implementation feasibility (`Popover` slot actions, `grid-cols-4`, `dvh`, `localStorage` `try/catch`) | `Done` | **2026-12-02**: All 4 tabs (`F4-S1`–`F4-S4`) built, `48/48` Vitest tests & `tsc --noEmit` passing |
 | **Business Analyst & QA** | Alignment with `BACKLOG.md` `F2-S3`, `F3-S1`, `F4-S0`..`F4-S4`, `F5-S1..S2` Acceptance Criteria & 5-layer release gate | `Approved` | **2026-12-02 (`F5-S2`)**: `56/56` Playwright cells + deep E2E + docs continuity verified; `F4-S0`..`F5-S2` `Done` and `APPROVED` in `QA_GATE.md` |
+
+
+## Organic Search UX & Accessibility Updates (`2026-12-25`, Implemented & QA Approved)
+- Added compact single-line semantic `<h1>` in `TierListView.tsx` matching the active rank/lane intent without pushing cards below the fold on `360×800`.
+- Converted hero grid cards and Top 10 matchup rows in `HeroesView.tsx` and nav items in `ContextBar.tsx` / `BottomNav.tsx` to real `<a href>` links with `preventDefault()` SPA interception for crawlability and instant client transitions.
+- Split **Countered By** in `HeroesView.tsx` into **Direct Lane Counters** vs **Teamwide Threats (Cross-Lane)** to match pre-rendered HTML and `/llm/*.txt`.
+- Added collapsible below-the-fold methodology `<details>` above `<footer>` in `App.tsx`, and wrapped pre-rendered fallback tables in `overflow-x:auto` for zero horizontal overflow on `360×800`.

@@ -249,21 +249,30 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
       "Top 5 Meta Heroes by Lane",
     );
 
-    // Verify lane & role counter files contain counters, countered-by & synergies
+    // Verify lane & role counter files contain direct lane counters, threats & draft-valid synergies
     expect(llmSplitFiles["../../public/llm/counters-exp.txt"]).toContain(
-      "Strong Counters (Best vs)",
+      "Direct Lane Counters (Best vs)",
     );
     expect(llmSplitFiles["../../public/llm/counters-mage.txt"]).toContain(
-      "Countered By (Weak vs)",
+      "Direct Lane Threats (Weak vs)",
     );
     expect(llmSplitFiles["../../public/llm/counters-mage.txt"]).toContain(
-      "Best Ally Synergies",
+      "Draft-Valid Synergies",
+    );
+    expect(llmSplitFiles["../../public/llm/counters-exp.txt"]).toContain(
+      "Deep Matchups (glory:7)",
+    );
+    expect(llmSplitFiles["../../public/llm/counters-mage.txt"]).not.toContain(
+      "Kit Model Est.",
     );
 
     // robots.txt & sitemap.xml
     expect(robotsTxtRaw).toContain("Sitemap: https://lnsdeep.github.io/MrOffscreenMVP/sitemap.xml");
     expect(sitemapXmlRaw).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
     expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/</loc>");
+    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/draft/</loc>");
+    expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/heroes/</loc>");
+    expect(sitemapXmlRaw).not.toContain("/status/");
     expect(sitemapXmlRaw).not.toContain(".min.json");
   });
 

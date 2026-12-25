@@ -9,7 +9,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search, SlidersHorizontal } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AddToDraftPopover } from "../components/AddToDraftPopover";
 import { HeroAvatar } from "../components/HeroAvatar";
 import { LaneIcon } from "../components/LaneIcon";
@@ -50,6 +50,7 @@ interface TierListViewProps {
   bundle: BootBundle;
   context: ContextState;
   draft: DraftState;
+  initialLane?: LaneSlug | null;
   onAddToDraft: (
     heroId: number,
     target: DraftInsertTarget,
@@ -111,11 +112,18 @@ export function TierListView({
   bundle,
   context,
   draft,
+  initialLane = null,
   onAddToDraft,
   onNavigate,
 }: TierListViewProps) {
   const [search, setSearch] = useState("");
-  const [lane, setLane] = useState<LaneSlug | "all">("all");
+  const [lane, setLane] = useState<LaneSlug | "all">(initialLane ?? "all");
+
+  useEffect(() => {
+    if (initialLane !== null && initialLane !== undefined) {
+      setLane(initialLane);
+    }
+  }, [initialLane]);
   const [role, setRole] = useState<string>("all");
   const [normalizeByRole, setNormalizeByRole] = useState(false);
   const [compareMode, setCompareMode] = useState<CompareMode>("off");
@@ -423,9 +431,24 @@ export function TierListView({
     bundle.manifest.rank_labels[context.rank] ?? context.rank
   } · ${bundle.manifest.timeframes[String(context.days)] ?? `${context.days}d`}`;
 
+  const activeRankTitle =
+    bundle.manifest.rank_labels[context.rank] ?? context.rank;
+  const headingText =
+    lane === "all"
+      ? `MLBB ${activeRankTitle} Meta Tier List`
+      : `MLBB ${getLaneLabel(lane, false)} Tier List — ${activeRankTitle}`;
+
   return (
     <Tooltip.Provider delayDuration={180}>
       <section aria-label="Meta Tier List" className="space-y-3">
+        <div className="flex items-baseline justify-between gap-2 px-0.5">
+          <h1 className="truncate text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
+            {headingText}
+          </h1>
+          <span className="hidden sm:inline shrink-0 text-xs text-[#94A3B8]">
+            {contextSubtitle}
+          </span>
+        </div>
         {/* Non-sticky filters so 4-5 cards fit above the fold on 360x800 */}
         <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5 sm:p-3">
           {/* Row 1: Search + Delta */}
