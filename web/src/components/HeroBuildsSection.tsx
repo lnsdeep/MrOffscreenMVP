@@ -131,18 +131,37 @@ export function TalentIcon({
   );
 }
 
+export function normalizeBlessingLabel(raw: string | undefined | null): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+    const m = trimmed.match(/['"]name['"]\s*:\s*['"]([^'"]+)['"]/);
+    return m ? m[1].trim() : "";
+  }
+  return trimmed;
+}
+
+export function getBlessingKind(name: string): "Jungle" | "Roam" {
+  return name.toLowerCase().includes("retribution") ? "Jungle" : "Roam";
+}
+
 function ItemPopoverButton({
   item,
   appBasePath,
   showName = false,
   isCore = false,
+  blessingName = "",
 }: {
   item: BuildItemRef;
   appBasePath: string;
   showName?: boolean;
   isCore?: boolean;
+  blessingName?: string;
 }) {
   const isExclusive = item.status === "hero_exclusive";
+  const cleanBlessing = normalizeBlessingLabel(blessingName);
+  const blessingKind = cleanBlessing ? getBlessingKind(cleanBlessing) : null;
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
@@ -178,7 +197,7 @@ function ItemPopoverButton({
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-[#94A3B8]">
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#94A3B8]">
                 {item.gold !== null && (
                   <span className="font-mono-nums font-semibold text-[#FBBF24]">
                     {item.gold.toLocaleString("en-US")}g
@@ -191,6 +210,19 @@ function ItemPopoverButton({
                   </span>
                 )}
               </div>
+              {cleanBlessing && blessingKind && (
+                <div className="mt-1">
+                  <span
+                    className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[9px] font-semibold leading-none ${
+                      blessingKind === "Jungle"
+                        ? "border-[#38BDF8]/40 bg-[#0C4A6E]/40 text-[#BAE6FD]"
+                        : "border-[#34D399]/40 bg-[#064E3B]/40 text-[#A7F3D0]"
+                    }`}
+                  >
+                    {blessingKind} · {cleanBlessing}
+                  </span>
+                </div>
+              )}
             </div>
           )}
         </button>
@@ -226,6 +258,17 @@ function ItemPopoverButton({
               </div>
             </div>
           </div>
+          {cleanBlessing && blessingKind && (
+            <div
+              className={`rounded-lg border px-2 py-1 text-[11px] font-semibold ${
+                blessingKind === "Jungle"
+                  ? "border-[#38BDF8]/40 bg-[#0C4A6E]/30 text-[#BAE6FD]"
+                  : "border-[#34D399]/40 bg-[#064E3B]/30 text-[#A7F3D0]"
+              }`}
+            >
+              Recommended {blessingKind} Blessing: {cleanBlessing}
+            </div>
+          )}
           {item.stats && (
             <p className="whitespace-pre-line font-mono-nums text-[11px] leading-relaxed text-[#38BDF8]">
               {item.stats}
@@ -544,6 +587,8 @@ export function HeroBuildsSection({
         const talents = activeFull.talents
           .map((tid) => builds.talents[tid])
           .filter((t): t is BuildTalentRef => Boolean(t));
+        const bootIndex = items.findIndex((it) => it.cat === "Movement");
+        const bootBlessing = normalizeBlessingLabel(activeFull.blessing);
         const fullQuery = buildQueryFromFull(activeFull);
 
         return (
@@ -599,11 +644,6 @@ export function HeroBuildsSection({
                       {spell.cd !== null && (
                         <span className="font-mono-nums rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] font-semibold text-[#38BDF8]">
                           CD {spell.cd}s
-                        </span>
-                      )}
-                      {activeFull.blessing && (
-                        <span className="rounded border border-[#FBBF24]/40 bg-[#78350F]/30 px-1.5 py-0.5 text-[10px] font-semibold text-[#FEF3C7]">
-                          Blessing: {activeFull.blessing}
                         </span>
                       )}
                     </div>
@@ -705,6 +745,7 @@ export function HeroBuildsSection({
                     appBasePath={appBasePath}
                     showName
                     isCore={coreSet.has(item.id)}
+                    blessingName={idx === bootIndex ? bootBlessing : ""}
                   />
                 ))}
               </div>
@@ -754,6 +795,11 @@ export function HeroBuildsSection({
                           </span>
                         )}
                       </div>
+                      {idx === bootIndex && bootBlessing && (
+                        <p className="text-[10px] font-semibold text-[#A7F3D0]">
+                          Recommended {getBlessingKind(bootBlessing)} Blessing: {bootBlessing}
+                        </p>
+                      )}
                       {item.stats && (
                         <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
                           {item.stats.split(/\r?\n/).join(" · ")}
@@ -779,13 +825,58 @@ export function HeroBuildsSection({
                 </h4>
                 <div className="space-y-2">
                   {activeFull.flex.map((fx, idx) => {
-                    const swapItem = builds.items[String(fx.item_id)];
+                    if (fx.kind === "blessing" && fx.name) {
+                      const bKind = getBlessingKind(fx.name);
+                      return (
+                        <div
+                          key={`fx-bl-${idx}-${fx.name}`}
+                          className="flex items-start gap-2.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border text-[10px] font-bold ${
+                              bKind === "Jungle"
+                                ? "border-[#38BDF8]/40 bg-[#0C4A6E]/30 text-[#BAE6FD]"
+                                : "border-[#34D399]/40 bg-[#064E3B]/30 text-[#A7F3D0]"
+                            }`}
+                          >
+                            <Sparkles className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-xs font-bold text-[#F8FAFC]">
+                                  {fx.name}
+                                </span>
+                                <span className="rounded bg-[#1B2438] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#CBD5E1]">
+                                  {bKind} Blessing
+                                </span>
+                              </div>
+                              {fx.replace_name && (
+                                <span className="rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] text-[#CBD5E1]">
+                                  Replaces {fx.replace_name}
+                                </span>
+                              )}
+                            </div>
+                            {fx.trigger && (
+                              <p className="text-[11px] leading-snug text-[#94A3B8]">
+                                {fx.trigger}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    }
+                    const swapItem =
+                      fx.item_id !== undefined ? builds.items[String(fx.item_id)] : undefined;
                     const repItem =
-                      fx.replace_id !== null ? builds.items[String(fx.replace_id)] : undefined;
-                    if (!swapItem) return null;
+                      fx.replace_id !== null && fx.replace_id !== undefined
+                        ? builds.items[String(fx.replace_id)]
+                        : undefined;
+                    if (!swapItem || fx.item_id === undefined) return null;
                     const swapQuery = buildQueryFromFull(activeFull, {
                       itemId: fx.item_id,
-                      replaceId: fx.replace_id,
+                      replaceId: fx.replace_id ?? null,
                     });
                     return (
                       <div

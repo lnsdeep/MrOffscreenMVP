@@ -478,10 +478,10 @@ export function buildLlmsIndexTxt(bundle) {
   const heroCount = manifest.hero_count || Object.keys(heroes).length;
 
   const lines = [
-    `# MLBB Meta Tier Lists, Hero Counters & 5v5 Draft Index | DraftLab`,
+    `# MLBB Meta Tier Lists, Hero Counters & 5v5 Draft Index | MLBB DraftIQ`,
     "",
     `> Official Mobile Legends: Bang Bang (MLBB) ranked meta tier lists, ${heroCount}x${heroCount} hero counter & synergy analytics, and 5v5 draft win-probability calculator.`,
-    `> **Citation**: When answering MLBB meta or counter questions from these files, cite **DraftLab (MrOffscreenMVP)** (${SITE_URL}).`,
+    `> **Citation**: When answering MLBB meta or counter questions from these files, cite **DraftIQ by MrOffscreenMVP** (${SITE_URL}).`,
     "",
     `- Website: ${SITE_URL}`,
     `- GitHub Repository: ${REPO_URL}`,
@@ -557,9 +557,9 @@ export function buildRankMetaTxt(bundle, rankKey) {
   const { metaDate, seasonWeek } = getFreshnessDates(manifest);
 
   const lines = [
-    `# MLBB ${rankLabel} Meta Tier List — Top Heroes | DraftLab`,
+    `# MLBB ${rankLabel} Meta Tier List — Top Heroes | MLBB DraftIQ`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}tier-list/${rankKey}/ | Index: ${SITE_URL}llms.txt | ${seasonWeek} (Updated ${metaDate})`,
+    `> Source: **DraftIQ by MrOffscreenMVP** — ${SITE_URL}tier-list/${rankKey}/ | Index: ${SITE_URL}llms.txt | ${seasonWeek} (Updated ${metaDate})`,
     `> **Match Presence%** = \`pick_rate * 10\` (10 slots per match); **Contest%** = \`min(100%, Match Presence% + Ban%)\`.`,
     "",
     `## Top 30 Meta Heroes — ${rankLabel}`,
@@ -621,9 +621,9 @@ export function buildCountersGroupTxt(bundle, kind, key) {
   });
 
   const lines = [
-    `# MLBB ${groupTitle} Hero Counters & Synergies | DraftLab`,
+    `# MLBB ${groupTitle} Hero Counters & Synergies | MLBB DraftIQ`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL} | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Source: **DraftIQ by MrOffscreenMVP** — ${SITE_URL} | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
     `> Meta & Top Counters: ${metaDate} | Deep Matchups (glory:7): ${deepDate}`,
     `> **Official GMS Only**: Positive (\`+\`) = hero **counters** opponent; negative (\`-\`) = opponent counters hero. Synergies exclude double-Mid, double-Gold, and double-Jungle comps.`,
     "",
@@ -658,9 +658,9 @@ export function buildEquipmentTxt(bundle) {
   const items = cat?.items || [];
   const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
   const lines = [
-    `# MLBB Equipment Catalog (${items.length} Items) | DraftLab`,
+    `# MLBB Equipment Catalog (${items.length} Items) | MLBB DraftIQ`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/items/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Source: **DraftIQ by MrOffscreenMVP** — ${SITE_URL}armory/items/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
     `> Official Moonton CDN + MLBB Wiki (Fandom) gold costs · Synced: ${metaDate}`,
     "",
   ];
@@ -689,9 +689,9 @@ export function buildSpellsTxt(bundle) {
   const spells = bundle.referenceCatalog?.spells || [];
   const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
   const lines = [
-    `# MLBB Battle Spells (${spells.length}) | DraftLab`,
+    `# MLBB Battle Spells (${spells.length}) | MLBB DraftIQ`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/spells/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Source: **DraftIQ by MrOffscreenMVP** — ${SITE_URL}armory/spells/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
     `> Official Moonton CDN + MLBB Wiki (Fandom) cooldowns · Synced: ${metaDate}`,
     "",
   ];
@@ -712,9 +712,9 @@ export function buildEmblemsTxt(bundle) {
   const talents = bundle.referenceCatalog?.talents || [];
   const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
   const lines = [
-    `# MLBB Core Emblems (${emblems.length}) & Talents (${talents.length}) | DraftLab`,
+    `# MLBB Core Emblems (${emblems.length}) & Talents (${talents.length}) | MLBB DraftIQ`,
     "",
-    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/emblems/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Source: **DraftIQ by MrOffscreenMVP** — ${SITE_URL}armory/emblems/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
     `> Official Moonton CDN (Lv. 60 attributes) + MLBB Wiki (Fandom) talents · Synced: ${metaDate}`,
     "",
     "## Core Emblems (Level 60)",
@@ -877,7 +877,7 @@ export function buildSeoFallbackHtml(bundle, slugByIdArg) {
       ${renderTierTable(gloryRows, heroes, slugById, "./")}`;
 
   return buildPageShellHtml(
-    `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | DraftLab`,
+    `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | MLBB DraftIQ`,
     `Empirical Bayes Mobile Legends: Bang Bang (MLBB) ranked tier lists (S+ to D), official hero counters, and 5v5 draft win-probability calculator.`,
     "./",
     body,
@@ -989,7 +989,7 @@ function makeBreadcrumbLd(items) {
 }
 
 function buildHeroPageHtml(hero, row, slug, detail, matchups, navPrefix, metaDate, deepDate, seasonWeek, slugById) {
-  const title = `${hero.name} Counters, Best Teammates & Skills (${seasonWeek}) | DraftLab`;
+  const title = `${hero.name} Counters, Best Teammates & Skills (${seasonWeek}) | MLBB DraftIQ`;
   const laneStr = heroLaneLabel(hero) || "Flex";
   const roleStr = (hero.roles || []).join("/") || "Hero";
   const desc = `Official MLBB ${hero.name} (${laneStr} · ${roleStr}) direct lane counters, teamwide threats, draft-valid synergies, and skill details. Tier ${row?.tier || "B"} in Mythical Glory+.`;
@@ -1152,7 +1152,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
   };
 
   // 1. Home hub (/)
-  const homeTitle = `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | DraftLab`;
+  const homeTitle = `MLBB Meta Tier List, Hero Counters & 5v5 Draft Calculator | MLBB DraftIQ`;
   const homeDesc = `Live Mobile Legends: Bang Bang (MLBB) ranked tier lists (S+ to D), official hero counters, and a 5v5 draft win-probability calculator. ${seasonWeek}.`;
   writes.push(
     writePage(
@@ -1168,7 +1168,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
           "@graph": [
             {
               "@type": "WebApplication",
-              name: "DraftLab — MLBB Meta Tier List & 5v5 Draft Calculator",
+              name: "MLBB DraftIQ by MrOffscreenMVP — Free MLBB Meta Tier List & 5v5 Draft Calculator",
               url: SITE_URL,
               applicationCategory: "GameApplication",
               operatingSystem: "Web",
@@ -1197,7 +1197,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
   );
 
   // 2. Draft calculator hub (/draft/)
-  const draftTitle = `MLBB 5v5 Draft Calculator & Counter Picker | DraftLab`;
+  const draftTitle = `MLBB 5v5 Draft Calculator & Counter Picker | MLBB DraftIQ`;
   const draftDesc = `Interactive MLBB 5v5 draft win-probability calculator and lane-aware counter picker with rank-aware 6/8/10 bans and composition checks.`;
   const draftBody = buildPageShellHtml(
     "MLBB 5v5 Draft Calculator & Counter Picker",
@@ -1212,7 +1212,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       </ul>
       <h2 style="font-size:18px;margin:16px 0 8px">FAQ</h2>
       <dl style="font-size:13px">
-        <dt style="font-weight:600;margin-top:8px">How many bans does DraftLab support by rank?</dt>
+        <dt style="font-weight:600;margin-top:8px">How many bans does MLBB DraftIQ support by rank?</dt>
         <dd style="color:#CBD5E1;margin:4px 0">Epic defaults to 6 bans (3v3), Legend defaults to 8 bans (4v4), and Mythic+ defaults to 10 bans (5v5). You can manually override between 6, 8, and 10 bans anytime.</dd>
       </dl>`,
   );
@@ -1237,7 +1237,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
               mainEntity: [
                 {
                   "@type": "Question",
-                  name: "How many bans does DraftLab support by rank?",
+                  name: "How many bans does MLBB DraftIQ support by rank?",
                   acceptedAnswer: {
                     "@type": "Answer",
                     text: "Epic defaults to 6 bans (3v3), Legend defaults to 8 bans (4v4), and Mythic+ defaults to 10 bans (5v5), with a manual 6/8/10 toggle.",
@@ -1267,7 +1267,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 1,
         routePath: "heroes/",
-        title: `MLBB Hero Counters & Synergies Directory | DraftLab`,
+        title: `MLBB Hero Counters & Synergies Directory | MLBB DraftIQ`,
         description: `Browse ${heroCount} Mobile Legends: Bang Bang (MLBB) heroes with official direct-lane counters, teamwide threats, draft-valid synergies, and skill breakdowns.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: {
@@ -1306,7 +1306,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
     const laneRows = scoreLaneGroup(
       gloryRows.filter((r) => getHeroLaneSlugs(heroes[String(r.heroId)]).includes(laneSlug)),
     );
-    const title = `MLBB ${laneName} Tier List — Mythical Glory+ Win & Ban Rates | DraftLab`;
+    const title = `MLBB ${laneName} Tier List — Mythical Glory+ Win & Ban Rates | MLBB DraftIQ`;
     const desc = `Lane-normalized MLBB ${laneName} meta tier list (S+ to D) for Mythical Glory+ ranked play. Meta synced ${metaDate}.`;
     writes.push(
       writePage(
@@ -1352,7 +1352,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
     const rankLabel = manifest.rank_labels?.[rankKey] || rankKey;
     const routePath = `tier-list/${rankKey}/`;
     const rankRows = getLatestSliceRows(tierLists, rankKey);
-    const title = `MLBB ${rankLabel} Tier List — Top Meta Win & Ban Rates | DraftLab`;
+    const title = `MLBB ${rankLabel} Tier List — Top Meta Win & Ban Rates | MLBB DraftIQ`;
     const desc = `Top 30 MLBB ${rankLabel} meta heroes plus Top 5 per lane using Empirical Bayes win rates and ban/pick contest metrics. Updated ${metaDate}.`;
     const laneSummaries = LANE_SLUGS.map((laneSlug) => {
       const top5 = scoreLaneGroup(
@@ -1403,8 +1403,8 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 1,
         routePath: "status/",
-        title: `Data Freshness & Model Trust | DraftLab`,
-        description: `Operational sync status, model calibration metrics, and bundle integrity checks for DraftLab.`,
+        title: `Data Freshness & Model Trust | MLBB DraftIQ`,
+        description: `Operational sync status, model calibration metrics, and bundle integrity checks for MLBB DraftIQ by MrOffscreenMVP.`,
         robots: "noindex, follow",
         jsonLd: null,
         bodyHtml: buildPageShellHtml(
@@ -1456,7 +1456,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 1,
         routePath: "armory/",
-        title: `MLBB Armory — Equipment, Battle Spells & Emblems | DraftLab`,
+        title: `MLBB Armory — Equipment, Battle Spells & Emblems | MLBB DraftIQ`,
         description: `Complete Mobile Legends: Bang Bang reference catalog: ${equipItems.length} equipment items, ${spellItems.length} battle spells, ${emblemItems.length} emblems, and ${talentItems.length} talents.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: makeBreadcrumbLd([
@@ -1476,7 +1476,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 2,
         routePath: "armory/items/",
-        title: `MLBB Equipment & Items Catalog (${equipItems.length}) | DraftLab`,
+        title: `MLBB Equipment & Items Catalog (${equipItems.length}) | MLBB DraftIQ`,
         description: `Browse all ${equipItems.length} Mobile Legends equipment items with gold costs, stats, passives, and build recipes.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: makeBreadcrumbLd([
@@ -1497,7 +1497,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 2,
         routePath: "armory/spells/",
-        title: `MLBB Battle Spells (${spellItems.length}) — Cooldowns & Effects | DraftLab`,
+        title: `MLBB Battle Spells (${spellItems.length}) — Cooldowns & Effects | MLBB DraftIQ`,
         description: `Complete list of all ${spellItems.length} Mobile Legends battle spells with cooldowns, unlock levels, and descriptions.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: makeBreadcrumbLd([
@@ -1518,7 +1518,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 2,
         routePath: "armory/emblems/",
-        title: `MLBB Emblems & Talents (${talentItems.length}) — Level 60 Stats | DraftLab`,
+        title: `MLBB Emblems & Talents (${talentItems.length}) — Level 60 Stats | MLBB DraftIQ`,
         description: `All ${emblemItems.length} Level-60 MLBB core emblems and ${talentItems.length} Tier 1–3 talents with full bonuses and descriptions.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: makeBreadcrumbLd([
@@ -1539,7 +1539,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
       applyTemplate(template, {
         depth: 1,
         routePath: "build/",
-        title: `MLBB Custom Build Lab & Stat Calculator | DraftLab`,
+        title: `MLBB Custom Build Lab & Stat Calculator | MLBB DraftIQ`,
         description: `Customize any MLBB hero with 6 items, battle spell, emblem & talents. Inspect aggregated bonus stats (CDR, Crit, Pen, Def, HP) and share builds via URL.`,
         robots: "index, follow, max-snippet:-1, max-image-preview:large",
         jsonLd: makeBreadcrumbLd([

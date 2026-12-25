@@ -1,7 +1,7 @@
-# MrOffscreenMVP — Technical Architecture & Feature Split-Up Blueprint
+# MrOffscreenMVP — Technical Architecture Blueprint (`MLBB DraftIQ`)
 
 **Author**: Technical Architect  
-**Status**: Active Blueprint (Batches 1–5 Done & `APPROVED` in `QA_GATE.md`)  
+**Status**: Active Blueprint (`F1`–`F10` Done & `APPROVED` in `QA_GATE.md`; `MLBB DraftIQ by MrOffscreenMVP` rebrand + clean boot blessings attached to Movement boots)  
 **Target Delivery**:
 1. Optimized **Weekly Automated + Customized On-Demand** GitHub Actions data refresh & analytics pipeline (`weekly_refresh.yml`, `sync_images.yml`, `seasonal_static_sync.yml` with `repo-data-write` concurrency).
 2. Fast, **mobile-first (`360px`–`390px` primary, `1280px+` desktop bonus)** GitHub Pages Static Web Application (`web/`) consuming compact web-optimized data bundles (`< 200 KB` gz boot) and `assets/heroes/`.

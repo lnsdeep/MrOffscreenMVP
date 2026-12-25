@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 from datetime import UTC, datetime
@@ -18,6 +19,20 @@ _BR_TAG_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _TOKEN_RE = re.compile(r"<#[^>]+>")
 _WIKI_LINK_RE = re.compile(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]")
 _EMPTY_PASSIVE_RE = re.compile(r"^\s*:\s*$")
+_LIVE_CURRENT_COUNTER_RE = re.compile(r"\s*\(Current:\s*\)", re.IGNORECASE)
+
+# Known Roam & Jungle boot blessing names (never standalone shop items).
+_BOOT_BLESSING_NAMES: frozenset[str] = frozenset(
+    {
+        "conceal",
+        "encourage",
+        "favor",
+        "dire hit",
+        "ice retribution",
+        "flame retribution",
+        "bloody retribution",
+    }
+)
 
 # Known Moonton <-> Fandom equipment naming differences (normalized keys).
 _EQUIPMENT_NAME_ALIASES: dict[str, str] = {
@@ -48,6 +63,30 @@ _RANK_ID_TO_TIER: dict[str, str] = {
 }
 
 
+def extract_blessing_name(raw: Any) -> str:
+    """Return a clean human-readable boot blessing name, never a JSON/dict repr."""
+    if raw is None:
+        return ""
+    if isinstance(raw, dict):
+        return str(raw.get("name") or "").strip()
+    text = str(raw).strip()
+    if not text or text.lower() in ("none", "null", "nan"):
+        return ""
+    if text.startswith("{") and text.endswith("}"):
+        parsed: Any = None
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            try:
+                parsed = ast.literal_eval(text)
+            except (ValueError, SyntaxError):
+                parsed = None
+        if isinstance(parsed, dict):
+            return str(parsed.get("name") or "").strip()
+        return ""
+    return text
+
+
 def clean_moonton_markup(raw: str) -> str:
     """Strip Moonton HTML/font/placeholder tags and normalize whitespace."""
     if not raw:
@@ -55,9 +94,14 @@ def clean_moonton_markup(raw: str) -> str:
     text = _BR_TAG_RE.sub("\n", str(raw))
     text = _FONT_TAG_RE.sub("", text)
     text = _TOKEN_RE.sub("", text)
-    lines = [line.strip() for line in text.splitlines()]
-    kept = [line for line in lines if line and not _EMPTY_PASSIVE_RE.match(line)]
-    return "\n".join(kept).strip()
+    text = _LIVE_CURRENT_COUNTER_RE.sub("", text)
+    cleaned_lines: list[str] = []
+    for raw_line in text.splitlines():
+        line = re.sub(r"[ \t]{2,}", " ", raw_line).strip()
+        line = re.sub(r" +([.,;:!?])", r"\1", line)
+        if line and not _EMPTY_PASSIVE_RE.match(line):
+            cleaned_lines.append(line)
+    return "\n".join(cleaned_lines).strip()
 
 
 def _normalize_name(name: str) -> str:
@@ -1001,16 +1045,26 @@ def _build_hero_full_builds_table(
                 if swap_id is None and _normalize_name(swap_name) == "lantern of hope":
                     swap_id = 10001
                 rep_id = _resolve_equip_id_by_name(rep_name, equip_by_norm, equip_by_compact)
-                if swap_name and swap_id is None:
-                    unmapped_items.add(swap_name)
+                trigger = str(fx.get("trigger") or "").strip()
                 if swap_id is not None:
                     flex_out.append(
                         {
                             "item_id": swap_id,
                             "replace_id": rep_id,
-                            "trigger": str(fx.get("trigger") or "").strip(),
+                            "trigger": trigger,
                         }
                     )
+                elif _normalize_name(swap_name) in _BOOT_BLESSING_NAMES:
+                    flex_out.append(
+                        {
+                            "kind": "blessing",
+                            "name": swap_name,
+                            "replace_name": rep_name,
+                            "trigger": trigger,
+                        }
+                    )
+                elif swap_name:
+                    unmapped_items.add(swap_name)
 
             rows.append(
                 {
@@ -1023,7 +1077,7 @@ def _build_hero_full_builds_table(
                     "item_ids": "|".join(item_ids),
                     "core_item_ids": "|".join(core_ids),
                     "spell_id": spell_id,
-                    "blessing": str(b.get("blessing") or "").strip(),
+                    "blessing": extract_blessing_name(b.get("blessing")),
                     "emblem_id": emblem_id,
                     "talent_ids": "|".join(talent_ids),
                     "flex_items_json": json.dumps(

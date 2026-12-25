@@ -566,7 +566,7 @@ export function BuildLabView({
                   }
                   className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
                 >
-                  <option value="">None</option>
+                  <option value="">No spell</option>
                   {catalog.spells.map((sp) => (
                     <option key={sp.id} value={sp.id}>
                       {sp.name} {sp.cd !== null ? `(CD ${sp.cd}s)` : ""}
@@ -598,7 +598,7 @@ export function BuildLabView({
                   }
                   className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
                 >
-                  <option value="">None</option>
+                  <option value="">No emblem</option>
                   {catalog.emblems.map((em) => (
                     <option key={em.id} value={em.id}>
                       {em.name} (Lv.{em.level})
@@ -634,7 +634,7 @@ export function BuildLabView({
                     }
                     className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
                   >
-                    <option value="">None</option>
+                    <option value="">No talent</option>
                     {talentsByTier[tierNum].map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.name}

@@ -260,6 +260,21 @@ export function DraftSlotBuildPreview({
             ))}
           </div>
 
+          {fullTop?.blessing && !fullTop.blessing.trim().startsWith("{") && (
+            <div className="pt-0.5">
+              <span
+                className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[9px] font-semibold ${
+                  fullTop.blessing.toLowerCase().includes("retribution")
+                    ? "border-[#38BDF8]/40 bg-[#0C4A6E]/30 text-[#BAE6FD]"
+                    : "border-[#34D399]/40 bg-[#064E3B]/30 text-[#A7F3D0]"
+                }`}
+              >
+                {fullTop.blessing.toLowerCase().includes("retribution") ? "Jungle" : "Roam"} boot
+                blessing: {fullTop.blessing}
+              </span>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center gap-1 pt-0.5 text-[10px]">
             {spell && (
               <span className="inline-flex items-center gap-1 rounded border border-[#2A3650] bg-[#0B0F19] px-1.5 py-0.5 text-[#F8FAFC]">

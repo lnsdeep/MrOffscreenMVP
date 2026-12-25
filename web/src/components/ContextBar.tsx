@@ -140,7 +140,7 @@ export function ContextBar({
             <span className="hidden min-[420px]:inline text-[#FBBF24] mr-1">
               MLBB
             </span>
-            <span>DraftLab</span>
+            <span>DraftIQ</span>
           </a>
 
           <nav

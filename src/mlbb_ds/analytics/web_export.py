@@ -15,6 +15,7 @@ from typing import Any
 import pandas as pd
 
 from mlbb_ds.config import MLBBCORE_SITE_URL, MLBBHUB_SITE_URL, ProjectPaths
+from mlbb_ds.dataset.reference_builder import extract_blessing_name
 
 MATRIX_SCALE = 10000
 RATE_SCALE = 10000
@@ -43,6 +44,7 @@ def _format_skill_desc(raw: str) -> str:
     for token, label in _STAT_TOKEN_MAP.items():
         if token in cleaned:
             cleaned = cleaned.replace(token, label)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"[ \t]+\n", "\n", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
@@ -673,7 +675,7 @@ def _build_hero_builds_payload(
                     "items": item_ids,
                     "core": core_ids,
                     "spell_id": spell_id,
-                    "blessing": _clean_str(getattr(row, "blessing", "")),
+                    "blessing": extract_blessing_name(_clean_str(getattr(row, "blessing", ""))),
                     "emblem_id": em_id,
                     "talents": t_ids,
                     "flex": flex_list,

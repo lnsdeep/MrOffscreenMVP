@@ -1,6 +1,8 @@
 # Data & Analytics Schema Contract (`data/`)
 
-This document describes all files produced by `mlbb-ds build` and `mlbb-ds analyze` for downstream **data science notebooks**, **AI agents**, and the **Phase 3 Mobile Draft Pick Web App**.
+> **Plain-English Welcome**: Want to poke at MLBB stats in Excel, Google Sheets, pandas, or a notebook? Every dataset in `data/processed/` and `data/analytics/` comes as both **`.csv`** (open anywhere!) and **`.parquet`** (super fast & typed for Python/R/DuckDB). Clone away, remix it, or build your own tool — zero ads, zero paywalls!
+
+This document describes all files produced by `mlbb-ds build` and `mlbb-ds analyze` for downstream **data science notebooks**, **AI agents**, and **MLBB DraftIQ by MrOffscreenMVP** (the mobile-first web app in `web/`).
 
 Every tabular dataset is written in both **`.parquet`** (typed, fast) and **`.csv`** (universal).
 
@@ -35,10 +37,10 @@ Dynamic game & schema metadata discovered automatically from Moonton CMS:
 | `battle_spells.{parquet,csv}` | `spell_id` | Official Moonton `en_battle_skill.json` (`__data.*` descriptions & icons) + Fandom `Battle spells` `cooldown_sec` and `unlock_level` (`12/12` matched), with `data_source`, `source_updated_at`, and `is_stale_vs_patch`. |
 | `official_patches.{parquet,csv}` | `article_id` | Official Moonton `Patch` articles from GMS `2672947` (`title`, `published_at_ms`, `published_at_iso`, `tags`, `cover_url`) serving as the automated staleness baseline for third-party gap-fillers. |
 | `hero_builds.{parquet,csv}` | `hero_id`, `lane`, `rank_tier`, `rank_order` | Ranked hero core build loadouts sourced from [`mlbbcore.com`](https://mlbbcore.com/) (`gms-site/builds.json`, 1 GET/week) and mapped onto official IDs (`spell_id`, `emblem_id`, `talent_ids`, `core_equip_ids`, `mapping_status`, `data_source="mlbbcore"`). |
-| `hero_full_builds.{parquet,csv}` | `hero_id`, `slot` | Curated Patch `2.2.38a` **full 6-item builds + `flex_items_json` situational swaps** (`item_id`, `replace_id`, `trigger`) sourced from [`mlbbhub.com`](https://mlbbhub.com/) (`134/134` heroes, polite HTML/RSC extraction obeying `robots.txt: Allow: /` & avoiding `/api/`). |
+| `hero_full_builds.{parquet,csv}` | `hero_id`, `slot` | Curated Patch `2.2.38a` **full 6-item builds**, clean human-readable `blessing` string (e.g. `Conceal`, `Favor`, `Ice Retribution` — attached to Movement boots in the UI, never raw JSON), and **`flex_items_json` situational swaps** (`item_id`/`replace_id`/`trigger` plus `kind="blessing"` optional boot-blessing swaps) sourced from [`mlbbhub.com`](https://mlbbhub.com/) (`134/134` heroes, polite HTML/RSC extraction obeying `robots.txt: Allow: /` & avoiding `/api/`). |
 | `build_item_mapping.{parquet,csv}` | `source_item_id` | Audit table mapping each unique `mlbbcore.com` build item ID onto our official `equipment` table (`exact_id`, `name_alias`, `hero_exclusive` e.g. Floryn's `10001` `Lantern of Hope`, or `unmapped`), with `gold_cost`, `tier`, `icon_local_path`, `icon_url`, and `usage_count`. |
 
-> **Data Sources & Credits**: Primary game data © **Moonton** (`mobilelegends.com` / `api.gms.moontontech.com`); gold costs, spell cooldowns & 26 emblem talents from **[MLBB Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/Mobile_Legends:_Bang_Bang_Wiki)**; ranked hero build loadouts exclusively from **[MLBB Core (`mlbbcore.com`)](https://mlbbcore.com/)**.
+> **Data Sources & Credits**: Primary game data © **Moonton** (`mobilelegends.com` / `api.gms.moontontech.com`); gold costs (`152/152`), spell cooldowns (`12/12`) & `26` emblem talents from **[MLBB Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/Mobile_Legends:_Bang_Bang_Wiki)**; full 6-item builds, boot blessings & situational swaps from **[MLBB Hub (`mlbbhub.com`)](https://mlbbhub.com/)**; ranked Win%/Pick% core build stats from **[MLBB Core (`mlbbcore.com`)](https://mlbbcore.com/)**.
 
 > **Reference Freshness & Gap Audit (`data/processed/reference_freshness.json`)**: Records `latest_official_patch`, per-source `revid`/`timestamp`/`editor`/`comment`/`sha256`/`is_stale_vs_patch`, row counts, and explicit `gaps` (`equipment_missing_gold_cost`, `spells_missing_cooldown`, `emblem_talent_count`, `recommendmasterplan_nonempty_heroes`, `builds_heroes_mapped`, `builds_missing_heroes`, `builds_unmapped_items`, `builds_unmapped_talents`, `builds_unmapped_spells`, `builds_unmapped_emblems`). No silent drops.
 

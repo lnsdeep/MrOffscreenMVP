@@ -203,8 +203,11 @@ export type HeroBuildTuple = [
 ];
 
 export interface FullBuildFlexItem {
-  item_id: number;
-  replace_id: number | null;
+  kind?: "item" | "blessing";
+  item_id?: number;
+  replace_id?: number | null;
+  name?: string;
+  replace_name?: string;
   trigger: string;
 }
 

@@ -214,7 +214,7 @@ export function App({
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
         <AlertTriangle className="h-10 w-10 text-[#FB7185]" aria-hidden="true" />
         <h1 className="text-lg font-bold text-[#F8FAFC]">
-          Unable to load DraftLab data
+          Unable to load MLBB DraftIQ data
         </h1>
         <p className="text-sm text-[#94A3B8]">
           {error ?? "Unknown error loading static web bundle."}
@@ -322,7 +322,7 @@ export function App({
       >
         <details className="rounded-xl border border-[#2A3650]/70 bg-[#131A2A]/70 px-3 py-2 text-xs text-[#94A3B8]">
           <summary className="min-h-[32px] cursor-pointer font-semibold text-[#CBD5E1] hover:text-[#38BDF8]">
-            How DraftLab calculates MLBB tier scores, counters &amp; draft win odds
+            How MLBB DraftIQ calculates tier scores, counters &amp; draft win odds
           </summary>
           <p className="mt-2 leading-relaxed">
             Meta tiers use Empirical Bayes smoothed win rate (52%), log ban rate
@@ -341,7 +341,7 @@ export function App({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A3650]/70 pt-3 text-xs text-[#94A3B8]">
           <div className="space-y-1">
-            <span className="block">DraftLab · MLBB Meta &amp; 5v5 Draft Advisor</span>
+            <span className="block">MLBB DraftIQ by MrOffscreenMVP · Free, Ad-Free &amp; Open Source</span>
             <span className="block text-[11px] text-[#94A3B8]">
               Game data © Moonton · Reference fill:{" "}
               <a

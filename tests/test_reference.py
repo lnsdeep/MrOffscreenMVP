@@ -12,6 +12,7 @@ from mlbb_ds.dataset.builder import DatasetBuilder
 from mlbb_ds.dataset.reference_builder import (
     build_reference_tables,
     clean_moonton_markup,
+    extract_blessing_name,
     lookup_fandom_equipment,
     map_build_item,
     map_build_talent,
@@ -85,8 +86,26 @@ _SAMPLE_EMBLEMS_WT = """
 
 
 def test_clean_moonton_markup_strips_tags_tokens_and_empty_passives() -> None:
-    raw = '+60 Attack<br><font color="ffe63c">Lethality</font>: <#bv 25>\n: \n\n  Next line  '
-    assert clean_moonton_markup(raw) == "+60 Attack\nLethality:\nNext line"
+    raw = (
+        '+60 Attack<br><font color="ffe63c">Lethality</font>: <#bv 25>\n'
+        'deals  (+0.6 Total Attack) (Current:  ) .\n: \n\n  Next line  '
+    )
+    assert (
+        clean_moonton_markup(raw)
+        == "+60 Attack\nLethality:\ndeals (+0.6 Total Attack).\nNext line"
+    )
+
+
+def test_extract_blessing_name_never_leaks_dict_repr() -> None:
+    assert extract_blessing_name({"slug": "conceal", "name": "Conceal"}) == "Conceal"
+    assert (
+        extract_blessing_name("{'slug': 'ice-retribution', 'name': 'Ice Retribution'}")
+        == "Ice Retribution"
+    )
+    assert extract_blessing_name('{"slug": "favor", "name": "Favor"}') == "Favor"
+    assert extract_blessing_name("Dire Hit") == "Dire Hit"
+    assert extract_blessing_name(None) == ""
+    assert extract_blessing_name("") == ""
 
 
 def test_parse_fandom_lua_equipment_aliases_and_parent_boots() -> None:

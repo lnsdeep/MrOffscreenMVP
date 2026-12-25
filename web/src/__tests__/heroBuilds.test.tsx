@@ -210,4 +210,77 @@ describe("HeroBuildsSection", () => {
     expect(screen.getByText(/Use against heavy armor tanks/i)).toBeInTheDocument();
     expect(screen.getByAltText("Fatal")).toBeInTheDocument();
   });
+
+  it("attaches boot blessings to Movement boots instead of Battle Spell and never renders JSON", () => {
+    const withBlessing: HeroBuildsBundle = {
+      ...SAMPLE_BUILDS,
+      items: {
+        ...SAMPLE_BUILDS.items,
+        "2302": {
+          id: 2302,
+          name: "Tough Boots",
+          gold: 700,
+          tier: "completed",
+          cat: "Movement",
+          icon: "assets/reference/equip/2302.png",
+          icon_url: "https://cdn.example/2302.png",
+          stats: "+40 Movement Speed",
+          passive: "Fortitude",
+          status: "exact_id",
+        },
+      },
+      full_builds: {
+        source: "mlbbhub",
+        source_url: "https://mlbbhub.com",
+        patch: "2.2.38a",
+        day: "2026-12-26",
+        heroes: {
+          "6": [
+            {
+              slot: 1,
+              name: "Roam Tank",
+              role: "Roam",
+              items: [2302, 3005, 3005, 3005, 3005, 3005],
+              core: [2302],
+              spell_id: 20030,
+              blessing: "{'slug': 'conceal', 'name': 'Conceal'}",
+              emblem_id: 20012,
+              talents: ["t1_fatal"],
+              flex: [
+                {
+                  kind: "blessing",
+                  name: "Encourage",
+                  replace_name: "Conceal",
+                  trigger: "Swap when grouping early for teamwide stats.",
+                },
+              ],
+            },
+          ],
+        },
+      },
+    };
+
+    render(
+      <HeroBuildsSection
+        heroId={6}
+        heroName="Tigreal"
+        preferredLane="roam"
+        rankTier="glory"
+        rankLabel="Mythical Glory+"
+        builds={withBlessing}
+        loading={false}
+        error={null}
+        onRetry={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByText(/slug/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Blessing:\s*\{/i)).not.toBeInTheDocument();
+    expect(screen.getByText("Roam · Conceal")).toBeInTheDocument();
+    expect(screen.getByText("Encourage")).toBeInTheDocument();
+    expect(screen.getByText(/Replaces Conceal/i)).toBeInTheDocument();
+    expect(screen.getByText(/Swap when grouping early/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Inspect item Tough Boots" }));
+    expect(screen.getByText(/Recommended Roam Blessing: Conceal/i)).toBeInTheDocument();
+  });
 });
