@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T19:46:35.659145+00:00",
+  "generated_at_utc": "2026-12-25T20:02:50.852225+00:00",
   "latest_official_patch": {
     "title": "2.2.38 PATCH NOTES",
     "published_at_iso": "2026-12-16T08:00:00+00:00"
@@ -9,7 +9,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Battle spells",
       "file": "fandom_battle_spells.json",
-      "fetched_at": "2026-12-25T17:24:11.155982+00:00",
+      "fetched_at": "2026-12-25T20:02:48.260226+00:00",
       "source_updated_at": "2026-12-24T12:15:54Z",
       "revid": 194662,
       "editor": "Argus 7070",
@@ -22,7 +22,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Emblems",
       "file": "fandom_emblems.json",
-      "fetched_at": "2026-12-25T17:24:11.876538+00:00",
+      "fetched_at": "2026-12-25T20:02:48.970079+00:00",
       "source_updated_at": "2026-11-27T15:24:09Z",
       "revid": 194395,
       "editor": "Argus 7070",
@@ -35,7 +35,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Module:Equipment/data",
       "file": "fandom_equipment_lua.json",
-      "fetched_at": "2026-12-25T17:24:10.450539+00:00",
+      "fetched_at": "2026-12-25T20:02:47.543945+00:00",
       "source_updated_at": "2026-09-24T11:19:54Z",
       "revid": 193204,
       "editor": "Argus 7070",
@@ -47,7 +47,7 @@
     "mlbbcore_builds": {
       "url": "https://mlbbcore.com/assets/data/gms-site/builds.json",
       "file": "mlbbcore_builds.json",
-      "fetched_at": "2026-12-25T17:24:12.577295+00:00",
+      "fetched_at": "2026-12-25T20:02:49.667240+00:00",
       "source_updated_at": "2026-12-22T02:11:06.783Z",
       "day": "2026-12-22",
       "contract": "gms-site-builds/1",
@@ -56,10 +56,17 @@
       "kind": "mlbbcore_json",
       "is_stale_vs_patch": false
     },
+    "mlbbhub_full_builds": {
+      "url": "https://mlbbhub.com/heroes/<slug>",
+      "sha256": "e8797c1f8a545d746facc81bacaa2ede62aea605018ac031b969067f71586268",
+      "bytes": 3004505,
+      "heroes": 134,
+      "fetched_at": "2026-12-25T20:02:49.761705+00:00"
+    },
     "official_battle_skill": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_battle_skill.json",
       "file": "official_battle_skill.json",
-      "fetched_at": "2026-12-25T17:24:03.827955+00:00",
+      "fetched_at": "2026-12-25T20:02:41.246353+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
       "sha256": "49c9d3b1d8ada6edb1d3be616cb811469695678ba81e4a85ec6b475cded29afe",
       "kind": "official_cdn"
@@ -67,7 +74,7 @@
     "official_emblem": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_emblem.json",
       "file": "official_emblem.json",
-      "fetched_at": "2026-12-25T17:24:02.701394+00:00",
+      "fetched_at": "2026-12-25T20:02:40.736816+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
       "sha256": "e46df64c2fed5119f5866f6b7bdf3e7ec4607c241184b0f7921fcd68578de28c",
       "kind": "official_cdn"
@@ -75,7 +82,7 @@
     "official_equip": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_equip.json",
       "file": "official_equip.json",
-      "fetched_at": "2026-12-25T17:24:01.434261+00:00",
+      "fetched_at": "2026-12-25T20:02:40.225292+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:48 GMT",
       "sha256": "ec196ed77a9fdb11a4e73ddf774d9366b7a4d1b2bdb171aebb3b4b4ee8b45199",
       "kind": "official_cdn"
@@ -83,9 +90,9 @@
     "official_patches": {
       "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2672947",
       "file": "official_patches.json",
-      "fetched_at": "2026-12-25T17:24:09.730323+00:00",
+      "fetched_at": "2026-12-25T20:02:46.760787+00:00",
       "source_updated_at": "2026-12-16T08:00:00+00:00",
-      "sha256": "bcd142f8a27c59fe549b01b7267416dd47ecb083f9c00fa469f8a8ec98fbe9ab",
+      "sha256": "c527fc58f053915909310735b39e0e9033f853f71b8bcfe4314a5d75a4a9a8a1",
       "kind": "official_gms"
     }
   },
