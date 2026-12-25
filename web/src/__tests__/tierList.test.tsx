@@ -190,6 +190,15 @@ describe("Batch 3 SPA & Tab 1 Meta Tier List", () => {
     expect(screen.getByText(topHero.name)).toBeInTheDocument();
   });
 
+  it("links hero avatar and name on Meta tab to /heroes/<slug>/ while keeping [+ Draft] separate", () => {
+    render(<App initialBundle={bundle} />);
+    const topHeroId = bundle.tierLists.slices["glory:7"].hero_id[0];
+    const topHero = bundle.heroes[String(topHeroId)];
+    const links = screen.getAllByRole("link", { name: new RegExp(topHero.name, "i") });
+    expect(links.length).toBeGreaterThanOrEqual(1);
+    expect(links[0].getAttribute("href")).toContain("/heroes/");
+  });
+
   it("desktop table [+ Draft] popover remains mounted after draft mutation and navigates via Open Draft", () => {
     render(<App initialBundle={bundle} />);
 

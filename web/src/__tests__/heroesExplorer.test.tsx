@@ -244,7 +244,21 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
             combo_id: "balmond-engage",
             title: "Axe Spin Execute",
             desc: "Gap-close with Soul Lock, spin with Cyclone Sweep, finish with Lethal Counter.",
-            skill_ids: ["S1", "S2", "Ult"],
+            skill_ids: ["13430", "13420"],
+            steps: [
+              {
+                id: "13430",
+                name: "Soul Lock",
+                icon_url: "https://cdn.example/s1.png",
+                label: "S1",
+              },
+              {
+                id: "13420",
+                name: "Cyclone Sweep",
+                icon_url: "https://cdn.example/s2.png",
+                label: "S2",
+              },
+            ],
           },
         ],
       },
@@ -274,9 +288,12 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     ).toBeInTheDocument();
     expect(within(dialog).queryByText(/<font/i)).not.toBeInTheDocument();
 
-    // Skill Combos rendered because combos.length > 0
+    // Skill Combos rendered with mapped skill labels/icons instead of raw IDs
     expect(within(dialog).getByText("Skill Combos")).toBeInTheDocument();
     expect(within(dialog).getByText("Axe Spin Execute")).toBeInTheDocument();
+    expect(within(dialog).getByLabelText("Soul Lock")).toBeInTheDocument();
+    expect(within(dialog).getByLabelText("Cyclone Sweep")).toBeInTheDocument();
+    expect(within(dialog).queryByText("13430")).not.toBeInTheDocument();
 
     // Close with Escape
     fireEvent.keyDown(dialog, { key: "Escape" });

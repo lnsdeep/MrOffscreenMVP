@@ -392,22 +392,35 @@ class DatasetBuilder:
                     skill_ids = rec.get("skill_id")
                     if skill_ids is None:
                         skill_ids = rec.get("skill_ids")
+                    icon_parts: list[str] = []
                     if isinstance(skill_ids, list):
                         parts: list[str] = []
                         for item in skill_ids:
                             if isinstance(item, dict):
+                                data_obj = (
+                                    item.get("data") if isinstance(item.get("data"), dict) else {}
+                                )
                                 val = (
-                                    item.get("skillid")
+                                    data_obj.get("skillid")
+                                    or data_obj.get("skill_id")
+                                    or item.get("skillid")
                                     or item.get("skill_id")
                                     or item.get("id")
                                 )
+                                icon_url = str(
+                                    data_obj.get("skillicon") or item.get("skillicon") or ""
+                                ).strip()
                                 if val is not None:
                                     parts.append(str(val))
+                                    icon_parts.append(icon_url)
                             elif item is not None:
                                 parts.append(str(item))
+                                icon_parts.append("")
                         skill_ids_str = "|".join(parts)
+                        skill_icons_str = "|".join(icon_parts)
                     else:
                         skill_ids_str = str(skill_ids or "")
+                        skill_icons_str = ""
                     combo_rows.append(
                         {
                             "hero_id": rec_hid,
@@ -415,6 +428,7 @@ class DatasetBuilder:
                             "title": str(rec.get("title") or ""),
                             "desc": str(rec.get("desc") or ""),
                             "skill_ids": skill_ids_str,
+                            "skill_icons": skill_icons_str,
                         }
                     )
 
@@ -479,7 +493,7 @@ class DatasetBuilder:
         )
         combos_df = pd.DataFrame(
             combo_rows,
-            columns=["hero_id", "combo_id", "title", "desc", "skill_ids"],
+            columns=["hero_id", "combo_id", "title", "desc", "skill_ids", "skill_icons"],
         )
         return heroes_df, images_df, skills_df, relations_df, combos_df
 

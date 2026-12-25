@@ -250,8 +250,10 @@ export function App({
             context={context}
             draft={draft}
             initialLane={routeState.lane}
+            appBasePath={appBasePath}
             onAddToDraft={handleAddToDraft}
             onNavigate={navigate}
+            onOpenHero={(slug) => navigate("heroes", { heroSlug: slug })}
           />
         )}
         {route === "draft" && (

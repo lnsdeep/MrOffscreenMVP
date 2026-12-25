@@ -372,8 +372,10 @@ def test_matchup_model_cv_no_leakage_outlier_clipping_and_zero_synergy(
     assert float(s_mat["observed_lift"].dropna().abs().max()) <= MAX_MATCHUP_LIFT + 1e-9
 
     c_1_7 = c_mat[(c_mat["hero_id"] == 1) & (c_mat["opponent_id"] == 7)].iloc[0]
-    assert float(c_1_7["observed_lift"]) == MAX_MATCHUP_LIFT
-    assert float(c_1_7["counter_score"]) == MAX_MATCHUP_LIFT
+    # Noisy rank_glory_1d sub_hero outlier (+0.59964) is excluded rather than clipped to +0.15.
+    assert c_1_7["source"] == "model_predicted"
+    assert pd.isna(c_1_7["observed_lift"])
+    assert abs(float(c_1_7["counter_score"])) < MAX_MATCHUP_LIFT
 
     s_1_6 = s_mat[(s_mat["hero_id"] == 1) & (s_mat["ally_id"] == 6)].iloc[0]
     assert float(s_1_6["observed_lift"]) == -MAX_MATCHUP_LIFT

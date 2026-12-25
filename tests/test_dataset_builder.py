@@ -206,7 +206,14 @@ def test_dataset_builder_ingests_hero_combos(tmp_path) -> None:
     assert report.table_rows["hero_combos"] == 2
 
     combos_df = pd.read_csv(paths.processed_dir / "hero_combos.csv")
-    assert list(combos_df.columns) == ["hero_id", "combo_id", "title", "desc", "skill_ids"]
+    assert list(combos_df.columns) == [
+        "hero_id",
+        "combo_id",
+        "title",
+        "desc",
+        "skill_ids",
+        "skill_icons",
+    ]
     assert len(combos_df) == 2
     assert int(combos_df.loc[0, "hero_id"]) == 18
     assert combos_df.loc[0, "combo_id"] == "combo_1"
@@ -216,5 +223,55 @@ def test_dataset_builder_ingests_hero_combos(tmp_path) -> None:
 
     if importlib.util.find_spec("pyarrow") is not None:
         combos_pq = pd.read_parquet(paths.processed_dir / "hero_combos.parquet")
-        assert list(combos_pq.columns) == ["hero_id", "combo_id", "title", "desc", "skill_ids"]
+        assert list(combos_pq.columns) == [
+            "hero_id",
+            "combo_id",
+            "title",
+            "desc",
+            "skill_ids",
+            "skill_icons",
+        ]
         assert len(combos_pq) == 2
+
+
+def test_dataset_builder_prefers_nested_combo_skillid_and_icon(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+    combos_dir = paths.raw_static_dir / "combos"
+    combos_dir.mkdir(parents=True, exist_ok=True)
+    (combos_dir / "134.json").write_text(
+        json.dumps(
+            {
+                "hero_id": 134,
+                "records": [
+                    {
+                        "_id": "c-134",
+                        "hero_id": 134,
+                        "title": "TEAMFIGHT COMBOS",
+                        "desc": "Use S3 then S2.",
+                        "skill_id": [
+                            {
+                                "id": 122639,
+                                "data": {
+                                    "skillid": 13430,
+                                    "skillicon": "https://cdn.example/s3.png",
+                                },
+                            },
+                            {
+                                "id": 122642,
+                                "data": {
+                                    "skillid": 13420,
+                                    "skillicon": "https://cdn.example/s2.png",
+                                },
+                            },
+                        ],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    DatasetBuilder(paths).build()
+    df = pd.read_csv(paths.processed_dir / "hero_combos.csv")
+    assert df.loc[0, "skill_ids"] == "13430|13420"
+    assert df.loc[0, "skill_icons"] == "https://cdn.example/s3.png|https://cdn.example/s2.png"

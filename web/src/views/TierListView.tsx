@@ -31,6 +31,7 @@ import {
   type DraftInsertResult,
   type DraftInsertTarget,
 } from "../state/persistence";
+import { heroSlug } from "../state/router";
 
 type CompareMode = "off" | "epic" | "legend" | "mythic" | "30d";
 type SortColumnId =
@@ -52,22 +53,26 @@ interface TierListViewProps {
   context: ContextState;
   draft: DraftState;
   initialLane?: LaneSlug | null;
+  appBasePath?: string;
   onAddToDraft: (
     heroId: number,
     target: DraftInsertTarget,
     preferredLane?: string,
   ) => DraftInsertResult;
   onNavigate: (route: AppRoute) => void;
+  onOpenHero?: (slug: string) => void;
 }
 
 interface TierTableMeta {
   draft: DraftState;
+  appBasePath: string;
   onAddToDraft: (
     heroId: number,
     target: DraftInsertTarget,
     preferredLane?: string,
   ) => DraftInsertResult;
   onNavigate: (route: AppRoute) => void;
+  onOpenHero?: (slug: string) => void;
 }
 
 function formatSigned(val: number, decimals = 1, suffix = ""): string {
@@ -114,8 +119,10 @@ export function TierListView({
   context,
   draft,
   initialLane = null,
+  appBasePath = "./",
   onAddToDraft,
   onNavigate,
+  onOpenHero,
 }: TierListViewProps) {
   const [search, setSearch] = useState("");
   const [lane, setLane] = useState<LaneSlug | "all">(initialLane ?? "all");
@@ -291,15 +298,27 @@ export function TierListView({
         header: "Hero",
         cell: (info) => {
           const row = info.row.original;
+          const meta = info.table.options.meta as TierTableMeta | undefined;
+          const slug = heroSlug(row.hero.name);
+          const href = `${meta?.appBasePath ?? "./"}heroes/${slug}/`;
           return (
-            <div className="flex min-w-0 items-center gap-2.5">
+            <a
+              href={href}
+              onClick={(e) => {
+                if (!meta?.onOpenHero) return;
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                meta.onOpenHero(slug);
+              }}
+              className="group flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-lg pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+            >
               <HeroAvatar
                 hero={row.hero}
                 preferredKind="squarehead"
                 sizeClass="h-9 w-9"
               />
               <div className="min-w-0">
-                <div className="truncate font-semibold text-[#F8FAFC]">
+                <div className="truncate font-semibold text-[#F8FAFC] group-hover:text-[#38BDF8]">
                   {row.hero.name}
                 </div>
                 <div className="truncate text-xs text-[#94A3B8]">
@@ -307,7 +326,7 @@ export function TierListView({
                   {getLaneLabel(row.hero.primary_lane, true)}
                 </div>
               </div>
-            </div>
+            </a>
           );
         },
       }),
@@ -435,8 +454,8 @@ export function TierListView({
   );
 
   const tableMeta = useMemo<TierTableMeta>(
-    () => ({ draft, onAddToDraft, onNavigate }),
-    [draft, onAddToDraft, onNavigate],
+    () => ({ draft, appBasePath, onAddToDraft, onNavigate, onOpenHero }),
+    [draft, appBasePath, onAddToDraft, onNavigate, onOpenHero],
   );
 
   const table = useReactTable({
@@ -661,26 +680,39 @@ export function TierListView({
                   className="rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <HeroAvatar
-                      hero={row.hero}
-                      preferredKind="squarehead"
-                      sizeClass="h-10 w-10"
-                    />
-                    <TierBadge tier={row.tier} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1 min-w-0">
-                        <span className="shrink-0 font-mono-nums text-xs text-[#94A3B8]">
-                          #{row.meta_rank}
-                        </span>
-                        <h2 className="truncate text-sm font-semibold text-[#F8FAFC]">
-                          {row.hero.name}
-                        </h2>
+                    <a
+                      href={`${appBasePath}heroes/${heroSlug(row.hero.name)}/`}
+                      onClick={(e) => {
+                        if (!onOpenHero) return;
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        onOpenHero(heroSlug(row.hero.name));
+                      }}
+                      className="group flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+                    >
+                      <HeroAvatar
+                        hero={row.hero}
+                        preferredKind="squarehead"
+                        sizeClass="h-10 w-10"
+                      />
+                      <TierBadge tier={row.tier} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1 min-w-0">
+                          <span className="shrink-0 font-mono-nums text-xs text-[#94A3B8]">
+                            #{row.meta_rank}
+                          </span>
+                          <h2 className="truncate text-sm font-semibold text-[#F8FAFC] group-hover:text-[#38BDF8]">
+                            {row.hero.name}
+                          </h2>
+                        </div>
+                        <p className="truncate text-xs text-[#94A3B8]">
+                          {row.hero.roles.join(" / ")} ·{" "}
+                          {getLaneLabel(row.hero.primary_lane, true)}
+                        </p>
                       </div>
-                      <p className="truncate text-xs text-[#94A3B8]">
-                        {row.hero.roles.join(" / ")} ·{" "}
-                        {getLaneLabel(row.hero.primary_lane, true)}
-                      </p>
-                    </div>
+                    </a>
 
                     <div className="shrink-0 text-right">
                       <div className="font-mono-nums text-sm font-bold text-[#F8FAFC]">

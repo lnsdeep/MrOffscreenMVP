@@ -282,14 +282,19 @@ def _collect_observed_edges(
             hid = getattr(row, "hero_id", None)
             sid = getattr(row, "sub_hero_id", None)
             lift = getattr(row, "increase_win_rate", None)
+            days_raw = getattr(row, "days_window", None)
             if pd.isna(hid) or pd.isna(sid) or pd.isna(lift):
+                continue
+            # Exclude noisy 1d/3d tiny-sample spikes and reject raw >15% anomalies
+            # rather than clipping them down to a fake +0.15 ceiling.
+            if days_raw is not None and not pd.isna(days_raw) and int(days_raw) < 7:
+                continue
+            raw_lift = float(lift)
+            if abs(raw_lift) > MAX_MATCHUP_LIFT:
                 continue
             a, b = int(hid), int(sid)
             if a in id_to_idx and b in id_to_idx and a != b:
-                clipped_lift = float(
-                    np.clip(float(lift), -MAX_MATCHUP_LIFT, MAX_MATCHUP_LIFT)
-                )
-                counter_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(clipped_lift)
+                counter_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(raw_lift)
 
     counter_obs = {k: float(np.mean(v)) for k, v in counter_acc.items()}
     synergy_obs = {k: float(np.mean(v)) for k, v in synergy_acc.items()}

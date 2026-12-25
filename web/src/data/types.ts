@@ -134,11 +134,19 @@ export interface HeroRelation {
   desc: string;
 }
 
+export interface HeroComboStep {
+  id: string;
+  name: string;
+  icon_url: string;
+  label: string;
+}
+
 export interface HeroCombo {
   combo_id: string;
   title: string;
   desc: string;
   skill_ids: string[];
+  steps?: HeroComboStep[];
 }
 
 export interface HeroDetailRecord {

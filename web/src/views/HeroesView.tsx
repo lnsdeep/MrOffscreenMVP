@@ -492,6 +492,18 @@ function HeroDetailContent({
     Boolean(detail?.relations?.weak?.length) ||
     Boolean(detail?.relations?.assist?.length);
   const hasCombos = Boolean(detail?.combos && detail.combos.length > 0);
+  const observedCounterCount = useMemo(() => {
+    const ids = bundle.matrices.hero_ids;
+    let count = 0;
+    for (const oppId of ids) {
+      if (oppId === hero.id) continue;
+      if (getMatrixScore(bundle.matrices, "counter", hero.id, oppId, sliceKey).observed) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [bundle.matrices, hero.id, sliceKey]);
+  const isLowDataHero = observedCounterCount < 15;
   const resolvedSkillTab =
     detail?.skills?.some((s) => s.index === activeSkillIdx)
       ? activeSkillIdx
@@ -701,6 +713,15 @@ function HeroDetailContent({
             </span>
           </h3>
         </div>
+
+        {isLowDataHero && (
+          <p className="rounded-lg border border-[#FBBF24]/30 bg-[#78350F]/15 px-2.5 py-1.5 text-[11px] leading-snug text-[#FEF3C7]">
+            New / low-data hero ({observedCounterCount} observed matchups) — numbers lean on kit
+            estimates. Check{" "}
+            <span className="font-semibold">Official Hero Relations</span> below for designer
+            tips!
+          </p>
+        )}
 
         <Tabs.Root
           value={matchupTab}
@@ -958,18 +979,52 @@ function HeroDetailContent({
                       <div className="text-xs font-bold text-[#F8FAFC]">
                         {combo.title}
                       </div>
-                      {combo.skill_ids.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1">
-                          {combo.skill_ids.map((sid, idx) => (
+                      {(combo.steps && combo.steps.length > 0) || combo.skill_ids.length > 0 ? (
+                        <div className="flex flex-wrap items-center gap-1 py-0.5">
+                          {(combo.steps && combo.steps.length > 0
+                            ? combo.steps
+                            : combo.skill_ids.map((sid) => ({
+                                id: sid,
+                                name: "",
+                                icon_url: "",
+                                label: sid,
+                              }))
+                          ).map((step, idx, arr) => (
                             <span
-                              key={`${combo.combo_id}-${idx}-${sid}`}
-                              className="rounded border border-[#FBBF24]/40 bg-[#78350F]/30 px-1.5 py-0.5 font-mono-nums text-[11px] font-semibold text-[#FEF3C7]"
+                              key={`${combo.combo_id}-${idx}-${step.id}`}
+                              className="inline-flex items-center gap-1"
                             >
-                              {sid}
+                              <span
+                                title={step.name || step.label || step.id}
+                                aria-label={step.name || step.label || step.id}
+                                className="inline-flex items-center gap-1 rounded-md border border-[#FBBF24]/40 bg-[#0B0F19] px-1.5 py-0.5 text-[10px] font-semibold text-[#FEF3C7]"
+                              >
+                                {step.icon_url && (
+                                  <img
+                                    src={step.icon_url}
+                                    alt={step.name || step.label}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={(e) => {
+                                      e.currentTarget.style.display = "none";
+                                    }}
+                                    className="h-5 w-5 rounded-full object-cover"
+                                  />
+                                )}
+                                <span>{step.label || step.name || step.id}</span>
+                              </span>
+                              {idx < arr.length - 1 && (
+                                <span
+                                  aria-hidden="true"
+                                  className="text-[10px] font-bold text-[#94A3B8]"
+                                >
+                                  →
+                                </span>
+                              )}
                             </span>
                           ))}
                         </div>
-                      )}
+                      ) : null}
                       {combo.desc && (
                         <p className="text-xs leading-relaxed text-[#CBD5E1]">
                           {combo.desc}

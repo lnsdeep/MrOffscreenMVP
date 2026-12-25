@@ -14,6 +14,7 @@ from typing import Any
 
 import pandas as pd
 
+from mlbb_ds.analytics.matchup_model import MAX_MATCHUP_LIFT
 from mlbb_ds.config import MLBBCORE_SITE_URL, MLBBHUB_SITE_URL, ProjectPaths
 from mlbb_ds.dataset.reference_builder import extract_blessing_name
 
@@ -293,10 +294,15 @@ def _build_matrices_payload(
                 lift = getattr(row, "increase_win_rate", None)
                 if lift is None or pd.isna(lift):
                     continue
+                lift_val = float(lift)
+                # Reject extreme raw sub_hero spikes (>15%) so slice overrides never surface
+                # tiny-sample anomalies (e.g. +44% / +60% new-hero inflation).
+                if abs(lift_val) > MAX_MATCHUP_LIFT:
+                    continue
                 ia = id_to_idx.get(int(row.hero_id))
                 ib = id_to_idx.get(int(row.sub_hero_id))
                 if ia is not None and ib is not None and ia != ib:
-                    c_map[(ia, ib)] = float(lift)
+                    c_map[(ia, ib)] = lift_val
 
         m_grp = matchups_by_slice.get((rank_tier, days_window))
         if m_grp is not None and not m_grp.empty:
@@ -405,14 +411,51 @@ def _build_hero_details_payload(
             if hid_raw is None or pd.isna(hid_raw) or str(hid_raw).strip() == "":
                 continue
             hid = int(float(hid_raw))
-            combos_by_hero.setdefault(hid, []).append(
-                {
-                    "combo_id": _clean_str(getattr(row, "combo_id", "")),
-                    "title": _clean_str(getattr(row, "title", "")),
-                    "desc": _clean_str(getattr(row, "desc", "")),
-                    "skill_ids": _split_pipe(getattr(row, "skill_ids", "")),
-                }
-            )
+            raw_ids = _split_pipe(getattr(row, "skill_ids", ""))
+            raw_icons_str = _clean_str(getattr(row, "skill_icons", ""))
+            raw_icons = raw_icons_str.split("|") if raw_icons_str else []
+            hero_skills_list = skills_by_hero.get(hid, [])
+            icon_to_skill: dict[str, tuple[str, str]] = {}
+            for sk in hero_skills_list:
+                sk_icon = _clean_str(sk.get("icon_url"))
+                if not sk_icon:
+                    continue
+                idx_str = _clean_str(sk.get("index"))
+                slot_part = idx_str.split(".")[-1] if "." in idx_str else idx_str
+                slot_label = "P" if slot_part == "0" else f"S{slot_part}"
+                icon_to_skill[sk_icon] = (_clean_str(sk.get("name")), slot_label)
+
+            steps: list[dict[str, str]] = []
+            for pos, sid in enumerate(raw_ids):
+                icon_url = raw_icons[pos].strip() if pos < len(raw_icons) else ""
+                sk_name, sk_label = icon_to_skill.get(icon_url, ("", ""))
+                if not sk_label and len(sid) >= 2 and sid.isdigit():
+                    # Standard Moonton skill IDs end in 40 (P), 10 (S1), 20 (S2), 30 (S3).
+                    suffix = sid[-2:]
+                    if suffix == "40":
+                        sk_label = "P"
+                    elif suffix in ("10", "20", "30"):
+                        sk_label = f"S{suffix[0]}"
+                steps.append(
+                    {
+                        "id": sid,
+                        "name": sk_name,
+                        "icon_url": icon_url,
+                        "label": sk_label,
+                    }
+                )
+
+            raw_title = _clean_str(getattr(row, "title", ""))
+            clean_title = raw_title.title() if raw_title.isupper() else raw_title
+            combo_entry: dict[str, Any] = {
+                "combo_id": _clean_str(getattr(row, "combo_id", "")),
+                "title": clean_title,
+                "desc": _clean_str(getattr(row, "desc", "")),
+                "skill_ids": raw_ids,
+            }
+            if steps and any(st["icon_url"] or st["name"] or st["label"] for st in steps):
+                combo_entry["steps"] = steps
+            combos_by_hero.setdefault(hid, []).append(combo_entry)
 
     details: dict[str, dict[str, Any]] = {}
     for row in ordered_heroes.itertuples(index=False):
