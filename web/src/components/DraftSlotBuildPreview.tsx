@@ -185,7 +185,7 @@ export function DraftSlotBuildPreview({
       <div className="flex items-center justify-between gap-1.5">
         <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
           <Shield className="h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>Top Build</span>
+          <span>Top Core ({items.length})</span>
         </span>
         <span className="text-[10px] text-[#94A3B8]">
           {bestLane ? getLaneLabel(bestLane, true) : getLaneLabel(effectiveLane, true)} · MLBB Core

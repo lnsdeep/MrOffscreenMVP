@@ -419,7 +419,8 @@ export function BuildLabView({
                       onClick={() => applyPreset(lane, tuple)}
                       className="min-h-[38px] rounded-lg border border-[#FBBF24]/40 bg-[#78350F]/25 px-2.5 text-[11px] font-semibold text-[#FEF3C7] hover:border-[#FBBF24]"
                     >
-                      Build #{idx + 1} (WR {(tuple[1] * 100).toFixed(1)}%)
+                      Core #{idx + 1} ({tuple[5]?.length ?? 0} items · WR{" "}
+                      {(tuple[1] * 100).toFixed(1)}%)
                     </button>
                   ))}
                 </div>

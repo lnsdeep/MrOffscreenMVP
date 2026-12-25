@@ -169,7 +169,7 @@ const COUNTER_RULES_ITEMS: Record<string, ItemRuleMeta> = {
     id: 3205,
     fallbackName: "Athena's Shield",
     fallbackCat: "Defense",
-    fallbackGold: null,
+    fallbackGold: 2150,
     tag: "Anti-Magic Burst",
     recommendedFor: "Tank / EXP / Carry (late)",
     passiveSummary: "Reduces incoming Magic Damage by 25% for 3s upon taking magic burst.",

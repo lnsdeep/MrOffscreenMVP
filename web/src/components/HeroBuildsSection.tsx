@@ -246,6 +246,46 @@ function EmblemPopoverButton({
   );
 }
 
+export function TalentIcon({
+  iconUrl,
+  name,
+  tier,
+  sizeClass = "h-7 w-7",
+}: {
+  iconUrl?: string;
+  name: string;
+  tier: number;
+  sizeClass?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [iconUrl]);
+
+  if (!iconUrl || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`flex shrink-0 items-center justify-center rounded-full border border-[#2A3650] bg-[#1B2438] font-mono-nums text-[10px] font-bold text-[#FBBF24] ${sizeClass}`}
+      >
+        T{tier}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={iconUrl}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={`shrink-0 rounded-full border border-[#2A3650] bg-[#0B0F19] object-cover ${sizeClass}`}
+    />
+  );
+}
+
 function TalentPopoverButton({ talent }: { talent: BuildTalentRef }) {
   return (
     <Popover.Root>
@@ -255,17 +295,12 @@ function TalentPopoverButton({ talent }: { talent: BuildTalentRef }) {
           aria-label={`Inspect talent ${talent.name}`}
           className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-[11px] font-medium text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
         >
-          {talent.icon_url ? (
-            <img
-              src={talent.icon_url}
-              alt={talent.name}
-              loading="lazy"
-              decoding="async"
-              className="h-5 w-5 shrink-0 rounded-full object-cover"
-            />
-          ) : (
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden="true" />
-          )}
+          <TalentIcon
+            iconUrl={talent.icon_url}
+            name={talent.name}
+            tier={talent.tier}
+            sizeClass="h-5 w-5"
+          />
           <span className="max-w-[100px] truncate">{talent.name}</span>
         </button>
       </Popover.Trigger>
@@ -666,13 +701,21 @@ export function HeroBuildsSection({
                             key={`${combo.key}-${talent.id}`}
                             className="flex items-start gap-2 rounded-md border border-[#2A3650]/70 bg-[#131A2A] px-2 py-1.5"
                           >
-                            <span className="mt-0.5 shrink-0 rounded bg-[#1B2438] px-1.5 py-0.5 font-mono-nums text-[10px] font-bold text-[#FBBF24]">
-                              T{talent.tier}
-                            </span>
+                            <TalentIcon
+                              iconUrl={talent.icon_url}
+                              name={talent.name}
+                              tier={talent.tier}
+                              sizeClass="h-7 w-7"
+                            />
                             <div className="min-w-0 flex-1">
-                              <span className="text-[11px] font-semibold text-[#F8FAFC]">
-                                {talent.name}
-                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[11px] font-semibold text-[#F8FAFC]">
+                                  {talent.name}
+                                </span>
+                                <span className="rounded bg-[#1B2438] px-1 py-0.5 font-mono-nums text-[9px] font-semibold text-[#FBBF24]">
+                                  T{talent.tier}
+                                </span>
+                              </div>
                               {talent.desc && (
                                 <p className="text-[10px] leading-snug text-[#94A3B8]">
                                   {talent.desc}
@@ -711,7 +754,12 @@ export function HeroBuildsSection({
                   className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#F8FAFC]">Build #{idx + 1}</span>
+                    <span className="font-bold text-[#F8FAFC]">
+                      Core Build #{idx + 1}{" "}
+                      <span className="font-normal text-[#94A3B8]">
+                        ({items.length} core items)
+                      </span>
+                    </span>
                     <div className="flex flex-wrap items-center gap-2 font-mono-nums text-[11px]">
                       <span className="text-[#34D399]">
                         WR {(winRate * 100).toFixed(1)}%
@@ -820,9 +868,11 @@ export function HeroBuildsSection({
           </div>
 
           <p className="text-[11px] leading-relaxed text-[#94A3B8]">
-            Item stats, gold costs, emblem bonuses &amp; spell cooldowns come from
-            official Moonton + MLBB Wiki (Fandom) catalogs; ranked usage patterns
-            are sourced from{" "}
+            MLBB Core publishes the top 3–4 core items per hero (tap{" "}
+            <strong className="text-[#CBD5E1]">Customize in Build Lab</strong> to add boots
+            &amp; situational items for a full 6-item build). Item stats, gold costs, emblem
+            bonuses &amp; spell cooldowns come from official Moonton + MLBB Wiki (Fandom)
+            catalogs; ranked usage patterns are sourced from{" "}
             <a
               href={builds.source_url || "https://mlbbcore.com"}
               target="_blank"

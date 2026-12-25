@@ -18,6 +18,15 @@ import type {
 let heroDetailsPromise: Promise<HeroDetailsBundle> | null = null;
 let heroBuildsPromise: Promise<HeroBuildsBundle> | null = null;
 let referenceCatalogPromise: Promise<ReferenceCatalogBundle> | null = null;
+let activeAssetBasePath: string | null = null;
+
+export function setActiveMountRoot(mountRoot: string | null): void {
+  if (!mountRoot) {
+    activeAssetBasePath = null;
+    return;
+  }
+  activeAssetBasePath = mountRoot.endsWith("/") ? mountRoot : `${mountRoot}/`;
+}
 
 export function resolveAppBasePath(): string {
   if (typeof document === "undefined") {
@@ -32,7 +41,7 @@ export function resolveAppBasePath(): string {
 }
 
 function getDefaultDataBasePath(): string {
-  return `${resolveAppBasePath()}data/web`;
+  return `${activeAssetBasePath ?? resolveAppBasePath()}data/web`;
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -530,7 +539,7 @@ function toRelativeAssetUrl(pathStr: string): string {
     return pathStr;
   }
   const stripped = pathStr.replace(/^\.\//, "");
-  return `${resolveAppBasePath()}${stripped}`;
+  return `${activeAssetBasePath ?? resolveAppBasePath()}${stripped}`;
 }
 
 export function getHeroImageChain(

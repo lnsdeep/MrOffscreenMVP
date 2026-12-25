@@ -3,7 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { ContextBar } from "./components/ContextBar";
 import { GITHUB_REPO_URL, GitHubIcon } from "./components/GitHubIcon";
-import { loadBootBundle, resolveAppBasePath } from "./data/loader";
+import {
+  loadBootBundle,
+  resolveAppBasePath,
+  setActiveMountRoot,
+} from "./data/loader";
 import type { BanLimit, BootBundle, ContextState, DraftState } from "./data/types";
 import {
   addHeroToDraft,
@@ -52,12 +56,18 @@ export function App({
   initialBundle = null,
   dataBasePath,
 }: AppProps) {
-  const [appBasePath] = useState<string>(() => resolveAppBasePath());
+  const [routeState, navigate, mountRoot] = useAppRoute();
+  const hasMetaAppBase =
+    typeof document !== "undefined" &&
+    Boolean(document.querySelector('meta[name="app-base"]'));
+  const appBasePath = hasMetaAppBase ? mountRoot : resolveAppBasePath();
   const effectiveDataBasePath = dataBasePath ?? `${appBasePath}data/web`;
+  useEffect(() => {
+    setActiveMountRoot(hasMetaAppBase ? mountRoot : null);
+  }, [hasMetaAppBase, mountRoot]);
   const [bundle, setBundle] = useState<BootBundle | null>(initialBundle);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!initialBundle);
-  const [routeState, navigate] = useAppRoute();
   const route = routeState.route;
   const [context, setContext] = useState<ContextState>(() => {
     const loaded = sanitizeContextState(loadContextState(), initialBundle?.manifest);

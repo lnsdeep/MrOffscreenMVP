@@ -25,6 +25,7 @@ _EQUIPMENT_NAME_ALIASES: dict[str, str] = {
     "demon boots": "demon shoes",
     "roaming boots": "boots",
     "speed boots": "boots",
+    "athena s shield": "valkyrie s shield",
 }
 
 # Known mlbbcore <-> Fandom talent naming differences (normalized keys).

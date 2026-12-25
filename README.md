@@ -107,7 +107,7 @@ Planned enhancements for upcoming releases (see [`.agents/team/BACKLOG.md`](.age
 This project is powered by:
 
 - **Google Antigravity** — The agentic AI development platform enabling structured multi-agent orchestration, workspace skills and rules (`.agents/`), tool-verified coding, and independent quality gates.
-- **Gemini 4 Hydrogen** — The AI reasoning and engineering model driving architecture design, MOBA domain analysis, data engineering, statistical modeling, UI/UX design, documentation, and verification across this repository.
+- **Gemini 4 Helium** — The AI reasoning and engineering model driving architecture design, MOBA domain analysis, data engineering, statistical modeling, UI/UX design, documentation, and verification across this repository.
 - **The 8-Agent MrOffscreenMVP Team** — Crediting every specialized agent role contributing to the platform:
   - *Technical Architect* (`technical-architect`) — system blueprint, feature split-ups, and UI/UX feasibility governance.
   - *Domain Expert* (`domain-expert`) — MLBB meta semantics, counter/synergy sign invariants, and draft UX alignment.

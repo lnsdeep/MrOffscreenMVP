@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-25T17:24:13.536155+00:00",
+  "last_updated_utc": "2026-12-25T18:16:44.128067+00:00",
   "season_start_time_ms": 1789542000000,
   "season_start_iso": "2026-09-16T07:00:00+00:00",
   "ranks": {
@@ -173,7 +173,7 @@
         "category_id": "object",
         "category_name": "object",
         "tier": "object",
-        "gold_cost": "float64",
+        "gold_cost": "int64",
         "upgrade_cost": "float64",
         "recipe_names": "object",
         "builds_into_ids": "object",
@@ -187,7 +187,7 @@
         "fandom_match": "object",
         "data_source": "object",
         "source_updated_at": "object",
-        "is_stale_vs_patch": "object"
+        "is_stale_vs_patch": "bool"
       }
     },
     "emblems": {

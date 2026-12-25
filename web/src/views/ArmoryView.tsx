@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { RefIcon } from "../components/HeroBuildsSection";
+import { RefIcon, TalentIcon } from "../components/HeroBuildsSection";
 import { loadReferenceCatalog } from "../data/loader";
 import type {
   ArmorySection,
@@ -597,19 +597,12 @@ export function ArmoryView({
                       key={t.id}
                       className="flex items-start gap-2.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3"
                     >
-                      {t.icon_url ? (
-                        <img
-                          src={t.icon_url}
-                          alt={t.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-9 w-9 shrink-0 rounded-full border border-[#2A3650] bg-[#0B0F19] object-cover"
-                        />
-                      ) : (
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#2A3650] bg-[#0B0F19] text-xs font-bold text-[#FBBF24]">
-                          T{t.tier}
-                        </span>
-                      )}
+                      <TalentIcon
+                        iconUrl={t.icon_url}
+                        name={t.name}
+                        tier={t.tier}
+                        sizeClass="h-9 w-9"
+                      />
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <h3 className="text-xs font-bold text-[#F8FAFC]">{t.name}</h3>

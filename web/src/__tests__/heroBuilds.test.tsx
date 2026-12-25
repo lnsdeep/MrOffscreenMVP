@@ -99,6 +99,9 @@ describe("HeroBuildsSection", () => {
     expect(screen.getByText("Marksman")).toBeInTheDocument();
     expect(screen.getByText("Recommended Battle Spells")).toBeInTheDocument();
     expect(screen.getByText(/Recommended Emblem & Talent Setups/i)).toBeInTheDocument();
+    expect(screen.getAllByAltText("Fatal").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Core Build #1/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 core items/i)).toBeInTheDocument();
 
     // Expand inline item details
     fireEvent.click(screen.getByRole("button", { name: /Show Item Details/i }));
