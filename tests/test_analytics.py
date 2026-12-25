@@ -571,3 +571,67 @@ def test_draft_engine_composition_rules_and_flex_lanes(tmp_path) -> None:
     )
     assert not recs_flex.empty
     assert "Harith" in set(recs_flex["hero_name"])
+
+
+def test_draft_engine_lane_weighting_and_uncertainty_shrinkage(tmp_path) -> None:
+    from mlbb_ds.analytics.draft_engine import (
+        CROSS_LANE_WEIGHT,
+        OBSERVED_EDGE_WEIGHT,
+        PREDICTED_EDGE_WEIGHT,
+        SAME_LANE_WEIGHT,
+    )
+
+    assert OBSERVED_EDGE_WEIGHT > PREDICTED_EDGE_WEIGHT > 0
+    assert SAME_LANE_WEIGHT > CROSS_LANE_WEIGHT > 0
+
+    paths = ProjectPaths(root=tmp_path)
+    _seed_sample_dataset(paths)
+    build_tier_lists(paths)
+    build_matchup_matrices(paths)
+    engine = DraftEngine(paths)
+
+    # Symmetry holds strictly with lane weighting + uncertainty shrinkage.
+    ev_ab = engine.predict_draft(
+        [5, 6, 8, 9, 14],
+        [1, 10, 4, 3, 2],
+        rank_tier="glory",
+        days_window=1,
+        ally_lanes=["roam", "gold", "mid", "jungle", "exp"],
+        enemy_lanes=["gold", "roam", "mid", "jungle", "exp"],
+    )
+    ev_ba = engine.predict_draft(
+        [1, 10, 4, 3, 2],
+        [5, 6, 8, 9, 14],
+        rank_tier="glory",
+        days_window=1,
+        ally_lanes=["gold", "roam", "mid", "jungle", "exp"],
+        enemy_lanes=["roam", "gold", "mid", "jungle", "exp"],
+    )
+    assert abs((ev_ab.ally_win_prob + ev_ba.ally_win_prob) - 1.0) < 1e-5
+    assert abs(ev_ab.counter_edge + ev_ba.counter_edge) < 1e-4
+
+    # Same-lane pairing amplifies pairwise counter magnitude vs cross-lane pairing,
+    # and model-predicted edges shrink relative to observed edges.
+    engine._base_counter_map[(6, 1)] = 0.05
+    engine._base_counter_map[(1, 6)] = -0.05
+    engine._base_counter_observed.update({(6, 1), (1, 6)})
+    engine._slice_counter_cache.clear()
+
+    ev_same = engine.predict_draft(
+        [6], [1], rank_tier="glory", days_window=7, ally_lanes=["gold"], enemy_lanes=["gold"]
+    )
+    ev_cross = engine.predict_draft(
+        [6], [1], rank_tier="glory", days_window=7, ally_lanes=["exp"], enemy_lanes=["gold"]
+    )
+    assert abs(ev_same.counter_edge) > abs(ev_cross.counter_edge) > 0
+
+    engine._base_counter_observed.discard((6, 1))
+    engine._base_counter_observed.discard((1, 6))
+    engine._slice_counter_cache.clear()
+    ev_pred = engine.predict_draft(
+        [6], [1], rank_tier="glory", days_window=7, ally_lanes=["gold"], enemy_lanes=["gold"]
+    )
+    assert abs(ev_pred.counter_edge) < abs(ev_same.counter_edge)
+    assert round(ev_pred.counter_edge / ev_same.counter_edge, 2) == round(
+        PREDICTED_EDGE_WEIGHT / OBSERVED_EDGE_WEIGHT, 2
+    )

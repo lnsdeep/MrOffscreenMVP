@@ -13,6 +13,12 @@ import type {
   TierLetter,
 } from "../data/types";
 
+// Calibrated matchup weighting (strictly mirrored in src/mlbb_ds/analytics/draft_engine.py):
+export const OBSERVED_EDGE_WEIGHT = 1.0;
+export const PREDICTED_EDGE_WEIGHT = 0.55;
+export const SAME_LANE_WEIGHT = 1.25;
+export const CROSS_LANE_WEIGHT = 0.95;
+
 export function logit(prob: number): number {
   const clipped = Math.min(Math.max(prob, 0.05), 0.95);
   return Math.log(clipped / (1.0 - clipped));
@@ -189,12 +195,22 @@ export function predictDraft(
   }
   const metaEdge = allyMeta - enemyMeta;
 
+  const resolvedAllyLanes = resolveTeamLanes(heroes, allyIds, input.allyLanes);
+  const resolvedEnemyLanes = resolveTeamLanes(heroes, enemyIds, input.enemyLanes);
   let counterEdge = 0;
-  for (const a of allyIds) {
-    for (const e of enemyIds) {
-      const liftAE = getMatrixScore(matrices, "counter", a, e, sliceKey).score;
-      const liftEA = getMatrixScore(matrices, "counter", e, a, sliceKey).score;
-      counterEdge += 4.0 * 0.5 * (liftAE - liftEA);
+  for (let idxA = 0; idxA < allyIds.length; idxA += 1) {
+    const a = allyIds[idxA];
+    const aLane = idxA < resolvedAllyLanes.length ? resolvedAllyLanes[idxA] : null;
+    for (let idxE = 0; idxE < enemyIds.length; idxE += 1) {
+      const e = enemyIds[idxE];
+      const eLane = idxE < resolvedEnemyLanes.length ? resolvedEnemyLanes[idxE] : null;
+      const laneW =
+        aLane && eLane && aLane === eLane ? SAME_LANE_WEIGHT : CROSS_LANE_WEIGHT;
+      const resAE = getMatrixScore(matrices, "counter", a, e, sliceKey);
+      const resEA = getMatrixScore(matrices, "counter", e, a, sliceKey);
+      const wAE = resAE.observed ? OBSERVED_EDGE_WEIGHT : PREDICTED_EDGE_WEIGHT;
+      const wEA = resEA.observed ? OBSERVED_EDGE_WEIGHT : PREDICTED_EDGE_WEIGHT;
+      counterEdge += 4.0 * laneW * 0.5 * (resAE.score * wAE - resEA.score * wEA);
     }
   }
 

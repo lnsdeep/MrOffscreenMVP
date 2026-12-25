@@ -10,7 +10,16 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from mlbb_ds.analytics.matchup_model import MAX_MATCHUP_LIFT
 from mlbb_ds.config import LANE_ALIASES, ProjectPaths
+
+# Calibrated matchup weighting (strictly mirrored in web/src/engine/draftEngine.ts):
+# - Down-weight model-predicted pairs so low-data guesses don't overpower official matchups.
+# - Gently emphasize same-lane matchups using resolved flex lanes.
+OBSERVED_EDGE_WEIGHT = 1.0
+PREDICTED_EDGE_WEIGHT = 0.55
+SAME_LANE_WEIGHT = 1.25
+CROSS_LANE_WEIGHT = 0.95
 
 
 def _logit(prob: float) -> float:
@@ -66,13 +75,24 @@ class DraftEngine:
             (int(r.hero_id), int(r.opponent_id)): float(r.counter_score)
             for r in self._counter_base.itertuples(index=False)
         } if not self._counter_base.empty else {}
+        self._base_counter_observed: set[tuple[int, int]] = (
+            {
+                (int(r.hero_id), int(r.opponent_id))
+                for r in self._counter_base.itertuples(index=False)
+                if str(getattr(r, "source", "")) == "observed"
+            }
+            if not self._counter_base.empty and "source" in self._counter_base.columns
+            else set()
+        )
 
         self._base_synergy_map: dict[tuple[int, int], float] = {
             (int(r.hero_id), int(r.ally_id)): float(r.synergy_score)
             for r in self._synergy_base.itertuples(index=False)
         } if not self._synergy_base.empty else {}
 
-        self._slice_counter_cache: dict[tuple[str, int], dict[tuple[int, int], float]] = {}
+        self._slice_counter_cache: dict[
+            tuple[str, int], tuple[dict[tuple[int, int], float], set[tuple[int, int]]]
+        ] = {}
         self._slice_synergy_cache: dict[tuple[str, int], dict[tuple[int, int], float]] = {}
         self._slice_tier_cache: dict[tuple[str, int], dict[int, dict[str, float | str]]] = {}
 
@@ -116,12 +136,15 @@ class DraftEngine:
         self._slice_tier_cache[key] = lookup
         return lookup
 
-    def _get_counter_map(self, rank_tier: str, days_window: int) -> dict[tuple[int, int], float]:
+    def _get_counter_data(
+        self, rank_tier: str, days_window: int
+    ) -> tuple[dict[tuple[int, int], float], set[tuple[int, int]]]:
         key = (rank_tier, days_window)
         if key in self._slice_counter_cache:
             return self._slice_counter_cache[key]
 
         merged = dict(self._base_counter_map)
+        observed = set(self._base_counter_observed)
         if not self._subheroes.empty:
             sub = self._subheroes[
                 (self._subheroes["rank_tier"] == rank_tier)
@@ -129,7 +152,13 @@ class DraftEngine:
             ]
             for row in sub.itertuples(index=False):
                 if pd.notna(row.increase_win_rate):
-                    merged[(int(row.hero_id), int(row.sub_hero_id))] = float(row.increase_win_rate)
+                    val = float(row.increase_win_rate)
+                    # Mirror web_export.py: ignore extreme raw sub_hero spikes (>15%).
+                    if abs(val) > MAX_MATCHUP_LIFT:
+                        continue
+                    pair = (int(row.hero_id), int(row.sub_hero_id))
+                    merged[pair] = val
+                    observed.add(pair)
 
         if not self._matchups.empty:
             sub_m = self._matchups[
@@ -139,12 +168,16 @@ class DraftEngine:
             ]
             for row in sub_m.itertuples(index=False):
                 if pd.notna(row.increase_win_rate):
-                    merged[(int(row.hero_id), int(row.target_hero_id))] = float(
-                        row.increase_win_rate
-                    )
+                    pair = (int(row.hero_id), int(row.target_hero_id))
+                    merged[pair] = float(row.increase_win_rate)
+                    observed.add(pair)
 
-        self._slice_counter_cache[key] = merged
-        return merged
+        result = (merged, observed)
+        self._slice_counter_cache[key] = result
+        return result
+
+    def _get_counter_map(self, rank_tier: str, days_window: int) -> dict[tuple[int, int], float]:
+        return self._get_counter_data(rank_tier, days_window)[0]
 
     def _get_synergy_map(self, rank_tier: str, days_window: int) -> dict[tuple[int, int], float]:
         key = (rank_tier, days_window)
@@ -287,7 +320,7 @@ class DraftEngine:
         allies = tuple(int(x) for x in ally_ids)
         enemies = tuple(int(x) for x in enemy_ids)
         tier_map = self._get_tier_lookup(rank_tier, days_window)
-        counter_map = self._get_counter_map(rank_tier, days_window)
+        counter_map, counter_obs = self._get_counter_data(rank_tier, days_window)
         synergy_map = self._get_synergy_map(rank_tier, days_window)
 
         ally_meta = sum(
@@ -298,13 +331,24 @@ class DraftEngine:
         )
         meta_edge = ally_meta - enemy_meta
 
-        # Antisymmetric pairwise counter advantage: net(A vs E) - net(E vs A).
+        # Antisymmetric pairwise counter advantage with lane weighting & uncertainty shrinkage.
+        resolved_ally_lanes = self._resolve_team_lanes(allies, ally_lanes)
+        resolved_enemy_lanes = self._resolve_team_lanes(enemies, enemy_lanes)
         counter_edge = 0.0
-        for a in allies:
-            for e in enemies:
+        for idx_a, a in enumerate(allies):
+            a_lane = resolved_ally_lanes[idx_a] if idx_a < len(resolved_ally_lanes) else ""
+            for idx_e, e in enumerate(enemies):
+                e_lane = resolved_enemy_lanes[idx_e] if idx_e < len(resolved_enemy_lanes) else ""
+                lane_w = (
+                    SAME_LANE_WEIGHT
+                    if (a_lane and e_lane and a_lane == e_lane)
+                    else CROSS_LANE_WEIGHT
+                )
                 lift_ae = counter_map.get((a, e), 0.0)
                 lift_ea = counter_map.get((e, a), 0.0)
-                counter_edge += 4.0 * 0.5 * (lift_ae - lift_ea)
+                w_ae = OBSERVED_EDGE_WEIGHT if (a, e) in counter_obs else PREDICTED_EDGE_WEIGHT
+                w_ea = OBSERVED_EDGE_WEIGHT if (e, a) in counter_obs else PREDICTED_EDGE_WEIGHT
+                counter_edge += 4.0 * lane_w * 0.5 * (lift_ae * w_ae - lift_ea * w_ea)
 
         # Pairwise internal synergy advantage.
         def _team_syn(team: tuple[int, ...]) -> float:
