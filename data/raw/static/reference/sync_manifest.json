@@ -1,0 +1,775 @@
+{
+  "sources": {
+    "official_equip": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_equip.json",
+      "file": "official_equip.json",
+      "fetched_at": "2026-12-25T15:48:21.658756+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:48 GMT",
+      "sha256": "ec196ed77a9fdb11a4e73ddf774d9366b7a4d1b2bdb171aebb3b4b4ee8b45199",
+      "kind": "official_cdn"
+    },
+    "official_emblem": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_emblem.json",
+      "file": "official_emblem.json",
+      "fetched_at": "2026-12-25T15:48:22.190052+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
+      "sha256": "e46df64c2fed5119f5866f6b7bdf3e7ec4607c241184b0f7921fcd68578de28c",
+      "kind": "official_cdn"
+    },
+    "official_battle_skill": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_battle_skill.json",
+      "file": "official_battle_skill.json",
+      "fetched_at": "2026-12-25T15:48:22.730983+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
+      "sha256": "49c9d3b1d8ada6edb1d3be616cb811469695678ba81e4a85ec6b475cded29afe",
+      "kind": "official_cdn"
+    },
+    "official_patches": {
+      "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2672947",
+      "file": "official_patches.json",
+      "fetched_at": "2026-12-25T15:48:26.708838+00:00",
+      "source_updated_at": "2026-12-16T08:00:00+00:00",
+      "sha256": "aca4066fbdca5583771b6bcf8b1e284c556c1da5a29abd381cdf5f41cb6cbaad",
+      "kind": "official_gms"
+    },
+    "fandom_equipment_lua": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Module:Equipment/data",
+      "file": "fandom_equipment_lua.json",
+      "fetched_at": "2026-12-25T15:48:27.770077+00:00",
+      "source_updated_at": "2026-09-24T11:19:54Z",
+      "revid": 193204,
+      "editor": "Argus 7070",
+      "comment": "",
+      "sha256": "e72583a96a7ab97663084f3caec315199c546c6bebca6980325705adde189730",
+      "kind": "fandom_api"
+    },
+    "fandom_battle_spells": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Battle spells",
+      "file": "fandom_battle_spells.json",
+      "fetched_at": "2026-12-25T15:48:28.791179+00:00",
+      "source_updated_at": "2026-12-24T12:15:54Z",
+      "revid": 194662,
+      "editor": "Argus 7070",
+      "comment": "",
+      "sha256": "ca9cd1b673a83abda79c80c58a63248530a53c6d2f2d3bd1547576b73c3d5966",
+      "kind": "fandom_api"
+    },
+    "fandom_emblems": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Emblems",
+      "file": "fandom_emblems.json",
+      "fetched_at": "2026-12-25T15:48:29.799417+00:00",
+      "source_updated_at": "2026-11-27T15:24:09Z",
+      "revid": 194395,
+      "editor": "Argus 7070",
+      "comment": "Reverted edit by [[Special:Contributions/GBLSDC|GBLSDC]] ([[User talk:GBLSDC|talk]]) to last revision by [[User:Argus 7070|Argus 7070]]",
+      "sha256": "5469573f68c874e2bb66f2ff28af1953bf8656d16e5d2a7662e5ee7ad2c0bb79",
+      "kind": "fandom_api"
+    },
+    "mlbbcore_builds": {
+      "url": "https://mlbbcore.com/assets/data/gms-site/builds.json",
+      "file": "mlbbcore_builds.json",
+      "fetched_at": "2026-12-25T16:18:48.643805+00:00",
+      "source_updated_at": "2026-12-22T02:11:06.783Z",
+      "day": "2026-12-22",
+      "contract": "gms-site-builds/1",
+      "sha256": "234d1fd360071da3f1c1cc86828d284f118d3eda70cc9e3277a70b01be9036c4",
+      "hero_count": 133,
+      "kind": "mlbbcore_json"
+    }
+  },
+  "icons": {
+    "equip:1001": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6bdd65f8ff0949df1909b701886ccd54.png",
+      "local_path": "assets/reference/equip/1001.png"
+    },
+    "equip:1002": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_faa3e01370ba06df5450c2e72be3ab87.png",
+      "local_path": "assets/reference/equip/1002.png"
+    },
+    "equip:1003": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a78a1805dc68321d4387e249dc5f94e3.png",
+      "local_path": "assets/reference/equip/1003.png"
+    },
+    "equip:1004": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fef66fcdbfd2832c0bf0826717bd63f6.png",
+      "local_path": "assets/reference/equip/1004.png"
+    },
+    "equip:1005": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9234041b6f36b92d02a897de18b64f7f.png",
+      "local_path": "assets/reference/equip/1005.png"
+    },
+    "equip:1006": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ffb2bec411ad9b19f965b91890b34c3c.png",
+      "local_path": "assets/reference/equip/1006.png"
+    },
+    "equip:1007": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2a72cb1a9926a0bccba6a545fd5e10db.png",
+      "local_path": "assets/reference/equip/1007.png"
+    },
+    "equip:1008": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_f1253585310979e711b19b23b548c8ae.png",
+      "local_path": "assets/reference/equip/1008.png"
+    },
+    "equip:1010": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_aa2765439c7d586e70c0bf3b95ea550c.png",
+      "local_path": "assets/reference/equip/1010.png"
+    },
+    "equip:1101": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5752f6ae11fb5034dcd93c104a907cdd.png",
+      "local_path": "assets/reference/equip/1101.png"
+    },
+    "equip:1102": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_7c78baf13741907145bfcc6edef00983.png",
+      "local_path": "assets/reference/equip/1102.png"
+    },
+    "equip:1103": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_200828350a334470aafa0fb994db6a97.png",
+      "local_path": "assets/reference/equip/1103.png"
+    },
+    "equip:1104": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_141945fe41a643a365ed31aef54e5569.png",
+      "local_path": "assets/reference/equip/1104.png"
+    },
+    "equip:1105": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_62b51831e9b6ea449980efed96b16e74.png",
+      "local_path": "assets/reference/equip/1105.png"
+    },
+    "equip:1110": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_060c3a7800b7c775150ebe9038c3b184.png",
+      "local_path": "assets/reference/equip/1110.png"
+    },
+    "equip:1111": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d34e83a9464f5b41dacb1303d0695131.png",
+      "local_path": "assets/reference/equip/1111.png"
+    },
+    "equip:1112": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2065ecef30dd543a96370712845869dd.png",
+      "local_path": "assets/reference/equip/1112.png"
+    },
+    "equip:1113": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_eda1c999c32df52d41a9834aacb4b179.png",
+      "local_path": "assets/reference/equip/1113.png"
+    },
+    "equip:1114": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_64d023ade80bbca8f2e719af6aeab214.png",
+      "local_path": "assets/reference/equip/1114.png"
+    },
+    "equip:1201": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5e5450eb0eed665d0c091dc4c527d6d2.png",
+      "local_path": "assets/reference/equip/1201.png"
+    },
+    "equip:1202": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_951ba34634a0c59c4c86114914ac44c6.png",
+      "local_path": "assets/reference/equip/1202.png"
+    },
+    "equip:1203": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_73280a235cba94ce7ab3a1eb11437c5c.png",
+      "local_path": "assets/reference/equip/1203.png"
+    },
+    "equip:1204": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_02eb5bb4715b76ea83fadaf0ea2ed7f9.png",
+      "local_path": "assets/reference/equip/1204.png"
+    },
+    "equip:1205": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b22e32d735916c255243c1bd67d0bd25.png",
+      "local_path": "assets/reference/equip/1205.png"
+    },
+    "equip:1210": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_10cdddc4944c86dd798192858af51302.png",
+      "local_path": "assets/reference/equip/1210.png"
+    },
+    "equip:1301": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6f6fff2d249bb97e6654db5deab3821b.png",
+      "local_path": "assets/reference/equip/1301.png"
+    },
+    "equip:1411": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_961ba350e441b6244d33f1bd1bb0c7a2.png",
+      "local_path": "assets/reference/equip/1411.png"
+    },
+    "equip:1412": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_986a29d24620dbb75aa73925985a36ab.png",
+      "local_path": "assets/reference/equip/1412.png"
+    },
+    "equip:1413": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_016fbefe0601183824f685076b0bd1e3.png",
+      "local_path": "assets/reference/equip/1413.png"
+    },
+    "equip:1511": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a487cf62ee2318039975fb5bbd6b630b.png",
+      "local_path": "assets/reference/equip/1511.png"
+    },
+    "equip:1512": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8ae526fa12a0f914e3b7236a8cdad674.png",
+      "local_path": "assets/reference/equip/1512.png"
+    },
+    "equip:1513": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c038f491607a4029644a9265a75e0574.png",
+      "local_path": "assets/reference/equip/1513.png"
+    },
+    "equip:1514": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_dc74796ffe202de6afb7eacfc68fab6a.png",
+      "local_path": "assets/reference/equip/1514.png"
+    },
+    "equip:2001": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2b948809f6012448a5d1a0bcbb8830b3.png",
+      "local_path": "assets/reference/equip/2001.png"
+    },
+    "equip:2002": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8037da38d004a630d777769b6da6fe42.png",
+      "local_path": "assets/reference/equip/2002.png"
+    },
+    "equip:2003": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fc61c70139d72ca02c5340b5d7208270.png",
+      "local_path": "assets/reference/equip/2003.png"
+    },
+    "equip:2004": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_03c3965f5cf72a0a80ca82e07319e609.png",
+      "local_path": "assets/reference/equip/2004.png"
+    },
+    "equip:2005": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d100e1f697a743ab67303535f4128a8c.png",
+      "local_path": "assets/reference/equip/2005.png"
+    },
+    "equip:2006": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4f63658b2ae982d7684b74fca8163014.png",
+      "local_path": "assets/reference/equip/2006.png"
+    },
+    "equip:2008": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_486be2a89fc7fba69cd82c71d80395af.png",
+      "local_path": "assets/reference/equip/2008.png"
+    },
+    "equip:2009": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_98d1154b4f017c7b68a4071e3c5e9364.png",
+      "local_path": "assets/reference/equip/2009.png"
+    },
+    "equip:2011": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ae8965c4fc07454431c6b1f129c7d1ae.png",
+      "local_path": "assets/reference/equip/2011.png"
+    },
+    "equip:2013": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_93a57157326cbe77eccd9295d13d9abd.png",
+      "local_path": "assets/reference/equip/2013.png"
+    },
+    "equip:2014": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_a80160d168038deb13d7d93ec41c8401.png",
+      "local_path": "assets/reference/equip/2014.png"
+    },
+    "equip:2101": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3e8291fc89dbe707affe1cbe1c53e950.png",
+      "local_path": "assets/reference/equip/2101.png"
+    },
+    "equip:2102": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_146c5a3ca5d24026fddb35702345315a.png",
+      "local_path": "assets/reference/equip/2102.png"
+    },
+    "equip:2103": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_87ddbdea5307ba208cbc192a6c925bde.png",
+      "local_path": "assets/reference/equip/2103.png"
+    },
+    "equip:2104": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_64628528b63be9c6e24fbb5b6fcb1410.png",
+      "local_path": "assets/reference/equip/2104.png"
+    },
+    "equip:2105": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_a1e265a2277ddb21eff3c5ec7a78873d.png",
+      "local_path": "assets/reference/equip/2105.png"
+    },
+    "equip:2106": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6f55284f79c40b01eec5b151ff791094.png",
+      "local_path": "assets/reference/equip/2106.png"
+    },
+    "equip:2107": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6b2cad377dc9b185f6e4e79f14bcaed9.png",
+      "local_path": "assets/reference/equip/2107.png"
+    },
+    "equip:2108": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e3c784601c1f2addd276194bf0b27ebe.png",
+      "local_path": "assets/reference/equip/2108.png"
+    },
+    "equip:2112": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_6fda020574d0e7ad461b12c88d2730e5.png",
+      "local_path": "assets/reference/equip/2112.png"
+    },
+    "equip:2201": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a9143e82dd8f9a7509ecff36db789379.png",
+      "local_path": "assets/reference/equip/2201.png"
+    },
+    "equip:2202": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_39d34b9a4a08c462415e346488ffd87b.png",
+      "local_path": "assets/reference/equip/2202.png"
+    },
+    "equip:2203": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_638f2b7847e969ec6b8be78b4748b402.png",
+      "local_path": "assets/reference/equip/2203.png"
+    },
+    "equip:2204": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9d6d68ecfcd706b697be76b501e06325.png",
+      "local_path": "assets/reference/equip/2204.png"
+    },
+    "equip:2205": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b5f11fa4a5eaeebe3d0f1c3ec1340847.png",
+      "local_path": "assets/reference/equip/2205.png"
+    },
+    "equip:2206": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_34a3cd6c5e2927a0ee8357487bf57a58.png",
+      "local_path": "assets/reference/equip/2206.png"
+    },
+    "equip:2207": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_29d321d8fe1089a93f0e3f3c5a838ebd.png",
+      "local_path": "assets/reference/equip/2207.png"
+    },
+    "equip:2208": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f6bab0819a3203e65eb28da7ef1c4478.png",
+      "local_path": "assets/reference/equip/2208.png"
+    },
+    "equip:2212": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_efae63dc9b3da2bb48dbea60de7c79bc.png",
+      "local_path": "assets/reference/equip/2212.png"
+    },
+    "equip:2301": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b75a49ef76b0d85c774041463892a29.png",
+      "local_path": "assets/reference/equip/2301.png"
+    },
+    "equip:2302": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e7045efd7cf5bcb488594a7eac3ab4e2.png",
+      "local_path": "assets/reference/equip/2302.png"
+    },
+    "equip:2303": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_80a7900e7afd6a7f63384c781b043d33.png",
+      "local_path": "assets/reference/equip/2303.png"
+    },
+    "equip:2304": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1a0d5709c23c25849cca889cb1303ecb.png",
+      "local_path": "assets/reference/equip/2304.png"
+    },
+    "equip:2305": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b31a355cc85682eed8d9e0dc163fd756.png",
+      "local_path": "assets/reference/equip/2305.png"
+    },
+    "equip:2306": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d68aaf3f8586be360a0b4058d15d2775.png",
+      "local_path": "assets/reference/equip/2306.png"
+    },
+    "equip:2308": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_825a1ccf8f7568572ae2ac62c4d48173.png",
+      "local_path": "assets/reference/equip/2308.png"
+    },
+    "equip:3001": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_282edd3dffb41e1b95b08592707ba88f.png",
+      "local_path": "assets/reference/equip/3001.png"
+    },
+    "equip:3002": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_139190ae1087ea51233fdbefb1bbbf5b.png",
+      "local_path": "assets/reference/equip/3002.png"
+    },
+    "equip:3003": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_020f531307fa505083b791e6f3093eb4.png",
+      "local_path": "assets/reference/equip/3003.png"
+    },
+    "equip:3004": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_94d8c6e27b6f01274bec5156474f4d2c.png",
+      "local_path": "assets/reference/equip/3004.png"
+    },
+    "equip:3005": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9c06b97bb75d8a81e28a87df1ab92193.png",
+      "local_path": "assets/reference/equip/3005.png"
+    },
+    "equip:3007": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b79e4ea658ca0ff70c98c3d82e582348.png",
+      "local_path": "assets/reference/equip/3007.png"
+    },
+    "equip:3008": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f9fa31f80ff0aa02216bc85efe81ea1f.png",
+      "local_path": "assets/reference/equip/3008.png"
+    },
+    "equip:3009": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f523b2a5fb397bd5f37475b5f0b4fbd1.png",
+      "local_path": "assets/reference/equip/3009.png"
+    },
+    "equip:3012": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_da94005b9d67024c8f189889ba6368cb.png",
+      "local_path": "assets/reference/equip/3012.png"
+    },
+    "equip:3013": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d78fb27df8def66bd1460e851bfbf7a9.png",
+      "local_path": "assets/reference/equip/3013.png"
+    },
+    "equip:3014": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f6453844f4f326287d4ec7920d2f1044.png",
+      "local_path": "assets/reference/equip/3014.png"
+    },
+    "equip:3015": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_05092a6a401a83fd4c6dea577ffd6ed4.png",
+      "local_path": "assets/reference/equip/3015.png"
+    },
+    "equip:3101": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ef0ab8d629f06ebd67cf2b65e144f803.png",
+      "local_path": "assets/reference/equip/3101.png"
+    },
+    "equip:3102": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_25c17fb08406548b8476673ce7fc3078.png",
+      "local_path": "assets/reference/equip/3102.png"
+    },
+    "equip:3103": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0bf7aa2a2ab3f03a2f8ac3b9f37dd2d1.png",
+      "local_path": "assets/reference/equip/3103.png"
+    },
+    "equip:3104": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d1a51e6386475e91d2cb913020d24ab9.png",
+      "local_path": "assets/reference/equip/3104.png"
+    },
+    "equip:3105": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_df12c0f80844640a7b40cf64798be915.png",
+      "local_path": "assets/reference/equip/3105.png"
+    },
+    "equip:3106": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d63b065df23070a6b69328482efc6efa.png",
+      "local_path": "assets/reference/equip/3106.png"
+    },
+    "equip:3108": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8635fde5353c9c68778e2aa59b931844.png",
+      "local_path": "assets/reference/equip/3108.png"
+    },
+    "equip:3109": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_1fc7a39372d1f1150abc71212832a1ed.png",
+      "local_path": "assets/reference/equip/3109.png"
+    },
+    "equip:3110": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ff18dc8e5abef3934886191fe6c161a0.png",
+      "local_path": "assets/reference/equip/3110.png"
+    },
+    "equip:3111": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5f615aa7cb949d4e43d24561b12ff0e1.png",
+      "local_path": "assets/reference/equip/3111.png"
+    },
+    "equip:3112": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_bd4250e426ca1cf5e7f8a7b0861ad4b1.png",
+      "local_path": "assets/reference/equip/3112.png"
+    },
+    "equip:3113": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_623986dee375d8a04101d626c02f6d36.png",
+      "local_path": "assets/reference/equip/3113.png"
+    },
+    "equip:3201": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f10a5ab8cc0a4df1b9fddcc7566dad0e.png",
+      "local_path": "assets/reference/equip/3201.png"
+    },
+    "equip:3202": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fc3154808d5848c4b3d28ea921ee58b9.png",
+      "local_path": "assets/reference/equip/3202.png"
+    },
+    "equip:3203": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f20c5fef57268ccb59a1b818c0b0c769.png",
+      "local_path": "assets/reference/equip/3203.png"
+    },
+    "equip:3204": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_bc24b55abbbec6da408eb0ea5c37cad4.png",
+      "local_path": "assets/reference/equip/3204.png"
+    },
+    "equip:3205": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d9bb48a8df64ae5065d370adca6a5153.png",
+      "local_path": "assets/reference/equip/3205.png"
+    },
+    "equip:3206": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b1672399a7836284effcc60aaddd7de.png",
+      "local_path": "assets/reference/equip/3206.png"
+    },
+    "equip:3207": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_cc8a7730e6d539ac10d2e0ed91bf2785.png",
+      "local_path": "assets/reference/equip/3207.png"
+    },
+    "equip:3208": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b830fbf0e825c3c46010bf5fbf814767.png",
+      "local_path": "assets/reference/equip/3208.png"
+    },
+    "equip:3210": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2235566ea07c98eeece80a2cb56c296f.png",
+      "local_path": "assets/reference/equip/3210.png"
+    },
+    "equip:3212": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_2_1_18_2/100_b8ee29e065b82634a0453f1178b3c06f.png",
+      "local_path": "assets/reference/equip/3212.png"
+    },
+    "equip:3411": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_23a296990c03e5d00ddea71eac0488b1.png",
+      "local_path": "assets/reference/equip/3411.png"
+    },
+    "equip:3412": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e060a104d7706d1cce24ff97f65f5935.png",
+      "local_path": "assets/reference/equip/3412.png"
+    },
+    "equip:3413": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_aa0de6a79954df1b047bb65ad9f84c3e.png",
+      "local_path": "assets/reference/equip/3413.png"
+    },
+    "equip:3421": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a8d1d86a8d37e872f66334a4c373621c.png",
+      "local_path": "assets/reference/equip/3421.png"
+    },
+    "equip:3422": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8db29d866ea977468d370d3ac1f3311f.png",
+      "local_path": "assets/reference/equip/3422.png"
+    },
+    "equip:3423": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5f5abee7b3c7983a5843378389067019.png",
+      "local_path": "assets/reference/equip/3423.png"
+    },
+    "equip:3431": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1e4895deedd40daecf2b7dcd39a8311c.png",
+      "local_path": "assets/reference/equip/3431.png"
+    },
+    "equip:3432": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_76f59ac114d53329f4bfd3861e4f6acd.png",
+      "local_path": "assets/reference/equip/3432.png"
+    },
+    "equip:3433": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d926c964f405492714ccda797fadd60d.png",
+      "local_path": "assets/reference/equip/3433.png"
+    },
+    "equip:3441": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9cff57b180c1b92ce8c9e560acd6b959.png",
+      "local_path": "assets/reference/equip/3441.png"
+    },
+    "equip:3442": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0c5dc3bc594c58e4a2ae6f51dfee8f5f.png",
+      "local_path": "assets/reference/equip/3442.png"
+    },
+    "equip:3443": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f40e68e0be7b6974b0a22420593c772b.png",
+      "local_path": "assets/reference/equip/3443.png"
+    },
+    "equip:3451": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c69e172d3a8a394269fa0b4d8f0491f4.png",
+      "local_path": "assets/reference/equip/3451.png"
+    },
+    "equip:3452": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d810f36ecbb59bfa87e77f5c005d92b6.png",
+      "local_path": "assets/reference/equip/3452.png"
+    },
+    "equip:3453": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_208d8c02873183ca14beead6604bf5be.png",
+      "local_path": "assets/reference/equip/3453.png"
+    },
+    "equip:3461": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6903e32ed1353081eaf29728bdf1349e.png",
+      "local_path": "assets/reference/equip/3461.png"
+    },
+    "equip:3462": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9daa67ec19b51ffd6b658425c3605aac.png",
+      "local_path": "assets/reference/equip/3462.png"
+    },
+    "equip:3463": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_23b6ceffdc8a02ed0998cc0e52666ea0.png",
+      "local_path": "assets/reference/equip/3463.png"
+    },
+    "equip:3471": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_611bb75834b3d1c52ff161646c9024dd.png",
+      "local_path": "assets/reference/equip/3471.png"
+    },
+    "equip:3472": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3f73f1d77171659e91a0558fae03fb2b.png",
+      "local_path": "assets/reference/equip/3472.png"
+    },
+    "equip:3473": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6e870d0a4d0f812769dff12c4497d5af.png",
+      "local_path": "assets/reference/equip/3473.png"
+    },
+    "equip:3511": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_849f975caf80c1e57ef936da5926f822.png",
+      "local_path": "assets/reference/equip/3511.png"
+    },
+    "equip:3512": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4c7b9161c895a44ef9ec2bb384b6b596.png",
+      "local_path": "assets/reference/equip/3512.png"
+    },
+    "equip:3513": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a5984d139eb8679bbc22779e7e3b1ca5.png",
+      "local_path": "assets/reference/equip/3513.png"
+    },
+    "equip:3514": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_cccbba6c7c30bd8bb4cffb35bf65c3c5.png",
+      "local_path": "assets/reference/equip/3514.png"
+    },
+    "equip:3521": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_21dfb9b1648a554db7b55a5ec2e5d02f.png",
+      "local_path": "assets/reference/equip/3521.png"
+    },
+    "equip:3522": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_570fc1bf3d3e97c6ecc0e65859cfe715.png",
+      "local_path": "assets/reference/equip/3522.png"
+    },
+    "equip:3523": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_12cd58877c425abbd4bbcc5003c6d032.png",
+      "local_path": "assets/reference/equip/3523.png"
+    },
+    "equip:3524": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6e5971b429e55f59cf100d8920cd7c32.png",
+      "local_path": "assets/reference/equip/3524.png"
+    },
+    "equip:3531": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9d5e1914d8656bd7aef2decd45fd4024.png",
+      "local_path": "assets/reference/equip/3531.png"
+    },
+    "equip:3532": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e6ad6183277a8664ecf52bc14b2bfdc3.png",
+      "local_path": "assets/reference/equip/3532.png"
+    },
+    "equip:3533": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_31b38e4c781032ae2d2b1debf6ce2170.png",
+      "local_path": "assets/reference/equip/3533.png"
+    },
+    "equip:3534": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0014db918969df3242aa0c02f61ff700.png",
+      "local_path": "assets/reference/equip/3534.png"
+    },
+    "equip:3541": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a919d86c99ea71196b793c1085149a04.png",
+      "local_path": "assets/reference/equip/3541.png"
+    },
+    "equip:3542": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0fe846a160be710de8f0e40c671282f9.png",
+      "local_path": "assets/reference/equip/3542.png"
+    },
+    "equip:3543": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_acbb2af65175fee5bd976cc33fc9b66d.png",
+      "local_path": "assets/reference/equip/3543.png"
+    },
+    "equip:3544": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f3f0e21fd8ac1f377bfe97feccbed1e4.png",
+      "local_path": "assets/reference/equip/3544.png"
+    },
+    "equip:3551": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_762e1f1559fcf8a43e859311b68a2a72.png",
+      "local_path": "assets/reference/equip/3551.png"
+    },
+    "equip:3552": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_60f4f7bc69af9d9be3015c7fc35af653.png",
+      "local_path": "assets/reference/equip/3552.png"
+    },
+    "equip:3553": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_964bb3241e925621d70ae136b2ecb7c9.png",
+      "local_path": "assets/reference/equip/3553.png"
+    },
+    "equip:3554": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6c161eb8ae56cdfc87d6ee6fcdae05b3.png",
+      "local_path": "assets/reference/equip/3554.png"
+    },
+    "equip:3561": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2c2d96ba0d12f7ecd4704917e92059bb.png",
+      "local_path": "assets/reference/equip/3561.png"
+    },
+    "equip:3562": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c5f2489ac5899556052ac0e963eff1cc.png",
+      "local_path": "assets/reference/equip/3562.png"
+    },
+    "equip:3563": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_25b201d7616ad25bd6a5a8eb07c848cf.png",
+      "local_path": "assets/reference/equip/3563.png"
+    },
+    "equip:3564": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_08d07b5406ea87e966acda136ddd9d15.png",
+      "local_path": "assets/reference/equip/3564.png"
+    },
+    "equip:3571": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_408eb36dbcec5cdc9604d6f12d2d15c6.png",
+      "local_path": "assets/reference/equip/3571.png"
+    },
+    "equip:3572": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b654dd802eb497fadcb416768c64331.png",
+      "local_path": "assets/reference/equip/3572.png"
+    },
+    "equip:3573": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ca2a5c2be6010eb0ecff954a27bf05db.png",
+      "local_path": "assets/reference/equip/3573.png"
+    },
+    "equip:3574": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_82279f79f5b1b60fd482de35bb5c4e01.png",
+      "local_path": "assets/reference/equip/3574.png"
+    },
+    "emblem:20001": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4e0cd7364830b178279479bff1146e5e.png",
+      "local_path": "assets/reference/emblems/20001.png"
+    },
+    "emblem:20003": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9854de7cfbb30c9fb0002521a274be4c.png",
+      "local_path": "assets/reference/emblems/20003.png"
+    },
+    "emblem:20005": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ae89ce5b37dcd804686133c8d7044430.png",
+      "local_path": "assets/reference/emblems/20005.png"
+    },
+    "emblem:20006": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c7febdebe70929be98c7007af3cd0f3a.png",
+      "local_path": "assets/reference/emblems/20006.png"
+    },
+    "emblem:20007": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2153bf01770633e3251dea1f2ac6c956.png",
+      "local_path": "assets/reference/emblems/20007.png"
+    },
+    "emblem:20008": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3bd7417bce76995285722e25d8ff5ebd.png",
+      "local_path": "assets/reference/emblems/20008.png"
+    },
+    "emblem:20012": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_99f3b68d12e90a6cf8f465ff3a71c850.png",
+      "local_path": "assets/reference/emblems/20012.png"
+    },
+    "spell:20020": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2cd084a2661c121c347facb060a80377.png",
+      "local_path": "assets/reference/spells/20020.png"
+    },
+    "spell:20030": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f9116e3da94ac115e66a5097ff9fd224.png",
+      "local_path": "assets/reference/spells/20030.png"
+    },
+    "spell:20040": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d8e877b4f4c6cac4467fdd2ae6ba61a0.png",
+      "local_path": "assets/reference/spells/20040.png"
+    },
+    "spell:20050": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3377a32a4db8d4009b37cfdbe29ed586.png",
+      "local_path": "assets/reference/spells/20050.png"
+    },
+    "spell:20060": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_673b9e3969e25204fe65e424845b1fcc.png",
+      "local_path": "assets/reference/spells/20060.png"
+    },
+    "spell:20070": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_33a462bb35fc71817ecd8017ea4fea1d.png",
+      "local_path": "assets/reference/spells/20070.png"
+    },
+    "spell:20080": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d4fefd7da2cc6c1e6ddf41d788176e98.png",
+      "local_path": "assets/reference/spells/20080.png"
+    },
+    "spell:20100": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ab75dcf8db18518977621399c260ea44.png",
+      "local_path": "assets/reference/spells/20100.png"
+    },
+    "spell:20140": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a2d0e62185a90ed78b530f15bc27549d.png",
+      "local_path": "assets/reference/spells/20140.png"
+    },
+    "spell:20150": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f0ac7e581a9686198cdcff4918cd6dae.png",
+      "local_path": "assets/reference/spells/20150.png"
+    },
+    "spell:20160": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e4c101cdf5311dc1ce58bd8385c1c478.png",
+      "local_path": "assets/reference/spells/20160.png"
+    },
+    "spell:20190": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b9bccc6a8b4634cf64ef2829d72dba85.png",
+      "local_path": "assets/reference/spells/20190.png"
+    }
+  },
+  "recommendmasterplan_watch": {
+    "checked_at": "2026-12-25T15:48:29.863826+00:00",
+    "non_empty_count": 0,
+    "hero_ids": []
+  },
+  "updated_at": "2026-12-25T16:18:48.643805+00:00"
+}

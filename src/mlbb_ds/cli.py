@@ -25,6 +25,7 @@ from mlbb_ds.scraper.collectors import (
     StaticCollector,
 )
 from mlbb_ds.scraper.discovery import EndpointDiscovery
+from mlbb_ds.scraper.reference import ReferenceCollector
 
 app = typer.Typer(
     name="mlbb-ds",
@@ -216,6 +217,79 @@ def sync_images(
                 f"tracked_assets={summary.total_records}"
             )
             if summary.aborted_by_circuit_breaker:
+                raise typer.Exit(code=2)
+
+    asyncio.run(_run())
+
+
+@app.command("sync-reference")
+def sync_reference(
+    third_party: Annotated[
+        bool,
+        typer.Option(
+            "--third-party/--no-third-party",
+            help="Fetch Fandom API gap-fillers (gold costs, spell cooldowns, 26 emblem talents).",
+        ),
+    ] = True,
+    builds: Annotated[
+        bool,
+        typer.Option(
+            "--builds/--no-builds",
+            help="Fetch hero builds from mlbbcore.com (1 GET) mapped onto official IDs.",
+        ),
+    ] = True,
+    icons: Annotated[
+        bool,
+        typer.Option(
+            "--icons/--no-icons",
+            help="Diff-sync official equip, emblem, and spell icons to assets/reference/.",
+        ),
+    ] = True,
+    force: Annotated[
+        bool,
+        typer.Option(
+            "--force",
+            help="Bypass revision/SHA/icon manifest skips and re-fetch all reference sources.",
+        ),
+    ] = False,
+    root: RootOpt = None,
+) -> None:
+    """Wednesday Sync: Official equip/emblem/spell/patch JSONs + Fandom API gap-fillers."""
+    paths = _resolve_paths(root)
+    paths.ensure_base_dirs()
+    discovery = EndpointDiscovery(paths)
+
+    async def _run() -> None:
+        registry = await discovery.resolve()
+        refresher = await _make_stale_refresher(discovery)
+        async with PoliteGmsClient(PacingConfig(), on_stale_endpoint=refresher) as client:
+            summary = await ReferenceCollector(paths).sync(
+                client,
+                registry,
+                include_third_party=third_party,
+                include_builds=builds,
+                download_icons=icons,
+                force=force,
+            )
+            console.print(
+                f"[green]Reference sync done[/green] — "
+                f"official_fetched={summary.official_fetched}, "
+                f"third_party_fetched={summary.third_party_fetched}, "
+                f"builds_fetched={summary.builds_fetched} "
+                f"(heroes={summary.builds_heroes}), skipped={summary.skipped}, "
+                f"failed={summary.failed}, icons_downloaded={summary.icons_downloaded}, "
+                f"patches={summary.patches_found}"
+            )
+            if summary.recommendmasterplan_found > 0:
+                console.print(
+                    f"[yellow]Alert: Moonton recommendmasterplan populated for "
+                    f"{summary.recommendmasterplan_found} hero(es): "
+                    f"{list(summary.recommendmasterplan_heroes[:10])}[/yellow]"
+                )
+            if summary.last_error:
+                console.print(f"[red]Last reference sync error: {summary.last_error}[/red]")
+            if summary.aborted_by_circuit_breaker:
+                console.print("[red]Circuit breaker tripped; reference sync aborted.[/red]")
                 raise typer.Exit(code=2)
 
     asyncio.run(_run())
@@ -448,6 +522,7 @@ def _print_web_export_table(report: WebExportReport) -> None:
         "tier_lists.min.json",
         "matrices.min.json",
         "hero_details.min.json",
+        "hero_builds.min.json",
     ):
         stat = report.file_stats.get(fname)
         if not stat:
@@ -465,7 +540,7 @@ def _print_web_export_table(report: WebExportReport) -> None:
     console.print(
         f"Eager boot total: [{budget_style}]{report.boot_gzip_bytes:,} B ({boot_kb:.2f} KB)"
         f"[/{budget_style}] gzipped (< 200 KB budget) | "
-        f"Lazy hero_details: {report.lazy_gzip_bytes:,} B ({lazy_kb:.2f} KB) gzipped"
+        f"Lazy bundles: {report.lazy_gzip_bytes:,} B ({lazy_kb:.2f} KB) gzipped"
     )
 
 
@@ -636,6 +711,27 @@ def status(root: RootOpt = None) -> None:
             f"Season start: {meta.get('season_start_iso') or 'unknown'} | "
             f"Ranks: {list((meta.get('ranks') or {}).keys())} | "
             f"Windows: {list((meta.get('timeframes') or {}).keys())}"
+        )
+
+    if paths.reference_freshness_file.exists():
+        rf = json.loads(paths.reference_freshness_file.read_text(encoding="utf-8"))
+        patch = rf.get("latest_official_patch") or {}
+        gaps = rf.get("gaps") or {}
+        stale_sources = [
+            k
+            for k, v in (rf.get("sources") or {}).items()
+            if isinstance(v, dict) and v.get("is_stale_vs_patch") is True
+        ]
+        console.print(
+            f"Latest patch: {patch.get('title') or 'unknown'} "
+            f"({patch.get('published_at_iso') or 'n/a'}) | "
+            f"Stale 3rd-party: {stale_sources or 'none'} | "
+            f"Missing gold: {gaps.get('equipment_missing_gold_cost_count', 0)} | "
+            f"Missing spell CD: {gaps.get('spells_missing_cooldown_count', 0)} | "
+            f"Talents: {gaps.get('emblem_talent_count', 0)}/"
+            f"{gaps.get('emblem_talents_expected', 26)} | "
+            f"Builds unmapped items: {len(gaps.get('builds_unmapped_items') or [])} | "
+            f"Builds missing heroes: {len(gaps.get('builds_missing_heroes') or [])}"
         )
 
     for label, folder in (("Processed", paths.processed_dir), ("Analytics", paths.analytics_dir)):

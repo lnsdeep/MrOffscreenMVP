@@ -1,5 +1,6 @@
 import type {
   BootBundle,
+  HeroBuildsBundle,
   HeroDetailsBundle,
   HeroImageKind,
   HeroRecord,
@@ -8,12 +9,15 @@ import type {
   ManifestData,
   MatricesBundle,
   MatrixOverrideColumns,
+  ReferenceCatalogBundle,
   TierLetter,
   TierListsBundle,
   TierRow,
 } from "./types";
 
 let heroDetailsPromise: Promise<HeroDetailsBundle> | null = null;
+let heroBuildsPromise: Promise<HeroBuildsBundle> | null = null;
+let referenceCatalogPromise: Promise<ReferenceCatalogBundle> | null = null;
 
 export function resolveAppBasePath(): string {
   if (typeof document === "undefined") {
@@ -65,6 +69,56 @@ export function loadHeroDetails(basePath?: string): Promise<HeroDetailsBundle> {
 
 export function resetHeroDetailsCache(): void {
   heroDetailsPromise = null;
+}
+
+export function loadHeroBuilds(basePath?: string): Promise<HeroBuildsBundle> {
+  if (!heroBuildsPromise) {
+    const cleanBase = (basePath ?? getDefaultDataBasePath()).replace(/\/+$/, "");
+    heroBuildsPromise = fetchJson<HeroBuildsBundle>(
+      `${cleanBase}/hero_builds.min.json`,
+    ).catch((err) => {
+      heroBuildsPromise = null;
+      throw err;
+    });
+  }
+  return heroBuildsPromise;
+}
+
+export function resetHeroBuildsCache(): void {
+  heroBuildsPromise = null;
+}
+
+export function loadReferenceCatalog(
+  basePath?: string,
+): Promise<ReferenceCatalogBundle> {
+  if (!referenceCatalogPromise) {
+    const cleanBase = (basePath ?? getDefaultDataBasePath()).replace(/\/+$/, "");
+    referenceCatalogPromise = fetchJson<ReferenceCatalogBundle>(
+      `${cleanBase}/reference_catalog.min.json`,
+    ).catch((err) => {
+      referenceCatalogPromise = null;
+      throw err;
+    });
+  }
+  return referenceCatalogPromise;
+}
+
+export function resetReferenceCatalogCache(): void {
+  referenceCatalogPromise = null;
+}
+
+export function getReferenceIconSrc(
+  localPath: string | undefined,
+  iconUrl: string | undefined,
+  appBasePath = "./",
+): string | null {
+  const cleanLocal = (localPath || "").trim().replace(/^\/+/, "");
+  if (cleanLocal) {
+    const base = appBasePath.endsWith("/") ? appBasePath : `${appBasePath}/`;
+    return `${base}${cleanLocal}`;
+  }
+  const cleanUrl = (iconUrl || "").trim();
+  return cleanUrl ? cleanUrl : null;
 }
 
 export function decodeTierSlice(

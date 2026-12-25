@@ -1,0 +1,840 @@
+import * as Popover from "@radix-ui/react-popover";
+import {
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Flame,
+  RefreshCw,
+  Shield,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { getLaneLabel } from "../data/lanes";
+import { getReferenceIconSrc } from "../data/loader";
+import type {
+  BuildEmblemRef,
+  BuildItemRef,
+  BuildSpellRef,
+  BuildTalentRef,
+  HeroBuildTuple,
+  HeroBuildsBundle,
+  LaneSlug,
+} from "../data/types";
+import { serializeBuildQuery } from "../engine/buildStats";
+import { selectBestBuildLane, selectBestBuildTuples } from "./DraftSlotBuildPreview";
+
+interface HeroBuildsSectionProps {
+  heroId: number;
+  heroName: string;
+  preferredLane?: string;
+  rankTier: string;
+  rankLabel: string;
+  appBasePath?: string;
+  builds: HeroBuildsBundle | null;
+  loading: boolean;
+  error: string | null;
+  onRetry: () => void;
+  onCustomizeBuild?: (query: string) => void;
+}
+
+export function RefIcon({
+  localPath,
+  iconUrl,
+  alt,
+  appBasePath,
+  className,
+}: {
+  localPath?: string;
+  iconUrl?: string;
+  alt: string;
+  appBasePath: string;
+  className: string;
+}) {
+  const primary = getReferenceIconSrc(localPath, iconUrl, appBasePath);
+  const [src, setSrc] = useState<string | null>(primary);
+
+  useEffect(() => {
+    setSrc(getReferenceIconSrc(localPath, iconUrl, appBasePath));
+  }, [localPath, iconUrl, appBasePath]);
+
+  if (!src) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`flex shrink-0 items-center justify-center rounded-lg border border-[#2A3650] bg-[#131A2A] text-[10px] font-bold text-[#94A3B8] ${className}`}
+      >
+        {alt.slice(0, 2).toUpperCase()}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => {
+        const fallback = (iconUrl || "").trim();
+        if (fallback && src !== fallback) {
+          setSrc(fallback);
+        } else {
+          setSrc(null);
+        }
+      }}
+      className={`shrink-0 rounded-lg border border-[#2A3650] bg-[#131A2A] object-cover ${className}`}
+    />
+  );
+}
+
+function ItemPopoverButton({
+  item,
+  appBasePath,
+  showName = false,
+}: {
+  item: BuildItemRef;
+  appBasePath: string;
+  showName?: boolean;
+}) {
+  const isExclusive = item.status === "hero_exclusive";
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Inspect item ${item.name}`}
+          className={`group relative flex min-h-[44px] items-center rounded-lg transition-colors hover:bg-[#1B2438] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8] ${
+            showName
+              ? "w-full gap-2 border border-[#2A3650] bg-[#0B0F19] px-2 py-1.5 text-left"
+              : "min-w-[44px] flex-col gap-0.5 p-0.5"
+          }`}
+        >
+          <RefIcon
+            localPath={item.icon}
+            iconUrl={item.icon_url}
+            alt={item.name}
+            appBasePath={appBasePath}
+            className={showName ? "h-9 w-9" : "h-10 w-10"}
+          />
+          {showName ? (
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[11px] font-semibold text-[#F8FAFC]">
+                {item.name}
+              </div>
+              <div className="flex items-center gap-1.5 text-[10px] text-[#94A3B8]">
+                {item.gold !== null && (
+                  <span className="font-mono-nums font-semibold text-[#FBBF24]">
+                    {item.gold.toLocaleString("en-US")}g
+                  </span>
+                )}
+                {item.cat && <span className="truncate">{item.cat}</span>}
+                {isExclusive && (
+                  <span className="rounded bg-[#78350F] px-1 text-[9px] font-semibold text-[#FEF3C7]">
+                    Passive
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            isExclusive && (
+              <span
+                title="Hero-exclusive passive item"
+                className="rounded bg-[#78350F] px-1 text-[9px] font-semibold leading-tight text-[#FEF3C7]"
+              >
+                Passive
+              </span>
+            )
+          )}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-72 space-y-2 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="flex items-start gap-2.5">
+            <RefIcon
+              localPath={item.icon}
+              iconUrl={item.icon_url}
+              alt={item.name}
+              appBasePath={appBasePath}
+              className="h-10 w-10"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-[#F8FAFC]">{item.name}</div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#94A3B8]">
+                {item.cat && <span>{item.cat}</span>}
+                {item.gold !== null && (
+                  <span className="font-mono-nums font-semibold text-[#FBBF24]">
+                    {item.gold.toLocaleString("en-US")}g
+                  </span>
+                )}
+                {isExclusive && (
+                  <span className="rounded border border-[#FBBF24]/40 bg-[#78350F]/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#FEF3C7]">
+                    Hero-exclusive
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+          {item.stats && (
+            <p className="whitespace-pre-line font-mono-nums text-[11px] leading-relaxed text-[#38BDF8]">
+              {item.stats}
+            </p>
+          )}
+          {item.passive && (
+            <p className="whitespace-pre-line text-[11px] leading-relaxed text-[#CBD5E1]">
+              {item.passive}
+            </p>
+          )}
+          {!item.stats && !item.passive && isExclusive && (
+            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">
+              Unique hero passive item (not sold in the standard shop catalog).
+            </p>
+          )}
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function EmblemPopoverButton({
+  emblem,
+  appBasePath,
+}: {
+  emblem: BuildEmblemRef;
+  appBasePath: string;
+}) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Inspect emblem ${emblem.name}`}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#38BDF8]"
+        >
+          <RefIcon
+            localPath={emblem.icon}
+            iconUrl={emblem.icon_url}
+            alt={emblem.name}
+            appBasePath={appBasePath}
+            className="h-6 w-6 rounded-full"
+          />
+          <span className="truncate">{emblem.name}</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-64 space-y-1.5 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="font-bold text-[#F8FAFC]">{emblem.name} Emblem (Lv. 60)</div>
+          {emblem.attr && (
+            <p className="whitespace-pre-line font-mono-nums text-[11px] leading-relaxed text-[#38BDF8]">
+              {emblem.attr}
+            </p>
+          )}
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function TalentPopoverButton({ talent }: { talent: BuildTalentRef }) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Inspect talent ${talent.name}`}
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-[11px] font-medium text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+        >
+          {talent.icon_url ? (
+            <img
+              src={talent.icon_url}
+              alt={talent.name}
+              loading="lazy"
+              decoding="async"
+              className="h-5 w-5 shrink-0 rounded-full object-cover"
+            />
+          ) : (
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+          )}
+          <span className="max-w-[100px] truncate">{talent.name}</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-64 space-y-1.5 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-[#F8FAFC]">{talent.name}</span>
+            <span className="rounded bg-[#2A3650] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">
+              T{talent.tier}
+            </span>
+          </div>
+          {talent.desc && (
+            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">{talent.desc}</p>
+          )}
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function SpellPopoverButton({
+  spell,
+  appBasePath,
+}: {
+  spell: BuildSpellRef;
+  appBasePath: string;
+}) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={`Inspect spell ${spell.name}`}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#38BDF8]"
+        >
+          <RefIcon
+            localPath={spell.icon}
+            iconUrl={spell.icon_url}
+            alt={spell.name}
+            appBasePath={appBasePath}
+            className="h-6 w-6 rounded-full"
+          />
+          <span>{spell.name}</span>
+          {spell.cd !== null && (
+            <span className="font-mono-nums text-[10px] text-[#94A3B8]">
+              {spell.cd}s
+            </span>
+          )}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="z-50 w-64 space-y-1.5 rounded-xl border border-[#2A3650] bg-[#1B2438] p-3 text-xs text-[#F8FAFC] shadow-2xl"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-bold text-[#F8FAFC]">{spell.name}</span>
+            {spell.cd !== null && (
+              <span className="font-mono-nums rounded bg-[#2A3650] px-1.5 py-0.5 text-[10px] font-semibold text-[#38BDF8]">
+                CD {spell.cd}s
+              </span>
+            )}
+          </div>
+          {spell.desc && (
+            <p className="whitespace-pre-line text-[11px] leading-relaxed text-[#CBD5E1]">
+              {spell.desc}
+            </p>
+          )}
+          <Popover.Arrow className="fill-[#2A3650]" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+export function HeroBuildsSection({
+  heroId,
+  heroName,
+  preferredLane,
+  rankTier,
+  rankLabel,
+  appBasePath = "./",
+  builds,
+  loading,
+  error,
+  onRetry,
+  onCustomizeBuild,
+}: HeroBuildsSectionProps) {
+  const heroEntry = builds?.heroes?.[String(heroId)];
+  const lanes = useMemo(() => {
+    if (!heroEntry) return [];
+    return Object.keys(heroEntry);
+  }, [heroEntry]);
+
+  const [selectedLane, setSelectedLane] = useState<string>("");
+  const [expandedItemsIdx, setExpandedItemsIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    setExpandedItemsIdx(null);
+    setSelectedLane(selectBestBuildLane(heroEntry, preferredLane));
+  }, [heroId, preferredLane, heroEntry]);
+
+  const activeLane = lanes.includes(selectedLane) ? selectedLane : lanes[0] ?? "";
+  const { tuples: activeTuples, activeRankKey, usedRankFallback } = selectBestBuildTuples(
+    heroEntry,
+    activeLane,
+    rankTier,
+  );
+
+  // Aggregate unique recommended Battle Spells across active tuples
+  const recommendedSpells = useMemo(() => {
+    if (!builds) return [];
+    const map = new Map<
+      number,
+      { spell: BuildSpellRef; pickSum: number; wrWeighted: number; count: number }
+    >();
+    for (const [pickRate, winRate, spellId] of activeTuples) {
+      if (spellId === null) continue;
+      const spell = builds.spells[String(spellId)];
+      if (!spell) continue;
+      const prev = map.get(spellId);
+      if (prev) {
+        prev.pickSum += pickRate;
+        prev.wrWeighted += winRate * pickRate;
+        prev.count += 1;
+      } else {
+        map.set(spellId, {
+          spell,
+          pickSum: pickRate,
+          wrWeighted: winRate * pickRate,
+          count: 1,
+        });
+      }
+    }
+    return Array.from(map.values())
+      .map((entry) => ({
+        spell: entry.spell,
+        pickRate: entry.pickSum,
+        winRate: entry.pickSum > 0 ? entry.wrWeighted / entry.pickSum : 0,
+      }))
+      .sort((a, b) => b.pickRate - a.pickRate);
+  }, [builds, activeTuples]);
+
+  // Aggregate unique Emblem + Talent combinations across active tuples
+  const emblemCombos = useMemo(() => {
+    if (!builds) return [];
+    const map = new Map<
+      string,
+      {
+        key: string;
+        emblem: BuildEmblemRef;
+        talents: BuildTalentRef[];
+        pickSum: number;
+        wrWeighted: number;
+      }
+    >();
+    for (const [pickRate, winRate, , emblemId, talentIds] of activeTuples) {
+      if (emblemId === null) continue;
+      const emblem = builds.emblems[String(emblemId)];
+      if (!emblem) continue;
+      const talents = talentIds
+        .map((tid) => builds.talents[tid])
+        .filter((t): t is BuildTalentRef => Boolean(t));
+      const key = `${emblemId}:${talentIds.join("|")}`;
+      const prev = map.get(key);
+      if (prev) {
+        prev.pickSum += pickRate;
+        prev.wrWeighted += winRate * pickRate;
+      } else {
+        map.set(key, {
+          key,
+          emblem,
+          talents,
+          pickSum: pickRate,
+          wrWeighted: winRate * pickRate,
+        });
+      }
+    }
+    return Array.from(map.values())
+      .map((entry) => ({
+        ...entry,
+        winRate: entry.pickSum > 0 ? entry.wrWeighted / entry.pickSum : 0,
+      }))
+      .sort((a, b) => b.pickSum - a.pickSum);
+  }, [builds, activeTuples]);
+
+  const makeBuildQuery = (tuple: HeroBuildTuple) =>
+    serializeBuildQuery({
+      heroId,
+      lane: (activeLane || preferredLane || "gold") as LaneSlug,
+      spellId: tuple[2] ?? null,
+      emblemId: tuple[3] ?? null,
+      talentIds: [tuple[4]?.[0] ?? null, tuple[4]?.[1] ?? null, tuple[4]?.[2] ?? null],
+      itemIds: [
+        tuple[5]?.[0] ?? null,
+        tuple[5]?.[1] ?? null,
+        tuple[5]?.[2] ?? null,
+        tuple[5]?.[3] ?? null,
+        tuple[5]?.[4] ?? null,
+        tuple[5]?.[5] ?? null,
+      ],
+    });
+
+  return (
+    <section
+      aria-label="Popular Builds and Loadouts"
+      className="space-y-3 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#94A3B8]">
+          <Shield className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
+          <span>Builds &amp; Loadouts</span>
+        </h3>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <a
+            href={builds?.source_url || "https://mlbbcore.com"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full border border-[#FBBF24]/40 bg-[#78350F]/30 px-2 py-0.5 text-[11px] font-semibold leading-none text-[#FEF3C7] hover:border-[#FBBF24]"
+          >
+            <span>MLBB Core (3rd-Party)</span>
+            <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+          </a>
+          {builds?.day && (
+            <span className="font-mono-nums text-[10px] text-[#94A3B8]">
+              {builds.day}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {loading && (
+        <div className="space-y-2" aria-busy="true" aria-label="Loading hero builds">
+          <div className="h-16 animate-pulse rounded-lg bg-[#131A2A]" />
+          <div className="h-16 animate-pulse rounded-lg bg-[#131A2A]" />
+        </div>
+      )}
+
+      {!loading && error && (
+        <div className="flex flex-col items-start gap-2 rounded-lg border border-[#FB7185]/40 bg-[#131A2A] p-3 text-xs">
+          <div className="flex items-center gap-1.5 font-semibold text-[#FDA4AF]">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Unable to load hero builds</span>
+          </div>
+          <p className="text-[#94A3B8]">{error}</p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#38BDF8] bg-[#38BDF8]/15 px-3 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Retry Builds</span>
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && activeTuples.length === 0 && (
+        <p className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-3 text-xs text-[#94A3B8]">
+          No measured build snapshot published yet for {heroName}.
+        </p>
+      )}
+
+      {!loading && !error && activeTuples.length > 0 && builds && (
+        <>
+          {lanes.length > 1 && (
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Build lane">
+              {lanes.map((laneKey) => {
+                const isActive = laneKey === activeLane;
+                return (
+                  <button
+                    key={laneKey}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setSelectedLane(laneKey);
+                      setExpandedItemsIdx(null);
+                    }}
+                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                      isActive
+                        ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                        : "border-[#2A3650] bg-[#131A2A] text-[#CBD5E1] hover:border-[#38BDF8]/60"
+                    }`}
+                  >
+                    {getLaneLabel(laneKey)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {usedRankFallback && (
+            <p className="text-[11px] text-[#94A3B8]">
+              Showing <strong className="text-[#CBD5E1]">{activeRankKey === "all" ? "All Ranks" : activeRankKey}</strong>{" "}
+              builds (no separate sample for {rankLabel}).
+            </p>
+          )}
+
+          {/* Dedicated Sub-Panel 1: Recommended Battle Spells */}
+          {recommendedSpells.length > 0 && (
+            <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+              <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#38BDF8]">
+                <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Recommended Battle Spells</span>
+              </h4>
+              <div className="space-y-1.5">
+                {recommendedSpells.map(({ spell, pickRate, winRate }) => (
+                  <div
+                    key={spell.id}
+                    className="flex items-start gap-2.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2"
+                  >
+                    <RefIcon
+                      localPath={spell.icon}
+                      iconUrl={spell.icon_url}
+                      alt={spell.name}
+                      appBasePath={appBasePath}
+                      className="h-9 w-9 rounded-full"
+                    />
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-[#F8FAFC]">{spell.name}</span>
+                          {spell.cd !== null && (
+                            <span className="font-mono-nums rounded bg-[#1B2438] px-1.5 py-0.5 text-[10px] font-semibold text-[#38BDF8]">
+                              CD {spell.cd}s
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 font-mono-nums text-[10px]">
+                          <span className="text-[#34D399]">WR {(winRate * 100).toFixed(1)}%</span>
+                          <span className="text-[#CBD5E1]">Pick {(pickRate * 100).toFixed(1)}%</span>
+                        </div>
+                      </div>
+                      {spell.desc && (
+                        <p className="text-[11px] leading-snug text-[#94A3B8] line-clamp-2">
+                          {spell.desc}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Dedicated Sub-Panel 2: Recommended Emblem & Talent Setups */}
+          {emblemCombos.length > 0 && (
+            <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5">
+              <h4 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#FBBF24]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Recommended Emblem &amp; Talent Setups</span>
+              </h4>
+              <div className="space-y-2">
+                {emblemCombos.map((combo) => (
+                  <div
+                    key={combo.key}
+                    className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <RefIcon
+                          localPath={combo.emblem.icon}
+                          iconUrl={combo.emblem.icon_url}
+                          alt={combo.emblem.name}
+                          appBasePath={appBasePath}
+                          className="h-7 w-7 rounded-full"
+                        />
+                        <div>
+                          <div className="text-xs font-bold text-[#F8FAFC]">
+                            {combo.emblem.name} Emblem (Lv. 60)
+                          </div>
+                          {combo.emblem.attr && (
+                            <div className="font-mono-nums text-[10px] text-[#38BDF8]">
+                              {combo.emblem.attr.split(/\r?\n/).join(" · ")}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 font-mono-nums text-[10px]">
+                        <span className="text-[#34D399]">
+                          WR {(combo.winRate * 100).toFixed(1)}%
+                        </span>
+                        <span className="text-[#CBD5E1]">
+                          Pick {(combo.pickSum * 100).toFixed(1)}%
+                        </span>
+                      </div>
+                    </div>
+
+                    {combo.talents.length > 0 && (
+                      <div className="grid grid-cols-1 gap-1 pt-0.5">
+                        {combo.talents.map((talent) => (
+                          <div
+                            key={`${combo.key}-${talent.id}`}
+                            className="flex items-start gap-2 rounded-md border border-[#2A3650]/70 bg-[#131A2A] px-2 py-1.5"
+                          >
+                            <span className="mt-0.5 shrink-0 rounded bg-[#1B2438] px-1.5 py-0.5 font-mono-nums text-[10px] font-bold text-[#FBBF24]">
+                              T{talent.tier}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[11px] font-semibold text-[#F8FAFC]">
+                                {talent.name}
+                              </span>
+                              {talent.desc && (
+                                <p className="text-[10px] leading-snug text-[#94A3B8]">
+                                  {talent.desc}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Dedicated Sub-Panel 3: Core Equipment Builds (#1..#3) */}
+          <div className="space-y-2.5">
+            {activeTuples.map((tuple, idx) => {
+              const [pickRate, winRate, spellId, emblemId, talentIds, itemIds] = tuple;
+              const spell = spellId !== null ? builds.spells[String(spellId)] : undefined;
+              const emblem = emblemId !== null ? builds.emblems[String(emblemId)] : undefined;
+              const talents = talentIds
+                .map((tid) => builds.talents[tid])
+                .filter((t): t is BuildTalentRef => Boolean(t));
+              const items = itemIds
+                .map((eid) => builds.items[String(eid)])
+                .filter((it): it is BuildItemRef => Boolean(it));
+              const totalGold = items.reduce((sum, it) => sum + (it.gold ?? 0), 0);
+              const detailsExpanded = expandedItemsIdx === idx;
+              const buildQuery = makeBuildQuery(tuple);
+
+              return (
+                <article
+                  key={`${activeLane}-${activeRankKey}-${idx}`}
+                  className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-bold text-[#F8FAFC]">Build #{idx + 1}</span>
+                    <div className="flex flex-wrap items-center gap-2 font-mono-nums text-[11px]">
+                      <span className="text-[#34D399]">
+                        WR {(winRate * 100).toFixed(1)}%
+                      </span>
+                      <span className="text-[#CBD5E1]">
+                        Pick {(pickRate * 100).toFixed(1)}%
+                      </span>
+                      {totalGold > 0 && (
+                        <span className="text-[#FBBF24]">
+                          {totalGold.toLocaleString("en-US")}g
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Official Mapped Core Equipment with visible names & gold */}
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {items.map((item) => (
+                      <ItemPopoverButton
+                        key={`${idx}-item-${item.id}`}
+                        item={item}
+                        appBasePath={appBasePath}
+                        showName
+                      />
+                    ))}
+                  </div>
+
+                  {/* Inline quick-reference Emblem + Spell + Talents */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {emblem && (
+                      <EmblemPopoverButton emblem={emblem} appBasePath={appBasePath} />
+                    )}
+                    {spell && (
+                      <SpellPopoverButton spell={spell} appBasePath={appBasePath} />
+                    )}
+                    {talents.map((talent) => (
+                      <TalentPopoverButton key={`${idx}-tal-${talent.id}`} talent={talent} />
+                    ))}
+                  </div>
+
+                  {/* Action Row: Expand Inline Stats + Customize in Build Lab */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      aria-expanded={detailsExpanded}
+                      onClick={() => setExpandedItemsIdx(detailsExpanded ? null : idx)}
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-[11px] font-semibold text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#F8FAFC]"
+                    >
+                      {detailsExpanded ? (
+                        <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>{detailsExpanded ? "Hide Item Details" : "Show Item Details"}</span>
+                    </button>
+
+                    <a
+                      href={`${appBasePath}build/${buildQuery}`}
+                      onClick={(e) => {
+                        if (!onCustomizeBuild) return;
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        onCustomizeBuild(buildQuery);
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-2.5 text-[11px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/20"
+                    >
+                      <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Customize in Build Lab</span>
+                    </a>
+                  </div>
+
+                  {detailsExpanded && (
+                    <div className="space-y-1.5 rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+                      {items.map((item) => (
+                        <div
+                          key={`${idx}-detail-${item.id}`}
+                          className="space-y-0.5 border-b border-[#2A3650]/60 pb-1.5 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-bold text-[#F8FAFC]">{item.name}</span>
+                            {item.gold !== null && (
+                              <span className="font-mono-nums text-[#FBBF24]">
+                                {item.gold.toLocaleString("en-US")}g
+                              </span>
+                            )}
+                          </div>
+                          {item.stats && (
+                            <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
+                              {item.stats.split(/\r?\n/).join(" · ")}
+                            </p>
+                          )}
+                          {item.passive && (
+                            <p className="text-[10px] leading-snug text-[#94A3B8]">
+                              {item.passive.replace(/\r?\n/g, " ")}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="text-[11px] leading-relaxed text-[#94A3B8]">
+            Item stats, gold costs, emblem bonuses &amp; spell cooldowns come from
+            official Moonton + MLBB Wiki (Fandom) catalogs; ranked usage patterns
+            are sourced from{" "}
+            <a
+              href={builds.source_url || "https://mlbbcore.com"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-[#38BDF8]"
+            >
+              mlbbcore.com
+            </a>
+            . Tap any icon for details.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}

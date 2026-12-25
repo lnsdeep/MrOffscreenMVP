@@ -278,7 +278,7 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     expect(sitemapXmlRaw).not.toContain(".min.json");
   });
 
-  it("renders all 5 Bundle Integrity cards (manifest + 4 manifest.files) in responsive 1-col / 2-col grid", () => {
+  it("renders all Bundle Integrity cards dynamically (manifest + manifest.files) and Data Sources credits", () => {
     render(<App initialBundle={bundle} />);
 
     const integritySection = screen.getByRole("region", {
@@ -287,11 +287,12 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     const grid = integritySection.querySelector(".grid.grid-cols-1.sm\\:grid-cols-2");
     expect(grid).not.toBeNull();
 
+    const fileEntries = Object.entries(bundle.manifest.files);
     const cards = within(integritySection).getAllByRole("article");
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(1 + fileEntries.length);
 
     expect(within(integritySection).getByText("data/web/manifest.min.json")).toBeInTheDocument();
-    for (const [key, stat] of Object.entries(bundle.manifest.files)) {
+    for (const [key, stat] of fileEntries) {
       expect(within(integritySection).getByText(key)).toBeInTheDocument();
       expect(within(integritySection).getByText(stat.path)).toBeInTheDocument();
       expect(
@@ -299,8 +300,19 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
       ).toBeInTheDocument();
     }
 
-    // hero_details is Lazy; others are Eager
-    expect(within(integritySection).getAllByText("Eager")).toHaveLength(4);
-    expect(within(integritySection).getAllByText("Lazy")).toHaveLength(1);
+    const lazyKeys = fileEntries.filter(
+      ([k]) => k === "hero_details" || k === "hero_builds",
+    ).length;
+    expect(within(integritySection).getAllByText("Eager")).toHaveLength(
+      1 + fileEntries.length - lazyKeys,
+    );
+    expect(within(integritySection).getAllByText("Lazy")).toHaveLength(lazyKeys);
+
+    const creditsSection = screen.getByRole("region", {
+      name: "Data Sources and Credits",
+    });
+    expect(within(creditsSection).getAllByText(/Moonton/i).length).toBeGreaterThan(0);
+    expect(within(creditsSection).getAllByText(/Fandom/i).length).toBeGreaterThan(0);
+    expect(within(creditsSection).getAllByText(/MLBB Core/i).length).toBeGreaterThan(0);
   });
 });

@@ -7,13 +7,14 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import heroBuildsJson from "../../../data/web/hero_builds.min.json";
 import heroDetailsJson from "../../../data/web/hero_details.min.json";
 import heroesJson from "../../../data/web/heroes.min.json";
 import manifestJson from "../../../data/web/manifest.min.json";
 import matricesJson from "../../../data/web/matrices.min.json";
 import tierListsJson from "../../../data/web/tier_lists.min.json";
 import App from "../App";
-import { resetHeroDetailsCache } from "../data/loader";
+import { resetHeroBuildsCache, resetHeroDetailsCache } from "../data/loader";
 import type {
   BootBundle,
   HeroDetailsBundle,
@@ -45,11 +46,13 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     window.localStorage.clear();
     window.location.hash = "#/heroes";
     resetHeroDetailsCache();
+    resetHeroBuildsCache();
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
     resetHeroDetailsCache();
+    resetHeroBuildsCache();
   });
 
   it("renders all 133 heroes with squarehead->head fallback and does NOT fetch hero_details.min.json on mount", () => {
@@ -112,30 +115,40 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
   it("renders eager header, Match Presence, Kit Ratings, Top 10 matchups immediately while lazy-loading hero_details with skeleton, retry, caching, and navigation", async () => {
     let rejectFirstAttempt: ((reason?: unknown) => void) | null = null;
     let resolveSecondAttempt: ((res: Response) => void) | null = null;
+    let detailsCallCount = 0;
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockImplementationOnce(
-        () =>
-          new Promise<Response>((_resolve, reject) => {
+      .mockImplementation((input) => {
+        const url = String(input);
+        if (url.endsWith("hero_builds.min.json")) {
+          return Promise.resolve(
+            new Response(JSON.stringify(heroBuildsJson), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            }),
+          );
+        }
+        detailsCallCount += 1;
+        if (detailsCallCount === 1) {
+          return new Promise<Response>((_resolve, reject) => {
             rejectFirstAttempt = reject;
-          }),
-      )
-      .mockImplementationOnce(
-        () =>
-          new Promise<Response>((resolve) => {
-            resolveSecondAttempt = resolve;
-          }),
-      );
+          });
+        }
+        return new Promise<Response>((resolve) => {
+          resolveSecondAttempt = resolve;
+        });
+      });
 
     render(<App initialBundle={bundle} dataBasePath="./data/web" />);
     expect(fetchSpy).not.toHaveBeenCalled();
 
     const grid = screen.getByRole("region", { name: "133-Hero Grid" });
-    // Click Miya (id=1) — triggers first hero_details fetch (pending)
+    // Click Miya (id=1) — triggers lazy hero_details + hero_builds fetches
     fireEvent.click(within(grid).getByRole("link", { name: /Miya/i }));
 
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(detailsCallCount).toBe(1);
     expect(fetchSpy).toHaveBeenCalledWith("./data/web/hero_details.min.json");
+    expect(fetchSpy).toHaveBeenCalledWith("./data/web/hero_builds.min.json");
 
     // Eager detail sections render immediately inside Radix Dialog while details are pending
     const dialog = screen.getByRole("dialog");
@@ -173,9 +186,9 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     const retryBtn = await within(dialog).findByRole("button", { name: "Retry" });
     expect(within(dialog).getByText("Kit Ratings")).toBeInTheDocument();
 
-    // Retry triggers second fetch; while pending, skeleton shimmer is busy
+    // Retry triggers second hero_details fetch; while pending, skeleton shimmer is busy
     fireEvent.click(retryBtn);
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(detailsCallCount).toBe(2);
     expect(within(dialog).getByLabelText("Loading hero kit details")).toHaveAttribute(
       "aria-busy",
       "true",
@@ -214,7 +227,8 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(firstMatchupBtn).toBeDefined();
     fireEvent.click(firstMatchupBtn as HTMLAnchorElement);
 
-    expect(fetchSpy).toHaveBeenCalledTimes(2); // Cached in memory!
+    expect(detailsCallCount).toBe(2); // Cached in memory!
+    expect(fetchSpy).toHaveBeenCalledTimes(3); // 2 hero_details + 1 hero_builds (cached!)
     expect(
       within(screen.getByRole("dialog")).getByRole("heading", { level: 2 }),
     ).not.toHaveTextContent("Miya");

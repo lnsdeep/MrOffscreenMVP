@@ -168,6 +168,25 @@ async def test_discover_from_cms_extracts_dynamic_ranks_windows_and_season(tmp_p
             },
             {"caption": "ALL1", "dataSource": {"source": {"id": 2756564}}},
             {"caption": "连招内容", "dataSource": {"source": {"id": 2674711}}},
+            {
+                "caption": "数据列表",
+                "dataSource": {
+                    "source": {
+                        "id": 2756563,
+                        "data": {
+                            "data": {
+                                "url": {
+                                    "en": (
+                                        "https://akmweb.youngjoygame.com/web/svnres/mlbb/"
+                                        "homepage_2_9_99/latest/en_hero_list.json"
+                                    )
+                                }
+                            }
+                        },
+                    }
+                },
+            },
+            {"caption": "其他教学内容列表", "dataSource": {"source": {"id": 2672947}}},
         ]
     }
     lang_payload = [
@@ -223,3 +242,9 @@ async def test_discover_from_cms_extracts_dynamic_ranks_windows_and_season(tmp_p
     assert "hero_counter" in reg.endpoints
     assert "hero_synergy" in reg.endpoints
     assert "hero_combos" in reg.endpoints
+    assert "official_articles" in reg.endpoints
+    assert reg.metadata.cdn_base_url is not None
+    assert "homepage_2_9_99/latest" in reg.metadata.cdn_base_url
+    assert reg.metadata.reference_urls["equip"].endswith("/en_equip.json")
+    assert reg.metadata.reference_urls["emblem"].endswith("/en_emblem.json")
+    assert reg.metadata.reference_urls["battle_skill"].endswith("/en_battle_skill.json")

@@ -9,18 +9,19 @@ This file provides essential project context, invariants, folder contracts, and 
      - **Weekly Automated + Custom On-Demand (`weekly_refresh.yml`)**: `sync-ranks` (overwrites `data/raw/daily/latest/`, ~30 requests total; supports `--force` to bypass same-day checkpoints, `--auto-static` with `--static-combos/--no-static-combos`, and 9 `workflow_dispatch` inputs including optional `sync_images`/`sync_matchups`/`force_refresh`)
      - **Diff-only images (`sync_images.yml`)**: `sync-images` (downloads only missing or URL-changed images into `assets/heroes/<hero_id>/<asset_kind>.<ext>` tracked via `data/raw/static/image_manifest.json`)
      - **Manual / Seasonal (`seasonal_static_sync.yml`)**: `sync-static --force --combos` (surfaces detail & combo failures in `SyncSummary.failed` / `last_error`) & `sync-matchups` (bounded concurrency `<= PacingConfig.max_concurrency` with batch checkpoints and `--force`)
-     - **Workflow Concurrency & Pipeline Wiring**: All 3 refresh workflows share `concurrency: { group: repo-data-write, cancel-in-progress: false }`, grant `contents: write`, `pages: write`, and `id-token: write`, run `mlbb-ds build`, `mlbb-ds analyze`, and `mlbb-ds export-web`, expose `outputs.data_changed`, and chain `deploy_pages.yml` via `workflow_call` when `data_changed == 'true'`.
-   - Normalizes into auto-evolving Parquet + CSV tables in `data/processed/` plus `data/processed/meta.json`.
+     - **Wednesday Reference Sync (`weekly_reference_sync.yml`, `0 2 * * 3`)**: `sync-reference` (official: dynamically derived `<cdn_base>/en_{equip,emblem,battle_skill}.json` + GMS `2672947` Patch Notes; Fandom `api.php` gap-fillers: `Module:Equipment/data`, `Battle spells`, `Emblems` with `revid`/`timestamp`/`sha256` checks; **`mlbbcore.com` builds-only**: single polite GET `assets/data/gms-site/builds.json` mapped onto official `equip_id`/`emblem_id`/`spell_id` & Fandom `talent_id` with soft-fail isolation and `--builds/--no-builds` / `include_builds`; diff-only icons in `assets/reference/`; zero-request `recommendmasterplan` watcher).
+     - **Workflow Concurrency & Pipeline Wiring**: All 4 refresh workflows share `concurrency: { group: repo-data-write, cancel-in-progress: false }`, grant `contents: write`, `pages: write`, and `id-token: write`, run `mlbb-ds build`, `mlbb-ds analyze`, and `mlbb-ds export-web`, expose `outputs.data_changed`, and chain `deploy_pages.yml` via `workflow_call` when `data_changed == 'true'`.
+   - Normalizes into auto-evolving Parquet + CSV tables in `data/processed/` plus `data/processed/meta.json` and `data/processed/reference_freshness.json` (and reconciles already-committed local `assets/heroes/<id>/<kind>.<ext>` files into `hero_images`).
 
 2. **Phase 2 — Pre-Computed Data Science Analytics & Web Export (`src/mlbb_ds/analytics/`)**
    - **`tier_list.py`**: Empirical Bayes smoothed win rate + ban/pick Z-score meta tier lists (`S+`..`D`, `meta_score` 0–100) across all `(rank_tier, days_window)` slices, plus lane-normalized and role-normalized tables. Keeps `pick_rate` as normalized hero share (`sum ≈ 1.0`), **Match Presence** = `pick_rate * 10`, and `contest_rate = round(clip(pick_rate * 10.0 + ban_rate, 0.0, 1.0), 6)`.
    - **`matchup_model.py`**: Hybrid Kit-Feature Bilinear Ridge + ALS Latent-Factor model trained on observed `increase_win_rate` edges (`sub_hero`, `sub_hero_last`, `hero_relations`) clipped to `[-0.15, 0.15]` + hero kit vectors (`roles`, `lanes`, `speciality`, `22` `skill_tags`, `abilityshow`) to output complete `133 × 133` counter & synergy matrices (`counter_matrix_base`, `synergy_matrix_base`, preserving exact `0.0` synergy via `is not None`) and raw-only held-out CV metrics without mirrored/prior leakage (`model_metrics.json`).
    - **`draft_engine.py`**: Pure Python 5v5 (10-slot) log-odds draft win-probability scorer (`predict_draft` with optional `ally_lanes` / `enemy_lanes` flex-lane overrides defaulting to `primary_lane`) and lane/role-filtered counter-pick recommender (`recommend_picks`), with `_composition_score()` checking double `gold`/`jungle`/`mid`, tank/support, CC, and 4+ hero physical/magic damage balance.
-   - **`web_export.py` (`mlbb-ds export-web`)**: Deterministically emits compact browser bundles (`data/web/{manifest,heroes,tier_lists,matrices,hero_details}.min.json`) under `< 200 KB` gzipped initial boot (`~161.9 KiB` gz, staying `< 200 KB gz` even on 6-slice `hero_matchups`), strips `<font>` markup and expands `<1005>`–`<1999>` stat tokens once via `_format_skill_desc()` in `hero_details.min.json`, and keeps lazy `hero_details` (~`85.8 KiB` gz).
+   - **`web_export.py` (`mlbb-ds export-web`)**: Deterministically emits compact browser bundles (`data/web/{manifest,heroes,tier_lists,matrices,hero_details,hero_builds,reference_catalog}.min.json`) under `< 200 KB` gzipped initial boot (`~165.2 KiB` gz, staying `< 200 KB gz` even on 6-slice `hero_matchups`), strips `<font>` markup and expands `<1005>`–`<1999>` stat tokens once via `_format_skill_desc()` in `hero_details.min.json`, and keeps lazy `hero_details` + lazy `hero_builds` + lazy `reference_catalog` (all 152 items, 7 emblems, 26 talents, 12 spells; excluded from `boot_gzip_bytes`).
 
-3. **Phase 3 — GitHub Pages Mobile-First Draft Pick Web App (`web/`, `F4-S1`–`F4-S4` & `F5-S1`–`F5-S2` Done, QA Approved)**
+3. **Phase 3 — GitHub Pages Mobile-First Draft Pick Web App (`web/`, `F4`–`F8` Done)**
    - **Mobile-First UX (`360px`–`390px` primary viewport, `1280px+` desktop progressive enhancement / bonus)** specified in `.agents/team/UX_DESIGN.md`: consumes `data/web/*.min.json` and `assets/heroes/{hero_id}/{asset_kind}.{ext}` (`squarehead`→`head`→`head_url`→SVG monogram for dense grids/cards; `head`/`portrait` for Hero Detail headers), enforces zero horizontal overflow (`scrollWidth <= clientWidth`), `>= 44×44px` touch targets, `dvh` sheets, and `localStorage` draft persistence.
-   - **All 4 SPA Tabs, Pre-Rendered HTTP 200 SEO Hubs & Pages CI/CD Done & QA Approved**: React + Vite + TypeScript + Tailwind CSS + Radix UI + TanStack Table + Lucide React SPA in `web/` (`base: "./"`), with `web/scripts/generate-seo-llms.mjs` emitting `llms.txt`, `17` split `llm/*.txt` files (Official GMS only, `"glory:7"` slice lookup, lane-split counters, draft-valid synergies, exact `scoreLaneGroup` parity with `loader.ts`/`tier_list.py`), strict `sitemap.xml` (`147` URLs: `14` Wave-1 hubs + quality-gated `/heroes/<slug>/`, excluding `/status/`), and `148` pre-rendered `HTTP 200` static HTML pages with depth-aware `<meta name="app-base">`. `loader.ts` (`resolveAppBasePath()`), `router.ts` (clean path routes + legacy `#/` `replaceState` redirect), `ContextBar`/`BottomNav`/`HeroesView` real `<a href>` links, compact `<h1>` in `TierListView.tsx`, and split Direct Lane vs Teamwide Threats in `HeroesView.tsx`.
+   - **All 5 Nav Tabs (`Meta`, `Draft`, `Heroes`, `Armory`, `Trust`) + `/build/` Lab, Pre-Rendered HTTP 200 SEO Hubs & Pages CI/CD**: React + Vite + TypeScript + Tailwind CSS + Radix UI + TanStack Table + Lucide React SPA in `web/` (`base: "./"`), with `web/scripts/generate-seo-llms.mjs` emitting `llms.txt`, `20` split `llm/*.txt` files (Official GMS only, `"glory:7"` slice lookup, lane-split counters, draft-valid synergies, exact `scoreLaneGroup` parity, plus `equipment.txt`, `spells.txt`, `emblems.txt`), strict `sitemap.xml` (`19` Wave-1 hubs incl. `/armory/{items,spells,emblems}/` & `/build/` + quality-gated `/heroes/<slug>/`, excluding `/status/`), and pre-rendered `HTTP 200` static HTML pages with depth-aware `<meta name="app-base">`. `heroSearch.ts` provides cross-lane + Damerau-Levenshtein fuzzy search everywhere; `buildStats.ts` parses all 23 stat patterns + shareable `?h&l&s&e&t&i` URLs; `counterItems.ts` powers Draft `Counter-Items` advisor.
    - **Frontend Verification**: Node 20 LTS (`v20.9.0` / `npm 10.1.0`) is installed at `C:\Program Files\nodejs\` (prepend `$env:PATH = "C:\Program Files\nodejs;$env:PATH"` if missing in shell); run `npm run typecheck`, `npm test`, and `npm run build` in `web/`.
 
 ## 2. Mandatory Dynamic Documentation & Agent Context Rule
@@ -42,9 +43,12 @@ MrOffscreenMVP/
 │   ├── ci.yml                        # Python 3.12 (ruff + pytest) & Node 20 (typecheck + test + build) on push/PR
 │   ├── deploy_pages.yml              # GitHub Pages build/deploy (push, workflow_dispatch, workflow_call)
 │   ├── weekly_refresh.yml            # Weekly cron + 9-input dispatch refresh + repo-data-write + deploy-pages call
+│   ├── weekly_reference_sync.yml     # Wednesday 02:00 UTC 2-source reference data + Fandom gap-fill + deploy-pages call
 │   ├── sync_images.yml               # Weekly/manual diff-only hero image sync + build/analyze/export-web + deploy-pages call
 │   └── seasonal_static_sync.yml      # Manual seasonal/patch static details, deep matchups, export-web & deploy-pages call
-├── assets/heroes/<hero_id>/          # Committed hero image assets (<asset_kind>.<ext>: .png, .jpg, .webp)
+├── assets/
+│   ├── heroes/<hero_id>/             # Committed hero image assets (<asset_kind>.<ext>: .png, .jpg, .webp)
+│   └── reference/{equip,emblems,spells}/ # Diff-only official reference icons (<id>.<ext>)
 ├── data/
 │   ├── README.md                     # Website & consumer schema/join contract
 │   ├── raw/
@@ -55,10 +59,10 @@ MrOffscreenMVP/
 │   ├── analytics/                    # Pre-computed Phase 2 tier lists, 133x133 matrices, model_metrics.json
 │   └── web/                          # Compact browser JSONs emitted by mlbb-ds export-web (*.min.json)
 ├── src/mlbb_ds/
-│   ├── config.py                     # Paths, pacing, fallback constants
-│   ├── cli.py                        # Typer CLI entrypoint (`mlbb-ds`)
-│   ├── scraper/                      # client.py, models.py, discovery.py, collectors.py
-│   ├── dataset/                      # builder.py (auto-evolving schema + meta.json)
+│   ├── config.py                     # Paths, pacing, Fandom API & fallback constants
+│   ├── cli.py                        # Typer CLI entrypoint (`mlbb-ds`, incl. `sync-reference`)
+│   ├── scraper/                      # client.py, models.py, discovery.py, collectors.py, reference.py
+│   ├── dataset/                      # builder.py (auto-evolving schema + meta.json + local asset reconciliation), reference_builder.py
 │   └── analytics/                    # tier_list.py, matchup_model.py, draft_engine.py, web_export.py
 ├── tests/                            # pytest unit tests (offline via httpx.MockTransport)
 └── web/                              # Mobile-first GitHub Pages SPA (F4-S1..S4 & F5-S1..S2 Done, QA Approved)
@@ -70,10 +74,10 @@ MrOffscreenMVP/
         ├── data/                     # lanes.ts, loader.ts (_score_group/Int16/bitset/lookup), types.ts
         ├── engine/                   # draftEngine.ts (5v5 predictDraft, recommendPicks, recommendBans)
         ├── state/                    # persistence.ts (manifest context & draft sanitization), router.ts
-        ├── components/               # AddToDraftPopover.tsx, BottomNav.tsx, ContextBar.tsx, GitHubIcon.tsx, HeroAvatar.tsx, HeroPickerDialog.tsx, LaneIcon.tsx, ProvenanceBadge.tsx, TierBadge.tsx
+        ├── components/               # AddToDraftPopover.tsx, BottomNav.tsx, ContextBar.tsx, GitHubIcon.tsx, HeroAvatar.tsx, HeroBuildsSection.tsx, HeroPickerDialog.tsx, LaneIcon.tsx, ProvenanceBadge.tsx, TierBadge.tsx
         ├── views/                    # TierListView.tsx (#/tier-list), DraftView.tsx (#/draft), HeroesView.tsx (#/heroes), StatusView.tsx (#/status)
         ├── styles/, test/            # styles/index.css, test/setup.ts
-        └── __tests__/                # loader.test.ts, tierList.test.tsx, draftEngine.test.ts, draftRoom.test.tsx, heroesExplorer.test.tsx, statusView.test.tsx, seoRouting.test.ts
+        └── __tests__/                # loader.test.ts, tierList.test.tsx, draftEngine.test.ts, draftRoom.test.tsx, heroBuilds.test.tsx, heroesExplorer.test.tsx, statusView.test.tsx, seoRouting.test.ts
 ```
 
 ## 4. Critical Domain & Data Contracts

@@ -13,6 +13,16 @@ OFFICIAL_GMS_HOST = "https://api.gms.moontontech.com"
 OFFICIAL_BASEV4_URL = f"{OFFICIAL_GMS_HOST}/api/act/basev4"
 DEFAULT_APP_ID = "2669606"
 DEFAULT_ACT_ID = "2669607"
+FANDOM_API_URL = "https://mobile-legends.fandom.com/api.php"
+FANDOM_USER_AGENT = "MrOffscreenMVP-Bot/1.0 (https://github.com/lnsdeep/MrOffscreenMVP)"
+FANDOM_REFERENCE_PAGES: dict[str, str] = {
+    "equipment_lua": "Module:Equipment/data",
+    "battle_spells": "Battle spells",
+    "emblems": "Emblems",
+}
+MLBBCORE_SITE_URL = "https://mlbbcore.com"
+MLBBCORE_BUILDS_URL = f"{MLBBCORE_SITE_URL}/assets/data/gms-site/builds.json"
+MLBBCORE_USER_AGENT = "MrOffscreenMVP-Bot/1.0 (+https://github.com/lnsdeep/MrOffscreenMVP)"
 
 # Fallback rank brackets (live values are dynamically discovered from Moonton CMS).
 RANK_TIERS: dict[str, int] = {
@@ -102,6 +112,14 @@ class ProjectPaths:
         return self.raw_dir / "static"
 
     @property
+    def raw_reference_dir(self) -> Path:
+        return self.raw_static_dir / "reference"
+
+    @property
+    def reference_manifest_file(self) -> Path:
+        return self.raw_reference_dir / "sync_manifest.json"
+
+    @property
     def raw_daily_dir(self) -> Path:
         return self.raw_dir / "daily"
 
@@ -122,6 +140,10 @@ class ProjectPaths:
         return self.processed_dir / "meta.json"
 
     @property
+    def reference_freshness_file(self) -> Path:
+        return self.processed_dir / "reference_freshness.json"
+
+    @property
     def analytics_dir(self) -> Path:
         return self.root / "data" / "analytics"
 
@@ -137,16 +159,22 @@ class ProjectPaths:
     def assets_heroes_dir(self) -> Path:
         return self.root / "assets" / "heroes"
 
+    @property
+    def assets_reference_dir(self) -> Path:
+        return self.root / "assets" / "reference"
+
     def ensure_base_dirs(self) -> None:
         """Create standard directories required by Phase 1, Phase 2, and Web Export."""
         for path in (
             self.cache_dir,
             self.raw_static_dir,
+            self.raw_reference_dir,
             self.raw_daily_dir,
             self.raw_matchups_dir,
             self.processed_dir,
             self.analytics_dir,
             self.web_dir,
             self.assets_heroes_dir,
+            self.assets_reference_dir,
         ):
             path.mkdir(parents=True, exist_ok=True)

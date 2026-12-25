@@ -1,0 +1,210 @@
+{
+  "type": "battle_skill",
+  "lan": "en",
+  "battle_skill_list": [
+    {
+      "battleskillid": 20020,
+      "__data": {
+        "skillid": 20020,
+        "skillid_lv": "20020/1",
+        "skillname": "Retribution",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2cd084a2661c121c347facb060a80377.png",
+        "skilldesc": "Deal 520 (+80*Hero Level) <font color=\"ffe63c\">True Damage</font> to the target Creep or Minion.\n<font color=\"62f8fe\">Passive</font>: Increases Creep rewards by 60% and reduces damage taken from basic Creeps by 40%. Cannot share Minion rewards with allied heroes in the first 2 min.\n<font color=\"62f8fe\">Blessing:</font> Accumulate 5 Creep kills, hero kills, or assists to upgrade the spell according to the Jungling Boots' Blessing, and 15 kills or assists to gain 10 Physical Attack and Magic Power and 100 Max HP.",
+        "skilldesc_text": "Deal <Num1> [C5True Damage] to the target Creep or Minion.####[C2Passive]: Increases Creep rewards by <%Num2> and reduces damage taken from basic Creeps by <%Num3>. Cannot share Minion rewards with allied heroes in the first <Num4> min.####[C2Blessing:] Accumulate <Num5> Creep kills, hero kills, or assists to upgrade the spell according to the Jungling Boots' Blessing, and <Num6> kills or assists to gain <Num7> Physical Attack and Magic Power and <Num8> Max HP.",
+        "numdescribe": "520 <2|lv 80>;60%;40%;2;5;15;10;100",
+        "skilldescemblem": "Deal 520 (+80*Hero Level) <font color=\"ffe63c\">True Damage</font> to the target Creep or Minion.\n<font color=\"62f8fe\">Passive</font>: Increases Creep rewards by 60% and reduces damage taken from basic Creeps by 40%. Cannot share Minion rewards with allied heroes in the first 2 min.\n<font color=\"62f8fe\">Blessing:</font> Accumulate 5 Creep kills, hero kills, or assists to upgrade the spell according to the Jungling Boots' Blessing, and 15 kills or assists to gain 10 Physical Attack and Magic Power and 100 Max HP."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20030,
+      "__data": {
+        "skillid": 20030,
+        "skillid_lv": "20030/1",
+        "skillname": "Inspire",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f9116e3da94ac115e66a5097ff9fd224.png",
+        "skilldesc": "For up to 6 Basic Attacks within the next 5s, increase Attack Speed to 1.5 times and the Attack Speed cap to 500%.\nThe Basic Attacks also <font color=\"62f8fe\">ignore</font> 8 (+1*Hero Level) of the target's Hybrid Defense and recover 60<font color=\"fba51f\">(+0.15 Total Physical Attack)</font> <font color=\"62f8fe\">(+0.1 Total Magic Power)</font> HP on hit.",
+        "skilldesc_text": "For up to <Num2> Basic Attacks within the next <Num1>s, increase Attack Speed to <Num3> times and the Attack Speed cap to <%Num4>.####The Basic Attacks also [C2ignore] <Num5> of the target's Hybrid Defense and recover <Num6> HP on hit.",
+        "numdescribe": "5;6;1.5;500%;8 <2|lv 1>;60[C4<1025 0.15>] [C2<1035 0.1>]",
+        "skilldescemblem": "For up to 6 Basic Attacks within the next 5s, increase Attack Speed to 1.5 times and the Attack Speed cap to 500%.\nThe Basic Attacks also <font color=\"62f8fe\">ignore</font> 8 (+1*Hero Level) of the target's Hybrid Defense and recover 60<font color=\"fba51f\">(+15% Total Physical Attack)</font> <font color=\"62f8fe\">(+10% Total Magic Power)</font> HP on hit."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20040,
+      "__data": {
+        "skillid": 20040,
+        "skillid_lv": "20040/1",
+        "skillname": "Sprint",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d8e877b4f4c6cac4467fdd2ae6ba61a0.png",
+        "skilldesc": "Gain 50% extra Movement Speed and <font color=\"62f8fe\">Slow Immunity</font> for 6s.",
+        "skilldesc_text": "Gain <%Num2> extra Movement Speed and [C2Slow Immunity] for <Num1>s.",
+        "numdescribe": "6;50%;2",
+        "skilldescemblem": "Gain 50% extra Movement Speed and <font color=\"62f8fe\">Slow Immunity</font> for 6s."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20050,
+      "__data": {
+        "skillid": 20050,
+        "skillid_lv": "20050/1",
+        "skillname": "Revitalize",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3377a32a4db8d4009b37cfdbe29ed586.png",
+        "skilldesc": "Summon a Healing Spring that surrounds the hero and lasts 4s, restoring 2.5% Max HP every 0.4s to affected allied heroes (including self), and increasing <font color=\"62f8fe\">Shield and HP Regen</font> effects received by 20% (this effect cannot stack).",
+        "skilldesc_text": "Summon a Healing Spring that surrounds the hero and lasts <Num3>s, restoring <%Num2> Max HP every <Num1>s to affected allied heroes (including self), and increasing [C2Shield and HP Regen] effects received by <%Num4> (this effect cannot stack).",
+        "numdescribe": "0.4;2.5%;4;20%",
+        "skilldescemblem": "Summon a Healing Spring that surrounds the hero and lasts 4s, restoring 2.5% Max HP every 0.4s to affected allied heroes (including self), and increasing <font color=\"62f8fe\">Shield and HP Regen</font> effects received by 20% (this effect cannot stack)."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20060,
+      "__data": {
+        "skillid": 20060,
+        "skillid_lv": "20060/1",
+        "skillname": "Aegis",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_673b9e3969e25204fe65e424845b1fcc.png",
+        "skilldesc": "Gain a 750 (+90*Hero Level) shield for 5s.",
+        "skilldesc_text": "Gain a <Num1> shield for <Num2>s.",
+        "numdescribe": "750 <2|lv 90>;5",
+        "skilldescemblem": "Gain a 750 (+90*Hero Level) shield for 5s."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20070,
+      "__data": {
+        "skillid": 20070,
+        "skillid_lv": "20070/1",
+        "skillname": "Petrify",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_33a462bb35fc71817ecd8017ea4fea1d.png",
+        "skilldesc": "Deal 100 (+15*Hero Level) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies, <font color=\"62f8fe\">petrify</font> them for 0.8s, and slow them by 50% for 0.8s afterward.",
+        "skilldesc_text": "Deal <Num2> [C1Magic Damage] to nearby enemies, [C2petrify] them for <Num1>s, and slow them by <%Num3> for <Num4>s afterward.",
+        "numdescribe": "0.8;100 <2|lv 15>;50%;0.8",
+        "skilldescemblem": "Deal 100 (+15*Hero Level) <font color=\"7f62fe\">Magic Damage</font> to nearby enemies, <font color=\"62f8fe\">petrify</font> them for 0.8s, and slow them by 50% for 0.8s afterward."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20080,
+      "__data": {
+        "skillid": 20080,
+        "skillid_lv": "20080/1",
+        "skillname": "Purify",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d4fefd7da2cc6c1e6ddf41d788176e98.png",
+        "skilldesc": "Remove all debuffs (excluding Suppression) and gain <font color=\"62f8fe\">Control Immunity</font> and 15% Movement Speed for 1.2s.",
+        "skilldesc_text": "Remove all debuffs (excluding Suppression) and gain [C2Control Immunity] and <%Num2> Movement Speed for <Num1>s.",
+        "numdescribe": "1.2;15%",
+        "skilldescemblem": "Remove all debuffs (excluding Suppression) and gain <font color=\"62f8fe\">Control Immunity</font> and 15% Movement Speed for 1.2s."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20100,
+      "__data": {
+        "skillid": 20100,
+        "skillid_lv": "20100/1",
+        "skillname": "Flicker",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ab75dcf8db18518977621399c260ea44.png",
+        "skilldesc": "Blink a fixed distance in the target direction and gain 5 (+1*Hero Level) extra Physical & Magic Defense afterward for 1s.",
+        "skilldesc_text": "Blink a fixed distance in the target direction and gain <Num1> extra Physical & Magic Defense afterward for <Num2>s.",
+        "numdescribe": "5 <2|lv 1>;1",
+        "skilldescemblem": "Blink a fixed distance in the target direction and gain 5 (+1*Hero Level) extra Physical & Magic Defense afterward for 1s."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20140,
+      "__data": {
+        "skillid": 20140,
+        "skillid_lv": "20140/1",
+        "skillname": "Flameshot",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a2d0e62185a90ed78b530f15bc27549d.png",
+        "skilldesc": "Fire a Flaming Shot in the target direction, <font color=\"62f8fe\">knocking back</font> nearby enemies and dealing 200<font color=\"62f8fe\"> (+0.5 Total Magic Power)</font>-680<font color=\"62f8fe\"> (+1.7 Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (scales with flying distance) to the first enemy hero or creep hit.",
+        "skilldesc_text": "Fire a Flaming Shot in the target direction, [C2knocking back] nearby enemies and dealing <Num1>-<Num2> [C1Magic Damage] (scales with flying distance) to the first enemy hero or creep hit.",
+        "numdescribe": "200[C2 <1035 0.5>];680[C2 <1035 1.7>]",
+        "skilldescemblem": "Fire a Flaming Shot in the target direction, <font color=\"62f8fe\">knocking back</font> nearby enemies and dealing 200<font color=\"62f8fe\"> (+50% Total Magic Power)</font>-680<font color=\"62f8fe\"> (+170% Total Magic Power)</font> <font color=\"7f62fe\">Magic Damage</font> (scales with flying distance) to the first enemy hero or creep hit."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20150,
+      "__data": {
+        "skillid": 20150,
+        "skillid_lv": "20150/1",
+        "skillname": "Execute",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f0ac7e581a9686198cdcff4918cd6dae.png",
+        "skilldesc": "Deal 100 (+10*Hero Level) plus 13% of the target's lost HP as <font color=\"ffe63c\">True Damage</font> to the target enemy hero.\nThis damage <font color=\"62f8fe\">ignores shields</font>. If the target is slain by this skill, the cooldown will be reduced by 40%.",
+        "skilldesc_text": "Deal <Num1> plus <%Num2> of the target's lost HP as [C5True Damage] to the target enemy hero.####This damage [C2ignores shields]. If the target is slain by this skill, the cooldown will be reduced by <%Num3>.",
+        "numdescribe": "100 <2|lv 10>;13%;40%",
+        "skilldescemblem": "Deal 100 (+10*Hero Level) plus 13% of the target's lost HP as <font color=\"ffe63c\">True Damage</font> to the target enemy hero.\nThis damage <font color=\"62f8fe\">ignores shields</font>. If the target is slain by this skill, the cooldown will be reduced by 40%."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20160,
+      "__data": {
+        "skillid": 20160,
+        "skillid_lv": "20160/1",
+        "skillname": "Arrival",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e4c101cdf5311dc1ce58bd8385c1c478.png",
+        "skilldesc": "After channeling for 3s, teleport to the target allied Turret, Base, Minion, or trap and gain 60% extra Movement Speed (decays over 3s) afterward.\nIf the channeling is canceled or interrupted, 30s of the spell cooldown will be <font color=\"62f8fe\">refunded</font>.",
+        "skilldesc_text": "After channeling for <Num1>s, teleport to the target allied Turret, Base, Minion, or trap and gain <%Num2> extra Movement Speed (decays over <Num3>s) afterward.####If the channeling is canceled or interrupted, <Num4>s of the spell cooldown will be [C2refunded].",
+        "numdescribe": "3;60%;3;30",
+        "skilldescemblem": "After channeling for 3s, teleport to the target allied Turret, Base, Minion, or trap and gain 60% extra Movement Speed (decays over 3s) afterward.\nIf the channeling is canceled or interrupted, 30s of the spell cooldown will be <font color=\"62f8fe\">refunded</font>."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    },
+    {
+      "battleskillid": 20190,
+      "__data": {
+        "skillid": 20190,
+        "skillid_lv": "20190/1",
+        "skillname": "Vengeance",
+        "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b9bccc6a8b4634cf64ef2829d72dba85.png",
+        "skilldesc": "For 3s, gain 35% <font color=\"62f8fe\">Damage Reduction</font> and deal 25% of damage taken (before reduction) as <font color=\"7f62fe\">Magic Damage</font> back to the attacker each time you take damage.",
+        "skilldesc_text": "For <Num1>s, gain <%Num3> [C2Damage Reduction] and deal <%Num2> of damage taken (before reduction) as [C1Magic Damage] back to the attacker each time you take damage.",
+        "numdescribe": "3;25%;35%",
+        "skilldescemblem": "For 3s, gain 35% <font color=\"62f8fe\">Damage Reduction</font> and deal 25% of damage taken (before reduction) as <font color=\"7f62fe\">Magic Damage</font> back to the attacker each time you take damage."
+      },
+      "skillname": "@__data.skillname1",
+      "skillshortdesc": ".+`,'ShowMessage_mMessage_$1'.+`,'BattleShowMessage_mMessage_$1'",
+      "skillicon": "@__data.skillicon",
+      "skillvideo": ""
+    }
+  ]
+}

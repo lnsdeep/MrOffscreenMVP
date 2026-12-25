@@ -167,7 +167,13 @@ export function StatusView({ bundle }: StatusViewProps) {
   const counterModel = manifest.model_metrics.counter_model;
   const synergyModel = manifest.model_metrics.synergy_model;
 
-  const fileOrder = ["heroes", "tier_lists", "matrices", "hero_details"];
+  const fileOrder = [
+    "heroes",
+    "tier_lists",
+    "matrices",
+    "hero_details",
+    "hero_builds",
+  ];
   const orderedFileKeys = [
     ...fileOrder.filter((k) => k in manifest.files),
     ...Object.keys(manifest.files).filter((k) => !fileOrder.includes(k)),
@@ -188,9 +194,9 @@ export function StatusView({ bundle }: StatusViewProps) {
       return {
         key,
         path: stat.path,
-        loadMode: (key === "hero_details" ? "Lazy" : "Eager") as
-          | "Eager"
-          | "Lazy",
+        loadMode: (
+          key === "hero_details" || key === "hero_builds" ? "Lazy" : "Eager"
+        ) as "Eager" | "Lazy",
         rows: stat.rows,
         bytes: stat.bytes,
         gzipBytes: stat.gzip_bytes,
@@ -465,6 +471,54 @@ export function StatusView({ bundle }: StatusViewProps) {
             </article>
           ))}
         </div>
+      </section>
+
+      {/* Card 5: Data Sources & Credits */}
+      <section
+        aria-label="Data Sources and Credits"
+        className="space-y-3 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:p-4"
+      >
+        <div className="flex items-center gap-2">
+          <Database className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+            Data Sources &amp; Attribution
+          </h2>
+        </div>
+        <ul className="space-y-2 text-xs leading-relaxed text-[#CBD5E1]">
+          <li className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+            <strong className="text-[#F8FAFC]">
+              Moonton / Mobile Legends: Bang Bang
+            </strong>{" "}
+            — Primary official hero catalog, skills, relations, rank win/pick/ban
+            rates, matchups, equipment/emblem/spell catalogs, patch notes &amp;
+            assets. All game data and artwork © Moonton.
+          </li>
+          <li className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+            <a
+              href="https://mobile-legends.fandom.com/wiki/Mobile_Legends:_Bang_Bang_Wiki"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#38BDF8] hover:underline"
+            >
+              Mobile Legends: Bang Bang Wiki (Fandom)
+            </a>{" "}
+            — Community-maintained reference gap-fillers: equipment gold costs
+            &amp; recipes, battle spell cooldowns, and universal Tier 1–3 emblem
+            talents.
+          </li>
+          <li className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-2.5">
+            <a
+              href="https://mlbbcore.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#FBBF24] hover:underline"
+            >
+              MLBB Core (mlbbcore.com)
+            </a>{" "}
+            — Ranked hero build loadouts only (items, emblems, talents &amp;
+            spells), mapped back onto official Moonton and Fandom catalog IDs.
+          </li>
+        </ul>
       </section>
     </div>
   );

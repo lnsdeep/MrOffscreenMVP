@@ -20,7 +20,9 @@ import {
   type DraftInsertResult,
   type DraftInsertTarget,
 } from "./state/persistence";
-import { useAppRoute } from "./state/router";
+import { heroSlug, useAppRoute } from "./state/router";
+import { ArmoryView } from "./views/ArmoryView";
+import { BuildLabView } from "./views/BuildLabView";
 import { DraftView } from "./views/DraftView";
 import { HeroesView } from "./views/HeroesView";
 import { StatusView } from "./views/StatusView";
@@ -247,9 +249,22 @@ export function App({
             bundle={bundle}
             context={context}
             draft={draft}
+            dataBasePath={effectiveDataBasePath}
+            appBasePath={appBasePath}
             onDraftChange={handleDraftChange}
             onBanLimitManualChange={handleBanLimitManualChange}
             onResetDraft={handleResetDraft}
+            onOpenHeroBuilds={(hero, lane) =>
+              navigate("heroes", {
+                heroSlug: heroSlug(hero.name),
+                focusSection: "builds",
+                preferredLane: lane,
+              })
+            }
+            onOpenBuildLab={(query) => navigate("build", { search: query })}
+            onOpenArmoryItems={() =>
+              navigate("armory", { armorySection: "items" })
+            }
           />
         )}
         {route === "heroes" && (
@@ -260,8 +275,32 @@ export function App({
             dataBasePath={effectiveDataBasePath}
             appBasePath={appBasePath}
             initialHeroSlug={routeState.heroSlug}
+            initialFocusSection={routeState.focusSection ?? null}
+            initialBuildLane={routeState.preferredLane ?? null}
             onAddToDraft={handleAddToDraft}
             onNavigate={navigate}
+            onCustomizeBuild={(query) => navigate("build", { search: query })}
+          />
+        )}
+        {route === "armory" && (
+          <ArmoryView
+            section={routeState.armorySection ?? "items"}
+            dataBasePath={effectiveDataBasePath}
+            appBasePath={appBasePath}
+            onSelectSection={(armorySection) =>
+              navigate("armory", { armorySection })
+            }
+            onOpenBuildLab={() => navigate("build")}
+          />
+        )}
+        {route === "build" && (
+          <BuildLabView
+            bundle={bundle}
+            rankTier={context.rank}
+            dataBasePath={effectiveDataBasePath}
+            appBasePath={appBasePath}
+            initialSearch={routeState.search ?? ""}
+            onOpenArmory={() => navigate("armory", { armorySection: "items" })}
           />
         )}
         {route === "status" && <StatusView bundle={bundle} />}
@@ -291,7 +330,29 @@ export function App({
         className="mx-auto w-full max-w-[1200px] px-3 pt-2 pb-[calc(72px+env(safe-area-inset-bottom))] sm:px-4 md:pb-8"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A3650]/70 pt-3 text-xs text-[#94A3B8]">
-          <span>DraftLab · MLBB Meta &amp; 5v5 Draft Advisor</span>
+          <div className="space-y-1">
+            <span className="block">DraftLab · MLBB Meta &amp; 5v5 Draft Advisor</span>
+            <span className="block text-[11px] text-[#94A3B8]">
+              Game data © Moonton · Reference fill:{" "}
+              <a
+                href="https://mobile-legends.fandom.com/wiki/Mobile_Legends:_Bang_Bang_Wiki"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#38BDF8]"
+              >
+                MLBB Wiki (Fandom)
+              </a>{" "}
+              · Builds:{" "}
+              <a
+                href="https://mlbbcore.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#FBBF24]"
+              >
+                MLBB Core
+              </a>
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-1">
             <a
               href={GITHUB_REPO_URL}

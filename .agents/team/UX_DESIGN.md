@@ -201,6 +201,7 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - **Lazy Loading State**: On first hero detail open, if `hero_details.min.json` is not cached, show skeleton shimmer for `Skills / Lore / Relations / Combos` while `Ability` ratings and `Matrices` matchups render immediately from eager data! If lazy fetch fails, show retry banner without crashing eager sections.
 - **Top 10 Lists**: `Counters` (`counter_score > 0` descending), `Countered By` (`counter_score < 0` ascending), `Best Synergies` (`synergy_score > 0` descending) for active `(rank_tier, days_window)`, each tagged `Official GMS` vs `Kit Model Est.` (from `slice_overrides` + `counter_observed_bits`/`synergy_observed_bits`). Tapping any target hero opens their detail sheet.
 - **Conditional `hero_combos`**: Render the `Skill Combos` section **only** if `details.combos && details.combos.length > 0`. Omit the section entirely when empty (avoid showing an empty placeholder when `hero_combos` has 0 rows).
+- **Hero Builds & Loadouts (`F7`, Lazy `hero_builds.min.json`)**: Rendered between `Matchups` and `Lore / Skills` via `HeroBuildsSection.tsx` with `MLBB Core (3rd-Party)` provenance pill, snapshot date, attribution link (`https://mlbbcore.com/`), multi-lane switcher (when `lanes.length > 1`), rank fallback note, official equipment/emblem/spell icons (`assets/reference/`) with Radix `Popover` stat/gold/passive/CD details, `Hero-exclusive` tag for Floryn's passive item (`10001`), and graceful empty state for unreleased/unmapped heroes. Data credits appear in `StatusView.tsx` (`Data Sources & Attribution`) and the persistent `App.tsx` footer.
 
 ---
 
@@ -347,3 +348,9 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 - Converted hero grid cards and Top 10 matchup rows in `HeroesView.tsx` and nav items in `ContextBar.tsx` / `BottomNav.tsx` to real `<a href>` links with `preventDefault()` SPA interception for crawlability and instant client transitions.
 - Split **Countered By** in `HeroesView.tsx` into **Direct Lane Counters** vs **Teamwide Threats (Cross-Lane)** to match pre-rendered HTML and `/llm/*.txt`.
 - Added collapsible below-the-fold methodology `<details>` above `<footer>` in `App.tsx`, and wrapped pre-rendered fallback tables in `overflow-x:auto` for zero horizontal overflow on `360×800`.
+
+## Feature `F8` UX Additions (`2026-12-25`)
+- **5-Tab Primary Navigation**: `Meta` | `Draft` | `Heroes` | `Armory` | `Trust` (`grid-cols-5` on mobile, `72px` per tab at `360px`, all `>= 44×44px`).
+- **Cross-Lane Fuzzy Search**: Search bypasses active lane filter across Draft Picker, Tier List, and Hero Explorer (ranking in-lane first, subtle `Off-lane` / `Showing matches across all lanes` & `Closest matches` hints).
+- **Draft Slot Quick-Build Popover & Counter-Items**: Mobile & desktop filled draft slots expose lazy `DraftSlotBuildPreview` (**Full Builds →** & **Customize →**); `Counter-Items` sits as a 3rd tab inside Draft Advisor.
+- **Armory (`/armory/{items,spells,emblems}/`) & Custom Build Lab (`/build/`)**: Browsable official catalog with clickable recipe trees + interactive 6-item/spell/emblem builder showing deterministic **Total Bonus Stats** (`40%`/`45%` CDR & `100%` Crit cap alerts) and shareable `?h&l&s&e&t&i` URLs.

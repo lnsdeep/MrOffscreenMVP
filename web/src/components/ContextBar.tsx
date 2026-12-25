@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BarChart3, Shield, Swords, Users } from "lucide-react";
+import { BarChart3, Package, Shield, Swords, Users } from "lucide-react";
 import { resolveAppBasePath } from "../data/loader";
 import type { AppRoute, ContextState, ManifestData } from "../data/types";
 import { routeToRelativePath } from "../state/router";
@@ -34,6 +34,7 @@ const NAV_ITEMS: ReadonlyArray<{
   { id: "tier-list", label: "Meta", Icon: BarChart3 },
   { id: "draft", label: "Draft", Icon: Swords },
   { id: "heroes", label: "Heroes", Icon: Users },
+  { id: "armory", label: "Armory", Icon: Package },
   { id: "status", label: "Trust", Icon: Shield },
 ];
 
@@ -147,7 +148,7 @@ export function ContextBar({
             className="hidden md:flex items-center gap-1"
           >
             {NAV_ITEMS.map(({ id, label, Icon }) => {
-              const active = route === id;
+              const active = route === id || (id === "armory" && route === "build");
               return (
                 <a
                   key={id}

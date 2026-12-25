@@ -1,7 +1,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
+import { filterAndRankHeroes } from "../data/heroSearch";
+import { getLaneLabel, LANE_ORDER } from "../data/lanes";
 import { getTierLookupMap } from "../data/loader";
 import type {
   BootBundle,
@@ -167,28 +168,21 @@ export function HeroPickerDialog({
     });
   }, [bundle.heroes, tierMap]);
 
-  const filteredHeroes = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return sortedHeroes.filter((hero) => {
-      if (q && !hero.name.toLowerCase().includes(q)) {
-        return false;
-      }
-      if (laneFilter !== "all") {
-        const lanes = hero.lanes.map(
-          (l) => normalizeLaneSlug(l) ?? l.trim().toLowerCase(),
-        );
-        if (!lanes.includes(laneFilter)) {
-          return false;
-        }
-      }
-      if (roleFilter !== "all") {
-        if (!hero.roles.includes(roleFilter)) {
-          return false;
-        }
-      }
-      return true;
-    });
-  }, [sortedHeroes, query, laneFilter, roleFilter]);
+  const searchResult = useMemo(
+    () =>
+      filterAndRankHeroes(sortedHeroes, (h) => h, query, {
+        activeLane: laneFilter,
+        roleFilter,
+        tieBreak: (a, b) => {
+          const scoreA = tierMap.get(a.id)?.meta_score ?? 0;
+          const scoreB = tierMap.get(b.id)?.meta_score ?? 0;
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return a.id - b.id;
+        },
+      }),
+    [sortedHeroes, query, laneFilter, roleFilter, tierMap],
+  );
+  const filteredHeroes = searchResult.results;
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -318,12 +312,25 @@ export function HeroPickerDialog({
             ref={listRef}
             className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-0.5"
           >
+            {query.trim() && (searchResult.hasCrossLaneMatches || searchResult.hasOnlyFuzzyMatches) && (
+              <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#BAE6FD]">
+                {searchResult.hasCrossLaneMatches && (
+                  <span>Showing matches across all lanes</span>
+                )}
+                {searchResult.hasCrossLaneMatches && searchResult.hasOnlyFuzzyMatches && (
+                  <span aria-hidden="true">·</span>
+                )}
+                {searchResult.hasOnlyFuzzyMatches && (
+                  <span>Closest matches for &ldquo;{query.trim()}&rdquo;</span>
+                )}
+              </div>
+            )}
             {filteredHeroes.length === 0 ? (
               <div className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-6 text-center text-sm text-[#94A3B8]">
                 No heroes match your filters.
               </div>
             ) : (
-              filteredHeroes.map((hero) => {
+              filteredHeroes.map(({ item: hero, inActiveLane }) => {
                 const tierRow = tierMap.get(hero.id);
                 const tier = (tierRow?.tier ?? "B") as TierLetter;
                 const wr = tierRow
@@ -335,6 +342,8 @@ export function HeroPickerDialog({
                   allowHeroId,
                 );
                 const disabled = draftStatus !== null;
+                const isOffLane =
+                  Boolean(query.trim()) && laneFilter !== "all" && !inActiveLane;
 
                 return (
                   <button
@@ -358,8 +367,15 @@ export function HeroPickerDialog({
                     />
                     <TierBadge tier={tier} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-[#F8FAFC]">
-                        {hero.name}
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate text-sm font-semibold text-[#F8FAFC]">
+                          {hero.name}
+                        </span>
+                        {isOffLane && (
+                          <span className="shrink-0 rounded border border-[#FBBF24]/40 bg-[#78350F]/30 px-1.5 py-0.5 text-[10px] font-semibold text-[#FEF3C7]">
+                            Off-lane
+                          </span>
+                        )}
                       </div>
                       <div className="truncate text-xs text-[#94A3B8]">
                         {hero.lanes

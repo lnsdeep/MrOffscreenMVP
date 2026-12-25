@@ -1,0 +1,133 @@
+{
+  "generated_at_utc": "2026-12-25T16:18:55.237530+00:00",
+  "latest_official_patch": {
+    "title": "2.2.38 PATCH NOTES",
+    "published_at_iso": "2026-12-16T08:00:00+00:00"
+  },
+  "sources": {
+    "fandom_battle_spells": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Battle spells",
+      "file": "fandom_battle_spells.json",
+      "fetched_at": "2026-12-25T15:48:28.791179+00:00",
+      "source_updated_at": "2026-12-24T12:15:54Z",
+      "revid": 194662,
+      "editor": "Argus 7070",
+      "comment": "",
+      "sha256": "ca9cd1b673a83abda79c80c58a63248530a53c6d2f2d3bd1547576b73c3d5966",
+      "kind": "fandom_api",
+      "is_stale_vs_patch": false
+    },
+    "fandom_emblems": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Emblems",
+      "file": "fandom_emblems.json",
+      "fetched_at": "2026-12-25T15:48:29.799417+00:00",
+      "source_updated_at": "2026-11-27T15:24:09Z",
+      "revid": 194395,
+      "editor": "Argus 7070",
+      "comment": "Reverted edit by [[Special:Contributions/GBLSDC|GBLSDC]] ([[User talk:GBLSDC|talk]]) to last revision by [[User:Argus 7070|Argus 7070]]",
+      "sha256": "5469573f68c874e2bb66f2ff28af1953bf8656d16e5d2a7662e5ee7ad2c0bb79",
+      "kind": "fandom_api",
+      "is_stale_vs_patch": true
+    },
+    "fandom_equipment_lua": {
+      "url": "https://mobile-legends.fandom.com/api.php",
+      "title": "Module:Equipment/data",
+      "file": "fandom_equipment_lua.json",
+      "fetched_at": "2026-12-25T15:48:27.770077+00:00",
+      "source_updated_at": "2026-09-24T11:19:54Z",
+      "revid": 193204,
+      "editor": "Argus 7070",
+      "comment": "",
+      "sha256": "e72583a96a7ab97663084f3caec315199c546c6bebca6980325705adde189730",
+      "kind": "fandom_api",
+      "is_stale_vs_patch": true
+    },
+    "mlbbcore_builds": {
+      "url": "https://mlbbcore.com/assets/data/gms-site/builds.json",
+      "file": "mlbbcore_builds.json",
+      "fetched_at": "2026-12-25T16:18:48.643805+00:00",
+      "source_updated_at": "2026-12-22T02:11:06.783Z",
+      "day": "2026-12-22",
+      "contract": "gms-site-builds/1",
+      "sha256": "234d1fd360071da3f1c1cc86828d284f118d3eda70cc9e3277a70b01be9036c4",
+      "hero_count": 133,
+      "kind": "mlbbcore_json",
+      "is_stale_vs_patch": false
+    },
+    "official_battle_skill": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_battle_skill.json",
+      "file": "official_battle_skill.json",
+      "fetched_at": "2026-12-25T15:48:22.730983+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
+      "sha256": "49c9d3b1d8ada6edb1d3be616cb811469695678ba81e4a85ec6b475cded29afe",
+      "kind": "official_cdn"
+    },
+    "official_emblem": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_emblem.json",
+      "file": "official_emblem.json",
+      "fetched_at": "2026-12-25T15:48:22.190052+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
+      "sha256": "e46df64c2fed5119f5866f6b7bdf3e7ec4607c241184b0f7921fcd68578de28c",
+      "kind": "official_cdn"
+    },
+    "official_equip": {
+      "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_equip.json",
+      "file": "official_equip.json",
+      "fetched_at": "2026-12-25T15:48:21.658756+00:00",
+      "source_updated_at": "Fri, 09 Jan 2026 11:59:48 GMT",
+      "sha256": "ec196ed77a9fdb11a4e73ddf774d9366b7a4d1b2bdb171aebb3b4b4ee8b45199",
+      "kind": "official_cdn"
+    },
+    "official_patches": {
+      "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2672947",
+      "file": "official_patches.json",
+      "fetched_at": "2026-12-25T15:48:26.708838+00:00",
+      "source_updated_at": "2026-12-16T08:00:00+00:00",
+      "sha256": "aca4066fbdca5583771b6bcf8b1e284c556c1da5a29abd381cdf5f41cb6cbaad",
+      "kind": "official_gms"
+    }
+  },
+  "row_counts": {
+    "equipment": 152,
+    "emblems": 7,
+    "emblem_talents": 26,
+    "battle_spells": 12,
+    "official_patches": 4,
+    "hero_builds": 2934,
+    "build_item_mapping": 57
+  },
+  "gaps": {
+    "equipment_missing_gold_cost_count": 1,
+    "equipment_missing_gold_cost": [
+      {
+        "equip_id": 3205,
+        "name": "Athena's Shield"
+      }
+    ],
+    "spells_missing_cooldown_count": 0,
+    "spells_missing_cooldown": [],
+    "emblem_talent_count": 26,
+    "emblem_talents_expected": 26,
+    "recommendmasterplan_nonempty_heroes": [],
+    "builds_stale_vs_patch": false,
+    "builds_heroes_mapped": 133,
+    "builds_missing_heroes": [
+      {
+        "hero_id": 134,
+        "name": "Dori"
+      }
+    ],
+    "builds_unmapped_items": [
+      {
+        "source_item_id": 10001,
+        "source_name": "Lantern of Hope",
+        "mapping_status": "hero_exclusive"
+      }
+    ],
+    "builds_unmapped_talents": [],
+    "builds_unmapped_spells": [],
+    "builds_unmapped_emblems": []
+  }
+}

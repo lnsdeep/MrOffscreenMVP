@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-20T09:07:55.815815+00:00",
+  "last_updated_utc": "2026-12-25T16:18:55.677722+00:00",
   "season_start_time_ms": 1789542000000,
   "season_start_iso": "2026-09-16T07:00:00+00:00",
   "ranks": {
@@ -79,7 +79,7 @@
       }
     },
     "hero_images": {
-      "rows": 419,
+      "rows": 786,
       "columns": {
         "hero_id": "int64",
         "asset_kind": "object",
@@ -163,6 +163,125 @@
         "increase_win_rate": "float64",
         "win_rate": "float64",
         "appearance_rate": "float64"
+      }
+    },
+    "equipment": {
+      "rows": 152,
+      "columns": {
+        "equip_id": "int64",
+        "name": "object",
+        "category_id": "object",
+        "category_name": "object",
+        "tier": "object",
+        "gold_cost": "float64",
+        "upgrade_cost": "float64",
+        "recipe_names": "object",
+        "builds_into_ids": "object",
+        "built_from_ids": "object",
+        "stats_clean": "object",
+        "passives_clean": "object",
+        "icon_url": "object",
+        "icon_local_path": "object",
+        "salability": "object",
+        "availability": "object",
+        "fandom_match": "object",
+        "data_source": "object",
+        "source_updated_at": "object",
+        "is_stale_vs_patch": "object"
+      }
+    },
+    "emblems": {
+      "rows": 7,
+      "columns": {
+        "emblem_id": "int64",
+        "name": "object",
+        "attr_id": "object",
+        "level": "int64",
+        "attributes_clean": "object",
+        "icon_url": "object",
+        "icon_local_path": "object",
+        "data_source": "object",
+        "source_updated_at": "object"
+      }
+    },
+    "emblem_talents": {
+      "rows": 26,
+      "columns": {
+        "talent_id": "object",
+        "name": "object",
+        "tier": "int64",
+        "tier_label": "object",
+        "origin_emblem": "object",
+        "description": "object",
+        "data_source": "object",
+        "source_updated_at": "object",
+        "is_stale_vs_patch": "bool"
+      }
+    },
+    "battle_spells": {
+      "rows": 12,
+      "columns": {
+        "spell_id": "int64",
+        "name": "object",
+        "cooldown_sec": "int64",
+        "unlock_level": "int64",
+        "description_clean": "object",
+        "num_describe": "object",
+        "icon_url": "object",
+        "icon_local_path": "object",
+        "data_source": "object",
+        "source_updated_at": "object",
+        "is_stale_vs_patch": "bool"
+      }
+    },
+    "official_patches": {
+      "rows": 4,
+      "columns": {
+        "article_id": "object",
+        "title": "object",
+        "published_at_ms": "int64",
+        "published_at_iso": "object",
+        "tags": "object",
+        "cover_url": "object"
+      }
+    },
+    "hero_builds": {
+      "rows": 2934,
+      "columns": {
+        "hero_id": "int64",
+        "hero_name": "object",
+        "lane": "object",
+        "rank_tier": "object",
+        "rank_order": "int64",
+        "pick_rate": "float64",
+        "win_rate": "float64",
+        "spell_id": "int64",
+        "spell_name": "object",
+        "emblem_id": "int64",
+        "emblem_name": "object",
+        "talent_ids": "object",
+        "core_equip_ids": "object",
+        "core_equip_names": "object",
+        "mapping_status": "object",
+        "data_source": "object",
+        "source_day": "object",
+        "source_updated_at": "object",
+        "is_stale_vs_patch": "bool"
+      }
+    },
+    "build_item_mapping": {
+      "rows": 57,
+      "columns": {
+        "source_item_id": "int64",
+        "source_name": "object",
+        "mapped_equip_id": "int64",
+        "mapped_equip_name": "object",
+        "mapping_status": "object",
+        "gold_cost": "float64",
+        "tier": "object",
+        "icon_local_path": "object",
+        "icon_url": "object",
+        "usage_count": "int64"
       }
     }
   }

@@ -14,7 +14,7 @@ from typing import Any
 
 import pandas as pd
 
-from mlbb_ds.config import ProjectPaths
+from mlbb_ds.config import MLBBCORE_SITE_URL, ProjectPaths
 
 MATRIX_SCALE = 10000
 RATE_SCALE = 10000
@@ -425,6 +425,395 @@ def _build_hero_details_payload(
     return details
 
 
+def _build_hero_builds_payload(
+    paths: ProjectPaths,
+    hero_builds_df: pd.DataFrame,
+    build_item_map_df: pd.DataFrame,
+    equipment_df: pd.DataFrame,
+    emblems_df: pd.DataFrame,
+    emblem_talents_df: pd.DataFrame,
+    battle_spells_df: pd.DataFrame,
+) -> tuple[dict[str, Any] | None, int]:
+    """Build compact lazy-loaded ``hero_builds.min.json`` payload mapped onto official refs."""
+    if hero_builds_df.empty:
+        return None, 0
+
+    # Pull optional Moonton CDN icon URLs for the 26 talents from raw mlbbcore builds.json
+    # (Fandom Emblems page has text/tiers but no icon URLs).
+    talent_icon_by_norm: dict[str, str] = {}
+    raw_builds = _read_json_if_exists(paths.raw_reference_dir / "mlbbcore_builds.json")
+    for entry in ((raw_builds.get("catalog") or {}).get("talents") or {}).values():
+        if isinstance(entry, dict) and entry.get("name") and entry.get("icon"):
+            nm = re.sub(r"[^a-z0-9]+", " ", str(entry["name"]).lower()).strip()
+            talent_icon_by_norm[nm] = str(entry["icon"])
+            if nm == "weapons master":
+                talent_icon_by_norm["weapon master"] = str(entry["icon"])
+
+    equip_by_id: dict[int, dict[str, Any]] = {}
+    if not equipment_df.empty:
+        for rec in equipment_df.to_dict(orient="records"):
+            eid = _clean_int(rec.get("equip_id"), -1)
+            if eid >= 0:
+                equip_by_id[eid] = rec
+
+    map_by_id: dict[int, dict[str, Any]] = {}
+    if not build_item_map_df.empty:
+        for rec in build_item_map_df.to_dict(orient="records"):
+            mid_raw = rec.get("mapped_equip_id")
+            sid_raw = rec.get("source_item_id")
+            mid = _clean_int(mid_raw if pd.notna(mid_raw) else sid_raw, -1)
+            if mid >= 0:
+                map_by_id[mid] = rec
+
+    emblems_by_id: dict[int, dict[str, Any]] = {}
+    if not emblems_df.empty:
+        for rec in emblems_df.to_dict(orient="records"):
+            eid = _clean_int(rec.get("emblem_id"), -1)
+            if eid >= 0:
+                emblems_by_id[eid] = rec
+
+    talents_by_id: dict[str, dict[str, Any]] = {}
+    if not emblem_talents_df.empty:
+        for rec in emblem_talents_df.to_dict(orient="records"):
+            tid = _clean_str(rec.get("talent_id"))
+            if tid:
+                talents_by_id[tid] = rec
+
+    spells_by_id: dict[int, dict[str, Any]] = {}
+    if not battle_spells_df.empty:
+        for rec in battle_spells_df.to_dict(orient="records"):
+            sid = _clean_int(rec.get("spell_id"), -1)
+            if sid >= 0:
+                spells_by_id[sid] = rec
+
+    used_items: set[int] = set()
+    used_emblems: set[int] = set()
+    used_talents: set[str] = set()
+    used_spells: set[int] = set()
+
+    heroes_out: dict[str, dict[str, dict[str, list[list[Any]]]]] = {}
+    source_day = ""
+    source_updated = ""
+    is_stale: bool | None = None
+
+    ordered = hero_builds_df.sort_values(
+        ["hero_id", "lane", "rank_tier", "rank_order"], ascending=[True, True, True, True]
+    )
+    for row in ordered.itertuples(index=False):
+        hid = str(int(row.hero_id))
+        lane = _clean_str(getattr(row, "lane", ""))
+        rank_tier = _clean_str(getattr(row, "rank_tier", ""))
+        spell_id = _clean_int(getattr(row, "spell_id", None), -1)
+        emblem_id = _clean_int(getattr(row, "emblem_id", None), -1)
+        t_ids = _split_pipe(getattr(row, "talent_ids", ""))
+        eq_ids = [_clean_int(x, -1) for x in _split_pipe(getattr(row, "core_equip_ids", ""))]
+        eq_ids = [x for x in eq_ids if x >= 0]
+
+        if spell_id >= 0:
+            used_spells.add(spell_id)
+        if emblem_id >= 0:
+            used_emblems.add(emblem_id)
+        for tid in t_ids:
+            used_talents.add(tid)
+        for eid in eq_ids:
+            used_items.add(eid)
+
+        if not source_day:
+            source_day = _clean_str(getattr(row, "source_day", ""))
+        if not source_updated:
+            source_updated = _clean_str(getattr(row, "source_updated_at", ""))
+        stale_raw = getattr(row, "is_stale_vs_patch", None)
+        if is_stale is None and stale_raw is not None and not pd.isna(stale_raw):
+            is_stale = bool(stale_raw)
+
+        heroes_out.setdefault(hid, {}).setdefault(lane, {}).setdefault(rank_tier, []).append(
+            [
+                round(_clean_float(getattr(row, "pick_rate", 0.0)), 6),
+                round(_clean_float(getattr(row, "win_rate", 0.0)), 6),
+                spell_id if spell_id >= 0 else None,
+                emblem_id if emblem_id >= 0 else None,
+                t_ids,
+                eq_ids,
+            ]
+        )
+
+    items_out: dict[str, dict[str, Any]] = {}
+    for eid in sorted(used_items):
+        eq = equip_by_id.get(eid) or {}
+        mp = map_by_id.get(eid) or {}
+        icon_local = _clean_str(eq.get("icon_local_path") or mp.get("icon_local_path")).replace(
+            "\\", "/"
+        )
+        if icon_local and not (paths.root / icon_local).is_file():
+            icon_local = ""
+        gold_raw = eq.get("gold_cost", mp.get("gold_cost"))
+        gold_val = (
+            int(round(float(gold_raw)))
+            if gold_raw is not None and not pd.isna(gold_raw)
+            else None
+        )
+        items_out[str(eid)] = {
+            "id": eid,
+            "name": _clean_str(eq.get("name") or mp.get("mapped_equip_name") or f"item_{eid}"),
+            "gold": gold_val,
+            "tier": _clean_str(eq.get("tier") or mp.get("tier")),
+            "cat": _clean_str(eq.get("category_name")),
+            "icon": icon_local,
+            "icon_url": _clean_str(eq.get("icon_url") or mp.get("icon_url")),
+            "stats": _clean_str(eq.get("stats_clean")),
+            "passive": _clean_str(eq.get("passives_clean")),
+            "status": _clean_str(mp.get("mapping_status") or ("exact_id" if eq else "unmapped")),
+        }
+
+    emblems_out: dict[str, dict[str, Any]] = {}
+    for eid in sorted(used_emblems):
+        em = emblems_by_id.get(eid) or {}
+        icon_local = _clean_str(em.get("icon_local_path")).replace("\\", "/")
+        if icon_local and not (paths.root / icon_local).is_file():
+            icon_local = ""
+        emblems_out[str(eid)] = {
+            "id": eid,
+            "name": _clean_str(em.get("name") or f"emblem_{eid}"),
+            "attr": _clean_str(em.get("attributes_clean")),
+            "icon": icon_local,
+            "icon_url": _clean_str(em.get("icon_url")),
+        }
+
+    talents_out: dict[str, dict[str, Any]] = {}
+    for tid in sorted(used_talents):
+        tl = talents_by_id.get(tid) or {}
+        t_name = _clean_str(tl.get("name") or tid)
+        norm_nm = re.sub(r"[^a-z0-9]+", " ", t_name.lower()).strip()
+        talents_out[tid] = {
+            "id": tid,
+            "name": t_name,
+            "tier": _clean_int(tl.get("tier"), 1),
+            "desc": _clean_str(tl.get("description")),
+            "icon_url": talent_icon_by_norm.get(norm_nm, ""),
+        }
+
+    spells_out: dict[str, dict[str, Any]] = {}
+    for sid in sorted(used_spells):
+        sp = spells_by_id.get(sid) or {}
+        icon_local = _clean_str(sp.get("icon_local_path")).replace("\\", "/")
+        if icon_local and not (paths.root / icon_local).is_file():
+            icon_local = ""
+        cd_raw = sp.get("cooldown_sec")
+        cd_val = int(round(float(cd_raw))) if cd_raw is not None and not pd.isna(cd_raw) else None
+        spells_out[str(sid)] = {
+            "id": sid,
+            "name": _clean_str(sp.get("name") or f"spell_{sid}"),
+            "cd": cd_val,
+            "desc": _clean_str(sp.get("description_clean")),
+            "icon": icon_local,
+            "icon_url": _clean_str(sp.get("icon_url")),
+        }
+
+    payload = {
+        "source": "mlbbcore",
+        "source_url": MLBBCORE_SITE_URL,
+        "day": source_day,
+        "updated_at": source_updated,
+        "is_stale_vs_patch": is_stale,
+        "items": items_out,
+        "emblems": emblems_out,
+        "talents": talents_out,
+        "spells": spells_out,
+        "heroes": heroes_out,
+    }
+    return payload, len(hero_builds_df)
+
+
+def _build_reference_catalog_payload(
+    paths: ProjectPaths,
+    equipment_df: pd.DataFrame,
+    emblems_df: pd.DataFrame,
+    emblem_talents_df: pd.DataFrame,
+    battle_spells_df: pd.DataFrame,
+    builds_payload: dict[str, Any] | None,
+) -> tuple[dict[str, Any] | None, int]:
+    """Build lazy full official + Fandom reference catalog for Armory & Build Lab."""
+    if (
+        equipment_df.empty
+        and emblems_df.empty
+        and emblem_talents_df.empty
+        and battle_spells_df.empty
+    ):
+        return None, 0
+
+    # Reuse talent icon URLs already matched in hero_builds payload when available.
+    talent_icon_by_id: dict[str, str] = {}
+    if builds_payload and isinstance(builds_payload.get("talents"), dict):
+        for tid, tinfo in builds_payload["talents"].items():
+            url = _clean_str(tinfo.get("icon_url")) if isinstance(tinfo, dict) else ""
+            if url:
+                talent_icon_by_id[str(tid)] = url
+
+    items_out: list[dict[str, Any]] = []
+    if not equipment_df.empty:
+        eq_sorted = equipment_df.sort_values("equip_id").drop_duplicates(subset=["equip_id"])
+        for row in eq_sorted.itertuples(index=False):
+            eid = _clean_int(getattr(row, "equip_id", -1), -1)
+            if eid < 0:
+                continue
+            icon_local = _clean_str(getattr(row, "icon_local_path", "")).replace("\\", "/")
+            if icon_local and not (paths.root / icon_local).is_file():
+                icon_local = ""
+            gold_raw = getattr(row, "gold_cost", None)
+            gold_val = (
+                int(round(float(gold_raw)))
+                if gold_raw is not None and not pd.isna(gold_raw)
+                else None
+            )
+            upg_raw = getattr(row, "upgrade_cost", None)
+            upg_val = (
+                int(round(float(upg_raw)))
+                if upg_raw is not None and not pd.isna(upg_raw)
+                else None
+            )
+            stale_raw = getattr(row, "is_stale_vs_patch", None)
+            stale_val = (
+                bool(stale_raw) if stale_raw is not None and not pd.isna(stale_raw) else None
+            )
+            built_from = [
+                int(x) for x in _split_pipe(getattr(row, "built_from_ids", "")) if x.isdigit()
+            ]
+            builds_into = [
+                int(x) for x in _split_pipe(getattr(row, "builds_into_ids", "")) if x.isdigit()
+            ]
+            items_out.append(
+                {
+                    "id": eid,
+                    "name": _clean_str(getattr(row, "name", "")) or f"item_{eid}",
+                    "cat": _clean_str(getattr(row, "category_name", "")),
+                    "tier": _clean_str(getattr(row, "tier", "")),
+                    "gold": gold_val,
+                    "upgrade_cost": upg_val,
+                    "built_from": built_from,
+                    "builds_into": builds_into,
+                    "stats": _clean_str(getattr(row, "stats_clean", "")),
+                    "passive": _clean_str(getattr(row, "passives_clean", "")),
+                    "salability": _clean_str(getattr(row, "salability", "")),
+                    "availability": _clean_str(getattr(row, "availability", "")),
+                    "icon": icon_local,
+                    "icon_url": _clean_str(getattr(row, "icon_url", "")),
+                    "source": _clean_str(getattr(row, "data_source", "")),
+                    "is_stale": stale_val,
+                }
+            )
+
+    emblems_out: list[dict[str, Any]] = []
+    if not emblems_df.empty:
+        em_sorted = emblems_df.sort_values("emblem_id").drop_duplicates(subset=["emblem_id"])
+        for row in em_sorted.itertuples(index=False):
+            eid = _clean_int(getattr(row, "emblem_id", -1), -1)
+            if eid < 0:
+                continue
+            icon_local = _clean_str(getattr(row, "icon_local_path", "")).replace("\\", "/")
+            if icon_local and not (paths.root / icon_local).is_file():
+                icon_local = ""
+            emblems_out.append(
+                {
+                    "id": eid,
+                    "name": _clean_str(getattr(row, "name", "")) or f"emblem_{eid}",
+                    "level": _clean_int(getattr(row, "level", 60), 60),
+                    "attr": _clean_str(getattr(row, "attributes_clean", "")),
+                    "icon": icon_local,
+                    "icon_url": _clean_str(getattr(row, "icon_url", "")),
+                    "source": _clean_str(getattr(row, "data_source", "")),
+                }
+            )
+
+    talents_out: list[dict[str, Any]] = []
+    if not emblem_talents_df.empty:
+        tl_sorted = emblem_talents_df.sort_values(["tier", "name"]).drop_duplicates(
+            subset=["talent_id"]
+        )
+        for row in tl_sorted.itertuples(index=False):
+            tid = _clean_str(getattr(row, "talent_id", ""))
+            if not tid:
+                continue
+            stale_raw = getattr(row, "is_stale_vs_patch", None)
+            stale_val = (
+                bool(stale_raw) if stale_raw is not None and not pd.isna(stale_raw) else None
+            )
+            talents_out.append(
+                {
+                    "id": tid,
+                    "name": _clean_str(getattr(row, "name", "")) or tid,
+                    "tier": _clean_int(getattr(row, "tier", 1), 1),
+                    "tier_label": _clean_str(getattr(row, "tier_label", "")),
+                    "origin": _clean_str(getattr(row, "origin_emblem", "")),
+                    "desc": _clean_str(getattr(row, "description", "")),
+                    "icon_url": talent_icon_by_id.get(tid, ""),
+                    "source": _clean_str(getattr(row, "data_source", "")),
+                    "is_stale": stale_val,
+                }
+            )
+
+    spells_out: list[dict[str, Any]] = []
+    if not battle_spells_df.empty:
+        sp_sorted = battle_spells_df.sort_values("spell_id").drop_duplicates(
+            subset=["spell_id"]
+        )
+        for row in sp_sorted.itertuples(index=False):
+            sid = _clean_int(getattr(row, "spell_id", -1), -1)
+            if sid < 0:
+                continue
+            icon_local = _clean_str(getattr(row, "icon_local_path", "")).replace("\\", "/")
+            if icon_local and not (paths.root / icon_local).is_file():
+                icon_local = ""
+            cd_raw = getattr(row, "cooldown_sec", None)
+            cd_val = (
+                int(round(float(cd_raw)))
+                if cd_raw is not None and not pd.isna(cd_raw)
+                else None
+            )
+            lv_raw = getattr(row, "unlock_level", None)
+            lv_val = (
+                int(round(float(lv_raw)))
+                if lv_raw is not None and not pd.isna(lv_raw)
+                else None
+            )
+            stale_raw = getattr(row, "is_stale_vs_patch", None)
+            stale_val = (
+                bool(stale_raw) if stale_raw is not None and not pd.isna(stale_raw) else None
+            )
+            spells_out.append(
+                {
+                    "id": sid,
+                    "name": _clean_str(getattr(row, "name", "")) or f"spell_{sid}",
+                    "cd": cd_val,
+                    "unlock_level": lv_val,
+                    "desc": _clean_str(getattr(row, "description_clean", "")),
+                    "icon": icon_local,
+                    "icon_url": _clean_str(getattr(row, "icon_url", "")),
+                    "source": _clean_str(getattr(row, "data_source", "")),
+                    "is_stale": stale_val,
+                }
+            )
+
+    freshness_raw = _read_json_if_exists(paths.processed_dir / "reference_freshness.json")
+    latest_patch = freshness_raw.get("latest_official_patch")
+    patch_title = ""
+    patch_date = ""
+    if isinstance(latest_patch, dict):
+        patch_title = _clean_str(latest_patch.get("title"))
+        patch_date = _clean_str(latest_patch.get("published_at_iso"))
+
+    payload: dict[str, Any] = {
+        "generated_at_utc": _clean_str(freshness_raw.get("generated_at_utc")),
+        "latest_patch_title": patch_title,
+        "latest_patch_date": patch_date,
+        "items": items_out,
+        "emblems": emblems_out,
+        "talents": talents_out,
+        "spells": spells_out,
+    }
+    total_rows = len(items_out) + len(emblems_out) + len(talents_out) + len(spells_out)
+    return payload, total_rows
+
+
 def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
     """Export compact, deterministic JSON files into ``data/web/`` atomically."""
     paths.ensure_base_dirs()
@@ -453,6 +842,13 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
     counter_df = _read_table(paths.analytics_dir, "counter_matrix_base")
     synergy_df = _read_table(paths.analytics_dir, "synergy_matrix_base")
 
+    hero_builds_df = _read_table(paths.processed_dir, "hero_builds")
+    build_item_map_df = _read_table(paths.processed_dir, "build_item_mapping")
+    equipment_df = _read_table(paths.processed_dir, "equipment")
+    emblems_df = _read_table(paths.processed_dir, "emblems")
+    emblem_talents_df = _read_table(paths.processed_dir, "emblem_talents")
+    battle_spells_df = _read_table(paths.processed_dir, "battle_spells")
+
     meta = _read_json_if_exists(paths.processed_meta_file)
     model_metrics = _read_json_if_exists(paths.analytics_dir / "model_metrics.json")
 
@@ -472,6 +868,23 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
     details_payload = _build_hero_details_payload(
         ordered_heroes, skills_df, relations_df, combos_df
     )
+    builds_payload, builds_rows = _build_hero_builds_payload(
+        paths,
+        hero_builds_df,
+        build_item_map_df,
+        equipment_df,
+        emblems_df,
+        emblem_talents_df,
+        battle_spells_df,
+    )
+    catalog_payload, catalog_rows = _build_reference_catalog_payload(
+        paths,
+        equipment_df,
+        emblems_df,
+        emblem_talents_df,
+        battle_spells_df,
+        builds_payload,
+    )
 
     data_specs: list[tuple[str, str, Any, int]] = [
         ("heroes", "heroes.min.json", heroes_payload, len(hero_ids)),
@@ -479,6 +892,12 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
         ("matrices", "matrices.min.json", matrices_payload, len(hero_ids) * len(hero_ids)),
         ("hero_details", "hero_details.min.json", details_payload, len(hero_ids)),
     ]
+    if builds_payload is not None:
+        data_specs.append(("hero_builds", "hero_builds.min.json", builds_payload, builds_rows))
+    if catalog_payload is not None:
+        data_specs.append(
+            ("reference_catalog", "reference_catalog.min.json", catalog_payload, catalog_rows)
+        )
 
     staging = paths.web_dir / ".staging"
     if staging.exists():
@@ -510,9 +929,9 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
         }
         files_manifest[key] = stat_entry
         file_stats[filename] = dict(stat_entry)
-        if key == "hero_details":
-            lazy_raw = len(raw_bytes)
-            lazy_gz = gz_len
+        if key in ("hero_details", "hero_builds", "reference_catalog"):
+            lazy_raw += len(raw_bytes)
+            lazy_gz += gz_len
         else:
             data_boot_raw += len(raw_bytes)
             data_boot_gz += gz_len

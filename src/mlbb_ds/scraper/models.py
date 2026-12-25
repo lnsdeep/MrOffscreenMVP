@@ -35,6 +35,8 @@ class CmsMetadata(FlexibleModel):
     timeframes: dict[int, str] = Field(default_factory=dict)
     roles: dict[int, str] = Field(default_factory=dict)
     lanes: dict[int, dict[str, str]] = Field(default_factory=dict)
+    cdn_base_url: str | None = None
+    reference_urls: dict[str, str] = Field(default_factory=dict)
 
 
 class EndpointRegistry(FlexibleModel):

@@ -1,0 +1,125 @@
+name: Weekly MLBB Reference Data Refresh (Equip, Emblems, Spells & Patches)
+
+on:
+  schedule:
+    # Run once weekly on Wednesdays at 02:00 UTC
+    - cron: "0 2 * * 3"
+  workflow_dispatch:
+    inputs:
+      include_third_party:
+        description: "Fetch Fandom Wiki API gap-fillers (gold costs, spell cooldowns, 26 emblem talents)"
+        required: false
+        default: true
+        type: boolean
+      include_builds:
+        description: "Fetch hero builds from mlbbcore.com (1 GET) mapped onto official equipment/emblem/spell IDs"
+        required: false
+        default: true
+        type: boolean
+      sync_icons:
+        description: "Diff-sync official equipment, emblem, and spell icons to assets/reference/"
+        required: false
+        default: true
+        type: boolean
+      force_refresh:
+        description: "Force re-fetch ignoring revision/SHA/icon manifest skips"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: repo-data-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  reference-sync:
+    runs-on: ubuntu-latest
+    outputs:
+      data_changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install mlbb-ds
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[parquet]"
+      - name: Discover live CMS metadata, CDN base URL & endpoints
+        run: mlbb-ds discover --force --verify
+      - name: Sync official reference JSONs, Patch Notes, Fandom API gap-fillers & mlbbcore builds
+        run: |
+          ARGS=()
+          if [ "${{ inputs.include_third_party }}" = "false" ]; then
+            ARGS+=(--no-third-party)
+          else
+            ARGS+=(--third-party)
+          fi
+          if [ "${{ inputs.include_builds }}" = "false" ]; then
+            ARGS+=(--no-builds)
+          else
+            ARGS+=(--builds)
+          fi
+          if [ "${{ inputs.sync_icons }}" = "false" ]; then
+            ARGS+=(--no-icons)
+          else
+            ARGS+=(--icons)
+          fi
+          if [ "${{ inputs.force_refresh }}" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          mlbb-ds sync-reference "${ARGS[@]}"
+      - name: Rebuild normalized datasets, recompute analytics, and export web bundle
+        run: |
+          mlbb-ds build
+          mlbb-ds analyze --no-export-web
+          mlbb-ds export-web
+      - name: Write freshness & gap summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/processed/reference_freshness.json")
+          if not p.exists():
+              raise SystemExit(0)
+          rf = json.loads(p.read_text(encoding="utf-8"))
+          patch = rf.get("latest_official_patch") or {}
+          gaps = rf.get("gaps") or {}
+          lines = [
+              "### MLBB Reference Data Freshness",
+              f"- **Latest official patch**: {patch.get('title', 'unknown')} ({patch.get('published_at_iso', 'n/a')})",
+              f"- **Counts**: {rf.get('row_counts', {})}",
+              f"- **Gaps**: missing_gold={gaps.get('equipment_missing_gold_cost_count', 0)}, missing_spell_cd={gaps.get('spells_missing_cooldown_count', 0)}, talents={gaps.get('emblem_talent_count', 0)}/{gaps.get('emblem_talents_expected', 26)}, builds_unmapped_items={len(gaps.get('builds_unmapped_items') or [])}, builds_missing_heroes={len(gaps.get('builds_missing_heroes') or [])}",
+          ]
+          for k, v in sorted((rf.get("sources") or {}).items()):
+              stale = v.get("is_stale_vs_patch")
+              rev = v.get("revid") or "-"
+              lines.append(f"- `{k}`: updated `{v.get('source_updated_at') or 'n/a'}` rev=`{rev}` stale_vs_patch=`{stale}`")
+          summary_file = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          summary_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+      - name: Commit updated reference datasets & icons
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "data: weekly reference data (equip/emblems/spells/patches) $(date -u +%Y-%m-%d)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-pages:
+    needs: reference-sync
+    if: ${{ needs.reference-sync.outputs.data_changed == 'true' }}
+    uses: ./.github/workflows/deploy_pages.yml

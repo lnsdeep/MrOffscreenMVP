@@ -41,6 +41,7 @@ def test_all_workflows_parse_with_yaml_safe_load() -> None:
     assert {
         "ci.yml",
         "weekly_refresh.yml",
+        "weekly_reference_sync.yml",
         "sync_images.yml",
         "seasonal_static_sync.yml",
         "deploy_pages.yml",
@@ -98,10 +99,23 @@ def test_weekly_refresh_schedule_inputs_and_flags() -> None:
     assert "--static-combos" in run_script
 
 
+def test_weekly_reference_sync_has_include_builds_wiring() -> None:
+    wf = _load_workflow("weekly_reference_sync.yml")
+    dispatch_inputs = _get_triggers(wf)["workflow_dispatch"]["inputs"]
+    assert "include_builds" in dispatch_inputs
+    assert dispatch_inputs["include_builds"]["type"] == "boolean"
+    assert dispatch_inputs["include_builds"]["default"] is True
+    run_script = _all_step_runs(wf["jobs"]["reference-sync"])
+    assert "--builds" in run_script
+    assert "--no-builds" in run_script
+    assert "builds_unmapped_items" in run_script
+
+
 @pytest.mark.parametrize(
     ("filename", "job_id"),
     [
         ("weekly_refresh.yml", "refresh"),
+        ("weekly_reference_sync.yml", "reference-sync"),
         ("sync_images.yml", "sync-images"),
         ("seasonal_static_sync.yml", "seasonal-sync"),
     ],
@@ -157,6 +171,26 @@ def test_all_boolean_workflow_dispatch_inputs_use_native_bool_defaults() -> None
                     f"default {spec['default']!r} ({type(spec['default']).__name__})"
                 )
     assert checked_inputs >= 9
+
+
+def test_weekly_reference_sync_schedule_and_inputs() -> None:
+    wf = _load_workflow("weekly_reference_sync.yml")
+    triggers = _get_triggers(wf)
+    cron_parts = str(triggers["schedule"][0]["cron"]).split()
+    assert len(cron_parts) == 5
+    # Wednesday = "3"
+    assert cron_parts[4] == "3"
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert set(inputs.keys()) == {
+        "include_third_party",
+        "include_builds",
+        "sync_icons",
+        "force_refresh",
+    }
+    run_script = _all_step_runs(wf["jobs"]["reference-sync"])
+    assert "mlbb-ds discover --force --verify" in run_script
+    assert "mlbb-ds sync-reference" in run_script
+    assert "GITHUB_STEP_SUMMARY" in run_script
 
 
 def test_seasonal_static_sync_guards_empty_matchup_inputs() -> None:

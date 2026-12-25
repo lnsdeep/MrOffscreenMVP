@@ -14,6 +14,7 @@ import { AddToDraftPopover } from "../components/AddToDraftPopover";
 import { HeroAvatar } from "../components/HeroAvatar";
 import { LaneIcon } from "../components/LaneIcon";
 import { TierBadge } from "../components/TierBadge";
+import { filterAndRankHeroes } from "../data/heroSearch";
 import { getLaneLabel, LANE_ORDER } from "../data/lanes";
 import { getTierRowsForView } from "../data/loader";
 import type {
@@ -186,14 +187,44 @@ export function TierListView({
     normalizeByRole,
   ]);
 
-  const mergedRows = useMemo<TierListRowView[]>(() => {
-    const query = search.trim().toLowerCase();
-    const list: TierListRowView[] = [];
+  const globalRowsForSearch = useMemo(
+    () =>
+      getTierRowsForView({
+        tierLists: bundle.tierLists,
+        heroes: bundle.heroes,
+        sliceKey,
+        lane: "all",
+        role,
+        normalizeByRole: false,
+      }),
+    [bundle.tierLists, bundle.heroes, sliceKey, role],
+  );
 
-    for (const r of activeRows) {
+  const searchMeta = useMemo(() => {
+    const query = search.trim();
+    const sourceRows = query && lane !== "all" ? globalRowsForSearch : activeRows;
+    return filterAndRankHeroes(
+      sourceRows,
+      (r) => bundle.heroes[String(r.hero_id)],
+      query,
+      {
+        activeLane: lane,
+        roleFilter: role,
+        tieBreak: (a, b) => {
+          const ra = activeRows.find((x) => x.hero_id === a.id)?.meta_score ?? 0;
+          const rb = activeRows.find((x) => x.hero_id === b.id)?.meta_score ?? 0;
+          if (rb !== ra) return rb - ra;
+          return a.id - b.id;
+        },
+      },
+    );
+  }, [activeRows, globalRowsForSearch, bundle.heroes, search, lane, role]);
+
+  const mergedRows = useMemo<TierListRowView[]>(() => {
+    const list: TierListRowView[] = [];
+    for (const { item: r } of searchMeta.results) {
       const hero = bundle.heroes[String(r.hero_id)];
       if (!hero) continue;
-      if (query && !hero.name.toLowerCase().includes(query)) continue;
 
       const base = compareByHeroId?.get(r.hero_id);
       list.push({
@@ -205,7 +236,7 @@ export function TierListView({
       });
     }
     return list;
-  }, [activeRows, bundle.heroes, search, compareByHeroId]);
+  }, [searchMeta, bundle.heroes, compareByHeroId]);
 
   const mobileSortedRows = useMemo(() => {
     const activeSort = sorting[0] ?? { id: sortKey, desc: true };
@@ -483,6 +514,19 @@ export function TierListView({
           </div>
 
           {/* Row 2: Role + Sort (+ optional Role Scoring toggle) */}
+          {search.trim() && (searchMeta.hasCrossLaneMatches || searchMeta.hasOnlyFuzzyMatches) && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#BAE6FD]">
+              {searchMeta.hasCrossLaneMatches && (
+                <span>Showing matches across all lanes</span>
+              )}
+              {searchMeta.hasCrossLaneMatches && searchMeta.hasOnlyFuzzyMatches && (
+                <span aria-hidden="true">·</span>
+              )}
+              {searchMeta.hasOnlyFuzzyMatches && (
+                <span>Closest matches for &ldquo;{search.trim()}&rdquo;</span>
+              )}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <select
               aria-label="Filter by role"

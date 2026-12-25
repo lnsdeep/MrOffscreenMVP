@@ -12,13 +12,16 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AddToDraftPopover } from "../components/AddToDraftPopover";
 import { HeroAvatar } from "../components/HeroAvatar";
+import { HeroBuildsSection } from "../components/HeroBuildsSection";
 import { LaneIcon } from "../components/LaneIcon";
 import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { TierBadge } from "../components/TierBadge";
+import { filterAndRankHeroes } from "../data/heroSearch";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
 import {
   getMatrixScore,
   getTierLookupMap,
+  loadHeroBuilds,
   loadHeroDetails,
 } from "../data/loader";
 import type {
@@ -26,6 +29,7 @@ import type {
   BootBundle,
   ContextState,
   DraftState,
+  HeroBuildsBundle,
   HeroDetailRecord,
   HeroDetailsBundle,
   HeroRecord,
@@ -49,12 +53,15 @@ interface HeroesViewProps {
   dataBasePath: string;
   appBasePath?: string;
   initialHeroSlug?: string | null;
+  initialFocusSection?: "builds" | null;
+  initialBuildLane?: LaneSlug | null;
   onAddToDraft: (
     heroId: number,
     target: DraftInsertTarget,
     preferredLane?: string,
   ) => DraftInsertResult;
   onNavigate: (route: AppRoute) => void;
+  onCustomizeBuild?: (query: string) => void;
 }
 
 interface MatchupEntry {
@@ -196,8 +203,14 @@ interface HeroDetailContentProps {
   detail: HeroDetailRecord | undefined;
   detailsLoading: boolean;
   detailsError: string | null;
+  builds: HeroBuildsBundle | null;
+  buildsLoading: boolean;
+  buildsError: string | null;
   appBasePath: string;
+  focusSection?: "builds" | null;
+  preferredBuildLane?: string | null;
   onRetryDetails: () => void;
+  onRetryBuilds: () => void;
   onSelectHero: (heroId: number) => void;
   onAddToDraft: (
     heroId: number,
@@ -205,6 +218,7 @@ interface HeroDetailContentProps {
     preferredLane?: string,
   ) => DraftInsertResult;
   onNavigate: (route: AppRoute) => void;
+  onCustomizeBuild?: (query: string) => void;
 }
 
 function HeroDetailContent({
@@ -216,16 +230,36 @@ function HeroDetailContent({
   detail,
   detailsLoading,
   detailsError,
+  builds,
+  buildsLoading,
+  buildsError,
   appBasePath,
+  focusSection = null,
+  preferredBuildLane = null,
   onRetryDetails,
+  onRetryBuilds,
   onSelectHero,
   onAddToDraft,
   onNavigate,
+  onCustomizeBuild,
 }: HeroDetailContentProps) {
   const [matchupTab, setMatchupTab] = useState<
     "counters" | "counteredBy" | "synergies"
   >("counters");
   const [activeSkillIdx, setActiveSkillIdx] = useState<string>("");
+  const matchupsRef = useRef<HTMLElement>(null);
+  const buildsRef = useRef<HTMLDivElement>(null);
+  const skillsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (focusSection === "builds" && buildsRef.current) {
+      const id = window.setTimeout(() => {
+        buildsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return () => window.clearTimeout(id);
+    }
+    return undefined;
+  }, [hero.id, focusSection]);
 
   const sliceKey = `${context.rank}:${context.days}`;
   const tier = (tierRow?.tier ?? "B") as TierLetter;
@@ -517,6 +551,35 @@ function HeroDetailContent({
         />
       </div>
 
+      {/* Quick-jump section pills */}
+      <div
+        role="navigation"
+        aria-label="Jump to hero section"
+        className="flex flex-wrap gap-1.5"
+      >
+        <button
+          type="button"
+          onClick={() => matchupsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className="min-h-[44px] rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 text-xs font-semibold text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#38BDF8]"
+        >
+          Matchups
+        </button>
+        <button
+          type="button"
+          onClick={() => buildsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className="min-h-[44px] rounded-lg border border-[#FBBF24]/40 bg-[#78350F]/20 px-3 text-xs font-semibold text-[#FEF3C7] hover:border-[#FBBF24]"
+        >
+          Builds &amp; Spells
+        </button>
+        <button
+          type="button"
+          onClick={() => skillsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className="min-h-[44px] rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 text-xs font-semibold text-[#CBD5E1] hover:border-[#38BDF8] hover:text-[#38BDF8]"
+        >
+          Skills &amp; Lore
+        </button>
+      </div>
+
       {/* Eager Tier Stats Strip */}
       <section aria-label="Meta Stats">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -629,7 +692,7 @@ function HeroDetailContent({
       </section>
 
       {/* Eager Top 10 Matchups */}
-      <section aria-label="Top Matchups" className="space-y-2">
+      <section ref={matchupsRef} aria-label="Top Matchups" className="space-y-2 scroll-mt-4">
         <div className="flex flex-wrap items-center justify-between gap-1">
           <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#94A3B8]">
             <Swords className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
@@ -706,8 +769,25 @@ function HeroDetailContent({
         </Tabs.Root>
       </section>
 
+      {/* Lazy hero_builds.min.json Section (mlbbcore.com builds mapped to official refs) */}
+      <div ref={buildsRef} className="scroll-mt-4">
+        <HeroBuildsSection
+          heroId={hero.id}
+          heroName={hero.name}
+          preferredLane={preferredBuildLane || hero.primary_lane}
+          rankTier={context.rank}
+          rankLabel={rankLabel}
+          appBasePath={appBasePath}
+          builds={builds}
+          loading={buildsLoading}
+          error={buildsError}
+          onRetry={onRetryBuilds}
+          onCustomizeBuild={onCustomizeBuild}
+        />
+      </div>
+
       {/* Lazy hero_details.min.json Sections */}
-      <section aria-label="Hero Kit & Lore Details" className="space-y-3">
+      <section ref={skillsRef} aria-label="Hero Kit & Lore Details" className="space-y-3 scroll-mt-4">
         {detailsLoading && !detail && (
           <div
             aria-busy="true"
@@ -914,8 +994,11 @@ export function HeroesView({
   dataBasePath,
   appBasePath = "./",
   initialHeroSlug = null,
+  initialFocusSection = null,
+  initialBuildLane = null,
   onAddToDraft,
   onNavigate,
+  onCustomizeBuild,
 }: HeroesViewProps) {
   const isDesktopLg = useIsDesktopLg();
   const [search, setSearch] = useState("");
@@ -932,6 +1015,10 @@ export function HeroesView({
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [detailsRetryTick, setDetailsRetryTick] = useState(0);
+  const [builds, setBuilds] = useState<HeroBuildsBundle | null>(null);
+  const [buildsLoading, setBuildsLoading] = useState(false);
+  const [buildsError, setBuildsError] = useState<string | null>(null);
+  const [buildsRetryTick, setBuildsRetryTick] = useState(0);
 
   const selectedTriggerRef = useRef<HTMLElement | null>(null);
   const heroBtnRefs = useRef<Map<number, HTMLAnchorElement>>(new Map());
@@ -971,32 +1058,25 @@ export function HeroesView({
     });
   }, [bundle.heroes, tierMap]);
 
-  const filteredHeroes = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return sortedHeroes.filter((hero) => {
-      if (q) {
-        const matchesName = hero.name.toLowerCase().includes(q);
-        const matchesSpec = hero.speciality.some((sp) =>
-          sp.toLowerCase().includes(q),
-        );
-        if (!matchesName && !matchesSpec) {
-          return false;
-        }
-      }
-      if (lane !== "all") {
-        const normalizedLanes = hero.lanes.map(
-          (l) => normalizeLaneSlug(l) ?? l.trim().toLowerCase(),
-        );
-        if (!normalizedLanes.includes(lane)) {
-          return false;
-        }
-      }
-      if (role !== "all" && !hero.roles.includes(role)) {
-        return false;
-      }
-      return true;
-    });
-  }, [sortedHeroes, search, lane, role]);
+  const searchMeta = useMemo(
+    () =>
+      filterAndRankHeroes(sortedHeroes, (h) => h, search, {
+        activeLane: lane,
+        roleFilter: role,
+        includeSpeciality: true,
+        tieBreak: (a, b) => {
+          const scoreA = tierMap.get(a.id)?.meta_score ?? 0;
+          const scoreB = tierMap.get(b.id)?.meta_score ?? 0;
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return a.id - b.id;
+        },
+      }),
+    [sortedHeroes, search, lane, role, tierMap],
+  );
+  const filteredHeroes = useMemo(
+    () => searchMeta.results.map((r) => r.item),
+    [searchMeta],
+  );
 
   useEffect(() => {
     if (selectedHeroId === null) {
@@ -1025,6 +1105,34 @@ export function HeroesView({
       cancelled = true;
     };
   }, [selectedHeroId, dataBasePath, detailsRetryTick]);
+
+  useEffect(() => {
+    if (selectedHeroId === null) {
+      return;
+    }
+    let cancelled = false;
+    setBuildsLoading(true);
+    setBuildsError(null);
+    loadHeroBuilds(dataBasePath)
+      .then((loaded) => {
+        if (!cancelled) {
+          setBuilds(loaded);
+          setBuildsLoading(false);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setBuildsError(
+            err instanceof Error ? err.message : "Failed to load hero builds",
+          );
+          setBuildsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedHeroId, dataBasePath, buildsRetryTick]);
 
   const restoreFocusToTrigger = useCallback(() => {
     const el = selectedTriggerRef.current;
@@ -1132,6 +1240,19 @@ export function HeroesView({
         </div>
 
         {/* Horizontal-Scroll Lane Chips */}
+        {search.trim() && (searchMeta.hasCrossLaneMatches || searchMeta.hasOnlyFuzzyMatches) && (
+          <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#BAE6FD]">
+            {searchMeta.hasCrossLaneMatches && (
+              <span>Showing matches across all lanes</span>
+            )}
+            {searchMeta.hasCrossLaneMatches && searchMeta.hasOnlyFuzzyMatches && (
+              <span aria-hidden="true">·</span>
+            )}
+            {searchMeta.hasOnlyFuzzyMatches && (
+              <span>Closest matches for &ldquo;{search.trim()}&rdquo;</span>
+            )}
+          </div>
+        )}
         <div
           role="group"
           aria-label="Filter by lane"
@@ -1283,11 +1404,18 @@ export function HeroesView({
               detail={selectedDetail}
               detailsLoading={detailsLoading}
               detailsError={detailsError}
+              builds={builds}
+              buildsLoading={buildsLoading}
+              buildsError={buildsError}
               appBasePath={appBasePath}
+              focusSection={initialFocusSection}
+              preferredBuildLane={initialBuildLane}
               onRetryDetails={() => setDetailsRetryTick((t) => t + 1)}
+              onRetryBuilds={() => setBuildsRetryTick((t) => t + 1)}
               onSelectHero={handleSelectTargetHero}
               onAddToDraft={onAddToDraft}
               onNavigate={onNavigate}
+              onCustomizeBuild={onCustomizeBuild}
             />
           </aside>
         )}
@@ -1361,11 +1489,18 @@ export function HeroesView({
                   detail={selectedDetail}
                   detailsLoading={detailsLoading}
                   detailsError={detailsError}
+                  builds={builds}
+                  buildsLoading={buildsLoading}
+                  buildsError={buildsError}
                   appBasePath={appBasePath}
+                  focusSection={initialFocusSection}
+                  preferredBuildLane={initialBuildLane}
                   onRetryDetails={() => setDetailsRetryTick((t) => t + 1)}
+                  onRetryBuilds={() => setBuildsRetryTick((t) => t + 1)}
                   onSelectHero={handleSelectTargetHero}
                   onAddToDraft={onAddToDraft}
                   onNavigate={onNavigate}
+                  onCustomizeBuild={onCustomizeBuild}
                 />
               </div>
             </Dialog.Content>

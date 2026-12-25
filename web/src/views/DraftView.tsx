@@ -13,11 +13,14 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HeroAvatar } from "../components/HeroAvatar";
+import { DraftSlotBuildPreview } from "../components/DraftSlotBuildPreview";
+import { RefIcon } from "../components/HeroBuildsSection";
 import { HeroPickerDialog } from "../components/HeroPickerDialog";
 import { LaneIcon } from "../components/LaneIcon";
 import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { TierBadge } from "../components/TierBadge";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
+import { loadReferenceCatalog } from "../data/loader";
 import type {
   BanLimit,
   BootBundle,
@@ -25,7 +28,9 @@ import type {
   DraftState,
   HeroRecord,
   LaneSlug,
+  ReferenceCatalogBundle,
 } from "../data/types";
+import { recommendCounterItems } from "../engine/counterItems";
 import {
   extractCompactTeams,
   predictDraft,
@@ -44,9 +49,14 @@ interface DraftViewProps {
   bundle: BootBundle;
   context: ContextState;
   draft: DraftState;
+  dataBasePath?: string;
+  appBasePath?: string;
   onDraftChange: (next: DraftState) => void;
   onBanLimitManualChange: (limit: BanLimit) => void;
   onResetDraft: () => void;
+  onOpenHeroBuilds?: (hero: HeroRecord, lane: LaneSlug) => void;
+  onOpenBuildLab?: (query: string) => void;
+  onOpenArmoryItems?: () => void;
 }
 
 type PickerTarget =
@@ -251,9 +261,14 @@ interface DraftTeamSlotProps {
   assignedLane: LaneSlug | null;
   hero: HeroRecord | undefined;
   isDesktopSm: boolean;
+  rankTier: string;
+  dataBasePath: string;
+  appBasePath: string;
   onOpenPicker: (el: HTMLElement | null) => void;
   onClearSlot: () => void;
   onChangeLane: (lane: LaneSlug | null) => void;
+  onViewFullBuilds: (hero: HeroRecord, lane: LaneSlug) => void;
+  onCustomizeBuild: (query: string) => void;
 }
 
 function DraftTeamSlot({
@@ -262,9 +277,14 @@ function DraftTeamSlot({
   assignedLane,
   hero,
   isDesktopSm,
+  rankTier,
+  dataBasePath,
+  appBasePath,
   onOpenPicker,
   onClearSlot,
   onChangeLane,
+  onViewFullBuilds,
+  onCustomizeBuild,
 }: DraftTeamSlotProps) {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const mobileBtnRef = useRef<HTMLButtonElement>(null);
@@ -330,7 +350,7 @@ function DraftTeamSlot({
           <Popover.Content
             sideOffset={6}
             collisionPadding={12}
-            className="z-50 w-60 rounded-xl border border-[#2A3650] bg-[#1B2438] p-2.5 text-xs text-[#F8FAFC] shadow-2xl"
+            className="z-50 max-h-[75dvh] w-[min(272px,calc(100vw-24px))] overflow-y-auto rounded-xl border border-[#2A3650] bg-[#1B2438] p-2.5 text-xs text-[#F8FAFC] shadow-2xl"
           >
             <div className="mb-2 border-b border-[#2A3650] pb-1.5">
               <div className="truncate text-sm font-semibold">{hero.name}</div>
@@ -393,6 +413,24 @@ function DraftTeamSlot({
                 </div>
               </div>
             </div>
+
+            {popoverOpen && (
+              <DraftSlotBuildPreview
+                hero={hero}
+                effectiveLane={effectiveLane}
+                rankTier={rankTier}
+                dataBasePath={dataBasePath}
+                appBasePath={appBasePath}
+                onViewFullBuilds={(h, lane) => {
+                  setPopoverOpen(false);
+                  onViewFullBuilds(h, lane);
+                }}
+                onCustomizeBuild={(q) => {
+                  setPopoverOpen(false);
+                  onCustomizeBuild(q);
+                }}
+              />
+            )}
             <Popover.Arrow className="fill-[#2A3650]" />
           </Popover.Content>
         </Popover.Portal>
@@ -404,34 +442,87 @@ function DraftTeamSlot({
     <div
       className={`flex min-h-[48px] w-full items-center gap-2 rounded-lg border px-2 py-1 ${slotBorder}`}
     >
-      <HeroAvatar
-        hero={hero}
-        preferredKind="squarehead"
-        sizeClass="h-8 w-8"
-      />
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-xs font-semibold text-[#F8FAFC]">
-          {hero.name}
-        </div>
-        <select
-          aria-label={`Lane assignment for ${sideLabel} ${hero.name}`}
-          value={assignedLane ?? ""}
-          onChange={(e) => {
-            const val = e.target.value;
-            onChangeLane(val ? (val as LaneSlug) : null);
-          }}
-          className="mt-0.5 max-w-full rounded border border-[#2A3650] bg-[#131A2A] px-1.5 py-0.5 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC]"
-        >
-          <option value="">
-            Auto ({getLaneLabel(hero.primary_lane, true)})
+      <Popover.Root open={popoverOpen} onOpenChange={setPopoverOpen}>
+        <Popover.Trigger asChild>
+          <button
+            type="button"
+            aria-label={`${sideLabel} ${laneShort}: ${hero.name} — view builds`}
+            title="Click for recommended build, spell & emblem"
+            className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-md text-left transition-colors hover:bg-[#131A2A]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+          >
+            <HeroAvatar
+              hero={hero}
+              preferredKind="squarehead"
+              sizeClass="h-8 w-8"
+            />
+            <span className="truncate text-xs font-semibold text-[#F8FAFC] underline-offset-2 hover:underline">
+              {hero.name}
+            </span>
+          </button>
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content
+            sideOffset={6}
+            collisionPadding={12}
+            className="z-50 max-h-[78dvh] w-72 overflow-y-auto rounded-xl border border-[#2A3650] bg-[#1B2438] p-2.5 text-xs text-[#F8FAFC] shadow-2xl"
+          >
+            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-[#2A3650] pb-1.5">
+              <div className="min-w-0">
+                <div className="truncate text-sm font-bold">{hero.name}</div>
+                <div className="text-[11px] text-[#94A3B8]">
+                  {sideLabel} · {getLaneLabel(effectiveLane, false)}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setPopoverOpen(false);
+                  onClearSlot();
+                }}
+                className="min-h-[36px] shrink-0 rounded-lg border border-[#FB7185]/40 bg-[#FB7185]/10 px-2 text-[11px] font-semibold text-[#FDA4AF] hover:bg-[#FB7185]/20"
+              >
+                Clear
+              </button>
+            </div>
+            {popoverOpen && (
+              <DraftSlotBuildPreview
+                hero={hero}
+                effectiveLane={effectiveLane}
+                rankTier={rankTier}
+                dataBasePath={dataBasePath}
+                appBasePath={appBasePath}
+                onViewFullBuilds={(h, lane) => {
+                  setPopoverOpen(false);
+                  onViewFullBuilds(h, lane);
+                }}
+                onCustomizeBuild={(q) => {
+                  setPopoverOpen(false);
+                  onCustomizeBuild(q);
+                }}
+              />
+            )}
+            <Popover.Arrow className="fill-[#2A3650]" />
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+      <select
+        aria-label={`Lane assignment for ${sideLabel} ${hero.name}`}
+        value={assignedLane ?? ""}
+        onChange={(e) => {
+          const val = e.target.value;
+          onChangeLane(val ? (val as LaneSlug) : null);
+        }}
+        className="max-w-[96px] shrink-0 rounded border border-[#2A3650] bg-[#131A2A] px-1.5 py-0.5 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC]"
+      >
+        <option value="">
+          Auto ({getLaneLabel(hero.primary_lane, true)})
+        </option>
+        {LANE_ORDER.map((l) => (
+          <option key={l} value={l}>
+            {getLaneLabel(l, true)}
           </option>
-          {LANE_ORDER.map((l) => (
-            <option key={l} value={l}>
-              {getLaneLabel(l, true)}
-            </option>
-          ))}
-        </select>
-      </div>
+        ))}
+      </select>
       <button
         ref={desktopChangeRef}
         type="button"
@@ -457,20 +548,46 @@ export function DraftView({
   bundle,
   context,
   draft,
+  dataBasePath = "./data/web",
+  appBasePath = "./",
   onDraftChange,
   onBanLimitManualChange,
   onResetDraft,
+  onOpenHeroBuilds,
+  onOpenBuildLab,
+  onOpenArmoryItems,
 }: DraftViewProps) {
   const isDesktopSm = useIsDesktopSm();
   const [pickerTarget, setPickerTarget] = useState<PickerTarget | null>(null);
   const [restoreFocusEl, setRestoreFocusEl] = useState<HTMLElement | null>(
     null,
   );
-  const [advisorTab, setAdvisorTab] = useState<"picks" | "bans">("picks");
+  const [advisorTab, setAdvisorTab] = useState<"picks" | "bans" | "items">("picks");
   const [advisorLane, setAdvisorLane] = useState<LaneSlug | "all">("all");
   const [advisorFeedback, setAdvisorFeedback] = useState<string | null>(null);
+  const [refCatalog, setRefCatalog] = useState<ReferenceCatalogBundle | null>(null);
+
+  useEffect(() => {
+    if (advisorTab !== "items" || refCatalog) return;
+    let cancelled = false;
+    loadReferenceCatalog(dataBasePath)
+      .then((loaded) => {
+        if (!cancelled) setRefCatalog(loaded);
+      })
+      .catch(() => {
+        // Fallback metadata inside recommendCounterItems still renders cleanly offline.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [advisorTab, refCatalog, dataBasePath]);
 
   const compact = useMemo(() => extractCompactTeams(draft), [draft]);
+
+  const counterItemRecs = useMemo(
+    () => recommendCounterItems(compact.enemyIds, bundle.heroes, refCatalog),
+    [compact.enemyIds, bundle.heroes, refCatalog],
+  );
 
   const evaluation = useMemo(
     () =>
@@ -844,6 +961,9 @@ export function DraftView({
                 assignedLane={draft.allyLanes[idx]}
                 hero={allyHero}
                 isDesktopSm={isDesktopSm}
+                rankTier={context.rank}
+                dataBasePath={dataBasePath}
+                appBasePath={appBasePath}
                 onOpenPicker={(el) =>
                   handleOpenSlotPicker("ally", idx, lane, allyId, el)
                 }
@@ -853,6 +973,8 @@ export function DraftView({
                 onChangeLane={(nextLane) =>
                   onDraftChange(setDraftSlotLane(draft, "ally", idx, nextLane))
                 }
+                onViewFullBuilds={(h, targetLane) => onOpenHeroBuilds?.(h, targetLane)}
+                onCustomizeBuild={(q) => onOpenBuildLab?.(q)}
               />
 
               <div className="flex flex-col items-center justify-center gap-0.5 text-center">
@@ -873,6 +995,9 @@ export function DraftView({
                 assignedLane={draft.enemyLanes[idx]}
                 hero={enemyHero}
                 isDesktopSm={isDesktopSm}
+                rankTier={context.rank}
+                dataBasePath={dataBasePath}
+                appBasePath={appBasePath}
                 onOpenPicker={(el) =>
                   handleOpenSlotPicker("enemy", idx, lane, enemyId, el)
                 }
@@ -882,6 +1007,8 @@ export function DraftView({
                 onChangeLane={(nextLane) =>
                   onDraftChange(setDraftSlotLane(draft, "enemy", idx, nextLane))
                 }
+                onViewFullBuilds={(h, targetLane) => onOpenHeroBuilds?.(h, targetLane)}
+                onCustomizeBuild={(q) => onOpenBuildLab?.(q)}
               />
             </div>
           );
@@ -896,26 +1023,37 @@ export function DraftView({
         <Tabs.Root
           value={advisorTab}
           onValueChange={(val) => {
-            setAdvisorTab(val as "picks" | "bans");
+            setAdvisorTab(val as "picks" | "bans" | "items");
             setAdvisorFeedback(null);
           }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Tabs.List
               aria-label="Advisor mode"
-              className="inline-flex rounded-lg border border-[#2A3650] bg-[#0B0F19] p-0.5"
+              className="inline-flex flex-wrap rounded-lg border border-[#2A3650] bg-[#0B0F19] p-0.5"
             >
               <Tabs.Trigger
                 value="picks"
-                className="min-h-[44px] rounded-md px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#38BDF8]/15 data-[state=active]:text-[#38BDF8]"
+                className="min-h-[44px] rounded-md px-2.5 sm:px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#38BDF8]/15 data-[state=active]:text-[#38BDF8]"
               >
                 Counter-Picks
               </Tabs.Trigger>
               <Tabs.Trigger
                 value="bans"
-                className="min-h-[44px] rounded-md px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#FBBF24]/15 data-[state=active]:text-[#FBBF24]"
+                className="min-h-[44px] rounded-md px-2.5 sm:px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#FBBF24]/15 data-[state=active]:text-[#FBBF24]"
               >
                 Ban Threats
+              </Tabs.Trigger>
+              <Tabs.Trigger
+                value="items"
+                className="min-h-[44px] rounded-md px-2.5 sm:px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#34D399]/15 data-[state=active]:text-[#34D399]"
+              >
+                Counter-Items
+                {counterItemRecs.length > 0 && (
+                  <span className="ml-1 rounded-full bg-[#34D399]/20 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#34D399]">
+                    {counterItemRecs.length}
+                  </span>
+                )}
               </Tabs.Trigger>
             </Tabs.List>
 
@@ -1087,6 +1225,76 @@ export function DraftView({
                   </article>
                 );
               })
+            )}
+          </Tabs.Content>
+          <Tabs.Content value="items" className="mt-2.5 space-y-2">
+            {counterItemRecs.length === 0 ? (
+              <div className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-4 text-center text-xs text-[#94A3B8]">
+                Pick one or more Red (Enemy) heroes to get targeted counter-item
+                suggestions (anti-heal, HP-shred, magic/physical defense).
+              </div>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 text-[11px] text-[#94A3B8]">
+                  <span>
+                    Official item passives recommended against locked Red team.
+                  </span>
+                  {onOpenArmoryItems && (
+                    <a
+                      href={`${appBasePath}armory/items/`}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        onOpenArmoryItems();
+                      }}
+                      className="font-semibold text-[#38BDF8] hover:underline"
+                    >
+                      Browse all items →
+                    </a>
+                  )}
+                </div>
+                {counterItemRecs.map((rec) => (
+                  <article
+                    key={rec.equipId}
+                    className="flex items-start gap-2.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-2.5"
+                  >
+                    <RefIcon
+                      localPath={rec.icon}
+                      iconUrl={rec.iconUrl}
+                      alt={rec.name}
+                      appBasePath={appBasePath}
+                      className="h-10 w-10"
+                    />
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-sm font-semibold text-[#F8FAFC]">
+                            {rec.name}
+                          </span>
+                          <span className="rounded border border-[#34D399]/35 bg-[#064E3B]/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#34D399]">
+                            {rec.tag}
+                          </span>
+                        </div>
+                        {rec.gold !== null && (
+                          <span className="font-mono-nums text-xs font-semibold text-[#FBBF24]">
+                            {rec.gold.toLocaleString("en-US")}g
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] leading-snug text-[#CBD5E1]">
+                        {rec.passiveSummary}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#94A3B8]">
+                        <span>
+                          vs <strong className="text-[#FDA4AF]">{rec.reasons.join(", ")}</strong>
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>Best for: {rec.recommendedFor}</span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </>
             )}
           </Tabs.Content>
         </Tabs.Root>

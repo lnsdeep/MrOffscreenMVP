@@ -1,4 +1,6 @@
-export type AppRoute = "tier-list" | "draft" | "heroes" | "status";
+export type AppRoute = "tier-list" | "draft" | "heroes" | "armory" | "build" | "status";
+
+export type ArmorySection = "items" | "spells" | "emblems";
 
 export type TierLetter = "S+" | "S" | "A" | "B" | "C" | "D";
 
@@ -151,6 +153,130 @@ export interface HeroDetailRecord {
 }
 
 export type HeroDetailsBundle = Record<string, HeroDetailRecord>;
+
+export interface BuildItemRef {
+  id: number;
+  name: string;
+  gold: number | null;
+  tier: string;
+  cat: string;
+  icon: string;
+  icon_url: string;
+  stats: string;
+  passive: string;
+  status: "exact_id" | "name_alias" | "hero_exclusive" | "unmapped" | string;
+}
+
+export interface BuildEmblemRef {
+  id: number;
+  name: string;
+  attr: string;
+  icon: string;
+  icon_url: string;
+}
+
+export interface BuildTalentRef {
+  id: string;
+  name: string;
+  tier: number;
+  desc: string;
+  icon_url: string;
+}
+
+export interface BuildSpellRef {
+  id: number;
+  name: string;
+  cd: number | null;
+  desc: string;
+  icon: string;
+  icon_url: string;
+}
+
+// [pickRate, winRate, spellId, emblemId, talentIds[], equipIds[]]
+export type HeroBuildTuple = [
+  number,
+  number,
+  number | null,
+  number | null,
+  string[],
+  number[],
+];
+
+export interface HeroBuildsBundle {
+  source: string;
+  source_url: string;
+  day: string;
+  updated_at: string;
+  is_stale_vs_patch: boolean | null;
+  items: Record<string, BuildItemRef>;
+  emblems: Record<string, BuildEmblemRef>;
+  talents: Record<string, BuildTalentRef>;
+  spells: Record<string, BuildSpellRef>;
+  heroes: Record<string, Record<string, Record<string, HeroBuildTuple[]>>>;
+}
+
+export interface ReferenceItem {
+  id: number;
+  name: string;
+  cat: string;
+  tier: string;
+  gold: number | null;
+  upgrade_cost: number | null;
+  built_from: number[];
+  builds_into: number[];
+  stats: string;
+  passive: string;
+  salability: string;
+  availability: string;
+  icon: string;
+  icon_url: string;
+  source: string;
+  is_stale: boolean | null;
+}
+
+export interface ReferenceEmblem {
+  id: number;
+  name: string;
+  level: number;
+  attr: string;
+  icon: string;
+  icon_url: string;
+  source: string;
+}
+
+export interface ReferenceTalent {
+  id: string;
+  name: string;
+  tier: number;
+  tier_label: string;
+  origin: string;
+  desc: string;
+  icon_url: string;
+  source: string;
+  is_stale: boolean | null;
+}
+
+export interface ReferenceSpell {
+  id: number;
+  name: string;
+  cd: number | null;
+  unlock_level: number | null;
+  desc: string;
+  icon: string;
+  icon_url: string;
+  source: string;
+  is_stale: boolean | null;
+}
+
+export interface ReferenceCatalogBundle {
+  generated_at_utc: string;
+  latest_patch_title: string;
+  latest_patch_date: string;
+  items: ReferenceItem[];
+  emblems: ReferenceEmblem[];
+  talents: ReferenceTalent[];
+  spells: ReferenceSpell[];
+}
 
 export interface BootBundle {
   manifest: ManifestData;

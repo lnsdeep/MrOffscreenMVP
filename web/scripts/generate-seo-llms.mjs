@@ -154,13 +154,21 @@ export async function loadWebDataJson(dataWebDir, options = {}) {
   if (includeDetails) {
     tasks.push(readFile(path.join(dataWebDir, "hero_details.min.json"), "utf8"));
   }
+  const refCatalogPromise = readFile(
+    path.join(dataWebDir, "reference_catalog.min.json"),
+    "utf8",
+  )
+    .then((raw) => JSON.parse(raw))
+    .catch(() => null);
   const results = await Promise.all(tasks);
+  const referenceCatalog = await refCatalogPromise;
   return {
     manifest: JSON.parse(results[0]),
     heroes: JSON.parse(results[1]),
     tierLists: JSON.parse(results[2]),
     matrices: JSON.parse(results[3]),
     heroDetails: includeDetails ? JSON.parse(results[4]) : null,
+    referenceCatalog,
   };
 }
 
@@ -526,9 +534,10 @@ export function buildLlmsIndexTxt(bundle) {
     "",
     "## Interactive Web Pages & Raw Data",
     "",
-    `- Web Hubs: [Meta Tier List](${SITE_URL}) · [5v5 Draft Calculator](${SITE_URL}draft/) · [Hero Counters Directory](${SITE_URL}heroes/)`,
-    `- JSON Bundles: \`${SITE_URL}data/web/manifest.min.json\`, \`heroes.min.json\`, \`tier_lists.min.json\`, \`matrices.min.json\`, \`hero_details.min.json\``,
-    `- CSV Tables: \`${RAW_BASE}data/analytics/tier_lists.csv\`, \`tier_lists_by_lane.csv\`, \`tier_lists_by_role.csv\`, \`counter_matrix_base.csv\`, \`synergy_matrix_base.csv\``,
+    `- Web Hubs: [Meta Tier List](${SITE_URL}) · [5v5 Draft Calculator](${SITE_URL}draft/) · [Hero Counters Directory](${SITE_URL}heroes/) · [Armory Catalog](${SITE_URL}armory/items/) · [Battle Spells](${SITE_URL}armory/spells/) · [Emblems & Talents](${SITE_URL}armory/emblems/) · [Custom Build Lab](${SITE_URL}build/)`,
+    `- Reference Files: [Equipment Catalog](${SITE_URL}llm/equipment.txt) · [Battle Spells](${SITE_URL}llm/spells.txt) · [Emblems & Talents](${SITE_URL}llm/emblems.txt)`,
+    `- JSON Bundles: \`${SITE_URL}data/web/manifest.min.json\`, \`heroes.min.json\`, \`tier_lists.min.json\`, \`matrices.min.json\`, \`hero_details.min.json\`, \`hero_builds.min.json\`, \`reference_catalog.min.json\``,
+    `- CSV Tables: \`${RAW_BASE}data/analytics/tier_lists.csv\`, \`tier_lists_by_lane.csv\`, \`tier_lists_by_role.csv\`, \`counter_matrix_base.csv\`, \`synergy_matrix_base.csv\`, \`data/processed/equipment.csv\`, \`battle_spells.csv\`, \`emblems.csv\`, \`emblem_talents.csv\``,
     "",
     "## Domain Rules",
     "",
@@ -644,6 +653,88 @@ export function buildCountersGroupTxt(bundle, kind, key) {
   return lines.join("\n");
 }
 
+export function buildEquipmentTxt(bundle) {
+  const cat = bundle.referenceCatalog;
+  const items = cat?.items || [];
+  const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
+  const lines = [
+    `# MLBB Equipment Catalog (${items.length} Items) | DraftLab`,
+    "",
+    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/items/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Official Moonton CDN + MLBB Wiki (Fandom) gold costs · Synced: ${metaDate}`,
+    "",
+  ];
+  const byCat = new Map();
+  for (const it of items) {
+    const k = it.cat || "Other";
+    if (!byCat.has(k)) byCat.set(k, []);
+    byCat.get(k).push(it);
+  }
+  for (const [k, list] of byCat.entries()) {
+    lines.push(`## ${k} (${list.length})`, "");
+    for (const it of list) {
+      const gold = it.gold !== null && it.gold !== undefined ? `${it.gold}g` : "N/A";
+      const stats = (it.stats || "").replace(/\r?\n/g, " · ");
+      const passive = (it.passive || "").replace(/\r?\n/g, " ").trim();
+      lines.push(
+        `- **${it.name}** (${it.tier}, ${gold})${stats ? ` — ${stats}` : ""}${passive ? ` | Passive: ${passive}` : ""}`,
+      );
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+export function buildSpellsTxt(bundle) {
+  const spells = bundle.referenceCatalog?.spells || [];
+  const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
+  const lines = [
+    `# MLBB Battle Spells (${spells.length}) | DraftLab`,
+    "",
+    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/spells/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Official Moonton CDN + MLBB Wiki (Fandom) cooldowns · Synced: ${metaDate}`,
+    "",
+  ];
+  for (const sp of spells) {
+    const cd = sp.cd !== null && sp.cd !== undefined ? `${sp.cd}s` : "N/A";
+    const lv = sp.unlock_level !== null && sp.unlock_level !== undefined ? `Lv.${sp.unlock_level}` : "N/A";
+    lines.push(
+      `## ${sp.name} (CD ${cd} · Unlock ${lv})`,
+      `${(sp.desc || "").replace(/\r?\n/g, " ").trim()}`,
+      "",
+    );
+  }
+  return lines.join("\n");
+}
+
+export function buildEmblemsTxt(bundle) {
+  const emblems = bundle.referenceCatalog?.emblems || [];
+  const talents = bundle.referenceCatalog?.talents || [];
+  const { metaDate, seasonWeek } = getFreshnessDates(bundle.manifest);
+  const lines = [
+    `# MLBB Core Emblems (${emblems.length}) & Talents (${talents.length}) | DraftLab`,
+    "",
+    `> Source: **DraftLab (MrOffscreenMVP)** — ${SITE_URL}armory/emblems/ | Index: ${SITE_URL}llms.txt | ${seasonWeek}`,
+    `> Official Moonton CDN (Lv. 60 attributes) + MLBB Wiki (Fandom) talents · Synced: ${metaDate}`,
+    "",
+    "## Core Emblems (Level 60)",
+    "",
+  ];
+  for (const em of emblems) {
+    const attr = (em.attr || "").replace(/\r?\n/g, " · ");
+    lines.push(`- **${em.name}**: ${attr}`);
+  }
+  for (const tierNum of [1, 2, 3]) {
+    const list = talents.filter((t) => Number(t.tier) === tierNum);
+    lines.push("", `## Tier ${tierNum} Talents (${list.length})`, "");
+    for (const t of list) {
+      lines.push(`- **${t.name}** (${t.origin}): ${(t.desc || "").replace(/\r?\n/g, " ").trim()}`);
+    }
+  }
+  lines.push("");
+  return lines.join("\n");
+}
+
 function collectIndexableRoutes(bundle) {
   const { heroes, tierLists, matrices, heroDetails } = bundle;
   const { slugById } = buildHeroSlugMap(heroes);
@@ -655,6 +746,11 @@ function collectIndexableRoutes(bundle) {
     { path: "", changefreq: "weekly", priority: "1.0" },
     { path: "draft/", changefreq: "weekly", priority: "0.9" },
     { path: "heroes/", changefreq: "weekly", priority: "0.9" },
+    { path: "armory/", changefreq: "weekly", priority: "0.8" },
+    { path: "armory/items/", changefreq: "weekly", priority: "0.8" },
+    { path: "armory/spells/", changefreq: "weekly", priority: "0.8" },
+    { path: "armory/emblems/", changefreq: "weekly", priority: "0.8" },
+    { path: "build/", changefreq: "weekly", priority: "0.8" },
     ...LANE_SLUGS.map((lane) => ({
       path: `tier-list/${lane}-lane/`,
       changefreq: "weekly",
@@ -1003,6 +1099,20 @@ export async function generateSeoAndLlmsFiles(dataWebDir, publicDir) {
       writeFile(path.join(llmDir, `counters-${roleName.toLowerCase()}.txt`), content, "utf8"),
     );
   }
+  if (bundle.referenceCatalog) {
+    const equipTxt = buildEquipmentTxt(bundle);
+    const spellsTxt = buildSpellsTxt(bundle);
+    const emblemsTxt = buildEmblemsTxt(bundle);
+    totalSplitBytes +=
+      Buffer.byteLength(equipTxt, "utf8") +
+      Buffer.byteLength(spellsTxt, "utf8") +
+      Buffer.byteLength(emblemsTxt, "utf8");
+    splitWrites.push(
+      writeFile(path.join(llmDir, "equipment.txt"), equipTxt, "utf8"),
+      writeFile(path.join(llmDir, "spells.txt"), spellsTxt, "utf8"),
+      writeFile(path.join(llmDir, "emblems.txt"), emblemsTxt, "utf8"),
+    );
+  }
 
   await Promise.all([
     writeFile(path.join(publicDir, "llms.txt"), llmsTxt, "utf8"),
@@ -1307,6 +1417,145 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
     ),
   );
 
+  // 6b. Armory Catalog & Custom Build Lab Hubs
+  const refCat = bundle.referenceCatalog;
+  const equipItems = refCat?.items || [];
+  const spellItems = refCat?.spells || [];
+  const emblemItems = refCat?.emblems || [];
+  const talentItems = refCat?.talents || [];
+
+  const itemsTableHtml = `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px">Item</th><th style="text-align:left;padding:6px">Category</th><th style="text-align:right;padding:6px">Gold</th><th style="text-align:left;padding:6px">Stats</th></tr></thead><tbody>${equipItems
+    .map(
+      (it) =>
+        `<tr><td style="padding:6px;border-top:1px solid #2A3650">${escapeHtml(it.name)}</td><td style="padding:6px;border-top:1px solid #2A3650">${escapeHtml(it.cat)}</td><td style="padding:6px;border-top:1px solid #2A3650;text-align:right">${it.gold !== null && it.gold !== undefined ? `${it.gold}g` : "—"}</td><td style="padding:6px;border-top:1px solid #2A3650">${escapeHtml((it.stats || "").replace(/\r?\n/g, " · "))}</td></tr>`,
+    )
+    .join("")}</tbody></table></div>`;
+
+  const spellsListHtml = `<ul style="padding-left:18px;font-size:13px">${spellItems
+    .map(
+      (sp) =>
+        `<li style="margin-bottom:8px"><strong>${escapeHtml(sp.name)}</strong> (CD ${sp.cd ?? "—"}s · Lv.${sp.unlock_level ?? "—"}) — ${escapeHtml((sp.desc || "").replace(/\r?\n/g, " "))}</li>`,
+    )
+    .join("")}</ul>`;
+
+  const emblemsListHtml = `<h2 style="font-size:18px;margin:12px 0 6px">Core Emblems (Lv. 60)</h2><ul style="padding-left:18px;font-size:13px">${emblemItems
+    .map(
+      (em) =>
+        `<li style="margin-bottom:6px"><strong>${escapeHtml(em.name)}</strong>: ${escapeHtml((em.attr || "").replace(/\r?\n/g, " · "))}</li>`,
+    )
+    .join("")}</ul><h2 style="font-size:18px;margin:12px 0 6px">Talents (${talentItems.length})</h2><ul style="padding-left:18px;font-size:13px">${talentItems
+    .map(
+      (t) =>
+        `<li style="margin-bottom:6px"><strong>[T${t.tier}] ${escapeHtml(t.name)}</strong> (${escapeHtml(t.origin)}): ${escapeHtml(t.desc || "")}</li>`,
+    )
+    .join("")}</ul>`;
+
+  writes.push(
+    writePage(
+      "armory/",
+      applyTemplate(template, {
+        depth: 1,
+        routePath: "armory/",
+        title: `MLBB Armory — Equipment, Battle Spells & Emblems | DraftLab`,
+        description: `Complete Mobile Legends: Bang Bang reference catalog: ${equipItems.length} equipment items, ${spellItems.length} battle spells, ${emblemItems.length} emblems, and ${talentItems.length} talents.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: makeBreadcrumbLd([
+          { name: "MLBB Meta Tier List", url: SITE_URL },
+          { name: "Armory", url: `${SITE_URL}armory/` },
+        ]),
+        bodyHtml: buildPageShellHtml(
+          "MLBB Armory Catalog",
+          `${equipItems.length} equipment items · ${spellItems.length} battle spells · ${emblemItems.length} core emblems · ${talentItems.length} talents.`,
+          "../",
+          itemsTableHtml,
+        ),
+      }),
+    ),
+    writePage(
+      "armory/items/",
+      applyTemplate(template, {
+        depth: 2,
+        routePath: "armory/items/",
+        title: `MLBB Equipment & Items Catalog (${equipItems.length}) | DraftLab`,
+        description: `Browse all ${equipItems.length} Mobile Legends equipment items with gold costs, stats, passives, and build recipes.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: makeBreadcrumbLd([
+          { name: "MLBB Meta Tier List", url: SITE_URL },
+          { name: "Armory", url: `${SITE_URL}armory/` },
+          { name: "Equipment", url: `${SITE_URL}armory/items/` },
+        ]),
+        bodyHtml: buildPageShellHtml(
+          "MLBB Equipment Catalog",
+          `All ${equipItems.length} official Mobile Legends items with gold costs and stats.`,
+          "../../",
+          itemsTableHtml,
+        ),
+      }),
+    ),
+    writePage(
+      "armory/spells/",
+      applyTemplate(template, {
+        depth: 2,
+        routePath: "armory/spells/",
+        title: `MLBB Battle Spells (${spellItems.length}) — Cooldowns & Effects | DraftLab`,
+        description: `Complete list of all ${spellItems.length} Mobile Legends battle spells with cooldowns, unlock levels, and descriptions.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: makeBreadcrumbLd([
+          { name: "MLBB Meta Tier List", url: SITE_URL },
+          { name: "Armory", url: `${SITE_URL}armory/` },
+          { name: "Battle Spells", url: `${SITE_URL}armory/spells/` },
+        ]),
+        bodyHtml: buildPageShellHtml(
+          "MLBB Battle Spells",
+          `All ${spellItems.length} official battle spells with cooldowns and unlock levels.`,
+          "../../",
+          spellsListHtml,
+        ),
+      }),
+    ),
+    writePage(
+      "armory/emblems/",
+      applyTemplate(template, {
+        depth: 2,
+        routePath: "armory/emblems/",
+        title: `MLBB Emblems & Talents (${talentItems.length}) — Level 60 Stats | DraftLab`,
+        description: `All ${emblemItems.length} Level-60 MLBB core emblems and ${talentItems.length} Tier 1–3 talents with full bonuses and descriptions.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: makeBreadcrumbLd([
+          { name: "MLBB Meta Tier List", url: SITE_URL },
+          { name: "Armory", url: `${SITE_URL}armory/` },
+          { name: "Emblems & Talents", url: `${SITE_URL}armory/emblems/` },
+        ]),
+        bodyHtml: buildPageShellHtml(
+          "MLBB Emblems & Talents",
+          `All ${emblemItems.length} core emblems (Lv. 60) and ${talentItems.length} universal talents.`,
+          "../../",
+          emblemsListHtml,
+        ),
+      }),
+    ),
+    writePage(
+      "build/",
+      applyTemplate(template, {
+        depth: 1,
+        routePath: "build/",
+        title: `MLBB Custom Build Lab & Stat Calculator | DraftLab`,
+        description: `Customize any MLBB hero with 6 items, battle spell, emblem & talents. Inspect aggregated bonus stats (CDR, Crit, Pen, Def, HP) and share builds via URL.`,
+        robots: "index, follow, max-snippet:-1, max-image-preview:large",
+        jsonLd: makeBreadcrumbLd([
+          { name: "MLBB Meta Tier List", url: SITE_URL },
+          { name: "Custom Build Lab", url: `${SITE_URL}build/` },
+        ]),
+        bodyHtml: buildPageShellHtml(
+          "MLBB Custom Build Lab",
+          `Combine 6 equipment items, 1 battle spell, and a Level-60 emblem setup to compute total bonus stats and share builds by URL.`,
+          "../",
+          `<p style="font-size:13px;color:#CBD5E1">Interactive builder requires JavaScript. Browse raw catalogs in <a href="../armory/items/" style="color:#38BDF8">Equipment</a>, <a href="../armory/spells/" style="color:#38BDF8">Spells</a>, or <a href="../armory/emblems/" style="color:#38BDF8">Emblems</a>.</p>`,
+        ),
+      }),
+    ),
+  );
+
   // 7. Quality-gated Hero Pages (/heroes/<slug>/)
   let indexableHeroes = 0;
   let noindexHeroes = 0;
@@ -1352,7 +1601,7 @@ export async function prerenderDistPages(webRoot, dataWebDir) {
 
   await Promise.all(writes);
   console.log(
-    `[seo] Prerendered ${writes.length - 1} HTML pages (${routes.length} sitemap URLs: 14 Wave-1 hubs + ${indexableHeroes} indexable heroes, ${noindexHeroes} noindex heroes, /status/ noindex)`,
+    `[seo] Prerendered ${writes.length - 1} HTML pages (${routes.length} sitemap URLs: 19 Wave-1 hubs + ${indexableHeroes} indexable heroes, ${noindexHeroes} noindex heroes, /status/ noindex)`,
   );
   return { totalPages: writes.length - 1, sitemapUrls: routes.length, indexableHeroes, noindexHeroes };
 }

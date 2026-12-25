@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { resolveAppBasePath } from "../data/loader";
-import type { AppRoute, LaneSlug } from "../data/types";
+import type { AppRoute, ArmorySection, LaneSlug } from "../data/types";
 
 const VALID_ROUTES: readonly AppRoute[] = [
   "tier-list",
   "draft",
   "heroes",
+  "armory",
+  "build",
   "status",
 ];
 
@@ -17,6 +19,7 @@ const LANE_PATH_MAP: Record<string, LaneSlug> = {
   "gold-lane": "gold",
 };
 
+const ARMORY_SECTIONS = new Set<ArmorySection>(["items", "spells", "emblems"]);
 const RANK_PATH_SET = new Set(["epic", "legend", "mythic", "honor", "glory", "all"]);
 
 export interface RouteState {
@@ -24,6 +27,18 @@ export interface RouteState {
   heroSlug: string | null;
   lane: LaneSlug | null;
   rank: string | null;
+  armorySection?: ArmorySection;
+  search?: string;
+  focusSection?: "builds" | null;
+  preferredLane?: LaneSlug | null;
+}
+
+export interface NavigateOptions {
+  heroSlug?: string | null;
+  armorySection?: ArmorySection;
+  search?: string;
+  focusSection?: "builds" | null;
+  preferredLane?: LaneSlug | null;
 }
 
 export function heroSlug(name: string): string {
@@ -47,12 +62,25 @@ export function routeToHash(route: AppRoute): string {
   return `#/${route}`;
 }
 
-export function routeToRelativePath(route: AppRoute, hero?: string | null): string {
+export function routeToRelativePath(
+  route: AppRoute,
+  options?: string | null | NavigateOptions,
+): string {
+  const opts: NavigateOptions =
+    typeof options === "string" || options === null || options === undefined
+      ? { heroSlug: options ?? null }
+      : options;
+
   if (route === "tier-list") return "";
   if (route === "draft") return "draft/";
   if (route === "status") return "status/";
+  if (route === "build") return `build/${opts.search || ""}`;
+  if (route === "armory") {
+    const sec = opts.armorySection ?? "items";
+    return `armory/${sec}/`;
+  }
   if (route === "heroes") {
-    return hero ? `heroes/${hero}/` : "heroes/";
+    return opts.heroSlug ? `heroes/${opts.heroSlug}/` : "heroes/";
   }
   return "";
 }
@@ -64,7 +92,7 @@ export function routeToRelativePath(route: AppRoute, hero?: string | null): stri
 export function getMountRootPathname(pathname: string): string {
   const norm = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const match = norm.match(
-    /^(.*?)(?:(?:draft|status)\/?|(?:heroes)(?:\/[^/]+)?\/?|(?:tier-list)(?:\/[^/]+)?\/?)$/,
+    /^(.*?)(?:(?:draft|status|build)\/?|(?:armory)(?:\/[^/]+)?\/?|(?:heroes)(?:\/[^/]+)?\/?|(?:tier-list)(?:\/[^/]+)?\/?)$/,
   );
   if (match && match[1]) {
     return match[1].endsWith("/") ? match[1] : `${match[1]}/`;
@@ -96,6 +124,19 @@ export function parseLocationRoute(pathname: string, hash = ""): RouteState {
   if (segments[0] === "status") {
     return { route: "status", heroSlug: null, lane: null, rank: null };
   }
+  if (segments[0] === "build") {
+    return { route: "build", heroSlug: null, lane: null, rank: null };
+  }
+  if (segments[0] === "armory") {
+    const sub = (segments[1] ?? "items") as ArmorySection;
+    return {
+      route: "armory",
+      heroSlug: null,
+      lane: null,
+      rank: null,
+      armorySection: ARMORY_SECTIONS.has(sub) ? sub : "items",
+    };
+  }
   if (segments[0] === "heroes") {
     return {
       route: "heroes",
@@ -126,10 +167,10 @@ export function parseLocationRoute(pathname: string, hash = ""): RouteState {
 export function buildAbsoluteRouteUrl(
   mountRoot: string,
   route: AppRoute,
-  slug?: string | null,
+  options?: string | null | NavigateOptions,
 ): string {
   const cleanRoot = mountRoot.endsWith("/") ? mountRoot : `${mountRoot}/`;
-  return `${cleanRoot}${routeToRelativePath(route, slug)}`;
+  return `${cleanRoot}${routeToRelativePath(route, options)}`;
 }
 
 export function getInitialMountRoot(): string {
@@ -152,7 +193,7 @@ export function getInitialMountRoot(): string {
 
 export function useAppRoute(): [
   RouteState,
-  (next: AppRoute, options?: { heroSlug?: string | null }) => void,
+  (next: AppRoute, options?: NavigateOptions) => void,
   string,
 ] {
   const [mountRoot] = useState<string>(() => getInitialMountRoot());
@@ -160,7 +201,11 @@ export function useAppRoute(): [
     if (typeof window === "undefined") {
       return { route: "tier-list", heroSlug: null, lane: null, rank: null };
     }
-    return parseLocationRoute(window.location.pathname, window.location.hash);
+    const parsed = parseLocationRoute(window.location.pathname, window.location.hash);
+    if (parsed.route === "build") {
+      return { ...parsed, search: window.location.search || "" };
+    }
+    return parsed;
   });
 
   // Normalize legacy #/... hash URLs into clean path routes with replaceState
@@ -180,7 +225,12 @@ export function useAppRoute(): [
 
   useEffect(() => {
     const onPopState = () => {
-      setState(parseLocationRoute(window.location.pathname, window.location.hash));
+      const parsed = parseLocationRoute(window.location.pathname, window.location.hash);
+      setState(
+        parsed.route === "build"
+          ? { ...parsed, search: window.location.search || "" }
+          : parsed,
+      );
     };
     const onHashChange = () => {
       if (window.location.hash && /^#\//.test(window.location.hash)) {
@@ -203,15 +253,24 @@ export function useAppRoute(): [
   }, [mountRoot]);
 
   const navigate = useCallback(
-    (next: AppRoute, options?: { heroSlug?: string | null }) => {
-      const slug = options?.heroSlug ?? null;
-      const targetPath = buildAbsoluteRouteUrl(mountRoot, next, slug);
+    (next: AppRoute, options?: NavigateOptions) => {
+      const targetPath = buildAbsoluteRouteUrl(mountRoot, next, options);
       if (typeof window !== "undefined") {
-        if (window.location.pathname !== targetPath || window.location.hash) {
+        const currentFull = `${window.location.pathname}${window.location.search}`;
+        if (currentFull !== targetPath || window.location.hash) {
           window.history.pushState(null, "", targetPath);
         }
       }
-      setState({ route: next, heroSlug: slug, lane: null, rank: null });
+      setState({
+        route: next,
+        heroSlug: options?.heroSlug ?? null,
+        lane: null,
+        rank: null,
+        armorySection: options?.armorySection ?? "items",
+        search: options?.search ?? "",
+        focusSection: options?.focusSection ?? null,
+        preferredLane: options?.preferredLane ?? null,
+      });
     },
     [mountRoot],
   );

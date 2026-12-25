@@ -29,7 +29,7 @@
 - 🏆 **Fair Meta Tier Lists (`S+` to `D`)**: Smooths out low-sample luck using statistical shrinkage (Empirical Bayes) and ranks heroes globally, by **Lane** (`EXP`, `Mid`, `Roam`, `Jungle`, `Gold`), and by **Role** (`Tank`, `Fighter`, `Assassin`, `Mage`, `Marksman`, `Support`).
 - 🧬 **Complete 133 × 133 Counter & Synergy Intelligence**: Combines official observed matchup deltas with a hybrid machine-learning model (hero kit features + latent factors) so every hero pair has a calibrated counter and ally-synergy score.
 - ⚔️ **5v5 Draft Simulator & Pick Recommender**: Evaluates partial or full 5v5 drafts using meta strength, counter matchups, teammate synergy, and team composition balance—with rank-aware `6` / `8` / `10` bans (`Epic` / `Legend` / `Mythic+`) and keyboard-safe mobile hero search.
-- 🤖 **AI Search & Crawler Ready (`/llms.txt` + `/llm/*.txt`)**: Auto-generates a compact `/llms.txt` index plus `17` focused Markdown files under `/llm/` (`meta-epic.txt`..`meta-glory.txt`, plus lane & role counter files like `counters-exp.txt` and `counters-mage.txt`) alongside `robots.txt`, `sitemap.xml`, and Schema.org JSON-LD so Google, Bing, Brave, DuckDuckGo, Perplexity, and Gemini can read and cite live MLBB data without truncation.
+- 🤖 **AI Search & Crawler Ready (`/llms.txt` + `/llm/*.txt`)**: Auto-generates a compact `/llms.txt` index plus `20` focused Markdown files under `/llm/` (`meta-epic.txt`..`meta-glory.txt`, lane & role counter files like `counters-exp.txt`/`counters-mage.txt`, plus `equipment.txt`, `spells.txt`, and `emblems.txt`) alongside `robots.txt`, `sitemap.xml` (`19` Wave-1 hubs + quality-gated hero pages), and Schema.org JSON-LD so Google, Bing, Brave, DuckDuckGo, Perplexity, and Gemini can read and cite live MLBB data without truncation.
 - 🔄 **Polite, Self-Adapting Updates**: Discovers live endpoints and season metadata dynamically, caches diff-only hero images in git, and runs cleanly on automated weekly schedules without overloading game servers.
 
 ---
@@ -44,9 +44,10 @@
 1. **📥 Automated Data Pipeline (`src/mlbb_ds/`)**: Safely fetches official hero details, skills, icons (`assets/heroes/<hero_id>/<kind>.<ext>` across `.png`/`.jpg`/`.webp`), rank stats, and matchups, saving clean `.csv` and `.parquet` datasets in [`data/processed/`](data/processed/).
 2. **🧠 Analytics & Compact Web Export**: Computes Empirical Bayes tier lists (with 10-slot **Match Presence** `pick_rate * 10` and calibrated `contest_rate`), `133 × 133` counter/synergy matrices, model accuracy reports, and 5v5 draft win-probability predictions in [`data/analytics/`](data/analytics/), exporting deterministic `< 200 KB` gzipped browser bundles in [`data/web/`](data/web/) via `mlbb-ds export-web`.
 3. **🌐 DraftLab Web App ([Mythical Glory+ Tier List](https://lnsdeep.github.io/MrOffscreenMVP/))**: A mobile-first (`360px`–`390px` primary, desktop-enhanced) React + Vite + TypeScript SPA in [`web/`](web/) backed by **pre-rendered `HTTP 200` static HTML hubs** (`base: "./"` dual-mount safe via `<meta name="app-base">`) and clean path routing (with legacy `#/` hash redirects):
-   - **`/` (plus `/tier-list/{lane}-lane/` & `/tier-list/{rank}/`) — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, Rank Delta comparisons, and quick `[+ Draft]` actions.
-   - **`/draft/` — 5v5 Draft Calculator & Room**: 10-slot flex-lane board, rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), keyboard-safe top-anchored Hero Picker, live Win Probability Gauge, and Counter-Picks / Ban Threats Advisor with `Official GMS` vs `Kit Model Est.` provenance badges.
-   - **`/heroes/` (plus quality-gated `/heroes/<slug>/`) — Hero & Matchup Explorer**: Complete hero grid with crawlable `<a href>` links, lazy-loaded clean skills & combos, kit ratings, **Direct Lane Counters** vs **Teamwide Threats**, and draft-valid synergies.
+   - **`/` (plus `/tier-list/{lane}-lane/` & `/tier-list/{rank}/`) — Meta Tier List**: Rank/timeframe filters, client-side lane & role tier scoring, cross-lane typo-tolerant fuzzy hero search, Rank Delta comparisons, and quick `[+ Draft]` actions.
+   - **`/draft/` — 5v5 Draft Calculator & Room**: 10-slot flex-lane board (with lazy Quick-Build Popovers on mobile & desktop linking straight to full Hero Builds and Build Lab), rank-aware `6`/`8`/`10` Ban Tray (`Epic`/`Legend`/`Mythic+`), cross-lane fuzzy Hero Picker, live Win Probability Gauge, and **Counter-Picks / Ban Threats / Counter-Items** Advisor (`Anti-Heal Lifebane`, `HP-Shred`, `Magic/Phys Defense`).
+   - **`/heroes/` (plus quality-gated `/heroes/<slug>/`) — Hero & Matchup Explorer**: Complete hero grid with crawlable `<a href>` links and cross-lane fuzzy search, quick-jump pills (`Matchups` · `Builds & Spells` · `Skills & Lore`), expanded **Builds & Loadouts** (inline Recommended Battle Spells, Emblem + Talent Setups, Core Equipment with `Show Item Details` toggle & `Customize in Build Lab →`), lazy-loaded clean skills & combos, **Direct Lane Counters** vs **Teamwide Threats**, and draft-valid synergies.
+   - **`/armory/` (`/armory/{items,spells,emblems}/`) & `/build/` — Armory Catalog & Custom Build Lab**: Browse ALL `152` official equipment items (with clickable recipe trees), `12` battle spells, `7` Lv. 60 emblems, and `26` talents; customize any hero's 6-item build + spell + emblem setup with deterministic **Total Bonus Stats** (`40%`/`45%` CDR & `100%` Crit cap alerts), 1-tap `mlbbcore` presets, and **shareable `?h&l&s&e&t&i` URLs**.
    - **`/status/` (`noindex, follow`) — Data Freshness & Model Trust**: Season clock, cross-validation metrics, bundle integrity stats, manual refresh trigger, and **View on GitHub** repository link (`llms.txt` discovery also served at `/llms.txt`).
 
 ---
@@ -116,7 +117,10 @@ This project is powered by:
   - *Data Science Developer* (`data-science-developer`) — Empirical Bayes tier scoring, hybrid ridge/ALS matrices, and 5v5 draft math.
   - *Front-End Developer* (`frontend-developer`) — static GitHub Pages architecture and interactive web dashboard planning.
   - *Quality Assurance* (`quality-assurance`) — independent test/lint/data/documentation verification and repository push gatekeeper.
-- **Official Data Source** — Hero metadata, portraits, and ranked statistics are retrieved politely from Moonton's official Mobile Legends: Bang Bang web portals (`mobilelegends.com` / `api.gms.moontontech.com`).
+- **Data Sources & Attribution (Clear Credits & Non-Redundant Scope)**
+  - **Moonton / Mobile Legends: Bang Bang** (`mobilelegends.com` / `api.gms.moontontech.com`) — Official primary source for hero catalog, skills, relations, ranked win/pick/ban rates, matchups, equipment/emblem/battle-spell catalogs, patch notes, and game artwork. **All MLBB game data, names, and artwork © Moonton.** This project is an independent fan analytics tool and is **not** affiliated with or endorsed by Moonton.
+  - **[Mobile Legends: Bang Bang Wiki (Fandom)](https://mobile-legends.fandom.com/wiki/Mobile_Legends:_Bang_Bang_Wiki)** — Community-maintained reference gap-fillers only: equipment gold costs & recipes (`Module:Equipment/data`), battle spell cooldowns (`Battle spells`), and universal Tier 1–3 emblem talents (`Emblems`).
+  - **[MLBB Core (`mlbbcore.com`)](https://mlbbcore.com/)** — Exclusively used for ranked **hero build loadouts** (`assets/data/gms-site/builds.json`: core items, emblem, talents & battle spell per lane/rank, 1 polite weekly GET). Every equipment item, emblem, spell, and talent is mapped directly back onto our official Moonton + Fandom catalog IDs (`build_item_mapping.{parquet,csv}`), with explicit `MLBB Core (3rd-Party)` provenance badges and snapshot dates in the UI.
 
 ---
 
@@ -171,6 +175,7 @@ All three data-writing workflows below share `concurrency: { group: repo-data-wr
 | Cadence | Command / Workflow | What It Updates | Requests |
 | :--- | :--- | :--- | :--- |
 | **Weekly (Automated Cron `30 1 * * 0`) + Custom Dispatch** | `mlbb-ds discover --force --verify` → `sync-ranks` → optional `sync-images` / `sync-matchups` → `build` → `analyze` → `export-web` → `deploy-pages` ([`weekly_refresh.yml`](.github/workflows/weekly_refresh.yml), 9 `workflow_dispatch` inputs: `ranks`, `days`, `auto_static`, `sync_combos`, `sync_matchups`, `matchup_ranks`, `matchup_days`, `sync_images`, `force_refresh`) | Overwrites `data/raw/daily/latest/`, updates `data/processed/*`, `data/analytics/*`, `data/web/*.min.json`, and `assets/` (when `sync_images=true`), and chains `deploy_pages.yml` when `data_changed == 'true'`. | ~33+ reqs |
+| **Weekly Reference (Automated Cron `0 2 * * 3`, Wednesdays)** | `mlbb-ds discover --force --verify` → `sync-reference` → `build` → `analyze --no-export-web` → `export-web` → `deploy-pages` ([`weekly_reference_sync.yml`](.github/workflows/weekly_reference_sync.yml), 4 `workflow_dispatch` inputs: `include_third_party`, `include_builds`, `sync_icons`, `force_refresh`) | **Official Moonton CDN + GMS `2672947` Patch Notes + Fandom API gap-fillers + `mlbbcore.com` builds (1 GET)**: syncs `equipment` (`152`), `emblems` (`7`), `emblem_talents` (`26`), `battle_spells` (`12`), `official_patches`, `hero_builds` (`2,934`), `build_item_mapping` (`57`), `reference_freshness.json`, lazy `data/web/hero_builds.min.json`, and diff-only icons in `assets/reference/`. Writes gap/staleness report to `$GITHUB_STEP_SUMMARY`. | ~8 reqs (+ diff icons) |
 | **Weekly / On Revamp (Diff-Only)** | `mlbb-ds sync-images` → `build` → `analyze` → `export-web` → `deploy-pages` ([`sync_images.yml`](.github/workflows/sync_images.yml)) | Compares live CDN image URLs against `data/raw/static/image_manifest.json`, downloads **only** missing or changed images into `assets/heroes/`, rebuilds processed/analytics/web bundles, and chains `deploy_pages.yml` on change. | 1–2 reqs (0 downloads if unchanged) |
 | **Manual / Seasonal / Patch** | `mlbb-ds sync-static --force --no-images --combos` + `mlbb-ds sync-matchups` + `build` + `analyze` + `export-web` → `deploy-pages` ([`seasonal_static_sync.yml`](.github/workflows/seasonal_static_sync.yml)) | Hero skills, cooldowns, lore, relations, skill combos, deep per-hero counters (`match_type=0`) & synergies (`match_type=1`), `data/analytics/*`, `data/web/*.min.json`, and chained Pages deploy on change. | On-demand |
 | **GitHub Pages Deploy (Push / Dispatch / `workflow_call`)** | `npm ci && npm run build` (`sync-static` + `vite build`) → `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4` ([`deploy_pages.yml`](.github/workflows/deploy_pages.yml)) | Builds `web/dist/` and deploys to [`https://lnsdeep.github.io/MrOffscreenMVP/`](https://lnsdeep.github.io/MrOffscreenMVP/) on `main` pushes (`web/**`, `data/web/**`, `assets/heroes/**`, `deploy_pages.yml`), manual dispatch, or `workflow_call`. | 0 Moonton reqs |
@@ -190,6 +195,12 @@ mlbb-ds sync-ranks --auto-static --static-combos --no-static-images
 
 # 3. Diff-only hero image sync (downloads only new/revamped assets into assets/heroes/<id>/<kind>.<ext>)
 mlbb-ds sync-images
+
+# 3b. Weekly reference data sync (official equip/emblem/spell/patch JSONs + Fandom API gap-fillers + mlbbcore builds + diff icons)
+mlbb-ds sync-reference
+mlbb-ds sync-reference --no-third-party --no-builds --no-icons   # Official Moonton CDN only
+mlbb-ds sync-reference --no-third-party --no-icons --builds      # Refresh mlbbcore builds only
+mlbb-ds sync-reference --force                                   # Bypass revid/SHA/icon manifest skips
 
 # 4. Manual/seasonal static details + combos + deep per-hero counters & synergies (use --force to re-fetch)
 mlbb-ds sync-static --force --no-images --combos
@@ -214,9 +225,9 @@ mlbb-ds status
 
 See [`AGENTS.md`](AGENTS.md) for AI coding rules and [`data/README.md`](data/README.md) for full table schemas:
 
-- `.github/workflows/` — `ci.yml`, `deploy_pages.yml`, `weekly_refresh.yml`, `sync_images.yml`, `seasonal_static_sync.yml`
-- `src/mlbb_ds/scraper/` — CMS discovery, polite `httpx` client, circuit breakers, collectors
-- `src/mlbb_ds/dataset/` — auto-evolving Parquet/CSV dataset builder & `meta.json`
+- `.github/workflows/` — `ci.yml`, `deploy_pages.yml`, `weekly_refresh.yml`, `weekly_reference_sync.yml`, `sync_images.yml`, `seasonal_static_sync.yml`
+- `src/mlbb_ds/scraper/` — CMS discovery, polite `httpx` client, circuit breakers, collectors, and `reference.py` (official Moonton + Fandom gap-fillers + `mlbbcore.com` builds collector)
+- `src/mlbb_ds/dataset/` — auto-evolving Parquet/CSV dataset builder, `reference_builder.py`, `meta.json`, and `reference_freshness.json`
 - `src/mlbb_ds/analytics/` — Tier Lists, Hybrid Counter/Synergy model, 5v5 Draft Engine, and `web_export.py`
 - `web/` — mobile-first React + Vite + TypeScript SPA (`public/llms.txt`, `scripts/sync-static.mjs`, `src/data/`, `src/engine/`, `src/state/`, `src/components/` incl. `GitHubIcon.tsx` & `ProvenanceBadge.tsx`, `src/views/` with `TierListView.tsx`, `DraftView.tsx`, `HeroesView.tsx`, `StatusView.tsx`, and `src/__tests__/` with `loader.test.ts`, `tierList.test.tsx`, `draftEngine.test.ts`, `draftRoom.test.tsx`, `heroesExplorer.test.tsx`, `statusView.test.tsx`)
 - `data/processed/`, `data/analytics/`, & `data/web/` — normalized datasets, pre-computed analytics, and compact browser JSON bundles (`*.min.json`)

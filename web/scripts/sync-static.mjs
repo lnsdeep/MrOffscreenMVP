@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateSeoAndLlmsFiles } from "./generate-seo-llms.mjs";
@@ -13,6 +13,48 @@ const publicDir = path.join(webRoot, "public");
 const dataWebDest = path.join(publicDir, "data", "web");
 const assetsSrc = path.join(repoRoot, "assets", "heroes");
 const assetsDest = path.join(publicDir, "assets", "heroes");
+const refAssetsDest = path.join(publicDir, "assets", "reference");
+
+async function stageReferenceIcons() {
+  await rm(refAssetsDest, { recursive: true, force: true });
+  const iconPaths = new Set();
+
+  for (const filename of ["hero_builds.min.json", "reference_catalog.min.json"]) {
+    let parsed;
+    try {
+      parsed = JSON.parse(await readFile(path.join(dataWebSrc, filename), "utf-8"));
+    } catch {
+      continue;
+    }
+    for (const group of ["items", "emblems", "spells"]) {
+      const table = parsed?.[group];
+      if (!table || typeof table !== "object") continue;
+      const entries = Array.isArray(table) ? table : Object.values(table);
+      for (const entry of entries) {
+        const rel = typeof entry?.icon === "string" ? entry.icon.trim() : "";
+        if (rel && rel.startsWith("assets/reference/")) {
+          iconPaths.add(rel.replace(/\\/g, "/"));
+        }
+      }
+    }
+  }
+
+  let copied = 0;
+  for (const rel of iconPaths) {
+    const src = path.join(repoRoot, rel);
+    const dest = path.join(publicDir, rel);
+    try {
+      const info = await stat(src);
+      if (!info.isFile()) continue;
+      await mkdir(path.dirname(dest), { recursive: true });
+      await cp(src, dest, { force: true });
+      copied += 1;
+    } catch {
+      // Missing local icon falls back to CDN icon_url at runtime.
+    }
+  }
+  return copied;
+}
 
 async function assertDir(dirPath, label) {
   try {
@@ -61,10 +103,11 @@ async function syncStatic() {
   await mkdir(assetsDest, { recursive: true });
   await cp(assetsSrc, assetsDest, { recursive: true, force: true });
 
+  const refIconCount = await stageReferenceIcons();
   const seoStats = await generateSeoAndLlmsFiles(dataWebSrc, publicDir);
   const assetCount = await countFiles(assetsDest);
   console.log(
-    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/, ${assetCount} hero assets -> public/assets/heroes/, and generated llms.txt (${(seoStats.llmsBytes / 1024).toFixed(1)} KiB) + ${seoStats.splitCount} split llm/*.txt files (${(seoStats.totalSplitBytes / 1024).toFixed(1)} KiB total) + sitemap.xml for ${seoStats.heroCount} heroes`,
+    `[sync-static] Staged ${jsonFiles.length} *.min.json files -> public/data/web/, ${assetCount} hero assets -> public/assets/heroes/, ${refIconCount} build reference icons -> public/assets/reference/, and generated llms.txt (${(seoStats.llmsBytes / 1024).toFixed(1)} KiB) + ${seoStats.splitCount} split llm/*.txt files (${(seoStats.totalSplitBytes / 1024).toFixed(1)} KiB total) + sitemap.xml for ${seoStats.heroCount} heroes`,
   );
 }
 

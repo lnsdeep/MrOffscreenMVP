@@ -381,6 +381,18 @@ class EndpointDiscovery:
                         days_match = m_pred or m_cap
                         if days_match:
                             rank_days_sources[int(days_match.group(1))] = sid_str
+
+                        m_hero_cdn = re.search(
+                            r'(https?://[^"\'\s\\]+)/en_hero_list\.json', url_str
+                        )
+                        if m_hero_cdn and not metadata.cdn_base_url:
+                            cdn_base = m_hero_cdn.group(1).rstrip("/")
+                            metadata.cdn_base_url = cdn_base
+                            metadata.reference_urls = {
+                                "equip": f"{cdn_base}/en_equip.json",
+                                "emblem": f"{cdn_base}/en_emblem.json",
+                                "battle_skill": f"{cdn_base}/en_battle_skill.json",
+                            }
                 for val in node.values():
                     _walk(val)
             elif isinstance(node, list):
@@ -533,6 +545,23 @@ class EndpointDiscovery:
                     "sorts": [],
                 },
                 description="Discovered from Moonton CMS (7-day daily rate chart)",
+            )
+
+        if "2672947" in seen_ids:
+            endpoints["official_articles"] = EndpointSpec(
+                url=f"{OFFICIAL_GMS_HOST}/api/gms/source/{DEFAULT_APP_ID}/2672947",
+                method="POST",
+                headers=dict(base_headers),
+                payload_template={
+                    "pageSize": 30,
+                    "pageIndex": 1,
+                    "filters": [],
+                    "sorts": [
+                        {"data": {"field": "start_time", "order": "desc"}, "type": "sequence"}
+                    ],
+                    "object": [],
+                },
+                description="Discovered from Moonton CMS (official articles & patch notes)",
             )
 
         return endpoints

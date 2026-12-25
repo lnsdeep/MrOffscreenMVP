@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from mlbb_ds.config import LANE_ALIASES, RANK_TIERS, TIMEFRAME_DAYS, ProjectPaths
+from mlbb_ds.dataset.reference_builder import build_reference_tables
 from mlbb_ds.scraper.collectors import extract_hero_id
 from mlbb_ds.scraper.models import EndpointRegistry, unwrap_gms_record
 
@@ -215,6 +216,8 @@ class DatasetBuilder:
             "hero_rank_subheroes": rank_subheroes_df,
             "hero_matchups": matchups_df,
         }
+        ref_tables, ref_freshness = build_reference_tables(self.paths, heroes_df=heroes_df)
+        tables.update(ref_tables)
         self._validate_tables(tables)
 
         report = BuildReport()
@@ -229,6 +232,14 @@ class DatasetBuilder:
                 parquet_path = staging / f"{name}.parquet"
                 df.to_parquet(parquet_path, index=False)
                 staged_files.append(parquet_path)
+
+        if ref_freshness is not None:
+            fresh_stage = staging / "reference_freshness.json"
+            fresh_stage.write_text(
+                json.dumps(ref_freshness, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            staged_files.append(fresh_stage)
 
         meta_payload = self._build_metadata_manifest(tables)
         meta_stage = staging / "meta.json"
@@ -315,6 +326,58 @@ class DatasetBuilder:
                         relation_rows,
                         seen_images,
                         seen_relations,
+                    )
+
+        # Reconcile already-committed local hero assets (e.g., squarehead/portrait) whose
+        # URLs were omitted in later GMS detail responses so GitHub Pages always surfaces them.
+        known_asset_kinds = (
+            "head",
+            "head_big",
+            "smallmap",
+            "portrait",
+            "squarehead",
+            "squarehead_big",
+        )
+        manifest_assets: dict[str, dict[str, Any]] = {}
+        if self.paths.image_manifest_file.exists():
+            try:
+                raw_manifest = json.loads(
+                    self.paths.image_manifest_file.read_text(encoding="utf-8")
+                )
+                if isinstance(raw_manifest, dict) and isinstance(raw_manifest.get("assets"), dict):
+                    manifest_assets = raw_manifest["assets"]
+            except (OSError, ValueError):
+                pass
+        if self.paths.assets_heroes_dir.exists():
+            for hero_dir in sorted(self.paths.assets_heroes_dir.iterdir()):
+                if not hero_dir.is_dir() or not hero_dir.name.isdigit():
+                    continue
+                hid = int(hero_dir.name)
+                if hid not in hero_rows:
+                    continue
+                for img_file in sorted(hero_dir.iterdir()):
+                    if (
+                        not img_file.is_file()
+                        or img_file.stat().st_size == 0
+                        or img_file.stem not in known_asset_kinds
+                    ):
+                        continue
+                    asset_kind = img_file.stem
+                    if (hid, asset_kind) in seen_images:
+                        continue
+                    seen_images.add((hid, asset_kind))
+                    rel_path = img_file.relative_to(self.paths.root).as_posix()
+                    manifest_url = str(
+                        (manifest_assets.get(f"{hid}:{asset_kind}") or {}).get("url") or ""
+                    )
+                    image_rows.append(
+                        {
+                            "hero_id": hid,
+                            "asset_kind": asset_kind,
+                            "url": manifest_url,
+                            "local_path": rel_path,
+                            "exists_locally": True,
+                        }
                     )
 
         combos_dir = self.paths.raw_static_dir / "combos"

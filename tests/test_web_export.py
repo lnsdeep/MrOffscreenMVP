@@ -533,3 +533,133 @@ def test_hero_details_skill_desc_strips_font_and_stat_tokens(tmp_path: Path) -> 
     assert "Hybrid Defense" in desc
     assert "\n\n\n" not in desc
 
+
+def test_hero_builds_export_is_lazy_and_excluded_from_boot_budget(tmp_path: Path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    _seed_full_web_fixture(paths)
+
+    pd.DataFrame(
+        [
+            {
+                "equip_id": 3005,
+                "name": "Windtalker",
+                "gold_cost": 1880,
+                "tier": "completed",
+                "category_name": "Attack",
+                "icon_local_path": "",
+                "icon_url": "https://cdn.example/3005.png",
+                "stats_clean": "+40% Attack Speed",
+                "passives_clean": "Typhoon",
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "equipment.parquet", index=False)
+    pd.DataFrame(
+        [
+            {
+                "source_item_id": 3005,
+                "source_name": "Windtalker",
+                "mapped_equip_id": 3005,
+                "mapped_equip_name": "Windtalker",
+                "mapping_status": "exact_id",
+                "gold_cost": 1880,
+                "tier": "completed",
+                "icon_local_path": "",
+                "icon_url": "https://cdn.example/3005.png",
+                "usage_count": 1,
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "build_item_mapping.parquet", index=False)
+    pd.DataFrame(
+        [
+            {
+                "emblem_id": 20012,
+                "name": "Marksman",
+                "attributes_clean": "+15% Attack Speed",
+                "icon_local_path": "",
+                "icon_url": "https://cdn.example/20012.png",
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "emblems.parquet", index=False)
+    pd.DataFrame(
+        [
+            {
+                "talent_id": "t1_fatal",
+                "name": "Fatal",
+                "tier": 1,
+                "description": "+5% Crit Chance",
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "emblem_talents.parquet", index=False)
+    pd.DataFrame(
+        [
+            {
+                "spell_id": 20030,
+                "name": "Inspire",
+                "cooldown_sec": 75,
+                "description_clean": "Attack speed burst.",
+                "icon_local_path": "",
+                "icon_url": "https://cdn.example/20030.png",
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "battle_spells.parquet", index=False)
+    pd.DataFrame(
+        [
+            {
+                "hero_id": 1,
+                "hero_name": "Miya",
+                "lane": "gold",
+                "rank_tier": "glory",
+                "rank_order": 1,
+                "pick_rate": 0.168,
+                "win_rate": 0.563,
+                "spell_id": 20030,
+                "spell_name": "Inspire",
+                "emblem_id": 20012,
+                "emblem_name": "Marksman",
+                "talent_ids": "t1_fatal",
+                "core_equip_ids": "3005",
+                "core_equip_names": "Windtalker",
+                "mapping_status": "exact",
+                "data_source": "mlbbcore",
+                "source_day": "2026-12-22",
+                "source_updated_at": "2026-12-22T02:11:06.783Z",
+                "is_stale_vs_patch": False,
+            }
+        ]
+    ).to_parquet(paths.processed_dir / "hero_builds.parquet", index=False)
+
+    report = export_web_bundle(paths)
+    builds_path = paths.web_dir / "hero_builds.min.json"
+    assert builds_path.exists()
+    builds = json.loads(builds_path.read_text(encoding="utf-8"))
+    assert builds["source"] == "mlbbcore"
+    assert builds["items"]["3005"]["name"] == "Windtalker"
+    assert builds["items"]["3005"]["gold"] == 1880
+    assert builds["heroes"]["1"]["gold"]["glory"][0][5] == [3005]
+
+    manifest = json.loads((paths.web_dir / "manifest.min.json").read_text(encoding="utf-8"))
+    assert "hero_builds" in manifest["files"]
+    assert "reference_catalog" in manifest["files"]
+    catalog_path = paths.web_dir / "reference_catalog.min.json"
+    assert catalog_path.exists()
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    assert len(catalog["items"]) == 1
+    assert catalog["items"][0]["name"] == "Windtalker"
+    assert len(catalog["emblems"]) == 1
+    assert len(catalog["talents"]) == 1
+    assert len(catalog["spells"]) == 1
+    boot_files = (
+        "manifest.min.json",
+        "heroes.min.json",
+        "tier_lists.min.json",
+        "matrices.min.json",
+    )
+    actual_boot_gz = sum(
+        len(gzip.compress((paths.web_dir / name).read_bytes(), compresslevel=9, mtime=0))
+        for name in boot_files
+    )
+    assert report.boot_gzip_bytes == actual_boot_gz
+    assert report.boot_gzip_bytes < 200 * 1024
+    assert report.lazy_gzip_bytes > manifest["files"]["hero_details"]["gzip_bytes"]
+
+
