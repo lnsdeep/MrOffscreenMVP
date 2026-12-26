@@ -1,0 +1,357 @@
+{
+  "endpoint": "hero_combos",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2674711",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 88
+    }
+  ],
+  "fetched_at": "2026-12-26T06:25:23.743515+00:00",
+  "record_count": 2,
+  "records": [
+    {
+      "_id": "663b2627633922a8d1876bf7",
+      "caption": "玛莎",
+      "configId": 144237,
+      "createdAt": 1715152423807,
+      "createdUser": "rubickguo",
+      "dynamic": null,
+      "id": 2706532,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1789532949675,
+      "updatedUser": "v_zhoujie",
+      "_object": 2684183,
+      "desc": "In the laning phase, use Masha's 2nd Skill to close in and Basic Attack to inflict Wounds. Slow the target with the 1st Skill, then continue attacking to trigger the Enhanced Basic Attack, and keep up the pressure!",
+      "hero_id": 88,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9536",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+            "skillid": 8820
+          },
+          "id": 110150,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9534",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
+            "skillid": 8810
+          },
+          "id": 110148,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "LANING COMBOS"
+    },
+    {
+      "_id": "663b2627633922a8d1876bf3",
+      "caption": "玛莎",
+      "configId": 144237,
+      "createdAt": 1715152423787,
+      "createdUser": "rubickguo",
+      "dynamic": null,
+      "id": 2706531,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1789533408856,
+      "updatedUser": "v_zhoujie",
+      "_object": 2684183,
+      "desc": "In teamfights, use Masha's Ultimate to dive a squishy target. Follow with an Enhanced Basic Attack,  then 2nd Skill to inflict Wounds on multiple enemies, and AoE them down with repeated Basic Attacks.",
+      "hero_id": 88,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9535",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a973d17d6ff36a513b419a343a131997.png",
+            "skillid": 8830
+          },
+          "id": 110149,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9536",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+            "skillid": 8820
+          },
+          "id": 110150,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9532",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8800
+          },
+          "id": 110147,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "TEAMFIGHT COMBOS"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "663b2627633922a8d1876bf7",
+            "caption": "玛莎",
+            "configId": 144237,
+            "createdAt": 1715152423807,
+            "createdUser": "rubickguo",
+            "data": {
+              "_object": 2684183,
+              "desc": "In the laning phase, use Masha's 2nd Skill to close in and Basic Attack to inflict Wounds. Slow the target with the 1st Skill, then continue attacking to trigger the Enhanced Basic Attack, and keep up the pressure!",
+              "hero_id": 88,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9536",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+                    "skillid": 8820
+                  },
+                  "id": 110150,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9534",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
+                    "skillid": 8810
+                  },
+                  "id": 110148,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "LANING COMBOS"
+            },
+            "dynamic": null,
+            "id": 2706532,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1789532949675,
+            "updatedUser": "v_zhoujie"
+          },
+          {
+            "_id": "663b2627633922a8d1876bf3",
+            "caption": "玛莎",
+            "configId": 144237,
+            "createdAt": 1715152423787,
+            "createdUser": "rubickguo",
+            "data": {
+              "_object": 2684183,
+              "desc": "In teamfights, use Masha's Ultimate to dive a squishy target. Follow with an Enhanced Basic Attack,  then 2nd Skill to inflict Wounds on multiple enemies, and AoE them down with repeated Basic Attacks.",
+              "hero_id": 88,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9535",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a973d17d6ff36a513b419a343a131997.png",
+                    "skillid": 8830
+                  },
+                  "id": 110149,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9536",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+                    "skillid": 8820
+                  },
+                  "id": 110150,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9532",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8800
+                  },
+                  "id": 110147,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "TEAMFIGHT COMBOS"
+            },
+            "dynamic": null,
+            "id": 2706531,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1789533408856,
+            "updatedUser": "v_zhoujie"
+          }
+        ],
+        "total": 2
+      }
+    }
+  ],
+  "hero_id": 88
+}

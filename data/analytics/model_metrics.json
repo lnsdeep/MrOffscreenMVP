@@ -1,19 +1,19 @@
 {
-  "generated_at_utc": "2026-12-25T21:23:11.831012+00:00",
+  "generated_at_utc": "2026-12-26T06:46:23.662340+00:00",
   "hero_count": 134,
   "total_directed_pairs": 17822,
   "counter_model": {
-    "observed_edges": 2825.0,
-    "val_rmse": 0.029787,
-    "val_mae": 0.025614,
-    "baseline_rmse": 0.027939,
-    "sign_accuracy": 0.6247
+    "observed_edges": 4984.0,
+    "val_rmse": 0.051055,
+    "val_mae": 0.039712,
+    "baseline_rmse": 0.050966,
+    "sign_accuracy": 0.5716
   },
   "synergy_model": {
-    "observed_edges": 1330.0,
-    "val_rmse": 0.038292,
-    "val_mae": 0.03077,
-    "baseline_rmse": 0.055873,
-    "sign_accuracy": 0.6804
+    "observed_edges": 4091.0,
+    "val_rmse": 0.073169,
+    "val_mae": 0.058083,
+    "baseline_rmse": 0.075758,
+    "sign_accuracy": 0.6026
   }
 }

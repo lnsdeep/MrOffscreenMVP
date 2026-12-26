@@ -1,0 +1,269 @@
+{
+  "endpoint": "hero_combos",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2674711",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 89
+    }
+  ],
+  "fetched_at": "2026-12-26T06:25:24.777680+00:00",
+  "record_count": 2,
+  "records": [
+    {
+      "_id": "661fffbd17071f48448b21e8",
+      "caption": "唐绾绾",
+      "configId": 144237,
+      "createdAt": 1713373117854,
+      "createdUser": "rubickguo",
+      "dynamic": null,
+      "id": 2695014,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1713373398215,
+      "updatedUser": "rubickguo",
+      "_object": 2684183,
+      "desc": "In teamfights, use Basic Attacks to dash with her Passive and adjust position for damage, and then land as many hits as possible with her 1st Skill. After hitting all Weaknesses, reap kills with her Ultimate.",
+      "hero_id": 89,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9539",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_283d9308b3df76c466b2f254a388f8dd.png",
+            "skillid": 8910
+          },
+          "id": 110153,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d953a",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8900
+          },
+          "id": 110154,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d953b",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f9cc5433feeefb499219539f7c1e62f.png",
+            "skillid": 8930
+          },
+          "id": 110155,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "TEAMFIGHT COMBOS"
+    },
+    {
+      "_id": "661fffbd17071f48448b21e4",
+      "caption": "唐绾绾",
+      "configId": 144237,
+      "createdAt": 1713373117844,
+      "createdUser": "rubickguo",
+      "dynamic": null,
+      "id": 2695013,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1713882298112,
+      "updatedUser": "v_hwu",
+      "_object": 2684183,
+      "desc": "In the laning phase, Wanwan can poke enemies with her 1st Skill\r\nand then use Basic Attacks to dash with her Passive and adjust Swallow Daggers' paths to control enemies. After hitting an enemy's three Weaknesses, she can finish them off with her Ultimate.",
+      "hero_id": 89,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d953a",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8900
+          },
+          "id": 110154,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d9539",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_283d9308b3df76c466b2f254a388f8dd.png",
+            "skillid": 8910
+          },
+          "id": 110153,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d953a",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+            "skillid": 8900
+          },
+          "id": 110154,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d953b",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f9cc5433feeefb499219539f7c1e62f.png",
+            "skillid": 8930
+          },
+          "id": 110155,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "LANING COMBOS"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "661fffbd17071f48448b21e8",
+            "caption": "唐绾绾",
+            "configId": 144237,
+            "createdAt": 1713373117854,
+            "createdUser": "rubickguo",
+            "data": {
+              "_object": 2684183,
+              "desc": "In teamfights, use Basic Attacks to dash with her Passive and adjust position for damage, and then land as many hits as possible with her 1st Skill. After hitting all Weaknesses, reap kills with her Ultimate.",
+              "hero_id": 89,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9539",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_283d9308b3df76c466b2f254a388f8dd.png",
+                    "skillid": 8910
+                  },
+                  "id": 110153,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d953a",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8900
+                  },
+                  "id": 110154,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d953b",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f9cc5433feeefb499219539f7c1e62f.png",
+                    "skillid": 8930
+                  },
+                  "id": 110155,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "TEAMFIGHT COMBOS"
+            },
+            "dynamic": null,
+            "id": 2695014,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1713373398215,
+            "updatedUser": "rubickguo"
+          },
+          {
+            "_id": "661fffbd17071f48448b21e4",
+            "caption": "唐绾绾",
+            "configId": 144237,
+            "createdAt": 1713373117844,
+            "createdUser": "rubickguo",
+            "data": {
+              "_object": 2684183,
+              "desc": "In the laning phase, Wanwan can poke enemies with her 1st Skill\r\nand then use Basic Attacks to dash with her Passive and adjust Swallow Daggers' paths to control enemies. After hitting an enemy's three Weaknesses, she can finish them off with her Ultimate.",
+              "hero_id": 89,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d953a",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8900
+                  },
+                  "id": 110154,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d9539",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_283d9308b3df76c466b2f254a388f8dd.png",
+                    "skillid": 8910
+                  },
+                  "id": 110153,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d953a",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f98d2e98eaebfb31c6c5101cf1c3201a.png",
+                    "skillid": 8900
+                  },
+                  "id": 110154,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d953b",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f9cc5433feeefb499219539f7c1e62f.png",
+                    "skillid": 8930
+                  },
+                  "id": 110155,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "LANING COMBOS"
+            },
+            "dynamic": null,
+            "id": 2695013,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1713882298112,
+            "updatedUser": "v_hwu"
+          }
+        ],
+        "total": 2
+      }
+    }
+  ],
+  "hero_id": 89
+}

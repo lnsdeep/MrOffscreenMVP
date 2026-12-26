@@ -1,0 +1,269 @@
+{
+  "endpoint": "hero_combos",
+  "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2674711",
+  "filters": [
+    {
+      "field": "hero_id",
+      "operator": "eq",
+      "value": 15
+    }
+  ],
+  "fetched_at": "2026-12-26T06:23:43.090086+00:00",
+  "record_count": 2,
+  "records": [
+    {
+      "_id": "697329c766a7f82a51d4d421",
+      "caption": "尤朵拉（翻新）",
+      "configId": 144237,
+      "createdAt": 1769155015308,
+      "createdUser": "v_zhu",
+      "dynamic": null,
+      "id": 3266147,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1769155015308,
+      "updatedUser": "v_zhu",
+      "_object": 2684183,
+      "desc": "In teamfights, use Eudora's 1st Skill to apply Superconductor to enemy heroes, then cast 2nd Skill on the right target for an AOE stun, and follow up with her Ultimate for a massive burst to the stunned heroes. Finally, use her 1st Skill again to finish off the enemy.",
+      "hero_id": 15,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93ae",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+            "skillid": 1510
+          },
+          "id": 109758,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93b7",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
+            "skillid": 1520
+          },
+          "id": 109767,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93b0",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+            "skillid": 1530
+          },
+          "id": 109760,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93ae",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+            "skillid": 1510
+          },
+          "id": 109758,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "TEAMFIGHT COMBOS"
+    },
+    {
+      "_id": "6973280766a7f82a51d4d3ee",
+      "caption": "尤朵拉（翻新）",
+      "configId": 144237,
+      "createdAt": 1769154567594,
+      "createdUser": "v_zhu",
+      "dynamic": null,
+      "id": 3266138,
+      "linkId": [
+        2684183
+      ],
+      "sort": 0,
+      "updatedAt": 1769154567594,
+      "updatedUser": "v_zhu",
+      "_object": 2684183,
+      "desc": "During the laning phase, start with Eudora's 2nd Skill to stun the enemy hero and apply Superconductor, then follow with her Ultimate, and center it over the enemy for massive damage. Finish with her 1st Skill to link with the enemy and finish them off.",
+      "hero_id": 15,
+      "skill_id": [
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93b7",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
+            "skillid": 1520
+          },
+          "id": 109767,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93b0",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+            "skillid": 1530
+          },
+          "id": 109760,
+          "sourceId": 2674712
+        },
+        {
+          "_createdAt": 1730960697288,
+          "_id": "672c5d399d856a6db37d93ae",
+          "_updatedAt": 1797408665480,
+          "data": {
+            "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+            "skillid": 1510
+          },
+          "id": 109758,
+          "sourceId": 2674712
+        }
+      ],
+      "title": "LANING COMBOS"
+    }
+  ],
+  "raw_pages": [
+    {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "records": [
+          {
+            "_id": "697329c766a7f82a51d4d421",
+            "caption": "尤朵拉（翻新）",
+            "configId": 144237,
+            "createdAt": 1769155015308,
+            "createdUser": "v_zhu",
+            "data": {
+              "_object": 2684183,
+              "desc": "In teamfights, use Eudora's 1st Skill to apply Superconductor to enemy heroes, then cast 2nd Skill on the right target for an AOE stun, and follow up with her Ultimate for a massive burst to the stunned heroes. Finally, use her 1st Skill again to finish off the enemy.",
+              "hero_id": 15,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93ae",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+                    "skillid": 1510
+                  },
+                  "id": 109758,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93b7",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
+                    "skillid": 1520
+                  },
+                  "id": 109767,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93b0",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+                    "skillid": 1530
+                  },
+                  "id": 109760,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93ae",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+                    "skillid": 1510
+                  },
+                  "id": 109758,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "TEAMFIGHT COMBOS"
+            },
+            "dynamic": null,
+            "id": 3266147,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1769155015308,
+            "updatedUser": "v_zhu"
+          },
+          {
+            "_id": "6973280766a7f82a51d4d3ee",
+            "caption": "尤朵拉（翻新）",
+            "configId": 144237,
+            "createdAt": 1769154567594,
+            "createdUser": "v_zhu",
+            "data": {
+              "_object": 2684183,
+              "desc": "During the laning phase, start with Eudora's 2nd Skill to stun the enemy hero and apply Superconductor, then follow with her Ultimate, and center it over the enemy for massive damage. Finish with her 1st Skill to link with the enemy and finish them off.",
+              "hero_id": 15,
+              "skill_id": [
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93b7",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee8360b2b38255f04226a627561564fe.png",
+                    "skillid": 1520
+                  },
+                  "id": 109767,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93b0",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d44b0dd173dce52af46ec6432c4ab287.png",
+                    "skillid": 1530
+                  },
+                  "id": 109760,
+                  "sourceId": 2674712
+                },
+                {
+                  "_createdAt": 1730960697288,
+                  "_id": "672c5d399d856a6db37d93ae",
+                  "_updatedAt": 1797408665480,
+                  "data": {
+                    "skillicon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_17018b4270f7fd04eb235499eb629861.png",
+                    "skillid": 1510
+                  },
+                  "id": 109758,
+                  "sourceId": 2674712
+                }
+              ],
+              "title": "LANING COMBOS"
+            },
+            "dynamic": null,
+            "id": 3266138,
+            "linkId": [
+              2684183
+            ],
+            "sort": 0,
+            "updatedAt": 1769154567594,
+            "updatedUser": "v_zhu"
+          }
+        ],
+        "total": 2
+      }
+    }
+  ],
+  "hero_id": 15
+}
