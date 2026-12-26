@@ -352,5 +352,16 @@ Visible across all 4 tabs on a single compact row (`flex-nowrap items-center gap
 ## Feature `F8` UX Additions (`2026-12-25`)
 - **5-Tab Primary Navigation**: `Meta` | `Draft` | `Heroes` | `Armory` | `Trust` (`grid-cols-5` on mobile, `72px` per tab at `360px`, all `>= 44×44px`).
 - **Cross-Lane Fuzzy Search**: Search bypasses active lane filter across Draft Picker, Tier List, and Hero Explorer (ranking in-lane first, subtle `Off-lane` / `Showing matches across all lanes` & `Closest matches` hints).
-- **Draft Slot Quick-Build Popover & Counter-Items**: Mobile & desktop filled draft slots expose lazy `DraftSlotBuildPreview` (**Full Builds →** & **Customize →**); `Counter-Items` sits as a 3rd tab inside Draft Advisor.
+- **Draft Slot Quick-Build Popover & Merged Fight Plan**: Mobile & desktop filled draft slots expose lazy `DraftSlotBuildPreview` (**Full Builds →** & **Customize →**). The former `Counter-Items` tab is superseded by the merged **`Fight Plan`** 3rd Advisor tab (`F14`, `2026-12-26`).
+
+## Feature `F14` UX Additions — Merged Draft `Fight Plan` (`2026-12-26`)
+- **Advisor Tabs**: `Counter-Picks` | `Ban Threats` | **`Fight Plan`** (shows `5v5` badge when all 10 heroes are locked, or checklist item count while drafting).
+- **No Auto-Switch / No "Me" Mode / No Red-Plan Toggle**: Always respects the user's active tab. When all 10 heroes (`5` Blue + `5` Red) are selected and `Fight Plan` is not open, a compact emerald hint line appears below the 10-slot Draft Board (*"All 10 heroes selected — click **Fight Plan** below to see who each hero should focus, avoid, and build against."*). Clicking the inline `Fight Plan` button scrolls smoothly and opens the tab manually.
+- **Per-Ally Cards (`grid-cols-1 lg:grid-cols-2`)**: Each Blue hero gets a dedicated card with:
+  - Clickable header (`<a href="${appBasePath}heroes/${slug}/">`) with `40px` `squarehead`→`head` avatar, lane badge, roles, and **`Builds →`**.
+  - **Focus (Top 2–3)**: Strictly disjoint positive/even matchups (`> -0.3%`), labeled honestly (`Strong` `>= +1.5%`, `Edge` `>= +0.3%`, `Even`), with `Official GMS` / `Kit Model Est.` badge + concise `Rule-Based Fit` tag (e.g., *Max-HP shred vs high HP*).
+  - **Avoid / Watch Out (Top 1–2)**: Negative matchups (`<= -0.3%`), labeled `Watch Out` / `Hard Threat` (`<= -1.5%`), with provenance + caution tag (or *"No major bad matchups"* when empty).
+  - **Counter-Items for `<Hero>`**: Tailored `suggestBuildSwapsForAlly()` swaps/covered pills showing exact `Swap X → Y`, enemy names, and `Build Lab →` deep link — eliminating ambiguity over which hero should buy which counter-item.
+- **All Heroes Clickable**: Every Blue ally header and every Red Focus/Avoid enemy target navigates to that hero's full page (`/heroes/<slug>/`) with SPA interception and valid SEO/new-tab `href`.
+- **Collapsible Team Counter-Item Checklist**: Secondary `<button aria-expanded>` checklist below the 5 ally cards preserves official passive summaries + gold costs + Armory link, and explicitly adds **`Buy on: [Ally Hero Names]`** tags.
 - **Armory (`/armory/{items,spells,emblems}/`) & Custom Build Lab (`/build/`)**: Browsable official catalog with clickable recipe trees + interactive 6-item/spell/emblem builder showing deterministic **Total Bonus Stats** (`40%`/`45%` CDR & `100%` Crit cap alerts) and shareable `?h&l&s&e&t&i` URLs.

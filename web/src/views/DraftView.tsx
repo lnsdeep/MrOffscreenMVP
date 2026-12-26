@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   Ban,
+  Crosshair,
   Info,
   Plus,
   RotateCcw,
@@ -12,32 +13,37 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FightPlanPanel } from "../components/FightPlanPanel";
 import { HeroAvatar } from "../components/HeroAvatar";
 import { DraftSlotBuildPreview } from "../components/DraftSlotBuildPreview";
-import { RefIcon } from "../components/HeroBuildsSection";
 import { HeroPickerDialog } from "../components/HeroPickerDialog";
 import { LaneIcon } from "../components/LaneIcon";
 import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { TierBadge } from "../components/TierBadge";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
-import { loadHeroBuilds, loadReferenceCatalog } from "../data/loader";
+import {
+  loadHeroBuilds,
+  loadHeroDetails,
+  loadReferenceCatalog,
+} from "../data/loader";
 import type {
   BanLimit,
   BootBundle,
   ContextState,
   DraftState,
   HeroBuildsBundle,
+  HeroDetailsBundle,
   HeroRecord,
   LaneSlug,
   ReferenceCatalogBundle,
 } from "../data/types";
-import { recommendCounterItems, suggestBuildSwapsForAlly } from "../engine/counterItems";
 import {
   extractCompactTeams,
   predictDraft,
   recommendBans,
   recommendPicks,
 } from "../engine/draftEngine";
+import { buildFightPlan } from "../engine/fightPlan";
 import {
   addHeroToDraft,
   setDraftBanSlot,
@@ -563,15 +569,17 @@ export function DraftView({
   const [restoreFocusEl, setRestoreFocusEl] = useState<HTMLElement | null>(
     null,
   );
-  const [advisorTab, setAdvisorTab] = useState<"picks" | "bans" | "items">("picks");
+  const [advisorTab, setAdvisorTab] = useState<"picks" | "bans" | "fight-plan">("picks");
   const [advisorLane, setAdvisorLane] = useState<LaneSlug | "all">("all");
   const [advisorFeedback, setAdvisorFeedback] = useState<string | null>(null);
   const [refCatalog, setRefCatalog] = useState<ReferenceCatalogBundle | null>(null);
   const [heroBuilds, setHeroBuilds] = useState<HeroBuildsBundle | null>(null);
-  const [swapAllyId, setSwapAllyId] = useState<number | null>(null);
+  const [heroDetails, setHeroDetails] = useState<HeroDetailsBundle | null>(null);
+  const [loadingBuilds, setLoadingBuilds] = useState(false);
+  const advisorRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (advisorTab !== "items") return;
+    if (advisorTab !== "fight-plan") return;
     let cancelled = false;
     if (!refCatalog) {
       loadReferenceCatalog(dataBasePath)
@@ -583,52 +591,60 @@ export function DraftView({
         });
     }
     if (!heroBuilds) {
+      setLoadingBuilds(true);
       loadHeroBuilds(dataBasePath)
         .then((loaded) => {
-          if (!cancelled) setHeroBuilds(loaded);
+          if (!cancelled) {
+            setHeroBuilds(loaded);
+            setLoadingBuilds(false);
+          }
         })
         .catch(() => {
-          // Optional build swap helper degrades gracefully if builds fail to load.
+          if (!cancelled) setLoadingBuilds(false);
+        });
+    }
+    if (!heroDetails) {
+      loadHeroDetails(dataBasePath)
+        .then((loaded) => {
+          if (!cancelled) setHeroDetails(loaded);
+        })
+        .catch(() => {
+          // Optional passive/skill text enrichment degrades gracefully offline.
         });
     }
     return () => {
       cancelled = true;
     };
-  }, [advisorTab, refCatalog, heroBuilds, dataBasePath]);
+  }, [advisorTab, refCatalog, heroBuilds, heroDetails, dataBasePath]);
 
   const compact = useMemo(() => extractCompactTeams(draft), [draft]);
 
-  const activeSwapAllyId = useMemo(() => {
-    if (swapAllyId !== null && compact.allyIds.includes(swapAllyId)) {
-      return swapAllyId;
-    }
-    return compact.allyIds[0] ?? null;
-  }, [swapAllyId, compact.allyIds]);
-
-  const swapSuggestions = useMemo(() => {
-    if (activeSwapAllyId === null || !heroBuilds) return [];
-    const allyHero = bundle.heroes[String(activeSwapAllyId)];
-    if (!allyHero) return [];
-    const allyIdx = compact.allyIds.indexOf(activeSwapAllyId);
-    const rawLane = allyIdx >= 0 ? compact.allyLanes[allyIdx] : null;
-    const allyLane =
-      normalizeLaneSlug(rawLane) ?? normalizeLaneSlug(allyHero.primary_lane) ?? "gold";
-    const fullBuild = heroBuilds.full_builds?.heroes?.[String(activeSwapAllyId)]?.[0];
-    return suggestBuildSwapsForAlly(
-      allyHero,
-      allyLane,
-      compact.enemyIds,
-      bundle.heroes,
-      fullBuild,
+  const fightPlan = useMemo(
+    () =>
+      buildFightPlan({
+        bundle,
+        allySlotIds: draft.allyIds,
+        allySlotLanes: draft.allyLanes,
+        enemySlotIds: draft.enemyIds,
+        enemySlotLanes: draft.enemyLanes,
+        rankTier: context.rank,
+        daysWindow: context.days,
+        heroBuilds,
+        refCatalog,
+        heroDetails,
+      }),
+    [
+      bundle,
+      draft.allyIds,
+      draft.allyLanes,
+      draft.enemyIds,
+      draft.enemyLanes,
+      context.rank,
+      context.days,
       heroBuilds,
       refCatalog,
-      3,
-    );
-  }, [activeSwapAllyId, heroBuilds, compact, bundle.heroes, refCatalog]);
-
-  const counterItemRecs = useMemo(
-    () => recommendCounterItems(compact.enemyIds, bundle.heroes, refCatalog),
-    [compact.enemyIds, bundle.heroes, refCatalog],
+      heroDetails,
+    ],
   );
 
   const evaluation = useMemo(
@@ -1057,15 +1073,40 @@ export function DraftView({
         })}
       </section>
 
-      {/* Counter-Picks & Ban Threats Advisor (Radix Tabs) */}
+      {/* Subtle 5v5 Ready Hint Line (no auto-switch — user clicks Fight Plan manually) */}
+      {fightPlan.isComplete5v5 && advisorTab !== "fight-plan" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#34D399]/35 bg-[#064E3B]/20 px-3 py-2 text-xs text-[#E2E8F0]">
+          <span className="inline-flex items-center gap-1.5">
+            <Crosshair className="h-3.5 w-3.5 shrink-0 text-[#34D399]" aria-hidden="true" />
+            <span>
+              All 10 heroes selected — click{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setAdvisorTab("fight-plan");
+                  setAdvisorFeedback(null);
+                  advisorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="font-bold text-[#34D399] underline underline-offset-2 hover:text-[#6EE7B7]"
+              >
+                Fight Plan
+              </button>{" "}
+              below to see who each hero should focus, avoid, and build against.
+            </span>
+          </span>
+        </div>
+      )}
+
+      {/* Counter-Picks, Ban Threats & Fight Plan Advisor (Radix Tabs) */}
       <section
+        ref={advisorRef}
         aria-label="Draft Advisor"
         className="space-y-2.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3"
       >
         <Tabs.Root
           value={advisorTab}
           onValueChange={(val) => {
-            setAdvisorTab(val as "picks" | "bans" | "items");
+            setAdvisorTab(val as "picks" | "bans" | "fight-plan");
             setAdvisorFeedback(null);
           }}
         >
@@ -1087,14 +1128,20 @@ export function DraftView({
                 Ban Threats
               </Tabs.Trigger>
               <Tabs.Trigger
-                value="items"
+                value="fight-plan"
                 className="min-h-[44px] rounded-md px-2.5 sm:px-3 text-xs font-semibold text-[#94A3B8] transition-colors data-[state=active]:bg-[#34D399]/15 data-[state=active]:text-[#34D399]"
               >
-                Counter-Items
-                {counterItemRecs.length > 0 && (
+                Fight Plan
+                {fightPlan.isComplete5v5 ? (
                   <span className="ml-1 rounded-full bg-[#34D399]/20 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#34D399]">
-                    {counterItemRecs.length}
+                    5v5
                   </span>
+                ) : (
+                  fightPlan.checklist.length > 0 && (
+                    <span className="ml-1 rounded-full bg-[#34D399]/20 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[#34D399]">
+                      {fightPlan.checklist.length}
+                    </span>
+                  )
                 )}
               </Tabs.Trigger>
             </Tabs.List>
@@ -1106,45 +1153,47 @@ export function DraftView({
             )}
           </div>
 
-          {/* Lane Filter Chips */}
-          <div
-            role="group"
-            aria-label="Advisor lane filter"
-            className="no-scrollbar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => setAdvisorLane("all")}
-              aria-pressed={advisorLane === "all"}
-              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
-                advisorLane === "all"
-                  ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
-                  : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
-              }`}
+          {/* Lane Filter Chips (applies to Counter-Picks & Ban Threats) */}
+          {advisorTab !== "fight-plan" && (
+            <div
+              role="group"
+              aria-label="Advisor lane filter"
+              className="no-scrollbar mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5"
             >
-              <LaneIcon lane="all" manifest={bundle.manifest} size={14} />
-              <span>All</span>
-            </button>
-            {LANE_ORDER.map((lane) => {
-              const active = advisorLane === lane;
-              return (
-                <button
-                  key={lane}
-                  type="button"
-                  onClick={() => setAdvisorLane(lane)}
-                  aria-pressed={active}
-                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
-                      : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
-                  }`}
-                >
-                  <LaneIcon lane={lane} manifest={bundle.manifest} size={14} />
-                  <span>{getLaneLabel(lane, true)}</span>
-                </button>
-              );
-            })}
-          </div>
+              <button
+                type="button"
+                onClick={() => setAdvisorLane("all")}
+                aria-pressed={advisorLane === "all"}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                  advisorLane === "all"
+                    ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                    : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
+                }`}
+              >
+                <LaneIcon lane="all" manifest={bundle.manifest} size={14} />
+                <span>All</span>
+              </button>
+              {LANE_ORDER.map((lane) => {
+                const active = advisorLane === lane;
+                return (
+                  <button
+                    key={lane}
+                    type="button"
+                    onClick={() => setAdvisorLane(lane)}
+                    aria-pressed={active}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
+                        : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]"
+                    }`}
+                  >
+                    <LaneIcon lane={lane} manifest={bundle.manifest} size={14} />
+                    <span>{getLaneLabel(lane, true)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           <Tabs.Content value="picks" className="mt-2.5 space-y-2">
             {pickRecs.length === 0 ? (
@@ -1269,160 +1318,17 @@ export function DraftView({
               })
             )}
           </Tabs.Content>
-          <Tabs.Content value="items" className="mt-2.5 space-y-2">
-            {counterItemRecs.length === 0 ? (
-              <div className="rounded-lg border border-[#2A3650] bg-[#0B0F19] p-4 text-center text-xs text-[#94A3B8]">
-                Pick one or more Red (Enemy) heroes to get targeted counter-item
-                suggestions (anti-heal, HP-shred, magic/physical defense).
-              </div>
-            ) : (
-              <>
-                {compact.allyIds.length > 0 && heroBuilds && (
-                  <div className="space-y-2 rounded-xl border border-[#38BDF8]/35 bg-[#0B0F19] p-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wide text-[#38BDF8]">
-                        Draft-Aware Build Swaps
-                      </span>
-                      <span className="rounded border border-[#FBBF24]/40 bg-[#78350F]/25 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#FEF3C7]">
-                        Rule-Based Suggestion
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select ally for build swaps">
-                      {compact.allyIds.map((hid) => {
-                        const h = bundle.heroes[String(hid)];
-                        if (!h) return null;
-                        const active = hid === activeSwapAllyId;
-                        return (
-                          <button
-                            key={hid}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setSwapAllyId(hid)}
-                            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-2 text-xs font-semibold transition-colors ${
-                              active
-                                ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
-                                : "border-[#2A3650] bg-[#131A2A] text-[#CBD5E1] hover:border-[#38BDF8]/60"
-                            }`}
-                          >
-                            <HeroAvatar hero={h} preferredKind="squarehead" sizeClass="h-5 w-5" />
-                            <span>{h.name}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {swapSuggestions.length === 0 ? (
-                      <p className="text-[11px] text-[#94A3B8]">
-                        No extra swaps needed for this matchup yet.
-                      </p>
-                    ) : (
-                      <div className="space-y-1.5">
-                        {swapSuggestions.map((sw) => (
-                          <div
-                            key={`${activeSwapAllyId}-${sw.targetItem.equipId}`}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#131A2A] p-2 text-[11px]"
-                          >
-                            <div className="min-w-0 flex-1 space-y-0.5">
-                              {sw.status === "covered" ? (
-                                <div className="font-semibold text-[#34D399]">
-                                  ✓ Already covered: {sw.targetItem.name}
-                                </div>
-                              ) : (
-                                <div className="text-[#F8FAFC]">
-                                  <span className="font-semibold text-[#94A3B8]">
-                                    Swap {sw.replaceItem?.name ?? `Slot ${(sw.replaceIndex ?? 0) + 1}`}
-                                  </span>{" "}
-                                  →{" "}
-                                  <span className="font-bold text-[#34D399]">
-                                    {sw.targetItem.name}
-                                  </span>
-                                </div>
-                              )}
-                              <div className="text-[10px] text-[#94A3B8]">
-                                {sw.targetItem.tag} · vs {sw.reasons.join(", ")}
-                              </div>
-                            </div>
-                            {sw.status === "swap" && sw.buildQuery && (
-                              <a
-                                href={`${appBasePath}build/${sw.buildQuery}`}
-                                onClick={(e) => {
-                                  if (!onOpenBuildLab) return;
-                                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                                  e.preventDefault();
-                                  onOpenBuildLab(sw.buildQuery!);
-                                }}
-                                className="inline-flex min-h-[36px] shrink-0 items-center rounded-md border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-2 text-[10px] font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/20"
-                              >
-                                Test in Build Lab →
-                              </a>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 text-[11px] text-[#94A3B8]">
-                  <span>
-                    Official item passives recommended against locked Red team.
-                  </span>
-                  {onOpenArmoryItems && (
-                    <a
-                      href={`${appBasePath}armory/items/`}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                        e.preventDefault();
-                        onOpenArmoryItems();
-                      }}
-                      className="font-semibold text-[#38BDF8] hover:underline"
-                    >
-                      Browse all items →
-                    </a>
-                  )}
-                </div>
-                {counterItemRecs.map((rec) => (
-                  <article
-                    key={rec.equipId}
-                    className="flex items-start gap-2.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-2.5"
-                  >
-                    <RefIcon
-                      localPath={rec.icon}
-                      iconUrl={rec.iconUrl}
-                      alt={rec.name}
-                      appBasePath={appBasePath}
-                      className="h-10 w-10"
-                    />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-sm font-semibold text-[#F8FAFC]">
-                            {rec.name}
-                          </span>
-                          <span className="rounded border border-[#34D399]/35 bg-[#064E3B]/40 px-1.5 py-0.5 text-[10px] font-semibold text-[#34D399]">
-                            {rec.tag}
-                          </span>
-                        </div>
-                        {rec.gold !== null && (
-                          <span className="font-mono-nums text-xs font-semibold text-[#FBBF24]">
-                            {rec.gold.toLocaleString("en-US")}g
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] leading-snug text-[#CBD5E1]">
-                        {rec.passiveSummary}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#94A3B8]">
-                        <span>
-                          vs <strong className="text-[#FDA4AF]">{rec.reasons.join(", ")}</strong>
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>Best for: {rec.recommendedFor}</span>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </>
-            )}
+          <Tabs.Content value="fight-plan" className="mt-2.5">
+            <FightPlanPanel
+              plan={fightPlan}
+              manifest={bundle.manifest}
+              appBasePath={appBasePath}
+              loadingBuilds={loadingBuilds}
+              buildsReady={heroBuilds !== null}
+              onOpenHeroBuilds={onOpenHeroBuilds}
+              onOpenBuildLab={onOpenBuildLab}
+              onOpenArmoryItems={onOpenArmoryItems}
+            />
           </Tabs.Content>
         </Tabs.Root>
       </section>

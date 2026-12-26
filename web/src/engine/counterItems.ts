@@ -369,17 +369,21 @@ function getAllyPreferredCounterIds(hero: HeroRecord): Set<number> {
   const roles = new Set(hero.roles.map((r) => r.toLowerCase()));
   const spec = hero.speciality.join(" ").toLowerCase();
   const isMage = roles.has("mage") || spec.includes("magic damage");
-  const isFrontline = roles.has("tank") || roles.has("support");
-  const isPhysicalCarry =
-    roles.has("marksman") ||
-    roles.has("assassin") ||
-    (roles.has("fighter") && !isMage);
+  const isTankOrSupport = roles.has("tank") || roles.has("support");
+  const isMarksman = roles.has("marksman");
+  const isAssassin = roles.has("assassin");
+  const isFighter = roles.has("fighter");
 
-  if (isMage && !isPhysicalCarry) {
+  // Tank/Fighter hybrids (e.g. Terizla, Fredrinn, Barats, Baxia) prioritize frontline tank counter items
+  // rather than swapping out tank items for Marksman items like Demon Hunter Sword.
+  if (isTankOrSupport && !isMarksman && !isAssassin) {
+    return new Set([3206, 3205, 3210, 2207, 3203]);
+  }
+  if (isMage && !isMarksman && !isAssassin && !isFighter) {
     return new Set([3105, 3101, 2112, 2107, 3205]);
   }
-  if (isFrontline && !isPhysicalCarry) {
-    return new Set([3206, 3205, 3210, 2207, 3203]);
+  if (isFighter && !isMarksman && !isAssassin) {
+    return new Set([3206, 3013, 3001, 3205, 3210, 3203, 3012]);
   }
   return new Set([3013, 3001, 2006, 3012, 2107, 3205]);
 }

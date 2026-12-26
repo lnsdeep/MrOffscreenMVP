@@ -447,4 +447,94 @@ describe("Batch 4 Tab 2 #/draft 5v5 Draft Room UI", () => {
     expect(screen.getByRole("button", { name: "Pick Blue EXP" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pick Red Gold" })).toBeInTheDocument();
   });
+
+  it("shows 5v5 Fight Plan hint without auto-switching, merges per-ally Focus/Avoid + Counter-Items, omits Me/Red-swap controls, and links every hero to its full page", async () => {
+    const findId = (name: string): number => {
+      const found = Object.values(bundle.heroes).find(
+        (h) => h.name.toLowerCase() === name.toLowerCase(),
+      );
+      if (!found) throw new Error(`Hero not found: ${name}`);
+      return found.id;
+    };
+
+    window.localStorage.setItem(
+      "mlbb_draftlab_draft_v1",
+      JSON.stringify({
+        allyIds: [
+          findId("Terizla"),
+          findId("Valir"),
+          findId("Tigreal"),
+          findId("Ling"),
+          findId("Melissa"),
+        ],
+        enemyIds: [
+          findId("Fredrinn"),
+          findId("Pharsa"),
+          findId("Rafaela"),
+          findId("Hylos"),
+          findId("Layla"),
+        ],
+        allyLanes: ["exp", "mid", "roam", "jungle", "gold"],
+        enemyLanes: ["jungle", "mid", "roam", "exp", "gold"],
+        bans: [],
+        banLimit: 10,
+      }),
+    );
+
+    render(<App initialBundle={bundle} />);
+
+    // Does NOT auto-switch away from Counter-Picks when all 10 heroes are locked
+    const advisorSection = screen.getByLabelText("Draft Advisor");
+    expect(
+      within(advisorSection).getByRole("tab", { name: "Counter-Picks" }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    // Shows subtle hint line pointing players to click Fight Plan manually
+    expect(screen.getByText(/All 10 heroes selected/i)).toBeInTheDocument();
+
+    // Manually open Fight Plan tab
+    const fightPlanTab = within(advisorSection).getByRole("tab", {
+      name: /Fight Plan/i,
+    });
+    fireEvent.mouseDown(fightPlanTab);
+    fireEvent.click(fightPlanTab);
+    expect(fightPlanTab).toHaveAttribute("aria-selected", "true");
+
+    // Hint line hides once Fight Plan is open
+    expect(screen.queryByText(/All 10 heroes selected/i)).not.toBeInTheDocument();
+
+    // All 5 Blue hero cards render with zero Me / Red-swap controls
+    const valirCard = within(advisorSection).getByRole("article", {
+      name: "Fight plan for Valir",
+    });
+    expect(valirCard).toBeInTheDocument();
+    expect(
+      within(advisorSection).queryByRole("button", { name: /Set as Me|Playing as|Red Plan/i }),
+    ).not.toBeInTheDocument();
+
+    // Valir card highlights Fredrinn & Hylos in Focus, Rafaela in Avoid, and clickable links to /heroes/<slug>/
+    expect(within(valirCard).getByText("Fredrinn")).toBeInTheDocument();
+    expect(within(valirCard).getByText("Rafaela")).toBeInTheDocument();
+    const valirHeaderLink = within(valirCard).getByRole("link", {
+      name: /Valir.*Builds/i,
+    });
+    expect(valirHeaderLink).toHaveAttribute("href", expect.stringContaining("heroes/valir/"));
+    const fredrinnLink = within(valirCard).getByRole("link", {
+      name: /Fredrinn/i,
+    });
+    expect(fredrinnLink).toHaveAttribute("href", expect.stringContaining("heroes/fredrinn/"));
+
+    // Expand Team Counter-Item Checklist and confirm Buy on: tags
+    const checklistBtn = within(advisorSection).getByRole("button", {
+      name: /Team Counter-Item Checklist/i,
+    });
+    fireEvent.click(checklistBtn);
+    expect(within(advisorSection).getAllByText(/Buy on:/i).length).toBeGreaterThan(0);
+
+    // Clicking Valir link opens the full Hero page
+    fireEvent.click(valirHeaderLink);
+    expect(
+      await screen.findByRole("heading", { name: /Valir/i }),
+    ).toBeInTheDocument();
+  });
 });
