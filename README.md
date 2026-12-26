@@ -55,13 +55,15 @@ Because checking a counter-pick or build on your phone during a **30-second draf
 
 There is **no server running 24/7**. GitHub Actions wakes up on a polite schedule, pulls only what changed, crunches the math, commits clean files, and redeploys GitHub Pages automatically:
 
-| When | Workflow | What It Refreshes |
-| :--- | :--- | :--- |
-| **Sundays** | [`weekly_refresh.yml`](.github/workflows/weekly_refresh.yml) | Live Moonton rank stats, tier lists, matchups & web bundles |
-| **Sundays** | [`sync_images.yml`](.github/workflows/sync_images.yml) | Diff-only hero portraits & avatars (never re-downloads existing files!) |
-| **Wednesdays** | [`weekly_reference_sync.yml`](.github/workflows/weekly_reference_sync.yml) | Official items/emblems/spells/patch notes, Fandom gap-fills, `mlbbcore.com` WR% cores, **`mlbbhub.com` full 6-item builds**, & icons |
-| **Seasonal / Manual** | [`seasonal_static_sync.yml`](.github/workflows/seasonal_static_sync.yml) | Deep static hero details, skill combos & full matchup refreshes |
-| **Every Push / PR** | [`ci.yml`](.github/workflows/ci.yml) + [`deploy_pages.yml`](.github/workflows/deploy_pages.yml) | Runs lint + tests + builds **`154` static HTML pages**, **`llms.txt` + `20` `/llm/*.txt` feeds**, and deploys Pages |
+| Workflow | Auto Schedule | Retrains Model? | What It Refreshes | When to Run Manually & What to Set |
+| :--- | :--- | :---: | :--- | :--- |
+| [`weekly_refresh.yml`](.github/workflows/weekly_refresh.yml) | **Sundays 01:30 UTC** | **Yes** *(5-fold CV)* | Live Moonton rank win/pick/ban rates, embedded subhero counters, tier lists, counter/synergy matrices & web bundles | Right after a **new hero drops** or for mid-week tier updates (defaults work; set `force_refresh: true` to re-run the same UTC day). |
+| [`sync_images.yml`](.github/workflows/sync_images.yml) | **Sundays 03:00 UTC** | **No** | Diff-only hero portraits, squareheads & avatars into `assets/heroes/` *(skips `build`/`export-web` if unchanged)* | When a **new hero or revamp icon** is missing or outdated (`force: false` usually enough; `force: true` re-downloads all). |
+| [`weekly_reference_sync.yml`](.github/workflows/weekly_reference_sync.yml) | **Wednesdays 02:00 UTC** | **No** | Official items/emblems/spells/patch notes, Fandom gold/CD/talent gap-fills, `mlbbcore.com` WR% cores, **`mlbbhub.com` full 6-item builds** & icons | Right after a **new patch** tweaks items, spells, emblems, or builds (leave defaults `true`; set `force_refresh: true` to bypass cache/revid checks). |
+| [`seasonal_static_sync.yml`](.github/workflows/seasonal_static_sync.yml) | **Manual only** | **Only if `sync_matchups: true`** | Full hero details/skills/lore/combos (`force_static` + `sync_combos`) & deep `30d` per-hero counters/synergies (~804 reqs) | **Monthly** or **14 days post-patch** (when Trust shows *Refresh Recommended*): set `force_static: false, sync_matchups: true, matchup_days: "30"`. Use `force_static: true` for a new season or hero rework. |
+| [`ci.yml`](.github/workflows/ci.yml) + [`deploy_pages.yml`](.github/workflows/deploy_pages.yml) | **Every push / PR** *(+ auto-chained on data changes)* | **No** | Runs lint + tests + builds **`154` static HTML pages**, **`llms.txt` + `20` `/llm/*.txt` feeds**, and deploys GitHub Pages | Only trigger `deploy_pages.yml` manually if a previous Pages deploy failed without code changes. |
+
+> **Tip**: Check the live **Trust** tab in the app first — it shows exact ages for **Model Trained**, **Deep Matchups**, **Rank Stats**, and the **Latest Patch**, and tells you whether the model is `Fresh`, `Post-Patch Settling`, or `Refresh Recommended`.
 
 ---
 
