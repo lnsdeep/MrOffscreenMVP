@@ -17,6 +17,7 @@ from mlbb_ds.dataset.reference_builder import (
     lookup_fandom_equipment,
     map_build_item,
     map_build_talent,
+    normalize_reference_text,
     parse_fandom_emblem_talents,
     parse_fandom_lua_equipment,
     parse_fandom_spell_cooldowns,
@@ -94,6 +95,18 @@ def test_clean_moonton_markup_strips_tags_tokens_and_empty_passives() -> None:
     assert (
         clean_moonton_markup(raw)
         == "+60 Attack\nLethality:\ndeals (+0.6 Total Attack).\nNext line"
+    )
+
+
+def test_normalize_reference_text_fixes_upstream_typos_and_hyphens() -> None:
+    assert (
+        normalize_reference_text("each Basic Attack reduces it bv 1 seconds, down to 3 seconds")
+        == "each Basic Attack reduces it by 1 second, down to 3 seconds"
+    )
+    assert normalize_reference_text("Rapid Boots- Conceal") == "Rapid Boots - Conceal"
+    assert (
+        normalize_reference_text("reduces it bv 2 seconds.")
+        == "reduces it by 2 seconds."
     )
 
 

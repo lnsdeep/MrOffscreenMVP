@@ -19,7 +19,7 @@ describe("Organic Search & Dual-Mount Routing Parity", () => {
   it("matches scoreLaneGroup() parity with loader.ts scoreTierGroup() within 0.01", () => {
     const heroes = heroesJson as unknown as HeroesBundle;
     const tierLists = tierListsJson as unknown as TierListsBundle;
-    const gloryRows = decodeTierSlice(tierLists, "glory:1");
+    const gloryRows = decodeTierSlice(tierLists, "glory:7");
     const goldRows = gloryRows.filter((r) => heroes[String(r.hero_id)]?.lanes.includes("gold"));
 
     const tsScored = scoreTierGroup(goldRows);

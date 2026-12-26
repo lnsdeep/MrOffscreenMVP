@@ -87,6 +87,24 @@ def extract_blessing_name(raw: Any) -> str:
     return text
 
 
+_TYPO_BV_RE = re.compile(r"\bbv (\d+) seconds?\b", re.IGNORECASE)
+_HYPHEN_SPACE_RE = re.compile(r"([A-Za-z])- ([A-Za-z])")
+
+
+def normalize_reference_text(raw: str) -> str:
+    """Fix minor upstream wording/punctuation defects in reference text."""
+    if not raw:
+        return ""
+    text = str(raw)
+    text = _TYPO_BV_RE.sub(
+        lambda m: f"by {m.group(1)} {'second' if m.group(1) == '1' else 'seconds'}",
+        text,
+    )
+    text = _HYPHEN_SPACE_RE.sub(r"\1 - \2", text)
+    lines = [re.sub(r"[ \t]{2,}", " ", line).strip() for line in text.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
+
+
 def clean_moonton_markup(raw: str) -> str:
     """Strip Moonton HTML/font/placeholder tags and normalize whitespace."""
     if not raw:
@@ -101,7 +119,7 @@ def clean_moonton_markup(raw: str) -> str:
         line = re.sub(r" +([.,;:!?])", r"\1", line)
         if line and not _EMPTY_PASSIVE_RE.match(line):
             cleaned_lines.append(line)
-    return "\n".join(cleaned_lines).strip()
+    return normalize_reference_text("\n".join(cleaned_lines).strip())
 
 
 def _normalize_name(name: str) -> str:
@@ -562,7 +580,7 @@ def build_reference_tables(
         eid = _safe_int(item.get("equipid"))
         if eid is None:
             continue
-        name = str(item.get("equipname") or "").strip()
+        name = normalize_reference_text(str(item.get("equipname") or ""))
         builds_into = [
             str(_safe_int(t))
             for t in str(item.get("targetequipid") or "").split(";")
@@ -693,6 +711,7 @@ def build_reference_tables(
     talent_rows = [
         {
             **t,
+            "description": normalize_reference_text(str(t.get("description") or "")),
             "data_source": "fandom_mlbb",
             "source_updated_at": f_em_ts,
             "is_stale_vs_patch": f_em_stale,

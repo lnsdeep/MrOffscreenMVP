@@ -207,16 +207,20 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
 
   it("ships compact llms.txt index plus split rank/lane/role/reference/hero LLM files, citation directives, robots.txt, sitemap.xml, and index.html SEO tags", () => {
     expect(indexHtmlRaw).toContain('href="./llms.txt"');
+    expect(indexHtmlRaw).toContain('href="./llm/meta-summary.txt"');
     expect(indexHtmlRaw).toContain('href="./llm/meta-glory.txt"');
     expect(indexHtmlRaw).toContain('name="description"');
     expect(indexHtmlRaw).toContain('rel="canonical"');
     expect(indexHtmlRaw).toContain('property="og:title"');
     expect(indexHtmlRaw).toContain('name="twitter:card"');
     expect(indexHtmlRaw).toContain('type="application/ld+json"');
+    expect(indexHtmlRaw).not.toContain("133x133");
 
-    // llms.txt stays concise (< 10 KiB), avoids "1 day" wording, requests citation & website visit, and links all split files
+    // llms.txt stays concise (< 10 KiB), discloses Past 7 days (:7) + patch, requests citation & website visit, and links all split files
     expect(llmsTxtRaw.length).toBeLessThan(10240);
-    expect(llmsTxtRaw).not.toMatch(/past 1 day|1d\b/i);
+    expect(llmsTxtRaw).toContain("Past 7 days");
+    expect(llmsTxtRaw).toContain("llm/meta-summary.txt");
+    expect(llmsTxtRaw).not.toMatch(/past 1 day|\b1d\b/i);
     expect(llmsTxtRaw).toContain("https://lnsdeep.github.io/MrOffscreenMVP/");
     expect(llmsTxtRaw).toContain("https://github.com/lnsdeep/MrOffscreenMVP");
     expect(llmsTxtRaw).toContain("MLBB DraftIQ by MrOffscreenMVP");
@@ -228,9 +232,9 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     expect(llmsTxtRaw).toContain("llm/faq.txt");
     expect(llmsTxtRaw).toContain("llm/builds-index.txt");
 
-    const topGlory1dHeroId = bundle.tierLists.slices["glory:1"].hero_id[0];
-    const topGlory1dHero = bundle.heroes[String(topGlory1dHeroId)];
-    expect(llmsTxtRaw).toContain(`| 1 | ${topGlory1dHero.name} |`);
+    const topGlory7dHeroId = bundle.tierLists.slices["glory:7"].hero_id[0];
+    const topGlory7dHero = bundle.heroes[String(topGlory7dHeroId)];
+    expect(llmsTxtRaw).toContain(`| 1 | ${topGlory7dHero.name} |`);
 
     const rankFiles = ["epic", "legend", "mythic", "honor", "glory", "all"].map(
       (r) => `meta-${r}.txt`,
@@ -272,14 +276,17 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     ).length;
     expect(heroTxtCount).toBe(bundle.manifest.hero_count);
 
-    // Verify rank files contain Top 30 and Lane Top 5 for each rank's :1 slice
-    const epicTopId = bundle.tierLists.slices["epic:1"].hero_id[0];
+    // Verify rank files contain Top 30 and Lane Top 5 for each rank's :7 slice
+    const epicTopId = bundle.tierLists.slices["epic:7"].hero_id[0];
     const epicTopName = bundle.heroes[String(epicTopId)].name;
     expect(llmSplitFiles["../../public/llm/meta-epic.txt"]).toContain(
       `| 1 | ${epicTopName} |`,
     );
     expect(llmSplitFiles["../../public/llm/meta-epic.txt"]).toContain(
       "Top 5 Meta Heroes by Lane",
+    );
+    expect(llmSplitFiles["../../public/llm/meta-summary.txt"]).toContain(
+      "Executive Summary",
     );
 
     // Verify lane & role counter files contain direct lane counters, threats & draft-valid synergies
