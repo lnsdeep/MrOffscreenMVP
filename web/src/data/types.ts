@@ -45,6 +45,36 @@ export interface ManifestModelStat {
   sign_accuracy: number;
 }
 
+export interface ManifestTrainingConfig {
+  matchup_ranks?: string[];
+  matchup_days?: number[];
+  subhero_ranks?: string[];
+  subhero_days?: number[];
+  min_appearance_rate?: number;
+  max_abs_lift?: number;
+  cv_folds?: number;
+  counter_params?: {
+    ridge_alpha: number;
+    als_rank: number;
+    als_reg: number;
+  };
+  synergy_params?: {
+    ridge_alpha: number;
+    als_rank: number;
+    als_reg: number;
+  };
+}
+
+export interface ManifestDataFreshness {
+  matchups_snapshot_date?: string;
+  rank_stats_snapshot_date?: string;
+  latest_patch_title?: string;
+  latest_patch_published_iso?: string;
+  matchups_hero_count?: number;
+  total_hero_count?: number;
+  is_stale_vs_patch?: boolean;
+}
+
 export interface ManifestData {
   generated_at_utc: string;
   last_updated_utc: string;
@@ -62,6 +92,8 @@ export interface ManifestData {
     total_directed_pairs?: number;
     counter_model?: ManifestModelStat;
     synergy_model?: ManifestModelStat;
+    training_config?: ManifestTrainingConfig;
+    data_freshness?: ManifestDataFreshness;
   };
   boot_gzip_bytes: number;
   files: Record<string, ManifestFileStat>;

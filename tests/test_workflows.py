@@ -85,7 +85,7 @@ def test_weekly_refresh_schedule_inputs_and_flags() -> None:
         assert inputs[key]["description"]
 
     assert inputs["matchup_ranks"]["default"] == "glory,honor,mythic"
-    assert inputs["matchup_days"]["default"] == "7,30"
+    assert inputs["matchup_days"]["default"] == "30"
 
     run_script = _all_step_runs(wf["jobs"]["refresh"])
     assert "mlbb-ds discover --force --require hero_rank --verify" in run_script
@@ -112,16 +112,16 @@ def test_weekly_reference_sync_has_include_builds_wiring() -> None:
 
 
 @pytest.mark.parametrize(
-    ("filename", "job_id"),
+    ("filename", "job_id", "runs_analyze"),
     [
-        ("weekly_refresh.yml", "refresh"),
-        ("weekly_reference_sync.yml", "reference-sync"),
-        ("sync_images.yml", "sync-images"),
-        ("seasonal_static_sync.yml", "seasonal-sync"),
+        ("weekly_refresh.yml", "refresh", True),
+        ("weekly_reference_sync.yml", "reference-sync", False),
+        ("sync_images.yml", "sync-images", False),
+        ("seasonal_static_sync.yml", "seasonal-sync", True),
     ],
 )
 def test_data_workflows_concurrency_pipeline_and_workflow_call_outputs(
-    filename: str, job_id: str
+    filename: str, job_id: str, runs_analyze: bool
 ) -> None:
     wf = _load_workflow(filename)
 
@@ -137,7 +137,12 @@ def test_data_workflows_concurrency_pipeline_and_workflow_call_outputs(
     job = wf["jobs"][job_id]
     run_script = _all_step_runs(job)
     assert "mlbb-ds build" in run_script
-    assert "mlbb-ds analyze" in run_script
+    if runs_analyze:
+        assert "mlbb-ds analyze" in run_script
+        assert "--matchup-days" in run_script
+        assert "--cv-folds" in run_script
+    else:
+        assert "mlbb-ds analyze" not in run_script
     assert "mlbb-ds export-web" in run_script
 
     assert job.get("outputs", {}).get("data_changed") == "${{ steps.commit.outputs.changed }}"
@@ -206,9 +211,13 @@ def test_seasonal_static_sync_guards_empty_matchup_inputs() -> None:
     assert "${{ inputs.matchup_ranks }}" in run_script
     assert "${{ inputs.matchup_days }}" in run_script
     assert ":-glory,honor,mythic}" in run_script
-    assert ":-7,30}" in run_script
+    assert ":-30}" in run_script
     assert '--ranks "${{ inputs.matchup_ranks }}"' not in run_script
     assert '--days "${{ inputs.matchup_days }}"' not in run_script
+
+    analyze_steps = [s for s in steps if "mlbb-ds analyze" in str(s.get("run", ""))]
+    assert len(analyze_steps) == 1
+    assert analyze_steps[0].get("if") == "${{ inputs.sync_matchups == true }}"
 
 
 def test_deploy_pages_workflow_triggers_permissions_and_steps() -> None:

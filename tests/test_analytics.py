@@ -359,7 +359,16 @@ def test_matchup_model_cv_no_leakage_outlier_clipping_and_zero_synergy(
     )
 
     DatasetBuilder(paths).build()
-    m_report = build_matchup_matrices(paths)
+    test_cfg = matchup_model.MatchupTrainingConfig(
+        matchup_ranks=("glory",),
+        matchup_days=(1,),
+        subhero_ranks=("glory", "epic"),
+        subhero_days=(1, 30),
+        min_appearance_rate=0.0,
+        max_abs_lift=MAX_MATCHUP_LIFT,
+        cv_folds=5,
+    )
+    m_report = build_matchup_matrices(paths, config=test_cfg)
 
     c_mat = pd.read_parquet(paths.analytics_dir / "counter_matrix_base.parquet")
     s_mat = pd.read_parquet(paths.analytics_dir / "synergy_matrix_base.parquet")
@@ -372,14 +381,16 @@ def test_matchup_model_cv_no_leakage_outlier_clipping_and_zero_synergy(
     assert float(s_mat["observed_lift"].dropna().abs().max()) <= MAX_MATCHUP_LIFT + 1e-9
 
     c_1_7 = c_mat[(c_mat["hero_id"] == 1) & (c_mat["opponent_id"] == 7)].iloc[0]
-    # Noisy rank_glory_1d sub_hero outlier (+0.59964) is excluded rather than clipped to +0.15.
+    # Extreme counter outlier (+0.59964) is rejected rather than clipped to +0.15.
     assert c_1_7["source"] == "model_predicted"
     assert pd.isna(c_1_7["observed_lift"])
     assert abs(float(c_1_7["counter_score"])) < MAX_MATCHUP_LIFT
 
     s_1_6 = s_mat[(s_mat["hero_id"] == 1) & (s_mat["ally_id"] == 6)].iloc[0]
-    assert float(s_1_6["observed_lift"]) == -MAX_MATCHUP_LIFT
-    assert float(s_1_6["synergy_score"]) == -MAX_MATCHUP_LIFT
+    # Extreme synergy outlier (-0.222166) is also rejected rather than clipped to -0.15.
+    assert s_1_6["source"] == "model_predicted"
+    assert pd.isna(s_1_6["observed_lift"])
+    assert abs(float(s_1_6["synergy_score"])) < MAX_MATCHUP_LIFT
 
     # Exact 0.0 synergy must stay observed=0.0 (not overwritten by 0.04 or model_predicted).
     for ally_id in (5, 7):
@@ -388,10 +399,13 @@ def test_matchup_model_cv_no_leakage_outlier_clipping_and_zero_synergy(
         assert float(row["observed_lift"]) == 0.0
         assert float(row["synergy_score"]) == 0.0
 
-    # model_metrics.json observed_edges reflects raw edge counts, not augmented pairs.
+    # model_metrics.json records raw edge counts, training_config, and data_freshness.
     metrics_json = json.loads((paths.analytics_dir / "model_metrics.json").read_text("utf-8"))
     assert metrics_json["counter_model"]["observed_edges"] == float(m_report.counter_observed_edges)
     assert metrics_json["synergy_model"]["observed_edges"] == float(m_report.synergy_observed_edges)
+    assert metrics_json["training_config"]["cv_folds"] == 5
+    assert metrics_json["data_freshness"]["matchups_snapshot_date"] == "2026-11-28"
+    assert metrics_json["data_freshness"]["rank_stats_snapshot_date"] == "2026-11-28"
 
 
 def test_draft_engine_composition_rules_and_flex_lanes(tmp_path) -> None:

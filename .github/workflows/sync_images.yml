@@ -39,16 +39,22 @@ jobs:
       - name: Discover endpoints
         run: mlbb-ds discover --force --require hero_list
       - name: Diff-only image sync (downloads only new or URL-changed assets)
+        id: img-sync
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then
             mlbb-ds sync-images --force
           else
             mlbb-ds sync-images
           fi
-      - name: Rebuild processed datasets, analytics, and web bundle
+          if git status --porcelain -- assets/heroes/ data/raw/static/image_manifest.json data/raw/static/heroes_catalog.json | grep -q .; then
+            echo "assets_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "assets_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild processed datasets and web bundle (only if assets changed; skip model retrain)
+        if: ${{ inputs.force == true || steps.img-sync.outputs.assets_changed == 'true' }}
         run: |
           mlbb-ds build
-          mlbb-ds analyze --no-export-web
           mlbb-ds export-web
       - name: Commit new or updated hero images & web bundle
         id: commit

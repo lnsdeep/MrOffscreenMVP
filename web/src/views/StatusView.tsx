@@ -12,8 +12,10 @@ import { getFreshnessSummary } from "../components/ContextBar";
 import { GITHUB_REPO_URL, GitHubIcon } from "../components/GitHubIcon";
 import type {
   BootBundle,
+  ManifestDataFreshness,
   ManifestFileStat,
   ManifestModelStat,
+  ManifestTrainingConfig,
 } from "../data/types";
 
 interface StatusViewProps {
@@ -49,6 +51,91 @@ function getFreshnessStatusLabel(ageDays: number, shortText: string): string {
     return "Aging";
   }
   return "Healthy";
+}
+
+function daysAgoFromDate(dateStr?: string): number | null {
+  if (!dateStr) return null;
+  const parsed = Date.parse(dateStr.length === 10 ? `${dateStr}T00:00:00Z` : dateStr);
+  if (Number.isNaN(parsed)) return null;
+  return Math.max(0, Math.floor((Date.now() - parsed) / 86400000));
+}
+
+function getModelRefreshStatus(
+  freshness: ManifestDataFreshness | undefined,
+  heroCount: number,
+  trainedAtUtc?: string,
+): {
+  label: string;
+  badgeClass: string;
+  reason: string;
+} {
+  const matchupAge = daysAgoFromDate(
+    freshness?.matchups_snapshot_date || trainedAtUtc,
+  );
+  const patchAge = daysAgoFromDate(freshness?.latest_patch_published_iso);
+  const covered = freshness?.matchups_hero_count ?? heroCount;
+  const total = freshness?.total_hero_count ?? heroCount;
+
+  if (covered < total) {
+    return {
+      label: "Refresh Recommended",
+      badgeClass:
+        "border-[#FBBF24]/40 bg-[#78350F]/30 text-[#FEF3C7]",
+      reason: `Deep matchups cover ${covered}/${total} heroes. Run seasonal_static_sync.yml (sync_matchups=true) once the new hero settles in ranked play.`,
+    };
+  }
+  if (freshness?.is_stale_vs_patch) {
+    return {
+      label: "Refresh Recommended",
+      badgeClass:
+        "border-[#FBBF24]/40 bg-[#78350F]/30 text-[#FEF3C7]",
+      reason: `Matchup snapshot predates ${freshness.latest_patch_title || "the latest patch"}. Wait 7–14 days post-patch for 30d data to settle, then run seasonal_static_sync.yml.`,
+    };
+  }
+  if (matchupAge !== null && matchupAge >= 30) {
+    return {
+      label: "Refresh Recommended",
+      badgeClass:
+        "border-[#FBBF24]/40 bg-[#78350F]/30 text-[#FEF3C7]",
+      reason: `Deep matchup snapshot is ${matchupAge} days old (≥ 30d cycle). Run seasonal_static_sync.yml (30d Mythic+ window) to capture current meta shifts.`,
+    };
+  }
+  if (patchAge !== null && patchAge < 14 && freshness?.latest_patch_title) {
+    return {
+      label: "Post-Patch Settling",
+      badgeClass:
+        "border-[#38BDF8]/40 bg-[#0C4A6E]/30 text-[#E0F2FE]",
+      reason: `${freshness.latest_patch_title} dropped ${patchAge}d ago, so 30d matchups still mix pre- and post-patch games. Refresh again once the patch matures (14–30d post-patch).`,
+    };
+  }
+  return {
+    label: "Fresh",
+    badgeClass: "border-[#34D399]/40 bg-[#064E3B]/30 text-[#A7F3D0]",
+    reason:
+      "Deep matchups are up to date (< 30d old) and post-date the latest official patch. Next recommended refresh: monthly or 14 days after the next balance patch.",
+  };
+}
+
+function formatTrainingSummary(cfg: ManifestTrainingConfig | undefined): string {
+  if (!cfg) {
+    return "Kit-Ridge + ALS latent factor model";
+  }
+  const days = cfg.matchup_days?.length
+    ? `${cfg.matchup_days.join("/")}d`
+    : "30d";
+  const ranks = cfg.matchup_ranks?.length
+    ? cfg.matchup_ranks.join("/")
+    : "mythic/honor/glory";
+  const minApp =
+    typeof cfg.min_appearance_rate === "number"
+      ? `${(cfg.min_appearance_rate * 100).toFixed(1)}% min pick`
+      : "min pick filter";
+  const folds = cfg.cv_folds ? `${cfg.cv_folds}-fold CV` : "grouped CV";
+  const cap =
+    typeof cfg.max_abs_lift === "number"
+      ? `reject >±${Math.round(cfg.max_abs_lift * 100)}%`
+      : "outlier filter";
+  return `${days} ${ranks} · ${minApp} · ${cap} · ${folds}`;
 }
 
 function MetricDefinitionPopover({
@@ -166,6 +253,23 @@ export function StatusView({ bundle }: StatusViewProps) {
 
   const counterModel = manifest.model_metrics.counter_model;
   const synergyModel = manifest.model_metrics.synergy_model;
+  const modelFreshness = manifest.model_metrics.data_freshness;
+  const trainingCfg = manifest.model_metrics.training_config;
+  const matchupAgeDays = daysAgoFromDate(modelFreshness?.matchups_snapshot_date);
+  const rankStatsAgeDays = daysAgoFromDate(
+    modelFreshness?.rank_stats_snapshot_date,
+  );
+  const modelTrainedAt =
+    manifest.model_metrics.generated_at_utc || manifest.generated_at_utc;
+  const modelTrainedAgeDays = daysAgoFromDate(modelTrainedAt);
+  const patchAgeDays = daysAgoFromDate(
+    modelFreshness?.latest_patch_published_iso,
+  );
+  const refreshStatus = getModelRefreshStatus(
+    modelFreshness,
+    manifest.hero_count,
+    modelTrainedAt,
+  );
 
   const fileOrder = [
     "heroes",
@@ -305,9 +409,57 @@ export function StatusView({ bundle }: StatusViewProps) {
           <div className="flex items-center gap-2">
             <Database className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
             <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
-              Model Calibration (Held-Out Raw Edge Cross-Validation)
+              Model Calibration ({trainingCfg?.cv_folds ? `${trainingCfg.cv_folds}-Fold ` : ""}Held-Out Raw Edge CV)
             </h2>
           </div>
+          <span
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${refreshStatus.badgeClass}`}
+          >
+            Model: {refreshStatus.label}
+          </span>
+        </div>
+
+        <div
+          aria-label="Model Age and Refresh Guidance"
+          className="space-y-2 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-3 text-xs"
+        >
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+              <div className="text-[11px] text-[#94A3B8]">Model Trained</div>
+              <div className="font-mono-nums text-xs font-bold text-[#F8FAFC]">
+                {modelTrainedAt ? modelTrainedAt.slice(0, 10) : "Unknown"}
+                {modelTrainedAgeDays !== null ? ` (${modelTrainedAgeDays}d ago)` : ""}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+              <div className="text-[11px] text-[#94A3B8]">Deep Matchups Data</div>
+              <div className="font-mono-nums text-xs font-bold text-[#F8FAFC]">
+                {modelFreshness?.matchups_snapshot_date || "Unknown"}
+                {matchupAgeDays !== null ? ` (${matchupAgeDays}d old)` : ""}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+              <div className="text-[11px] text-[#94A3B8]">Rank Stats Data</div>
+              <div className="font-mono-nums text-xs font-bold text-[#F8FAFC]">
+                {modelFreshness?.rank_stats_snapshot_date || "Unknown"}
+                {rankStatsAgeDays !== null ? ` (${rankStatsAgeDays}d old)` : ""}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#2A3650] bg-[#131A2A] p-2">
+              <div className="text-[11px] text-[#94A3B8]">Latest Patch</div>
+              <div className="font-mono-nums text-xs font-bold text-[#F8FAFC]">
+                {modelFreshness?.latest_patch_title
+                  ? modelFreshness.latest_patch_title.replace(/\s*PATCH NOTES\s*/i, "")
+                  : "Unknown"}
+                {patchAgeDays !== null ? ` (${patchAgeDays}d ago)` : ""}
+              </div>
+            </div>
+          </div>
+          <div className="text-[11px] text-[#94A3B8]">
+            <strong className="text-[#CBD5E1]">Training Window:</strong>{" "}
+            {formatTrainingSummary(trainingCfg)}
+          </div>
+          <p className="leading-relaxed text-[#CBD5E1]">{refreshStatus.reason}</p>
         </div>
 
         <div className="space-y-2.5">
@@ -363,7 +515,7 @@ export function StatusView({ bundle }: StatusViewProps) {
         <ul className="space-y-1.5 text-xs text-[#CBD5E1]">
           <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
             <span className="font-semibold text-[#F8FAFC]">
-              Weekly Auto Refresh (Ranks + Model + Web Export)
+              Weekly Rank Stats &amp; Tier List (+ Model Refit)
             </span>
             <span className="font-mono-nums text-[#38BDF8]">
               Sundays 01:30 UTC
@@ -371,7 +523,7 @@ export function StatusView({ bundle }: StatusViewProps) {
           </li>
           <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
             <span className="font-semibold text-[#F8FAFC]">
-              Diff-Only Hero Images
+              Diff-Only Hero Images (Web Export Only)
             </span>
             <span className="font-mono-nums text-[#38BDF8]">
               Sundays 03:00 UTC
@@ -379,7 +531,15 @@ export function StatusView({ bundle }: StatusViewProps) {
           </li>
           <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
             <span className="font-semibold text-[#F8FAFC]">
-              Seasonal Static, Combos &amp; Deep Matchups
+              Reference Items, Builds &amp; Patches (No Model Retrain)
+            </span>
+            <span className="font-mono-nums text-[#38BDF8]">
+              Wednesdays 02:00 UTC
+            </span>
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2A3650] bg-[#0B0F19] px-3 py-2">
+            <span className="font-semibold text-[#F8FAFC]">
+              Seasonal Static, Combos &amp; 30d Deep Matchups
             </span>
             <span className="font-mono-nums text-[#FBBF24]">
               Manual patch trigger

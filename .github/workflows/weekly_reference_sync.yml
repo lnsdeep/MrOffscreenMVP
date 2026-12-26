@@ -85,10 +85,9 @@ jobs:
             ARGS+=(--force)
           fi
           mlbb-ds sync-reference "${ARGS[@]}"
-      - name: Rebuild normalized datasets, recompute analytics, and export web bundle
+      - name: Rebuild normalized datasets and export web bundle (skip model retrain)
         run: |
           mlbb-ds build
-          mlbb-ds analyze --no-export-web
           mlbb-ds export-web
       - name: Write freshness & gap summary
         if: always()

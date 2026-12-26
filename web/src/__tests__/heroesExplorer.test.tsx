@@ -210,8 +210,13 @@ describe("Batch 5 Tab 3 #/heroes Hero & Matchup Explorer", () => {
     expect(within(dialog).getByText("Moon Blessing")).toBeInTheDocument();
     expect(within(dialog).getByText("Official Hero Relations")).toBeInTheDocument();
 
-    // Miya has combos: [] in real data -> Skill Combos section MUST be omitted
-    expect(within(dialog).queryByText("Skill Combos")).not.toBeInTheDocument();
+    // Skill Combos section visibility must match live hero_details data (empty -> hidden, populated -> shown)
+    const miyaCombos = realDetails["1"]?.combos ?? [];
+    if (miyaCombos.length > 0) {
+      expect(within(dialog).getByText("Skill Combos")).toBeInTheDocument();
+    } else {
+      expect(within(dialog).queryByText("Skill Combos")).not.toBeInTheDocument();
+    }
 
     // Clicking a target hero in Matchups or Relations navigates to that hero without re-fetching
     const countersTab = within(dialog).getByRole("tab", { name: "Counters" });

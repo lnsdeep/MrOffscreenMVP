@@ -140,7 +140,15 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     });
     expect(within(cadenceSection).getByText("Sundays 01:30 UTC")).toBeInTheDocument();
     expect(within(cadenceSection).getByText("Sundays 03:00 UTC")).toBeInTheDocument();
+    expect(within(cadenceSection).getByText("Wednesdays 02:00 UTC")).toBeInTheDocument();
     expect(within(cadenceSection).getByText("Manual patch trigger")).toBeInTheDocument();
+
+    const modelAgeRegion = screen.getByLabelText("Model Age and Refresh Guidance");
+    expect(within(modelAgeRegion).getByText(/Model Trained/i)).toBeInTheDocument();
+    expect(within(modelAgeRegion).getByText(/Deep Matchups Data/i)).toBeInTheDocument();
+    expect(within(modelAgeRegion).getByText(/Rank Stats Data/i)).toBeInTheDocument();
+    expect(within(modelAgeRegion).getByText(/Latest Patch/i)).toBeInTheDocument();
+    expect(within(modelAgeRegion).getByText(/Training Window:/i)).toBeInTheDocument();
 
     const link = within(cadenceSection).getByRole("link", {
       name: /Open GitHub Actions Manual Refresh/i,

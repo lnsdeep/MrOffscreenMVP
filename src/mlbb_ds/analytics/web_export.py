@@ -14,7 +14,10 @@ from typing import Any
 
 import pandas as pd
 
-from mlbb_ds.analytics.matchup_model import MAX_MATCHUP_LIFT
+from mlbb_ds.analytics.matchup_model import (
+    DEFAULT_MIN_APPEARANCE_RATE,
+    MAX_MATCHUP_LIFT,
+)
 from mlbb_ds.config import MLBBCORE_SITE_URL, MLBBHUB_SITE_URL, ProjectPaths
 from mlbb_ds.dataset.reference_builder import extract_blessing_name
 
@@ -316,6 +319,13 @@ def _build_matrices_payload(
                     continue
                 rel = _clean_str(getattr(row, "relation_type", ""))
                 val = float(lift)
+                # Mirror matchup_model filtering: drop >±15% anomalies and tiny-sample pairs.
+                if abs(val) > MAX_MATCHUP_LIFT:
+                    continue
+                app_raw = getattr(row, "appearance_rate", None)
+                if app_raw is not None and not pd.isna(app_raw):
+                    if float(app_raw) < DEFAULT_MIN_APPEARANCE_RATE:
+                        continue
                 if "synergy" in rel:
                     s_map[(ia, ib)] = val
                     s_map.setdefault((ib, ia), val)
@@ -1159,6 +1169,8 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
                 "total_directed_pairs",
                 "counter_model",
                 "synergy_model",
+                "training_config",
+                "data_freshness",
             )
         },
         "boot_gzip_bytes": data_boot_gz,

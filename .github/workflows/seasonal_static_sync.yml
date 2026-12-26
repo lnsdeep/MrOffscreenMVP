@@ -24,9 +24,9 @@ on:
         default: "glory,honor,mythic"
         type: string
       matchup_days:
-        description: "Comma-separated day windows for deep matchups"
+        description: "Comma-separated day windows for deep matchups (default: 30 to avoid tiny-sample 7d spikes)"
         required: false
-        default: "7,30"
+        default: "30"
         type: string
 
 concurrency:
@@ -69,13 +69,27 @@ jobs:
           RANKS="${{ inputs.matchup_ranks }}"
           DAYS="${{ inputs.matchup_days }}"
           RANKS="${RANKS:-glory,honor,mythic}"
-          DAYS="${DAYS:-7,30}"
+          DAYS="${DAYS:-30}"
           mlbb-ds sync-matchups --ranks "${RANKS}" --days "${DAYS}" --types counter,synergy
-      - name: Rebuild normalized datasets, retrain analytics, and export web bundle
+      - name: Rebuild normalized datasets
+        run: mlbb-ds build
+      - name: Retrain matchup model (only when matchups were synced)
+        if: ${{ inputs.sync_matchups == true }}
         run: |
-          mlbb-ds build
-          mlbb-ds analyze --no-export-web
-          mlbb-ds export-web
+          RANKS="${{ inputs.matchup_ranks }}"
+          DAYS="${{ inputs.matchup_days }}"
+          RANKS="${RANKS:-mythic,honor,glory}"
+          DAYS="${DAYS:-30}"
+          mlbb-ds analyze --no-export-web \
+            --matchup-ranks "${RANKS}" \
+            --matchup-days "${DAYS}" \
+            --subhero-ranks "all,epic,legend,mythic" \
+            --subhero-days "15,30" \
+            --min-appearance 0.002 \
+            --max-abs-lift 0.15 \
+            --cv-folds 5
+      - name: Export compact web bundle
+        run: mlbb-ds export-web
       - name: Commit updated static/matchup datasets, analytics & web bundle
         id: commit
         run: |

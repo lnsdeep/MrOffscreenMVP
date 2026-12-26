@@ -12,7 +12,17 @@ from rich.console import Console
 from rich.table import Table
 
 from mlbb_ds.analytics.draft_engine import DraftEngine
-from mlbb_ds.analytics.matchup_model import build_matchup_matrices
+from mlbb_ds.analytics.matchup_model import (
+    DEFAULT_CV_FOLDS,
+    DEFAULT_MATCHUP_DAYS,
+    DEFAULT_MATCHUP_RANKS,
+    DEFAULT_MIN_APPEARANCE_RATE,
+    DEFAULT_SUBHERO_DAYS,
+    DEFAULT_SUBHERO_RANKS,
+    MAX_MATCHUP_LIFT,
+    MatchupTrainingConfig,
+    build_matchup_matrices,
+)
 from mlbb_ds.analytics.tier_list import build_tier_lists
 from mlbb_ds.analytics.web_export import WebExportReport, export_web_bundle
 from mlbb_ds.config import PacingConfig, ProjectPaths
@@ -563,12 +573,70 @@ def analyze(
             help="Export compact browser JSON bundle to data/web/ after analytics.",
         ),
     ] = True,
+    matchup_ranks: Annotated[
+        str,
+        typer.Option(
+            "--matchup-ranks",
+            help="Comma-separated rank tiers from hero_matchups to train on.",
+        ),
+    ] = ",".join(DEFAULT_MATCHUP_RANKS),
+    matchup_days: Annotated[
+        str,
+        typer.Option(
+            "--matchup-days",
+            help="Comma-separated day windows from hero_matchups to train on.",
+        ),
+    ] = ",".join(str(d) for d in DEFAULT_MATCHUP_DAYS),
+    subhero_ranks: Annotated[
+        str,
+        typer.Option(
+            "--subhero-ranks",
+            help="Comma-separated rank tiers from hero_rank_subheroes for counter supplement.",
+        ),
+    ] = ",".join(DEFAULT_SUBHERO_RANKS),
+    subhero_days: Annotated[
+        str,
+        typer.Option(
+            "--subhero-days",
+            help="Comma-separated day windows from hero_rank_subheroes for counter supplement.",
+        ),
+    ] = ",".join(str(d) for d in DEFAULT_SUBHERO_DAYS),
+    min_appearance: Annotated[
+        float,
+        typer.Option(
+            "--min-appearance",
+            help="Minimum hero_matchups appearance_rate to include (drops tiny-sample pairs).",
+        ),
+    ] = DEFAULT_MIN_APPEARANCE_RATE,
+    max_abs_lift: Annotated[
+        float,
+        typer.Option(
+            "--max-abs-lift",
+            help="Reject raw |increase_win_rate| anomalies above this threshold (never clip).",
+        ),
+    ] = MAX_MATCHUP_LIFT,
+    cv_folds: Annotated[
+        int,
+        typer.Option(
+            "--cv-folds",
+            help="Number of unordered-pair-grouped cross-validation folds (default: 5).",
+        ),
+    ] = DEFAULT_CV_FOLDS,
     root: RootOpt = None,
 ) -> None:
-    """Run Phase 2 Data Science pipeline: Tier Lists + 133x133 Counter/Synergy Matrices."""
+    """Run Phase 2 Data Science pipeline: Tier Lists + Counter/Synergy Matrices."""
     paths = _resolve_paths(root)
     tier_report = build_tier_lists(paths)
-    matchup_report = build_matchup_matrices(paths)
+    training_cfg = MatchupTrainingConfig(
+        matchup_ranks=tuple(_parse_csv_list(matchup_ranks)),
+        matchup_days=tuple(_parse_days_list(matchup_days)),
+        subhero_ranks=tuple(_parse_csv_list(subhero_ranks)),
+        subhero_days=tuple(_parse_days_list(subhero_days)),
+        min_appearance_rate=min_appearance,
+        max_abs_lift=max_abs_lift,
+        cv_folds=cv_folds,
+    )
+    matchup_report = build_matchup_matrices(paths, config=training_cfg)
 
     table = Table(title="Phase 2 Analytics Outputs (data/analytics/)")
     table.add_column("Artifact", style="cyan")

@@ -10,7 +10,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from mlbb_ds.analytics.matchup_model import MAX_MATCHUP_LIFT
+from mlbb_ds.analytics.matchup_model import DEFAULT_MIN_APPEARANCE_RATE, MAX_MATCHUP_LIFT
 from mlbb_ds.config import LANE_ALIASES, ProjectPaths
 
 # Calibrated matchup weighting (strictly mirrored in web/src/engine/draftEngine.ts):
@@ -168,8 +168,15 @@ class DraftEngine:
             ]
             for row in sub_m.itertuples(index=False):
                 if pd.notna(row.increase_win_rate):
+                    val = float(row.increase_win_rate)
+                    if abs(val) > MAX_MATCHUP_LIFT:
+                        continue
+                    app_raw = getattr(row, "appearance_rate", None)
+                    if app_raw is not None and pd.notna(app_raw):
+                        if float(app_raw) < DEFAULT_MIN_APPEARANCE_RATE:
+                            continue
                     pair = (int(row.hero_id), int(row.target_hero_id))
-                    merged[pair] = float(row.increase_win_rate)
+                    merged[pair] = val
                     observed.add(pair)
 
         result = (merged, observed)
@@ -186,6 +193,7 @@ class DraftEngine:
 
         merged = dict(self._base_synergy_map)
         if not self._matchups.empty:
+            direct_pairs: set[tuple[int, int]] = set()
             sub_m = self._matchups[
                 (self._matchups["rank_tier"] == rank_tier)
                 & (self._matchups["days_window"] == days_window)
@@ -194,8 +202,17 @@ class DraftEngine:
             for row in sub_m.itertuples(index=False):
                 if pd.notna(row.increase_win_rate):
                     val = float(row.increase_win_rate)
-                    merged[(int(row.hero_id), int(row.target_hero_id))] = val
-                    merged.setdefault((int(row.target_hero_id), int(row.hero_id)), val)
+                    if abs(val) > MAX_MATCHUP_LIFT:
+                        continue
+                    app_raw = getattr(row, "appearance_rate", None)
+                    if app_raw is not None and pd.notna(app_raw):
+                        if float(app_raw) < DEFAULT_MIN_APPEARANCE_RATE:
+                            continue
+                    ia_id, ib_id = int(row.hero_id), int(row.target_hero_id)
+                    merged[(ia_id, ib_id)] = val
+                    direct_pairs.add((ia_id, ib_id))
+                    if (ib_id, ia_id) not in direct_pairs:
+                        merged[(ib_id, ia_id)] = val
 
         self._slice_synergy_cache[key] = merged
         return merged

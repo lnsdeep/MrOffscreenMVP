@@ -95,7 +95,7 @@ python -m venv .venv
 .\.venv\Scripts\mlbb-ds.exe discover --force --verify
 .\.venv\Scripts\mlbb-ds.exe sync-reference --third-party --builds --full-builds --icons
 
-# Rebuild clean tables, analytics, and < 200 KiB web bundles
+# Rebuild clean tables, analytics (5-fold CV, 30d Mythic+ matchups), and < 200 KiB web bundles
 .\.venv\Scripts\mlbb-ds.exe build
 .\.venv\Scripts\mlbb-ds.exe analyze --export-web
 
@@ -103,6 +103,8 @@ python -m venv .venv
 .\.venv\Scripts\ruff.exe check src tests
 .\.venv\Scripts\pytest.exe -v
 ```
+
+*(Note: `mlbb-ds analyze` accepts `--matchup-ranks`, `--matchup-days`, `--subhero-ranks`, `--subhero-days`, `--min-appearance`, `--max-abs-lift`, and `--cv-folds` — defaulting to `30d` Mythic/Honor/Glory matchups with `>= 0.2%` pick rate, `>±15%` anomaly rejection, and 5-fold grouped CV. GitHub Actions only retrains the model when rank stats or matchups change — never on reference-only or image-only syncs!)*
 
 *(Just tweaking the UI? Skip Step 2 completely — all fresh `data/web/*.min.json` bundles and icons are already committed in the repo!)*
 

@@ -37,9 +37,9 @@ on:
         default: "glory,honor,mythic"
         type: string
       matchup_days:
-        description: "Comma-separated day windows for deep matchups (when sync_matchups=true)"
+        description: "Comma-separated day windows for deep matchups (when sync_matchups=true; default: 30)"
         required: false
-        default: "7,30"
+        default: "30"
         type: string
       sync_images:
         description: "Also run diff-only hero image sync into assets/heroes/"
@@ -119,7 +119,7 @@ jobs:
         run: |
           RANKS="${{ inputs.matchup_ranks }}"
           DAYS="${{ inputs.matchup_days }}"
-          ARGS=(--ranks "${RANKS:-glory,honor,mythic}" --days "${DAYS:-7,30}" --types counter,synergy)
+          ARGS=(--ranks "${RANKS:-glory,honor,mythic}" --days "${DAYS:-30}" --types counter,synergy)
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
             ARGS+=(--force)
           fi
@@ -127,7 +127,14 @@ jobs:
       - name: Build normalized datasets, recompute analytics, and export web bundle
         run: |
           mlbb-ds build
-          mlbb-ds analyze --no-export-web
+          mlbb-ds analyze --no-export-web \
+            --matchup-ranks "mythic,honor,glory" \
+            --matchup-days "30" \
+            --subhero-ranks "all,epic,legend,mythic" \
+            --subhero-days "15,30" \
+            --min-appearance 0.002 \
+            --max-abs-lift 0.15 \
+            --cv-folds 5
           mlbb-ds export-web
       - name: Commit updated data & assets
         id: commit

@@ -15,17 +15,73 @@ from mlbb_ds.analytics.tier_list import _save_table
 from mlbb_ds.config import ProjectPaths
 
 MAX_MATCHUP_LIFT = 0.15
+DEFAULT_MATCHUP_RANKS: tuple[str, ...] = ("mythic", "honor", "glory")
+DEFAULT_MATCHUP_DAYS: tuple[int, ...] = (30,)
+DEFAULT_SUBHERO_RANKS: tuple[str, ...] = ("all", "epic", "legend", "mythic")
+DEFAULT_SUBHERO_DAYS: tuple[int, ...] = (15, 30)
+DEFAULT_MIN_APPEARANCE_RATE = 0.002
+DEFAULT_CV_FOLDS = 5
+
+COUNTER_RIDGE_ALPHA = 2000.0
+COUNTER_ALS_RANK = 4
+COUNTER_ALS_REG = 10.0
+
+SYNERGY_RIDGE_ALPHA = 25.0
+SYNERGY_ALS_RANK = 8
+SYNERGY_ALS_REG = 2.5
+
+
+@dataclass(slots=True)
+class MatchupTrainingConfig:
+    """Explicit training data selection, outlier filtering, and regularization settings."""
+
+    matchup_ranks: tuple[str, ...] = DEFAULT_MATCHUP_RANKS
+    matchup_days: tuple[int, ...] = DEFAULT_MATCHUP_DAYS
+    subhero_ranks: tuple[str, ...] = DEFAULT_SUBHERO_RANKS
+    subhero_days: tuple[int, ...] = DEFAULT_SUBHERO_DAYS
+    min_appearance_rate: float = DEFAULT_MIN_APPEARANCE_RATE
+    max_abs_lift: float = MAX_MATCHUP_LIFT
+    cv_folds: int = DEFAULT_CV_FOLDS
+    counter_ridge_alpha: float = COUNTER_RIDGE_ALPHA
+    counter_als_rank: int = COUNTER_ALS_RANK
+    counter_als_reg: float = COUNTER_ALS_REG
+    synergy_ridge_alpha: float = SYNERGY_RIDGE_ALPHA
+    synergy_als_rank: int = SYNERGY_ALS_RANK
+    synergy_als_reg: float = SYNERGY_ALS_REG
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "matchup_ranks": list(self.matchup_ranks),
+            "matchup_days": [int(d) for d in self.matchup_days],
+            "subhero_ranks": list(self.subhero_ranks),
+            "subhero_days": [int(d) for d in self.subhero_days],
+            "min_appearance_rate": self.min_appearance_rate,
+            "max_abs_lift": self.max_abs_lift,
+            "cv_folds": int(self.cv_folds),
+            "counter_params": {
+                "ridge_alpha": self.counter_ridge_alpha,
+                "als_rank": int(self.counter_als_rank),
+                "als_reg": self.counter_als_reg,
+            },
+            "synergy_params": {
+                "ridge_alpha": self.synergy_ridge_alpha,
+                "als_rank": int(self.synergy_als_rank),
+                "als_reg": self.synergy_als_reg,
+            },
+        }
 
 
 @dataclass(slots=True)
 class MatchupModelReport:
-    """Training diagnostics and output file paths for 133x133 matchup models."""
+    """Training diagnostics and output file paths for hero matchup models."""
 
     hero_count: int = 0
     counter_observed_edges: int = 0
     synergy_observed_edges: int = 0
     counter_metrics: dict[str, float] = field(default_factory=dict)
     synergy_metrics: dict[str, float] = field(default_factory=dict)
+    training_config: dict[str, Any] = field(default_factory=dict)
+    data_freshness: dict[str, Any] = field(default_factory=dict)
     output_files: list[Path] = field(default_factory=list)
 
 
@@ -135,6 +191,33 @@ def _split_observed_edges(
     return train_obs, val_obs
 
 
+def _kfold_observed_edges(
+    obs: dict[tuple[int, int], float],
+    folds: int = DEFAULT_CV_FOLDS,
+    seed: int = 123,
+) -> list[tuple[dict[tuple[int, int], float], dict[tuple[int, int], float]]]:
+    """Build K unordered-pair-grouped CV splits to prevent mirrored-pair leakage."""
+    unique_unordered = sorted({(min(a, b), max(a, b)) for a, b in obs})
+    if folds < 2 or len(unique_unordered) < folds:
+        tr, va = _split_observed_edges(obs, val_fraction=0.15, seed=seed)
+        return [(tr, va)] if (tr and va) else []
+    rng_split = np.random.default_rng(seed)
+    perm = rng_split.permutation(len(unique_unordered))
+    fold_indices = np.array_split(perm, folds)
+    splits: list[tuple[dict[tuple[int, int], float], dict[tuple[int, int], float]]] = []
+    for idx_arr in fold_indices:
+        val_set = {unique_unordered[i] for i in idx_arr.tolist()}
+        train_obs = {
+            k: v for k, v in obs.items() if (min(k[0], k[1]), max(k[0], k[1])) not in val_set
+        }
+        val_obs = {
+            k: v for k, v in obs.items() if (min(k[0], k[1]), max(k[0], k[1])) in val_set
+        }
+        if train_obs and val_obs:
+            splits.append((train_obs, val_obs))
+    return splits
+
+
 def _fit_hybrid_model(
     x_proj: np.ndarray,
     obs: dict[tuple[int, int], float],
@@ -146,6 +229,7 @@ def _fit_hybrid_model(
     als_rank: int = 8,
     als_reg: float = 2.5,
     als_iters: int = 12,
+    cv_folds: int = 1,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:
     """Fit kit-bilinear Ridge + ALS latent residual model and compute held-out metrics."""
     n_heroes = x_proj.shape[0]
@@ -207,14 +291,24 @@ def _fit_hybrid_model(
         return theta, u_mat, v_mat
 
     # Split strictly on raw observed edges; augment training split only (zero val leakage).
-    train_obs, val_obs = _split_observed_edges(obs)
-    train_pairs = _build_training_list(
-        train_obs, relations_df, id_to_idx, is_synergy=symmetric
-    )
-    val_pairs = [(a, b, val, 1.0) for (a, b), val in val_obs.items()]
-
     metrics: dict[str, float] = {"observed_edges": float(len(obs))}
-    if train_obs and train_pairs and val_pairs:
+    cv_splits = (
+        _kfold_observed_edges(obs, folds=cv_folds)
+        if cv_folds >= 2
+        else [(*_split_observed_edges(obs),)]
+    )
+    all_preds: list[np.ndarray] = []
+    all_y: list[np.ndarray] = []
+    all_base: list[np.ndarray] = []
+    for train_obs, val_obs in cv_splits:
+        if not train_obs or not val_obs:
+            continue
+        train_pairs = _build_training_list(
+            train_obs, relations_df, id_to_idx, is_synergy=symmetric
+        )
+        if not train_pairs:
+            continue
+        val_pairs = [(a, b, val, 1.0) for (a, b), val in val_obs.items()]
         theta_cv, u_cv, v_cv = _fit_on(train_pairs)
         va = np.array([p[0] for p in val_pairs], dtype=np.int64)
         vb = np.array([p[1] for p in val_pairs], dtype=np.int64)
@@ -224,13 +318,21 @@ def _fit_hybrid_model(
         )
         preds_cv = np.clip(preds_cv, -MAX_MATCHUP_LIFT, MAX_MATCHUP_LIFT)
         train_mean = float(np.mean(list(train_obs.values())))
-        metrics["val_rmse"] = round(float(np.sqrt(np.mean((preds_cv - vy) ** 2))), 6)
-        metrics["val_mae"] = round(float(np.mean(np.abs(preds_cv - vy))), 6)
-        metrics["baseline_rmse"] = round(float(np.sqrt(np.mean((vy - train_mean) ** 2))), 6)
-        nonzero = np.abs(vy) > 1e-5
+        all_preds.append(preds_cv)
+        all_y.append(vy)
+        all_base.append(np.full_like(vy, train_mean))
+
+    if all_preds:
+        preds_cat = np.concatenate(all_preds)
+        y_cat = np.concatenate(all_y)
+        base_cat = np.concatenate(all_base)
+        metrics["val_rmse"] = round(float(np.sqrt(np.mean((preds_cat - y_cat) ** 2))), 6)
+        metrics["val_mae"] = round(float(np.mean(np.abs(preds_cat - y_cat))), 6)
+        metrics["baseline_rmse"] = round(float(np.sqrt(np.mean((y_cat - base_cat) ** 2))), 6)
+        nonzero = np.abs(y_cat) > 1e-5
         if np.any(nonzero):
             metrics["sign_accuracy"] = round(
-                float(np.mean(np.sign(preds_cv[nonzero]) == np.sign(vy[nonzero]))), 4
+                float(np.mean(np.sign(preds_cat[nonzero]) == np.sign(y_cat[nonzero]))), 4
             )
 
     full_pairs = _build_training_list(obs, relations_df, id_to_idx, is_synergy=symmetric)
@@ -253,8 +355,15 @@ def _fit_hybrid_model(
 def _collect_observed_edges(
     paths: ProjectPaths,
     id_to_idx: dict[int, int],
+    config: MatchupTrainingConfig | None = None,
 ) -> tuple[dict[tuple[int, int], float], dict[tuple[int, int], float]]:
-    """Aggregate observed counter (match_type=0) and synergy (match_type=1) edges."""
+    """Aggregate clean observed counter (match_type=0) and synergy (match_type=1) edges."""
+    cfg = config or MatchupTrainingConfig()
+    matchup_ranks = {r.strip().lower() for r in cfg.matchup_ranks if r.strip()}
+    matchup_days = {int(d) for d in cfg.matchup_days}
+    subhero_ranks = {r.strip().lower() for r in cfg.subhero_ranks if r.strip()}
+    subhero_days = {int(d) for d in cfg.subhero_days}
+
     counter_acc: dict[tuple[int, int], list[float]] = {}
     synergy_acc: dict[tuple[int, int], list[float]] = {}
 
@@ -265,16 +374,30 @@ def _collect_observed_edges(
             tid = getattr(row, "target_hero_id", None)
             lift = getattr(row, "increase_win_rate", None)
             rel = str(getattr(row, "relation_type", ""))
+            rank_raw = str(getattr(row, "rank_tier", "")).strip().lower()
+            days_raw = getattr(row, "days_window", None)
+            app_raw = getattr(row, "appearance_rate", None)
             if pd.isna(hid) or pd.isna(tid) or pd.isna(lift):
+                continue
+            if matchup_ranks and rank_raw and rank_raw not in matchup_ranks:
+                continue
+            if matchup_days and days_raw is not None and not pd.isna(days_raw):
+                if int(days_raw) not in matchup_days:
+                    continue
+            if app_raw is not None and not pd.isna(app_raw):
+                if float(app_raw) < cfg.min_appearance_rate:
+                    continue
+            raw_lift = float(lift)
+            # Reject extreme small-sample anomalies rather than clipping to a fake ±0.15 ceiling.
+            if abs(raw_lift) > cfg.max_abs_lift:
                 continue
             a, b = int(hid), int(tid)
             if a not in id_to_idx or b not in id_to_idx or a == b:
                 continue
-            clipped_lift = float(np.clip(float(lift), -MAX_MATCHUP_LIFT, MAX_MATCHUP_LIFT))
             if "synergy" in rel:
-                synergy_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(clipped_lift)
+                synergy_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(raw_lift)
             else:
-                counter_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(clipped_lift)
+                counter_acc.setdefault((id_to_idx[a], id_to_idx[b]), []).append(raw_lift)
 
     sub_df = _read_table(paths, "hero_rank_subheroes")
     if not sub_df.empty:
@@ -282,15 +405,17 @@ def _collect_observed_edges(
             hid = getattr(row, "hero_id", None)
             sid = getattr(row, "sub_hero_id", None)
             lift = getattr(row, "increase_win_rate", None)
+            rank_raw = str(getattr(row, "rank_tier", "")).strip().lower()
             days_raw = getattr(row, "days_window", None)
             if pd.isna(hid) or pd.isna(sid) or pd.isna(lift):
                 continue
-            # Exclude noisy 1d/3d tiny-sample spikes and reject raw >15% anomalies
-            # rather than clipping them down to a fake +0.15 ceiling.
-            if days_raw is not None and not pd.isna(days_raw) and int(days_raw) < 7:
+            if subhero_ranks and rank_raw and rank_raw not in subhero_ranks:
                 continue
+            if subhero_days and days_raw is not None and not pd.isna(days_raw):
+                if int(days_raw) not in subhero_days:
+                    continue
             raw_lift = float(lift)
-            if abs(raw_lift) > MAX_MATCHUP_LIFT:
+            if abs(raw_lift) > cfg.max_abs_lift:
                 continue
             a, b = int(hid), int(sid)
             if a in id_to_idx and b in id_to_idx and a != b:
@@ -299,6 +424,82 @@ def _collect_observed_edges(
     counter_obs = {k: float(np.mean(v)) for k, v in counter_acc.items()}
     synergy_obs = {k: float(np.mean(v)) for k, v in synergy_acc.items()}
     return counter_obs, synergy_obs
+
+
+def _read_checkpoint_date(path: Path) -> str:
+    if not path.exists():
+        return ""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    if isinstance(data, dict):
+        return str(data.get("snapshot_date") or "").strip()
+    return ""
+
+
+def _collect_data_freshness(
+    paths: ProjectPaths,
+    matchups_df: pd.DataFrame,
+    rank_stats_df: pd.DataFrame,
+    total_hero_count: int,
+) -> dict[str, Any]:
+    """Capture true source snapshot dates and patch context for honest Trust-tab aging."""
+    matchups_date = ""
+    matchups_hero_count = 0
+    if not matchups_df.empty:
+        if "snapshot_date" in matchups_df.columns:
+            dates = sorted(
+                {str(d).strip() for d in matchups_df["snapshot_date"].dropna() if str(d).strip()}
+            )
+            matchups_date = dates[-1] if dates else ""
+        if "hero_id" in matchups_df.columns:
+            matchups_hero_count = int(matchups_df["hero_id"].dropna().nunique())
+    if not matchups_date:
+        matchups_date = _read_checkpoint_date(paths.raw_matchups_dir / "latest" / "checkpoint.json")
+
+    rank_stats_date = ""
+    if not rank_stats_df.empty and "snapshot_date" in rank_stats_df.columns:
+        dates = sorted(
+            {str(d).strip() for d in rank_stats_df["snapshot_date"].dropna() if str(d).strip()}
+        )
+        rank_stats_date = dates[-1] if dates else ""
+    if not rank_stats_date:
+        rank_stats_date = _read_checkpoint_date(paths.raw_daily_dir / "latest" / "checkpoint.json")
+
+    latest_patch_title = ""
+    latest_patch_iso = ""
+    rf_path = paths.processed_dir / "reference_freshness.json"
+    if rf_path.exists():
+        try:
+            rf = json.loads(rf_path.read_text(encoding="utf-8"))
+            patch = rf.get("latest_official_patch") if isinstance(rf, dict) else None
+            if isinstance(patch, dict):
+                latest_patch_title = str(patch.get("title") or "").strip()
+                latest_patch_iso = str(patch.get("published_at_iso") or "").strip()
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    if not latest_patch_title:
+        patches_df = _read_table(paths, "official_patches")
+        if not patches_df.empty and "published_at_iso" in patches_df.columns:
+            ordered = patches_df.sort_values("published_at_iso", ascending=False)
+            top = ordered.iloc[0]
+            latest_patch_title = str(top.get("title") or "").strip()
+            latest_patch_iso = str(top.get("published_at_iso") or "").strip()
+
+    patch_date = latest_patch_iso[:10] if len(latest_patch_iso) >= 10 else ""
+    is_stale_vs_patch = bool(matchups_date and patch_date and matchups_date < patch_date)
+
+    return {
+        "matchups_snapshot_date": matchups_date,
+        "rank_stats_snapshot_date": rank_stats_date,
+        "latest_patch_title": latest_patch_title,
+        "latest_patch_published_iso": latest_patch_iso,
+        "matchups_hero_count": matchups_hero_count,
+        "total_hero_count": int(total_hero_count),
+        "is_stale_vs_patch": is_stale_vs_patch,
+    }
 
 
 def _build_training_list(
@@ -334,14 +535,20 @@ def _build_training_list(
     return pairs
 
 
-def build_matchup_matrices(paths: ProjectPaths) -> MatchupModelReport:
-    """Train hybrid kit+latent models and export full 133x133 counter & synergy matrices."""
+def build_matchup_matrices(
+    paths: ProjectPaths,
+    config: MatchupTrainingConfig | None = None,
+) -> MatchupModelReport:
+    """Train hybrid kit+latent models and export full counter & synergy matrices."""
     paths.ensure_base_dirs()
+    cfg = config or MatchupTrainingConfig()
     heroes_df = _read_table(paths, "heroes")
     if heroes_df.empty:
         return MatchupModelReport()
 
     relations_df = _read_table(paths, "hero_relations")
+    matchups_df = _read_table(paths, "hero_matchups")
+    rank_stats_df = _read_table(paths, "hero_rank_stats")
     hero_ids, x_proj = _build_kit_features(heroes_df)
     id_to_idx = {hid: idx for idx, hid in enumerate(hero_ids)}
     name_by_id = dict(
@@ -352,13 +559,29 @@ def build_matchup_matrices(paths: ProjectPaths) -> MatchupModelReport:
         )
     )
 
-    counter_obs, synergy_obs = _collect_observed_edges(paths, id_to_idx)
+    counter_obs, synergy_obs = _collect_observed_edges(paths, id_to_idx, config=cfg)
 
     counter_pred, _, counter_metrics = _fit_hybrid_model(
-        x_proj, counter_obs, relations_df, id_to_idx, symmetric=False
+        x_proj,
+        counter_obs,
+        relations_df,
+        id_to_idx,
+        symmetric=False,
+        ridge_alpha=cfg.counter_ridge_alpha,
+        als_rank=cfg.counter_als_rank,
+        als_reg=cfg.counter_als_reg,
+        cv_folds=cfg.cv_folds,
     )
     synergy_pred, _, synergy_metrics = _fit_hybrid_model(
-        x_proj, synergy_obs, relations_df, id_to_idx, symmetric=True
+        x_proj,
+        synergy_obs,
+        relations_df,
+        id_to_idx,
+        symmetric=True,
+        ridge_alpha=cfg.synergy_ridge_alpha,
+        als_rank=cfg.synergy_als_rank,
+        als_reg=cfg.synergy_als_reg,
+        cv_folds=cfg.cv_folds,
     )
 
     counter_rows: list[dict[str, Any]] = []
@@ -420,12 +643,16 @@ def build_matchup_matrices(paths: ProjectPaths) -> MatchupModelReport:
         _save_table(synergy_df, staging, paths.analytics_dir, "synergy_matrix_base")
     )
 
+    training_config = cfg.to_dict()
+    data_freshness = _collect_data_freshness(paths, matchups_df, rank_stats_df, n)
     metrics_payload = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "hero_count": n,
         "total_directed_pairs": len(counter_df),
         "counter_model": counter_metrics,
         "synergy_model": synergy_metrics,
+        "training_config": training_config,
+        "data_freshness": data_freshness,
     }
     metrics_stage = staging / "model_metrics.json"
     metrics_stage.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
@@ -443,5 +670,7 @@ def build_matchup_matrices(paths: ProjectPaths) -> MatchupModelReport:
         synergy_observed_edges=len(synergy_obs),
         counter_metrics=counter_metrics,
         synergy_metrics=synergy_metrics,
+        training_config=training_config,
+        data_freshness=data_freshness,
         output_files=output_files,
     )
