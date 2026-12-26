@@ -1,52 +1,156 @@
 {
-  "generated_at_utc": "2026-12-26T07:36:15.102715+00:00",
+  "generated_at_utc": "2026-12-26T16:53:05.321704+00:00",
   "hero_count": 134,
   "total_directed_pairs": 17822,
   "counter_model": {
-    "observed_edges": 2433.0,
-    "val_rmse": 0.027925,
-    "val_mae": 0.025412,
-    "baseline_rmse": 0.027783,
-    "sign_accuracy": 0.6243
+    "observed_edges": 1683.0,
+    "blend_weight": 0.6,
+    "subhero_supplement_edges": 669.0,
+    "val_rmse": 0.020872,
+    "val_mae": 0.01594,
+    "baseline_rmse": 0.02941,
+    "sign_accuracy": 0.8289,
+    "spearman_rho": 0.6941,
+    "hero_top5_rho": 0.6508,
+    "hero_top5_ndcg5": 0.8827,
+    "hero_top5_n_heroes": 134.0,
+    "latent_stage_std": 0.01559,
+    "component_metrics": {
+      "m2_lbfgs_censor": {
+        "val_rmse": 0.021397,
+        "val_mae": 0.016381,
+        "baseline_rmse": 0.02941,
+        "sign_accuracy": 0.8265,
+        "spearman_rho": 0.6781,
+        "hero_top5_rho": 0.6406,
+        "hero_top5_ndcg5": 0.882,
+        "hero_top5_n_heroes": 134.0
+      },
+      "m3_gbdt": {
+        "val_rmse": 0.022287,
+        "val_mae": 0.016671,
+        "baseline_rmse": 0.02941,
+        "sign_accuracy": 0.8188,
+        "spearman_rho": 0.6223,
+        "hero_top5_rho": 0.5882,
+        "hero_top5_ndcg5": 0.8539,
+        "hero_top5_n_heroes": 134.0
+      }
+    },
+    "symmetry_max_error": 0.0,
+    "full_latent_stage_std": 0.01699,
+    "unobserved_stats": {
+      "count": 16139.0,
+      "mean": 9e-06,
+      "std": 0.015291,
+      "min": -0.069305,
+      "p01": -0.03242,
+      "p05": -0.02407,
+      "median": -2e-06,
+      "p95": 0.024136,
+      "p99": 0.03242,
+      "max": 0.069305,
+      "gt_0_05_count": 9.0,
+      "gt_0_10_count": 0.0
+    },
+    "elapsed_seconds": 22.801
   },
   "synergy_model": {
     "observed_edges": 1860.0,
-    "val_rmse": 0.036259,
-    "val_mae": 0.027597,
+    "blend_weight": 0.65,
+    "subhero_supplement_edges": 0.0,
+    "val_rmse": 0.02432,
+    "val_mae": 0.017225,
     "baseline_rmse": 0.048804,
-    "sign_accuracy": 0.721
+    "sign_accuracy": 0.8968,
+    "spearman_rho": 0.8492,
+    "hero_top5_rho": 0.7244,
+    "hero_top5_ndcg5": 0.9425,
+    "hero_top5_n_heroes": 134.0,
+    "latent_stage_std": 0.01533,
+    "component_metrics": {
+      "m2_lbfgs_censor": {
+        "val_rmse": 0.024226,
+        "val_mae": 0.017361,
+        "baseline_rmse": 0.048804,
+        "sign_accuracy": 0.8543,
+        "spearman_rho": 0.8223,
+        "hero_top5_rho": 0.7081,
+        "hero_top5_ndcg5": 0.9333,
+        "hero_top5_n_heroes": 134.0
+      },
+      "m3_gbdt": {
+        "val_rmse": 0.032279,
+        "val_mae": 0.02119,
+        "baseline_rmse": 0.048804,
+        "sign_accuracy": 0.9102,
+        "spearman_rho": 0.8051,
+        "hero_top5_rho": 0.7127,
+        "hero_top5_ndcg5": 0.9401,
+        "hero_top5_n_heroes": 134.0
+      }
+    },
+    "symmetry_max_error": 0.0,
+    "full_latent_stage_std": 0.01409,
+    "unobserved_stats": {
+      "count": 14802.0,
+      "mean": 0.001392,
+      "std": 0.015162,
+      "min": -0.103751,
+      "p01": -0.055687,
+      "p05": -0.028771,
+      "median": 0.004568,
+      "p95": 0.018909,
+      "p99": 0.027928,
+      "max": 0.046965,
+      "gt_0_05_count": 238.0,
+      "gt_0_10_count": 2.0
+    },
+    "elapsed_seconds": 24.081
   },
   "training_config": {
+    "architecture": "m4_static_blend_v1",
     "matchup_ranks": [
-      "glory",
+      "mythic",
       "honor",
-      "mythic"
+      "glory"
     ],
     "matchup_days": [
       30
     ],
     "subhero_ranks": [
-      "all",
-      "epic",
-      "legend",
       "mythic"
     ],
     "subhero_days": [
-      15,
       30
     ],
+    "subhero_weight": 0.25,
     "min_appearance_rate": 0.002,
     "max_abs_lift": 0.15,
     "cv_folds": 5,
+    "seed": 123,
     "counter_params": {
+      "features": "lean_static_31_svd12+mythic30_sub+gbdt_rich102",
       "ridge_alpha": 2000.0,
-      "als_rank": 4,
-      "als_reg": 10.0
+      "latent_rank": 6,
+      "latent_reg": 0.02,
+      "censor_lambda": 0.2,
+      "blend_weight": 0.6
     },
     "synergy_params": {
-      "ridge_alpha": 25.0,
-      "als_rank": 8,
-      "als_reg": 2.5
+      "features": "rich_static_102_svd14+gbdt_rich102",
+      "ridge_alpha": 300.0,
+      "latent_rank": 8,
+      "latent_reg": 0.02,
+      "censor_lambda": 0.5,
+      "blend_weight": 0.65
+    },
+    "gbdt_params": {
+      "n_estimators": 90,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "reg_lambda": 25.0,
+      "min_child_weight": 18.0
     }
   },
   "data_freshness": {

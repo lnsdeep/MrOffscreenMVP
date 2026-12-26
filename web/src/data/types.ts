@@ -43,25 +43,53 @@ export interface ManifestModelStat {
   val_mae: number;
   baseline_rmse: number;
   sign_accuracy: number;
+  spearman_rho?: number;
+  hero_top5_rho?: number;
+  hero_top5_ndcg5?: number;
+  hero_top5_n_heroes?: number;
+  blend_weight?: number;
+  symmetry_max_error?: number;
+  elapsed_seconds?: number;
+  unobserved_stats?: Record<string, number>;
 }
 
 export interface ManifestTrainingConfig {
+  architecture?: string;
   matchup_ranks?: string[];
   matchup_days?: number[];
   subhero_ranks?: string[];
   subhero_days?: number[];
+  subhero_weight?: number;
   min_appearance_rate?: number;
   max_abs_lift?: number;
   cv_folds?: number;
+  seed?: number;
   counter_params?: {
+    features?: string;
     ridge_alpha: number;
-    als_rank: number;
-    als_reg: number;
+    latent_rank?: number;
+    latent_reg?: number;
+    censor_lambda?: number;
+    blend_weight?: number;
+    als_rank?: number;
+    als_reg?: number;
   };
   synergy_params?: {
+    features?: string;
     ridge_alpha: number;
-    als_rank: number;
-    als_reg: number;
+    latent_rank?: number;
+    latent_reg?: number;
+    censor_lambda?: number;
+    blend_weight?: number;
+    als_rank?: number;
+    als_reg?: number;
+  };
+  gbdt_params?: {
+    n_estimators: number;
+    max_depth: number;
+    learning_rate: number;
+    reg_lambda: number;
+    min_child_weight: number;
   };
 }
 

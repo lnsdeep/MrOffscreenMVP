@@ -130,8 +130,8 @@ jobs:
           mlbb-ds analyze --no-export-web \
             --matchup-ranks "mythic,honor,glory" \
             --matchup-days "30" \
-            --subhero-ranks "all,epic,legend,mythic" \
-            --subhero-days "15,30" \
+            --subhero-ranks "mythic" \
+            --subhero-days "30" \
             --min-appearance 0.002 \
             --max-abs-lift 0.15 \
             --cv-folds 5

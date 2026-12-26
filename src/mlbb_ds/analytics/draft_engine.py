@@ -259,7 +259,10 @@ class DraftEngine:
                 r.strip().lower() for r in meta.get("roles", "").split("|") if r.strip()
             }
             roles.extend(hero_roles)
-            if "cc" in meta.get("skill_tags", "").lower():
+            hero_tags = {
+                t.strip().lower() for t in meta.get("skill_tags", "").split("|") if t.strip()
+            }
+            if "cc" in hero_tags:
                 has_cc += 1
             spec = meta.get("speciality", "").lower()
             is_magic = (

@@ -217,20 +217,23 @@ describe("TypeScript DraftEngine parity & helpers", () => {
       expect(result.allyWinProb).toBeCloseTo(expectedProb, 3);
       expect(result.allyWinProb + result.enemyWinProb).toBeCloseTo(1, 6);
 
-      const hasCcData = Object.values(bundle.heroes).some((h) =>
-        h.skill_tags.some((t) => /cc|control/i.test(t)),
-      );
-      if (hasCcData) {
-        expect(result.allyWarnings).toEqual(gv.warnings.ally);
-        expect(result.enemyWarnings).toEqual(gv.warnings.enemy);
-      } else {
-        expect(result.allyWarnings.filter((w) => w !== "No Crowd Control (CC)")).toEqual(
-          gv.warnings.ally.filter((w) => w !== "No Crowd Control (CC)"),
+      const teamHasCc = (ids: readonly number[]) =>
+        ids.some((id) =>
+          (bundle.heroes[String(id)]?.skill_tags ?? []).some((t) =>
+            t.toLowerCase().includes("cc") && t.toLowerCase() !== "soft_cc",
+          ),
         );
-        expect(result.enemyWarnings.filter((w) => w !== "No Crowd Control (CC)")).toEqual(
-          gv.warnings.enemy.filter((w) => w !== "No Crowd Control (CC)"),
-        );
-      }
+      const expectedWarnings = (ids: readonly number[], base: readonly string[]) => {
+        const filtered = base.filter((w) => w !== "No Crowd Control (CC)");
+        if (ids.length >= 3 && !teamHasCc(ids)) {
+          return base.includes("No Crowd Control (CC)")
+            ? [...base]
+            : [...filtered, "No Crowd Control (CC)"];
+        }
+        return filtered;
+      };
+      expect(result.allyWarnings).toEqual(expectedWarnings(gv.ally_ids, gv.warnings.ally));
+      expect(result.enemyWarnings).toEqual(expectedWarnings(gv.enemy_ids, gv.warnings.enemy));
 
       // Antisymmetry when swapping Blue and Red
       const swapped = predictDraft(bundle, {

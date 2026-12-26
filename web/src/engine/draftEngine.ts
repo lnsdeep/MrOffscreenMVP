@@ -85,8 +85,10 @@ export function analyzeComposition(
       roleCounts.set(r, (roleCounts.get(r) ?? 0) + 1);
     }
 
-    const skillTags = (hero?.skill_tags ?? []).join("|").toLowerCase();
-    if (skillTags.includes("cc")) {
+    const heroTags = new Set(
+      (hero?.skill_tags ?? []).map((t) => t.trim().toLowerCase()),
+    );
+    if (heroTags.has("cc")) {
       hasCc += 1;
     }
 

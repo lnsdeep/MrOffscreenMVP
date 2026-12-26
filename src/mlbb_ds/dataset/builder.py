@@ -148,6 +148,59 @@ def _extract_extra_scalars(record: dict[str, Any], ignore_keys: set[str]) -> dic
     return extras
 
 
+_FONT_TAG_RE = re.compile(r"</?font\b[^>]*>", re.IGNORECASE)
+_HARD_CC_RE = re.compile(
+    r"\b(?:stun(?:s|ned|ning)?|airborne|knock(?:s|ed|ing)?\s+up|suppress(?:es|ed|ing)?|"
+    r"taunt(?:s|ed|ing)?|freez(?:e|es|ing)|frozen|morph(?:s|ed|ing)?|petrif(?:y|ies|ied)|"
+    r"immobiliz(?:e|es|ed|ing)|terrif(?:y|ies|ied)|hook(?:s|ed|ing)?)\b|"
+    r"\bpull(?:s|ed|ing)?\b(?!\s+(?:herself|himself|itself|themselves)\b)",
+    re.IGNORECASE,
+)
+_TRANSFORM_CC_RE = re.compile(
+    r"\btransform(?:s|ed|ing)?\s+(?:the\s+)?(?:target|enem\w+|hit\s+enem\w+)",
+    re.IGNORECASE,
+)
+_SOFT_CC_RE = re.compile(
+    r"\bslow(?:s|ed|ing)?\b|\bsilenc(?:e|es|ed|ing)\b|"
+    r"\bknock(?:s|ed|ing)?\s*back\b|\bpush(?:es|ed)?\s*back\b",
+    re.IGNORECASE,
+)
+_MOBILITY_RE = re.compile(
+    r"\bdash(?:es|ed|ing)?\b|\bblink(?:s|ed|ing)?\b|\bteleport(?:s|ed|ing)?\b|"
+    r"\bcharge(?:s|d|ing)?\b",
+    re.IGNORECASE,
+)
+_SUSTAIN_RE = re.compile(
+    r"\bshield(?:s|ed|ing)?\b|\bheal(?:s|ed|ing)?\b|\bregen(?:erat\w*)?\b|"
+    r"\blifesteal\b|\bspell vamp\b|\brestor(?:e|es|ed)?\s+(?:\w+\s+)?hp\b",
+    re.IGNORECASE,
+)
+_TRUE_DMG_RE = re.compile(r"\btrue damage\b", re.IGNORECASE)
+
+
+def parse_skill_tags_from_desc(skill_desc: str) -> list[str]:
+    """Deterministically infer precision mechanic tags from skill descriptions.
+
+    Plain slows are stored as ``soft_cc`` (never ``cc``) so Draft composition checks
+    only credit reliable hard-CC / lockdown mechanics as ``cc``.
+    """
+    if not skill_desc:
+        return []
+    cleaned = _FONT_TAG_RE.sub("", skill_desc)
+    tags: list[str] = []
+    if _HARD_CC_RE.search(cleaned) or _TRANSFORM_CC_RE.search(cleaned):
+        tags.append("cc")
+    if _SOFT_CC_RE.search(cleaned):
+        tags.append("soft_cc")
+    if _MOBILITY_RE.search(cleaned):
+        tags.append("mobility")
+    if _SUSTAIN_RE.search(cleaned):
+        tags.append("sustain")
+    if _TRUE_DMG_RE.search(cleaned):
+        tags.append("true_dmg")
+    return tags
+
+
 def _safe_int(val: Any) -> int | None:
     if val is None or val == "":
         return None
@@ -433,12 +486,17 @@ class DatasetBuilder:
                     )
 
         # Aggregate unique skill tags back onto hero rows for fast ML/tier filtering.
+        # Backfill precision mechanic tags from skill_desc whenever Moonton omits skilltag.
         tags_by_hero: dict[int, set[str]] = {}
         for srow in skill_rows:
             hid = srow["hero_id"]
-            for tag in str(srow.get("tags") or "").split("|"):
-                if tag:
-                    tags_by_hero.setdefault(hid, set()).add(tag)
+            raw_tags = [t for t in str(srow.get("tags") or "").split("|") if t]
+            if not raw_tags:
+                raw_tags = parse_skill_tags_from_desc(str(srow.get("skill_desc") or ""))
+                if raw_tags:
+                    srow["tags"] = "|".join(raw_tags)
+            for tag in raw_tags:
+                tags_by_hero.setdefault(hid, set()).add(tag)
         for hid, row in hero_rows.items():
             row["skill_tags"] = "|".join(sorted(tags_by_hero.get(hid, set())))
 

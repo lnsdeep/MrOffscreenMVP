@@ -275,3 +275,119 @@ def test_dataset_builder_prefers_nested_combo_skillid_and_icon(tmp_path) -> None
     df = pd.read_csv(paths.processed_dir / "hero_combos.csv")
     assert df.loc[0, "skill_ids"] == "13430|13420"
     assert df.loc[0, "skill_icons"] == "https://cdn.example/s3.png|https://cdn.example/s2.png"
+
+
+def test_dataset_builder_backfills_precision_hard_cc_skill_tags(tmp_path) -> None:
+    paths = ProjectPaths(root=tmp_path)
+    paths.ensure_base_dirs()
+
+    (paths.raw_static_dir / "heroes_catalog.json").write_text(
+        json.dumps(
+            {
+                "records": [
+                    {
+                        "hero_id": 1,
+                        "hero": {
+                            "data": {
+                                "name": "GrangerTest",
+                                "sortlabel": ["Marksman"],
+                                "roadsortlabel": ["Gold Lane"],
+                                "heroskilllist": [
+                                    {
+                                        "skilllist": [
+                                            {
+                                                "skillname": "S1",
+                                                "skilldesc": (
+                                                    "<font>Slows enemies by 30%</font> and dashes."
+                                                ),
+                                                "skilltag": [],
+                                            }
+                                        ]
+                                    }
+                                ],
+                            }
+                        },
+                    },
+                    {
+                        "hero_id": 2,
+                        "hero": {
+                            "data": {
+                                "name": "FannyTest",
+                                "sortlabel": ["Assassin"],
+                                "roadsortlabel": ["Jungle"],
+                                "heroskilllist": [
+                                    {
+                                        "skilllist": [
+                                            {
+                                                "skillname": "Cable",
+                                                "skilldesc": (
+                                                    "Shoots a cable, pulling herself toward a wall."
+                                                ),
+                                                "skilltag": [],
+                                            }
+                                        ]
+                                    }
+                                ],
+                            }
+                        },
+                    },
+                    {
+                        "hero_id": 3,
+                        "hero": {
+                            "data": {
+                                "name": "FrancoTest",
+                                "sortlabel": ["Tank"],
+                                "roadsortlabel": ["Roam"],
+                                "heroskilllist": [
+                                    {
+                                        "skilllist": [
+                                            {
+                                                "skillname": "Hook",
+                                                "skilldesc": (
+                                                    "Launches an iron hook and suppresses target."
+                                                ),
+                                                "skilltag": [],
+                                            }
+                                        ]
+                                    }
+                                ],
+                            }
+                        },
+                    },
+                    {
+                        "hero_id": 4,
+                        "hero": {
+                            "data": {
+                                "name": "LesleyTest",
+                                "sortlabel": ["Marksman"],
+                                "roadsortlabel": ["Gold Lane"],
+                                "heroskilllist": [
+                                    {
+                                        "skilllist": [
+                                            {
+                                                "skillname": "Passive",
+                                                "skilldesc": (
+                                                    "Deals True Damage and grants a shield."
+                                                ),
+                                                "skilltag": [],
+                                            }
+                                        ]
+                                    }
+                                ],
+                            }
+                        },
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    DatasetBuilder(paths).build()
+    heroes_df = pd.read_parquet(paths.processed_dir / "heroes.parquet").set_index("hero_id")
+
+    # Plain slows & self-pulls MUST NOT be tagged as hard "cc".
+    assert heroes_df.loc[1, "skill_tags"] == "mobility|soft_cc"
+    assert heroes_df.loc[2, "skill_tags"] == ""
+    assert heroes_df.loc[3, "skill_tags"] == "cc"
+    assert heroes_df.loc[4, "skill_tags"] == "sustain|true_dmg"

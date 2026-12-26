@@ -649,3 +649,92 @@ def test_draft_engine_lane_weighting_and_uncertainty_shrinkage(tmp_path) -> None
     assert round(ev_pred.counter_edge / ev_same.counter_edge, 2) == round(
         PREDICTED_EDGE_WEIGHT / OBSERVED_EDGE_WEIGHT, 2
     )
+
+
+def test_m4_blend_determinism_symmetry_and_metrics_schema(tmp_path) -> None:
+    paths_a = ProjectPaths(root=tmp_path / "run_a")
+    paths_b = ProjectPaths(root=tmp_path / "run_b")
+    _seed_sample_dataset(paths_a)
+    _seed_sample_dataset(paths_b)
+
+    # Seed enough synergy edges (>= 10 unique unordered pairs) so 5-fold CV runs for synergy too.
+    syn_records = [
+        {
+            "sub_hero": [
+                {"heroid": ((i + 1) % 10) + 1, "increase_win_rate": 0.02 + 0.002 * (i % 4)}
+            ],
+            "sub_hero_last": [
+                {"heroid": ((i + 3) % 10) + 1, "increase_win_rate": -0.04 - 0.003 * (i % 3)}
+            ],
+        }
+        for i in range(1, 11)
+    ]
+    for p_root in (paths_a, paths_b):
+        for idx, rec in enumerate(syn_records, start=1):
+            (p_root.raw_matchups_dir / "latest" / f"hero_synergy_glory_1d_{idx}.json").write_text(
+                json.dumps(
+                    {
+                        "snapshot_date": "2026-11-28",
+                        "rank": "glory",
+                        "days": 1,
+                        "hero_id": idx,
+                        "endpoint": "hero_synergy",
+                        "records": [rec],
+                    }
+                ),
+                encoding="utf-8",
+            )
+        DatasetBuilder(p_root).build()
+
+    cfg = matchup_model.MatchupTrainingConfig(
+        matchup_ranks=("glory",),
+        matchup_days=(1,),
+        subhero_ranks=("glory",),
+        subhero_days=(1,),
+        min_appearance_rate=0.0,
+        cv_folds=5,
+        seed=123,
+    )
+    build_matchup_matrices(paths_a, config=cfg)
+    build_matchup_matrices(paths_b, config=cfg)
+
+    c_a = pd.read_parquet(paths_a.analytics_dir / "counter_matrix_base.parquet")
+    c_b = pd.read_parquet(paths_b.analytics_dir / "counter_matrix_base.parquet")
+    s_a = pd.read_parquet(paths_a.analytics_dir / "synergy_matrix_base.parquet")
+    s_b = pd.read_parquet(paths_b.analytics_dir / "synergy_matrix_base.parquet")
+
+    # 1. Exact determinism across repeated fixed-seed runs.
+    assert np.allclose(
+        c_a["predicted_lift"].to_numpy(), c_b["predicted_lift"].to_numpy(), atol=1e-12
+    )
+    assert np.allclose(
+        s_a["predicted_lift"].to_numpy(), s_b["predicted_lift"].to_numpy(), atol=1e-12
+    )
+
+    # 2. Exact antisymmetry (M + M^T == 0) for Counter and symmetry (M == M^T) for Synergy.
+    c_piv = c_a.pivot(index="hero_id", columns="opponent_id", values="predicted_lift").fillna(0.0)
+    s_piv = s_a.pivot(index="hero_id", columns="ally_id", values="predicted_lift").fillna(0.0)
+    assert float(np.max(np.abs(c_piv.to_numpy() + c_piv.to_numpy().T))) < 1e-6
+    assert float(np.max(np.abs(s_piv.to_numpy() - s_piv.to_numpy().T))) < 1e-6
+
+    # 3. Non-trivial predictions & full M4 metrics schema in model_metrics.json.
+    metrics = json.loads((paths_a.analytics_dir / "model_metrics.json").read_text("utf-8"))
+    assert metrics["training_config"]["architecture"] == "m4_static_blend_v1"
+    for key in ("counter_model", "synergy_model"):
+        m = metrics[key]
+        for req in (
+            "val_rmse",
+            "val_mae",
+            "baseline_rmse",
+            "sign_accuracy",
+            "spearman_rho",
+            "hero_top5_rho",
+            "hero_top5_ndcg5",
+            "unobserved_stats",
+            "symmetry_max_error",
+            "blend_weight",
+            "elapsed_seconds",
+        ):
+            assert req in m, f"Missing {req} in {key}"
+        assert m["symmetry_max_error"] < 1e-12
+        assert m["full_latent_stage_std"] > 0.0
