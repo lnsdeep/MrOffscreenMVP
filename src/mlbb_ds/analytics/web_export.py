@@ -838,6 +838,7 @@ def _build_reference_catalog_payload(
     emblem_talents_df: pd.DataFrame,
     battle_spells_df: pd.DataFrame,
     builds_payload: dict[str, Any] | None,
+    popular_df: pd.DataFrame | None = None,
 ) -> tuple[dict[str, Any] | None, int]:
     """Build lazy full official + Fandom reference catalog for Armory & Build Lab."""
     if (
@@ -855,6 +856,16 @@ def _build_reference_catalog_payload(
             url = _clean_str(tinfo.get("icon_url")) if isinstance(tinfo, dict) else ""
             if url:
                 talent_icon_by_id[str(tid)] = url
+
+    popular_by_id: dict[int, dict[str, Any]] = {}
+    if popular_df is not None and not popular_df.empty:
+        for rec in popular_df.to_dict(orient="records"):
+            peid_raw = rec.get("equip_id")
+            if peid_raw is None or pd.isna(peid_raw):
+                continue
+            peid = _clean_int(peid_raw, -1)
+            if peid >= 0:
+                popular_by_id[peid] = rec
 
     items_out: list[dict[str, Any]] = []
     if not equipment_df.empty:
@@ -888,10 +899,38 @@ def _build_reference_catalog_payload(
             builds_into = [
                 int(x) for x in _split_pipe(getattr(row, "builds_into_ids", "")) if x.isdigit()
             ]
+            item_name = _clean_str(getattr(row, "name", "")) or f"item_{eid}"
+            salability = _clean_str(getattr(row, "salability", ""))
+            pop = popular_by_id.get(eid)
+            if pop is not None:
+                pr_raw = pop.get("popular_rank")
+                pop_rank = (
+                    int(round(float(pr_raw)))
+                    if pr_raw is not None and not pd.isna(pr_raw)
+                    else None
+                )
+                pop_score = round(_clean_float(pop.get("popular_score"), 0.0), 2)
+                hero_cnt = _clean_int(pop.get("hero_count"), 0)
+                build_cnt = _clean_int(pop.get("full_build_count"), 0)
+                flex_cnt = _clean_int(pop.get("flex_count"), 0)
+                sp_raw = pop.get("is_special")
+                is_special = bool(sp_raw) if sp_raw is not None and not pd.isna(sp_raw) else False
+            else:
+                pop_rank = None
+                pop_score = 0.0
+                hero_cnt = 0
+                build_cnt = 0
+                flex_cnt = 0
+                is_special = (
+                    gold_val is None
+                    or gold_val <= 0
+                    or salability.lower() == "no"
+                    or "potion" in item_name.lower()
+                )
             items_out.append(
                 {
                     "id": eid,
-                    "name": _clean_str(getattr(row, "name", "")) or f"item_{eid}",
+                    "name": item_name,
                     "cat": _clean_str(getattr(row, "category_name", "")),
                     "tier": _clean_str(getattr(row, "tier", "")),
                     "gold": gold_val,
@@ -900,14 +939,29 @@ def _build_reference_catalog_payload(
                     "builds_into": builds_into,
                     "stats": _clean_str(getattr(row, "stats_clean", "")),
                     "passive": _clean_str(getattr(row, "passives_clean", "")),
-                    "salability": _clean_str(getattr(row, "salability", "")),
+                    "salability": salability,
                     "availability": _clean_str(getattr(row, "availability", "")),
                     "icon": icon_local,
                     "icon_url": _clean_str(getattr(row, "icon_url", "")),
                     "source": _clean_str(getattr(row, "data_source", "")),
                     "is_stale": stale_val,
+                    "popular_rank": pop_rank,
+                    "popular_score": pop_score,
+                    "hero_count": hero_cnt,
+                    "build_count": build_cnt,
+                    "flex_count": flex_cnt,
+                    "is_special": is_special,
                 }
             )
+        items_out.sort(
+            key=lambda it: (
+                -float(it["popular_score"]),
+                bool(it["is_special"]),
+                -int(it["hero_count"]),
+                -(int(it["gold"]) if it["gold"] is not None else 0),
+                int(it["id"]),
+            )
+        )
 
     emblems_out: list[dict[str, Any]] = []
     if not emblems_df.empty:
@@ -1053,6 +1107,7 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
     hero_full_builds_df = _read_table(paths.processed_dir, "hero_full_builds")
     build_item_map_df = _read_table(paths.processed_dir, "build_item_mapping")
     equipment_df = _read_table(paths.processed_dir, "equipment")
+    popular_df = _read_table(paths.processed_dir, "popular")
     emblems_df = _read_table(paths.processed_dir, "emblems")
     emblem_talents_df = _read_table(paths.processed_dir, "emblem_talents")
     battle_spells_df = _read_table(paths.processed_dir, "battle_spells")
@@ -1093,6 +1148,7 @@ def export_web_bundle(paths: ProjectPaths) -> WebExportReport:
         emblem_talents_df,
         battle_spells_df,
         builds_payload,
+        popular_df=popular_df,
     )
 
     data_specs: list[tuple[str, str, Any, int]] = [

@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-26T07:36:10.691143+00:00",
+  "last_updated_utc": "2026-12-26T10:19:33.716734+00:00",
   "season_start_time_ms": 1789542000000,
   "season_start_iso": "2026-09-16T07:00:00+00:00",
   "ranks": {
@@ -189,6 +189,25 @@
         "data_source": "object",
         "source_updated_at": "object",
         "is_stale_vs_patch": "bool"
+      }
+    },
+    "popular": {
+      "rows": 152,
+      "columns": {
+        "equip_id": "int64",
+        "name": "object",
+        "category_name": "object",
+        "tier": "object",
+        "gold_cost": "int64",
+        "is_special": "bool",
+        "full_build_count": "int64",
+        "flex_count": "int64",
+        "core_hero_count": "int64",
+        "core_pick_sum": "float64",
+        "hero_count": "int64",
+        "popular_score": "float64",
+        "popular_rank": "float64",
+        "data_source": "object"
       }
     },
     "emblems": {

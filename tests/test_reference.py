@@ -10,6 +10,7 @@ import httpx
 from mlbb_ds.config import PacingConfig, ProjectPaths
 from mlbb_ds.dataset.builder import DatasetBuilder
 from mlbb_ds.dataset.reference_builder import (
+    build_popular_equipment_table,
     build_reference_tables,
     clean_moonton_markup,
     extract_blessing_name,
@@ -356,6 +357,7 @@ async def test_reference_collector_revid_skip_force_and_soft_fail(tmp_path) -> N
     assert freshness is not None
     assert set(tables) == {
         "equipment",
+        "popular",
         "emblems",
         "emblem_talents",
         "battle_spells",
@@ -682,4 +684,105 @@ def test_mlbbhub_slug_and_rsc_html_extraction() -> None:
     assert build["flexItems"][0]["replace"]["name"] == "Windtalker"
     assert "regen" in build["flexItems"][0]["trigger"]
     assert extract_mlbbhub_builds_from_html("<html><body>no builds</body></html>") is None
+
+
+def test_build_popular_equipment_table_scores_and_sinks_special_items() -> None:
+    import pandas as pd
+
+    equipment_df = pd.DataFrame(
+        [
+            {
+                "equip_id": 1010,
+                "name": "Power Potion",
+                "category_name": "Attack",
+                "tier": "completed",
+                "gold_cost": 1500,
+                "salability": "No",
+            },
+            {
+                "equip_id": 1111,
+                "name": "Throw Forbidden",
+                "category_name": "Magic",
+                "tier": "completed",
+                "gold_cost": 0,
+                "salability": "No",
+            },
+            {
+                "equip_id": 3005,
+                "name": "Windtalker",
+                "category_name": "Attack",
+                "tier": "completed",
+                "gold_cost": 1880,
+                "salability": "Yes",
+            },
+            {
+                "equip_id": 3207,
+                "name": "Immortality",
+                "category_name": "Defense",
+                "tier": "completed",
+                "gold_cost": 2120,
+                "salability": "Yes",
+            },
+        ]
+    )
+    hero_full_builds_df = pd.DataFrame(
+        [
+            {
+                "hero_id": 1,
+                "item_ids": "3005|3207|3005",
+                "flex_items_json": json.dumps(
+                    [
+                        {"item_id": 3207, "trigger": "Late game"},
+                        {"kind": "blessing", "name": "Conceal", "trigger": "Roam"},
+                    ]
+                ),
+            },
+            {
+                "hero_id": 2,
+                "item_ids": "3207",
+                "flex_items_json": json.dumps([{"item_id": 3207, "trigger": "Revive"}]),
+            },
+        ]
+    )
+    hero_builds_df = pd.DataFrame(
+        [
+            {
+                "hero_id": 1,
+                "lane": "gold",
+                "rank_tier": "glory",
+                "pick_rate": 0.4,
+                "core_equip_ids": "3005",
+            },
+            {
+                "hero_id": 3,
+                "lane": "roam",
+                "rank_tier": "all",
+                "pick_rate": 0.2,
+                "core_equip_ids": "3207",
+            },
+        ]
+    )
+
+    pop = build_popular_equipment_table(
+        equipment_df=equipment_df,
+        hero_full_builds_df=hero_full_builds_df,
+        hero_builds_df=hero_builds_df,
+    )
+    # Order: Immortality (2 + 2*0.25 + 0.2 = 2.7), Windtalker (1 + 0.4 = 1.4),
+    # then Power Potion (special, 1500g), Throw Forbidden (special, 0g)
+    assert pop["name"].tolist() == [
+        "Immortality",
+        "Windtalker",
+        "Power Potion",
+        "Throw Forbidden",
+    ]
+    assert pop.iloc[0]["popular_score"] == 2.7
+    assert pop.iloc[0]["popular_rank"] == 1
+    assert pop.iloc[0]["hero_count"] == 3  # heroes 1, 2, 3 union
+    assert pop.iloc[1]["popular_score"] == 1.4
+    assert pop.iloc[1]["popular_rank"] == 2
+    assert bool(pop.iloc[2]["is_special"]) is True
+    assert bool(pop.iloc[3]["is_special"]) is True
+    assert pd.isna(pop.iloc[2]["popular_rank"])
+    assert pd.isna(pop.iloc[3]["popular_rank"])
 

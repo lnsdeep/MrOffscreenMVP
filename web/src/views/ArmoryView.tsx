@@ -12,6 +12,13 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { RefIcon, TalentIcon } from "../components/HeroBuildsSection";
 import { loadReferenceCatalog } from "../data/loader";
+import {
+  EQUIP_CATEGORIES,
+  EQUIP_SORTS,
+  EQUIP_TIERS,
+  filterAndSortEquipment,
+  type EquipSort,
+} from "../engine/equipmentFilter";
 import type {
   ArmorySection,
   ReferenceCatalogBundle,
@@ -25,18 +32,6 @@ interface ArmoryViewProps {
   onSelectSection: (section: ArmorySection) => void;
   onOpenBuildLab: () => void;
 }
-
-const EQUIP_CATEGORIES = [
-  "all",
-  "Attack",
-  "Magic",
-  "Defense",
-  "Movement",
-  "Jungle",
-  "Roam",
-] as const;
-
-const EQUIP_TIERS = ["all", "completed", "mid", "basic"] as const;
 
 export function ArmoryView({
   section,
@@ -52,7 +47,8 @@ export function ArmoryView({
 
   const [itemQuery, setItemQuery] = useState("");
   const [category, setCategory] = useState<string>("all");
-  const [tier, setTier] = useState<string>("all");
+  const [tier, setTier] = useState<string>("completed");
+  const [sortBy, setSortBy] = useState<EquipSort>("popular");
   const [selectedItemId, setSelectedItemId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -87,17 +83,13 @@ export function ArmoryView({
 
   const filteredItems = useMemo(() => {
     if (!catalog) return [];
-    const q = itemQuery.trim().toLowerCase();
-    return catalog.items.filter((item) => {
-      if (category !== "all" && item.cat !== category) return false;
-      if (tier !== "all" && item.tier !== tier) return false;
-      if (q) {
-        const hay = `${item.name} ${item.stats} ${item.passive} ${item.cat}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    return filterAndSortEquipment(catalog.items, {
+      query: itemQuery,
+      category,
+      tier,
+      sortBy,
     });
-  }, [catalog, itemQuery, category, tier]);
+  }, [catalog, itemQuery, category, tier, sortBy]);
 
   const selectedItem =
     selectedItemId !== null ? itemById.get(selectedItemId) ?? null : null;
@@ -249,7 +241,7 @@ export function ArmoryView({
       {!loading && !error && catalog && section === "items" && (
         <section aria-label="Equipment catalog" className="space-y-3">
           <div className="space-y-2 rounded-xl border border-[#2A3650] bg-[#131A2A] p-2.5 sm:p-3">
-            <div className="grid grid-cols-[minmax(0,1fr)_120px] gap-2 sm:grid-cols-[minmax(0,1fr)_150px]">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_140px_164px]">
               <div className="relative min-w-0">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
@@ -265,18 +257,33 @@ export function ArmoryView({
                 />
               </div>
 
-              <select
-                aria-label="Filter equipment tier"
-                value={tier}
-                onChange={(e) => setTier(e.target.value)}
-                className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs sm:text-sm font-medium text-[#F8FAFC]"
-              >
-                {EQUIP_TIERS.map((t) => (
-                  <option key={t} value={t}>
-                    {t === "all" ? "All Tiers" : t.charAt(0).toUpperCase() + t.slice(1)}
-                  </option>
-                ))}
-              </select>
+              <div className="grid grid-cols-2 gap-2 sm:contents">
+                <select
+                  aria-label="Filter equipment tier"
+                  value={tier}
+                  onChange={(e) => setTier(e.target.value)}
+                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs sm:text-sm font-medium text-[#F8FAFC]"
+                >
+                  {EQUIP_TIERS.map((t) => (
+                    <option key={t} value={t}>
+                      {t === "all" ? "All Tiers" : t.charAt(0).toUpperCase() + t.slice(1)}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="Sort equipment"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as EquipSort)}
+                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs sm:text-sm font-medium text-[#F8FAFC]"
+                >
+                  {EQUIP_SORTS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div
@@ -346,6 +353,14 @@ export function ArmoryView({
                         {item.cat}
                       </span>
                       <span className="capitalize">{item.tier}</span>
+                      {item.popular_rank != null && (
+                        <span className="rounded border border-[#34D399]/40 bg-[#064E3B]/35 px-1.5 py-0.5 font-mono-nums font-semibold text-[#34D399]">
+                          #{item.popular_rank}
+                          {(item.hero_count ?? 0) > 0 && (
+                            <span className="hidden sm:inline"> · {item.hero_count}h</span>
+                          )}
+                        </span>
+                      )}
                     </div>
                     {item.stats && (
                       <p className="truncate font-mono-nums text-[10px] text-[#38BDF8]">
@@ -388,6 +403,14 @@ export function ArmoryView({
                             {selectedItem.gold !== null && (
                               <span className="ml-1.5 font-mono-nums font-semibold text-[#FBBF24]">
                                 {selectedItem.gold.toLocaleString("en-US")}g
+                              </span>
+                            )}
+                            {selectedItem.popular_rank != null && (
+                              <span className="ml-1.5 font-mono-nums text-[#34D399]">
+                                · Popular #{selectedItem.popular_rank}
+                                {(selectedItem.hero_count ?? 0) > 0
+                                  ? ` (${selectedItem.hero_count} heroes)`
+                                  : ""}
                               </span>
                             )}
                           </Dialog.Description>

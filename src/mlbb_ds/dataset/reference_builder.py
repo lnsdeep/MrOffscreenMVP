@@ -785,6 +785,13 @@ def build_reference_tables(
         battle_spells_df=battle_spells_df,
     )
 
+    # 8. Equipment popularity dataset derived from recommended builds (no model retrain)
+    popular_df = build_popular_equipment_table(
+        equipment_df=equipment_df,
+        hero_full_builds_df=hero_full_builds_df,
+        hero_builds_df=hero_builds_df,
+    )
+
     # Freshness & gap report
     rmp_watch = manifest.get("recommendmasterplan_watch") or {}
     freshness_sources: dict[str, Any] = {}
@@ -800,6 +807,7 @@ def build_reference_tables(
         "sources": freshness_sources,
         "row_counts": {
             "equipment": len(equipment_df),
+            "popular": len(popular_df),
             "emblems": len(emblems_df),
             "emblem_talents": len(emblem_talents_df),
             "battle_spells": len(battle_spells_df),
@@ -824,6 +832,7 @@ def build_reference_tables(
 
     tables = {
         "equipment": equipment_df,
+        "popular": popular_df,
         "emblems": emblems_df,
         "emblem_talents": emblem_talents_df,
         "battle_spells": battle_spells_df,
@@ -833,6 +842,181 @@ def build_reference_tables(
         "build_item_mapping": build_item_map_df,
     }
     return tables, freshness
+
+
+def _is_special_equipment(name: str, gold_cost: Any, salability: str) -> bool:
+    """Return True for non-standard items (potions, 0g/unpriced, non-salable toggles)."""
+    if gold_cost is None or (isinstance(gold_cost, float) and pd.isna(gold_cost)):
+        return True
+    try:
+        if int(round(float(gold_cost))) <= 0:
+            return True
+    except (TypeError, ValueError):
+        return True
+    if str(salability or "").strip().lower() == "no":
+        return True
+    if "potion" in str(name or "").strip().lower():
+        return True
+    return False
+
+
+def build_popular_equipment_table(
+    equipment_df: pd.DataFrame,
+    hero_full_builds_df: pd.DataFrame | None = None,
+    hero_builds_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Aggregate equipment popularity from recommended builds (mlbbhub + mlbbcore)."""
+    cols = [
+        "equip_id",
+        "name",
+        "category_name",
+        "tier",
+        "gold_cost",
+        "is_special",
+        "full_build_count",
+        "flex_count",
+        "core_hero_count",
+        "core_pick_sum",
+        "hero_count",
+        "popular_score",
+        "popular_rank",
+        "data_source",
+    ]
+    if equipment_df.empty:
+        return pd.DataFrame(columns=cols)
+
+    fb_build_counts: dict[int, int] = {}
+    fb_heroes: dict[int, set[int]] = {}
+    fb_flex_counts: dict[int, int] = {}
+
+    if hero_full_builds_df is not None and not hero_full_builds_df.empty:
+        for row in hero_full_builds_df.itertuples(index=False):
+            hid_raw = getattr(row, "hero_id", None)
+            if hid_raw is None or pd.isna(hid_raw):
+                continue
+            hid = int(float(hid_raw))
+            raw_items = str(getattr(row, "item_ids", "") or "")
+            seen_in_build: set[int] = set()
+            for part in raw_items.split("|"):
+                part = part.strip()
+                if part.isdigit():
+                    seen_in_build.add(int(part))
+            for eid in seen_in_build:
+                fb_build_counts[eid] = fb_build_counts.get(eid, 0) + 1
+                fb_heroes.setdefault(eid, set()).add(hid)
+
+            flex_raw = str(getattr(row, "flex_items_json", "") or "").strip()
+            if flex_raw and flex_raw.lower() != "nan":
+                try:
+                    flex_list = json.loads(flex_raw)
+                except json.JSONDecodeError:
+                    flex_list = []
+                if isinstance(flex_list, list):
+                    for fx in flex_list:
+                        if not isinstance(fx, dict):
+                            continue
+                        if fx.get("kind") == "blessing":
+                            continue
+                        fx_id = fx.get("item_id")
+                        if isinstance(fx_id, int):
+                            fb_flex_counts[fx_id] = fb_flex_counts.get(fx_id, 0) + 1
+
+    core_heroes: dict[int, set[int]] = {}
+    core_pick_sum: dict[int, float] = {}
+
+    if hero_builds_df is not None and not hero_builds_df.empty:
+        # Select highest-signal rank slice per (hero_id, lane): glory -> all -> first available
+        grouped_ranks: dict[tuple[int, str], dict[str, list[Any]]] = {}
+        for row in hero_builds_df.itertuples(index=False):
+            hid_raw = getattr(row, "hero_id", None)
+            if hid_raw is None or pd.isna(hid_raw):
+                continue
+            hid = int(float(hid_raw))
+            lane = str(getattr(row, "lane", "") or "").strip()
+            rtier = str(getattr(row, "rank_tier", "") or "").strip()
+            grouped_ranks.setdefault((hid, lane), {}).setdefault(rtier, []).append(row)
+
+        for (hid, _lane), rank_map in grouped_ranks.items():
+            if "glory" in rank_map:
+                chosen_rows = rank_map["glory"]
+            elif "all" in rank_map:
+                chosen_rows = rank_map["all"]
+            else:
+                first_key = sorted(rank_map.keys())[0]
+                chosen_rows = rank_map[first_key]
+            for row in chosen_rows:
+                pr_raw = getattr(row, "pick_rate", 0.0)
+                pr = float(pr_raw) if pr_raw is not None and not pd.isna(pr_raw) else 0.0
+                eq_raw = str(getattr(row, "core_equip_ids", "") or "")
+                seen_in_core: set[int] = set()
+                for part in eq_raw.split("|"):
+                    part = part.strip()
+                    if part.isdigit():
+                        seen_in_core.add(int(part))
+                for eid in seen_in_core:
+                    core_heroes.setdefault(eid, set()).add(hid)
+                    core_pick_sum[eid] = core_pick_sum.get(eid, 0.0) + pr
+
+    records: list[dict[str, Any]] = []
+    eq_unique = equipment_df.sort_values("equip_id").drop_duplicates(subset=["equip_id"])
+    for row in eq_unique.itertuples(index=False):
+        eid_raw = getattr(row, "equip_id", None)
+        if eid_raw is None or pd.isna(eid_raw):
+            continue
+        eid = int(float(eid_raw))
+        name = str(getattr(row, "name", "") or f"item_{eid}").strip()
+        cat_name = str(getattr(row, "category_name", "") or "").strip()
+        tier = str(getattr(row, "tier", "") or "").strip()
+        gold_raw = getattr(row, "gold_cost", None)
+        gold_val = (
+            int(round(float(gold_raw))) if gold_raw is not None and not pd.isna(gold_raw) else None
+        )
+        salability = str(getattr(row, "salability", "") or "").strip()
+        special = _is_special_equipment(name, gold_val, salability)
+
+        n_fb = fb_build_counts.get(eid, 0)
+        n_fx = fb_flex_counts.get(eid, 0)
+        c_heroes = core_heroes.get(eid, set())
+        f_heroes = fb_heroes.get(eid, set())
+        union_heroes = f_heroes | c_heroes
+        pr_sum = round(core_pick_sum.get(eid, 0.0), 4)
+        score = round(n_fb * 1.0 + n_fx * 0.25 + pr_sum * 1.0, 2)
+
+        records.append(
+            {
+                "equip_id": eid,
+                "name": name,
+                "category_name": cat_name,
+                "tier": tier,
+                "gold_cost": gold_val,
+                "is_special": special,
+                "full_build_count": n_fb,
+                "flex_count": n_fx,
+                "core_hero_count": len(c_heroes),
+                "core_pick_sum": pr_sum,
+                "hero_count": len(union_heroes),
+                "popular_score": score,
+                "popular_rank": None,
+                "data_source": "mlbbhub+mlbbcore",
+            }
+        )
+
+    records.sort(
+        key=lambda r: (
+            -float(r["popular_score"]),
+            bool(r["is_special"]),
+            -int(r["hero_count"]),
+            -(int(r["gold_cost"]) if r["gold_cost"] is not None else 0),
+            int(r["equip_id"]),
+        )
+    )
+    rank = 1
+    for rec in records:
+        if float(rec["popular_score"]) > 0.0:
+            rec["popular_rank"] = rank
+            rank += 1
+
+    return pd.DataFrame(records, columns=cols)
 
 
 _FULL_BUILD_ITEM_ALIASES: dict[str, str] = {

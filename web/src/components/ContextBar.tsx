@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BarChart3, Package, Shield, Swords, Users } from "lucide-react";
+import { BarChart3, Package, Shield, SlidersHorizontal, Swords, Users } from "lucide-react";
 import { resolveAppBasePath } from "../data/loader";
 import type { AppRoute, ContextState, ManifestData } from "../data/types";
 import { routeToRelativePath } from "../state/router";
@@ -34,6 +34,7 @@ const NAV_ITEMS: ReadonlyArray<{
   { id: "tier-list", label: "Meta", Icon: BarChart3 },
   { id: "draft", label: "Draft", Icon: Swords },
   { id: "heroes", label: "Heroes", Icon: Users },
+  { id: "build", label: "Build", Icon: SlidersHorizontal },
   { id: "armory", label: "Armory", Icon: Package },
   { id: "status", label: "Trust", Icon: Shield },
 ];
@@ -105,6 +106,7 @@ export function ContextBar({
   onNavigate,
 }: ContextBarProps) {
   const isNarrow = useIsNarrow(479);
+  const isCompactDesktop = useIsNarrow(1023);
   const baseHref = appBasePath ?? resolveAppBasePath();
   const makeHref = (id: AppRoute) => `${baseHref}${routeToRelativePath(id)}`;
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: AppRoute) => {
@@ -137,7 +139,7 @@ export function ContextBar({
             onClick={(e) => handleNavClick(e, "tier-list")}
             className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm sm:text-base font-bold tracking-tight text-[#F8FAFC] hover:text-[#38BDF8]"
           >
-            <span className="hidden min-[420px]:inline text-[#FBBF24] mr-1">
+            <span className="hidden min-[420px]:inline md:hidden lg:inline text-[#FBBF24] mr-1">
               MLBB
             </span>
             <span>DraftIQ</span>
@@ -145,23 +147,23 @@ export function ContextBar({
 
           <nav
             aria-label="Primary desktop"
-            className="hidden md:flex items-center gap-1"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1"
           >
             {NAV_ITEMS.map(({ id, label, Icon }) => {
-              const active = route === id || (id === "armory" && route === "build");
+              const active = route === id;
               return (
                 <a
                   key={id}
                   href={makeHref(id)}
                   aria-current={active ? "page" : undefined}
                   onClick={(e) => handleNavClick(e, id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 lg:px-3 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center gap-1 lg:gap-1.5 rounded-lg px-1.5 lg:px-2.5 text-xs lg:text-sm font-medium transition-colors whitespace-nowrap ${
                     active
                       ? "bg-[#131A2A] text-[#FBBF24] border border-[#2A3650]"
                       : "text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#131A2A]/60"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Icon className="hidden lg:block h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{label}</span>
                   {id === "draft" && draftCount > 0 && (
                     <span className="ml-0.5 rounded-full bg-[#38BDF8]/20 px-1.5 py-0.5 text-[11px] font-bold text-[#38BDF8] tabular-nums">
@@ -181,14 +183,14 @@ export function ContextBar({
             onChange={(e) =>
               onContextChange({ ...context, rank: e.target.value })
             }
-            className="h-[44px] min-h-[44px] max-w-[104px] min-[390px]:max-w-[116px] sm:max-w-[144px] lg:max-w-none truncate rounded-lg border border-[#2A3650] bg-[#131A2A] px-2 text-xs sm:text-sm font-medium text-[#F8FAFC]"
+            className="h-[44px] min-h-[44px] max-w-[104px] min-[390px]:max-w-[116px] md:max-w-[108px] lg:max-w-none truncate rounded-lg border border-[#2A3650] bg-[#131A2A] px-2 text-xs sm:text-sm font-medium text-[#F8FAFC]"
           >
             {rankKeys.map((key) => {
               const full = manifest.rank_labels[key] ?? key;
               const short = SHORT_RANK_LABELS[key] ?? full;
               return (
                 <option key={key} value={key}>
-                  {isNarrow ? short : full}
+                  {isNarrow || isCompactDesktop ? short : full}
                 </option>
               );
             })}

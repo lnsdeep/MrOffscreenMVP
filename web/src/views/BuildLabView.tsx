@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { HeroAvatar } from "../components/HeroAvatar";
-import { RefIcon } from "../components/HeroBuildsSection";
+import { RefIcon, TalentIcon } from "../components/HeroBuildsSection";
 import { filterAndRankHeroes } from "../data/heroSearch";
 import { getLaneLabel, LANE_ORDER, normalizeLaneSlug } from "../data/lanes";
 import { loadHeroBuilds, loadReferenceCatalog } from "../data/loader";
@@ -32,6 +32,13 @@ import {
   serializeBuildQuery,
   type CustomBuildState,
 } from "../engine/buildStats";
+import {
+  EQUIP_CATEGORIES,
+  EQUIP_SORTS,
+  EQUIP_TIERS,
+  filterAndSortEquipment,
+  type EquipSort,
+} from "../engine/equipmentFilter";
 
 interface BuildLabViewProps {
   bundle: BootBundle;
@@ -41,8 +48,6 @@ interface BuildLabViewProps {
   initialSearch?: string;
   onOpenArmory: () => void;
 }
-
-const EQUIP_CATS = ["all", "Attack", "Magic", "Defense", "Movement", "Jungle", "Roam"] as const;
 
 export function BuildLabView({
   bundle,
@@ -69,7 +74,13 @@ export function BuildLabView({
   const [itemSlotIdx, setItemSlotIdx] = useState<number | null>(null);
   const [itemQuery, setItemQuery] = useState("");
   const [itemCat, setItemCat] = useState<string>("all");
+  const [itemTier, setItemTier] = useState<string>("completed");
+  const [itemSort, setItemSort] = useState<EquipSort>("popular");
+  const [spellPickerOpen, setSpellPickerOpen] = useState(false);
+  const [emblemPickerOpen, setEmblemPickerOpen] = useState(false);
+  const [talentPickerTier, setTalentPickerTier] = useState<1 | 2 | 3 | null>(null);
   const [copied, setCopied] = useState(false);
+  const [manualShareUrl, setManualShareUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -102,15 +113,15 @@ export function BuildLabView({
     };
   }, [dataBasePath, retryTick, initialSearch, bundle.heroes]);
 
-  // Keep browser URL synced with shareable query parameters
+  // Keep browser URL synced with shareable query parameters once catalog is ready
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || loading || !catalog) return;
     const q = serializeBuildQuery(state);
     const nextUrl = `${window.location.pathname}${q}`;
     if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
       window.history.replaceState(null, "", nextUrl);
     }
-  }, [state]);
+  }, [state, loading, catalog]);
 
   const itemById = useMemo(() => {
     const map = new Map<number, ReferenceItem>();
@@ -208,13 +219,13 @@ export function BuildLabView({
   }, [bundle.heroes, heroQuery]);
 
   const itemChoices = useMemo(() => {
-    const q = itemQuery.trim().toLowerCase();
-    return (catalog?.items ?? []).filter((it) => {
-      if (itemCat !== "all" && it.cat !== itemCat) return false;
-      if (q && !`${it.name} ${it.stats} ${it.passive}`.toLowerCase().includes(q)) return false;
-      return true;
+    return filterAndSortEquipment(catalog?.items ?? [], {
+      query: itemQuery,
+      category: itemCat,
+      tier: itemTier,
+      sortBy: itemSort,
     });
-  }, [catalog, itemQuery, itemCat]);
+  }, [catalog, itemQuery, itemCat, itemTier, itemSort]);
 
   const talentsByTier = useMemo(() => {
     const map: Record<1 | 2 | 3, ReferenceCatalogBundle["talents"]> = {
@@ -239,9 +250,11 @@ export function BuildLabView({
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      setManualShareUrl(null);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+      setManualShareUrl(url);
     }
   };
 
@@ -344,7 +357,10 @@ export function BuildLabView({
             </button>
             <button
               type="button"
-              onClick={() => setState({ ...EMPTY_CUSTOM_BUILD, itemIds: [null, null, null, null, null, null], talentIds: [null, null, null] })}
+              onClick={() => {
+                setState({ ...EMPTY_CUSTOM_BUILD, itemIds: [null, null, null, null, null, null], talentIds: [null, null, null] });
+                setManualShareUrl(null);
+              }}
               aria-label="Reset custom build"
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#2A3650] bg-[#0B0F19] text-[#94A3B8] hover:border-[#FB7185] hover:text-[#FDA4AF]"
             >
@@ -352,6 +368,19 @@ export function BuildLabView({
             </button>
           </div>
         </div>
+        {manualShareUrl && (
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#38BDF8]/40 bg-[#0B0F19] p-2 text-xs">
+            <span className="text-[#CBD5E1]">Copy this share link:</span>
+            <input
+              type="text"
+              readOnly
+              value={manualShareUrl}
+              aria-label="Shareable build URL"
+              onFocus={(e) => e.currentTarget.select()}
+              className="min-h-[36px] min-w-0 flex-1 rounded border border-[#2A3650] bg-[#131A2A] px-2 font-mono-nums text-[11px] text-[#38BDF8]"
+            />
+          </div>
+        )}
       </section>
 
       {loading && (
@@ -490,6 +519,8 @@ export function BuildLabView({
                         onClick={() => {
                           setItemQuery("");
                           setItemCat("all");
+                          setItemTier("completed");
+                          setItemSort("popular");
                           setItemSlotIdx(idx);
                         }}
                         aria-label={`Select equipment slot ${idx + 1}`}
@@ -546,103 +577,202 @@ export function BuildLabView({
               </div>
             </section>
 
-            {/* Spell + Emblem + Talents */}
-            <section className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:grid-cols-2">
+            {/* Spell + Emblem + Talents (Visual Icon Pickers) */}
+            <section
+              aria-label="Spell, emblem, and talent setup"
+              className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#2A3650] bg-[#131A2A] p-3 sm:grid-cols-2"
+            >
+              {/* Battle Spell Icon Selector */}
               <div className="space-y-1">
-                <label
-                  htmlFor="build-spell-select"
-                  className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]"
-                >
+                <div className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]">
                   Battle Spell
-                </label>
-                <select
-                  id="build-spell-select"
-                  value={state.spellId ?? ""}
-                  onChange={(e) =>
-                    setState((prev) => ({
-                      ...prev,
-                      spellId: e.target.value ? Number.parseInt(e.target.value, 10) : null,
-                    }))
-                  }
-                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
-                >
-                  <option value="">No spell</option>
-                  {catalog.spells.map((sp) => (
-                    <option key={sp.id} value={sp.id}>
-                      {sp.name} {sp.cd !== null ? `(CD ${sp.cd}s)` : ""}
-                    </option>
-                  ))}
-                </select>
-                {selectedSpell && (
-                  <p className="text-[10px] leading-snug text-[#94A3B8]">
-                    {selectedSpell.desc.split(/\r?\n/)[0]}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="build-emblem-select"
-                  className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]"
-                >
-                  Core Emblem (Lv. 60)
-                </label>
-                <select
-                  id="build-emblem-select"
-                  value={state.emblemId ?? ""}
-                  onChange={(e) =>
-                    setState((prev) => ({
-                      ...prev,
-                      emblemId: e.target.value ? Number.parseInt(e.target.value, 10) : null,
-                    }))
-                  }
-                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
-                >
-                  <option value="">No emblem</option>
-                  {catalog.emblems.map((em) => (
-                    <option key={em.id} value={em.id}>
-                      {em.name} (Lv.{em.level})
-                    </option>
-                  ))}
-                </select>
-                {selectedEmblem && (
-                  <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
-                    {selectedEmblem.attr.split(/\r?\n/).join(" · ")}
-                  </p>
-                )}
-              </div>
-
-              {([1, 2, 3] as const).map((tierNum) => (
-                <div key={tierNum} className="space-y-1">
-                  <label
-                    htmlFor={`build-talent-t${tierNum}`}
-                    className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]"
-                  >
-                    Tier {tierNum} Talent
-                  </label>
-                  <select
-                    id={`build-talent-t${tierNum}`}
-                    value={state.talentIds[tierNum - 1] ?? ""}
-                    onChange={(e) =>
-                      setState((prev) => {
-                        const next: [string | null, string | null, string | null] = [
-                          ...prev.talentIds,
-                        ];
-                        next[tierNum - 1] = e.target.value || null;
-                        return { ...prev, talentIds: next };
-                      })
-                    }
-                    className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
-                  >
-                    <option value="">No talent</option>
-                    {talentsByTier[tierNum].map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                      </option>
-                    ))}
-                  </select>
                 </div>
-              ))}
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-1.5">
+                  <button
+                    type="button"
+                    aria-label={selectedSpell ? `Change battle spell (${selectedSpell.name})` : "Select battle spell"}
+                    onClick={() => setSpellPickerOpen(true)}
+                    className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 text-left hover:bg-[#131A2A]"
+                  >
+                    {selectedSpell ? (
+                      <>
+                        <RefIcon
+                          localPath={selectedSpell.icon}
+                          iconUrl={selectedSpell.icon_url}
+                          alt={selectedSpell.name}
+                          appBasePath={appBasePath}
+                          className="h-9 w-9 rounded-full"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate text-xs sm:text-sm font-semibold text-[#F8FAFC]">
+                              {selectedSpell.name}
+                            </span>
+                            {selectedSpell.cd !== null && (
+                              <span className="shrink-0 rounded border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-1.5 py-0.5 font-mono-nums text-[10px] font-semibold text-[#38BDF8]">
+                                {selectedSpell.cd}s
+                              </span>
+                            )}
+                          </div>
+                          <div className="truncate text-[10px] text-[#94A3B8]">
+                            {selectedSpell.desc.split(/\r?\n/)[0]}
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-[#2A3650] text-[#94A3B8]">
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-medium text-[#94A3B8]">
+                          Select battle spell
+                        </span>
+                      </>
+                    )}
+                  </button>
+                  {selectedSpell && (
+                    <button
+                      type="button"
+                      aria-label="Clear battle spell"
+                      onClick={() => setState((prev) => ({ ...prev, spellId: null }))}
+                      className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#FDA4AF]"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Core Emblem Icon Selector */}
+              <div className="space-y-1">
+                <div className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                  Core Emblem (Lv. 60)
+                </div>
+                <div className="flex items-center gap-1.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-1.5">
+                  <button
+                    type="button"
+                    aria-label={selectedEmblem ? `Change core emblem (${selectedEmblem.name})` : "Select core emblem"}
+                    onClick={() => setEmblemPickerOpen(true)}
+                    className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 text-left hover:bg-[#131A2A]"
+                  >
+                    {selectedEmblem ? (
+                      <>
+                        <RefIcon
+                          localPath={selectedEmblem.icon}
+                          iconUrl={selectedEmblem.icon_url}
+                          alt={selectedEmblem.name}
+                          appBasePath={appBasePath}
+                          className="h-9 w-9 rounded-full"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate text-xs sm:text-sm font-semibold text-[#F8FAFC]">
+                              {selectedEmblem.name}
+                            </span>
+                            <span className="shrink-0 font-mono-nums text-[10px] text-[#94A3B8]">
+                              Lv.{selectedEmblem.level}
+                            </span>
+                          </div>
+                          <div className="truncate font-mono-nums text-[10px] text-[#38BDF8]">
+                            {selectedEmblem.attr.split(/\r?\n/).join(" · ")}
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-[#2A3650] text-[#94A3B8]">
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-medium text-[#94A3B8]">
+                          Select core emblem
+                        </span>
+                      </>
+                    )}
+                  </button>
+                  {selectedEmblem && (
+                    <button
+                      type="button"
+                      aria-label="Clear core emblem"
+                      onClick={() => setState((prev) => ({ ...prev, emblemId: null }))}
+                      className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#FDA4AF]"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Tier 1–3 Talent Icon Selectors */}
+              <div className="grid grid-cols-1 gap-2 sm:col-span-2 sm:grid-cols-3">
+                {([1, 2, 3] as const).map((tierNum) => {
+                  const chosen = selectedTalents[tierNum - 1];
+                  return (
+                    <div key={tierNum} className="space-y-1">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#94A3B8]">
+                        Tier {tierNum} Talent
+                      </div>
+                      <div className="flex items-center gap-1 rounded-xl border border-[#2A3650] bg-[#0B0F19] p-1.5">
+                        <button
+                          type="button"
+                          aria-label={
+                            chosen
+                              ? `Change Tier ${tierNum} talent (${chosen.name})`
+                              : `Select Tier ${tierNum} talent`
+                          }
+                          onClick={() => setTalentPickerTier(tierNum)}
+                          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-lg px-1 text-left hover:bg-[#131A2A]"
+                        >
+                          {chosen ? (
+                            <>
+                              <TalentIcon
+                                iconUrl={chosen.icon_url}
+                                name={chosen.name}
+                                tier={chosen.tier}
+                                sizeClass="h-8 w-8"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="truncate text-xs font-semibold text-[#F8FAFC]">
+                                  {chosen.name}
+                                </div>
+                                <div className="truncate text-[10px] text-[#94A3B8]">
+                                  {chosen.origin}
+                                </div>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-[#2A3650] text-[#94A3B8]">
+                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                              <span className="truncate text-xs font-medium text-[#94A3B8]">
+                                Pick T{tierNum}
+                              </span>
+                            </>
+                          )}
+                        </button>
+                        {chosen && (
+                          <button
+                            type="button"
+                            aria-label={`Clear Tier ${tierNum} talent`}
+                            onClick={() =>
+                              setState((prev) => {
+                                const next: [string | null, string | null, string | null] = [
+                                  ...prev.talentIds,
+                                ];
+                                next[tierNum - 1] = null;
+                                return { ...prev, talentIds: next };
+                              })
+                            }
+                            className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#FDA4AF]"
+                          >
+                            <X className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </section>
           </div>
 
@@ -795,14 +925,40 @@ export function BuildLabView({
                   className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] pl-9 pr-3 text-sm text-[#F8FAFC]"
                 />
               </div>
+              <div className="grid grid-cols-2 gap-2">
+                <select
+                  aria-label="Filter slot equipment tier"
+                  value={itemTier}
+                  onChange={(e) => setItemTier(e.target.value)}
+                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
+                >
+                  {EQUIP_TIERS.map((t) => (
+                    <option key={t} value={t}>
+                      {t === "all" ? "All Tiers" : t.charAt(0).toUpperCase() + t.slice(1)}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Sort slot equipment"
+                  value={itemSort}
+                  onChange={(e) => setItemSort(e.target.value as EquipSort)}
+                  className="min-h-[44px] w-full rounded-lg border border-[#2A3650] bg-[#0B0F19] px-2.5 text-xs font-medium text-[#F8FAFC]"
+                >
+                  {EQUIP_SORTS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div className="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto pb-0.5">
-                {EQUIP_CATS.map((c) => (
+                {EQUIP_CATEGORIES.map((c) => (
                   <button
                     key={c}
                     type="button"
                     aria-pressed={itemCat === c}
                     onClick={() => setItemCat(c)}
-                    className={`min-h-[38px] shrink-0 rounded-lg border px-2.5 text-xs font-semibold ${
+                    className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-semibold ${
                       itemCat === c
                         ? "border-[#38BDF8] bg-[#38BDF8]/15 text-[#38BDF8]"
                         : "border-[#2A3650] bg-[#0B0F19] text-[#94A3B8]"
@@ -812,8 +968,17 @@ export function BuildLabView({
                   </button>
                 ))}
               </div>
+              <div className="text-[11px] text-[#94A3B8]">
+                Showing <strong className="text-[#F8FAFC]">{itemChoices.length}</strong> /{" "}
+                {catalog?.items.length ?? 0} items
+              </div>
             </div>
             <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto">
+              {itemChoices.length === 0 && (
+                <div className="rounded-xl border border-[#2A3650] bg-[#0B0F19] p-4 text-center text-xs text-[#94A3B8]">
+                  No equipment matches your filters.
+                </div>
+              )}
               {itemChoices.map((it) => (
                 <button
                   key={it.id}
@@ -827,7 +992,7 @@ export function BuildLabView({
                     });
                     setItemSlotIdx(null);
                   }}
-                  className="flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] px-2.5 py-1.5 text-left hover:border-[#38BDF8]"
+                  className="flex min-h-[56px] w-full items-center gap-2.5 rounded-xl border border-[#2A3650] bg-[#0B0F19] px-2.5 py-1.5 text-left hover:border-[#38BDF8]"
                 >
                   <RefIcon
                     localPath={it.icon}
@@ -840,16 +1005,271 @@ export function BuildLabView({
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-semibold text-[#F8FAFC]">{it.name}</span>
                       {it.gold !== null && (
-                        <span className="font-mono-nums text-xs text-[#FBBF24]">{it.gold}g</span>
+                        <span className="shrink-0 font-mono-nums text-xs text-[#FBBF24]">{it.gold}g</span>
                       )}
                     </div>
-                    <div className="truncate font-mono-nums text-[10px] text-[#38BDF8]">
-                      {it.stats ? it.stats.split(/\r?\n/).join(" · ") : it.cat}
+                    <div className="flex min-w-0 items-center gap-1.5 text-[10px]">
+                      <span className="shrink-0 capitalize text-[#94A3B8]">{it.tier}</span>
+                      {it.popular_rank != null && (
+                        <span className="shrink-0 whitespace-nowrap rounded border border-[#34D399]/40 bg-[#064E3B]/35 px-1.5 py-0.5 font-mono-nums font-semibold text-[#34D399]">
+                          #{it.popular_rank}
+                          {(it.hero_count ?? 0) > 0 ? ` · ${it.hero_count}h` : ""}
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1 truncate font-mono-nums text-[#38BDF8]">
+                        {it.stats ? it.stats.split(/\r?\n/).join(" · ") : it.cat}
+                      </span>
                     </div>
                   </div>
                 </button>
               ))}
             </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      {/* Battle Spell Visual Icon Picker */}
+      <Dialog.Root open={spellPickerOpen} onOpenChange={setSpellPickerOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75" />
+          <Dialog.Content className="fixed inset-x-0 top-0 z-50 flex max-h-[85dvh] flex-col rounded-b-2xl border-b border-[#2A3650] bg-[#131A2A] p-3 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <Dialog.Title className="text-base font-bold">Choose Battle Spell</Dialog.Title>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close battle spell picker"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#2A3650] bg-[#1B2438] text-[#94A3B8]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </Dialog.Close>
+            </div>
+            <Dialog.Description className="sr-only">
+              Select a battle spell with its icon and cooldown.
+            </Dialog.Description>
+            <div className="min-h-0 flex-1 overflow-y-auto space-y-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {(catalog?.spells ?? []).map((sp) => {
+                  const selected = state.spellId === sp.id;
+                  return (
+                    <button
+                      key={sp.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setState((prev) => ({ ...prev, spellId: sp.id }));
+                        setSpellPickerOpen(false);
+                      }}
+                      className={`flex min-h-[60px] w-full items-start gap-2.5 rounded-xl border p-2 text-left transition-colors ${
+                        selected
+                          ? "border-[#38BDF8] bg-[#38BDF8]/15"
+                          : "border-[#2A3650] bg-[#0B0F19] hover:border-[#38BDF8]"
+                      }`}
+                    >
+                      <RefIcon
+                        localPath={sp.icon}
+                        iconUrl={sp.icon_url}
+                        alt={sp.name}
+                        appBasePath={appBasePath}
+                        className="h-10 w-10 rounded-full"
+                      />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="truncate text-sm font-bold text-[#F8FAFC]">{sp.name}</span>
+                          {sp.cd !== null && (
+                            <span className="shrink-0 rounded border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-1.5 py-0.5 font-mono-nums text-[10px] font-semibold text-[#38BDF8]">
+                              {sp.cd}s
+                            </span>
+                          )}
+                        </div>
+                        <p className="line-clamp-2 text-[10px] leading-snug text-[#94A3B8]">
+                          {sp.desc.split(/\r?\n/)[0]}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setState((prev) => ({ ...prev, spellId: null }));
+                  setSpellPickerOpen(false);
+                }}
+                className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#2A3650] bg-[#0B0F19] text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC]"
+              >
+                Clear Spell (None)
+              </button>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      {/* Core Emblem Visual Icon Picker */}
+      <Dialog.Root open={emblemPickerOpen} onOpenChange={setEmblemPickerOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75" />
+          <Dialog.Content className="fixed inset-x-0 top-0 z-50 flex max-h-[85dvh] flex-col rounded-b-2xl border-b border-[#2A3650] bg-[#131A2A] p-3 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <Dialog.Title className="text-base font-bold">Choose Core Emblem (Lv. 60)</Dialog.Title>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close core emblem picker"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#2A3650] bg-[#1B2438] text-[#94A3B8]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </Dialog.Close>
+            </div>
+            <Dialog.Description className="sr-only">
+              Select a Level 60 core emblem with its icon and attributes.
+            </Dialog.Description>
+            <div className="min-h-0 flex-1 overflow-y-auto space-y-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {(catalog?.emblems ?? []).map((em) => {
+                  const selected = state.emblemId === em.id;
+                  return (
+                    <button
+                      key={em.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setState((prev) => ({ ...prev, emblemId: em.id }));
+                        setEmblemPickerOpen(false);
+                      }}
+                      className={`flex min-h-[64px] w-full items-start gap-2.5 rounded-xl border p-2 text-left transition-colors ${
+                        selected
+                          ? "border-[#38BDF8] bg-[#38BDF8]/15"
+                          : "border-[#2A3650] bg-[#0B0F19] hover:border-[#38BDF8]"
+                      }`}
+                    >
+                      <RefIcon
+                        localPath={em.icon}
+                        iconUrl={em.icon_url}
+                        alt={em.name}
+                        appBasePath={appBasePath}
+                        className="h-10 w-10 rounded-full"
+                      />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="truncate text-sm font-bold text-[#F8FAFC]">{em.name}</span>
+                          <span className="shrink-0 font-mono-nums text-[10px] text-[#94A3B8]">
+                            Lv.{em.level}
+                          </span>
+                        </div>
+                        <p className="font-mono-nums text-[10px] leading-snug text-[#38BDF8]">
+                          {em.attr.split(/\r?\n/).join(" · ")}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setState((prev) => ({ ...prev, emblemId: null }));
+                  setEmblemPickerOpen(false);
+                }}
+                className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#2A3650] bg-[#0B0F19] text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC]"
+              >
+                Clear Emblem (None)
+              </button>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
+      {/* Tier 1–3 Talent Visual Icon Picker */}
+      <Dialog.Root
+        open={talentPickerTier !== null}
+        onOpenChange={(open) => {
+          if (!open) setTalentPickerTier(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75" />
+          <Dialog.Content className="fixed inset-x-0 top-0 z-50 flex max-h-[85dvh] flex-col rounded-b-2xl border-b border-[#2A3650] bg-[#131A2A] p-3 text-[#F8FAFC] shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[min(560px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <Dialog.Title className="text-base font-bold">
+                Choose Tier {talentPickerTier ?? 1} Talent
+              </Dialog.Title>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close talent picker"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#2A3650] bg-[#1B2438] text-[#94A3B8]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </Dialog.Close>
+            </div>
+            <Dialog.Description className="sr-only">
+              Select a Tier {talentPickerTier ?? 1} emblem talent with its icon and effect.
+            </Dialog.Description>
+            {talentPickerTier !== null && (
+              <div className="min-h-0 flex-1 overflow-y-auto space-y-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {talentsByTier[talentPickerTier].map((t) => {
+                    const selected = state.talentIds[talentPickerTier - 1] === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => {
+                          setState((prev) => {
+                            const next: [string | null, string | null, string | null] = [
+                              ...prev.talentIds,
+                            ];
+                            next[talentPickerTier - 1] = t.id;
+                            return { ...prev, talentIds: next };
+                          });
+                          setTalentPickerTier(null);
+                        }}
+                        className={`flex min-h-[60px] w-full items-start gap-2.5 rounded-xl border p-2 text-left transition-colors ${
+                          selected
+                            ? "border-[#38BDF8] bg-[#38BDF8]/15"
+                            : "border-[#2A3650] bg-[#0B0F19] hover:border-[#38BDF8]"
+                        }`}
+                      >
+                        <TalentIcon
+                          iconUrl={t.icon_url}
+                          name={t.name}
+                          tier={t.tier}
+                          sizeClass="h-9 w-9"
+                        />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <span className="text-xs sm:text-sm font-bold text-[#F8FAFC]">{t.name}</span>
+                            <span className="text-[10px] text-[#94A3B8]">{t.origin}</span>
+                          </div>
+                          <p className="text-[10px] leading-snug text-[#CBD5E1]">{t.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setState((prev) => {
+                      const next: [string | null, string | null, string | null] = [
+                        ...prev.talentIds,
+                      ];
+                      next[talentPickerTier - 1] = null;
+                      return { ...prev, talentIds: next };
+                    });
+                    setTalentPickerTier(null);
+                  }}
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#2A3650] bg-[#0B0F19] text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC]"
+                >
+                  Clear Tier {talentPickerTier} Talent (None)
+                </button>
+              </div>
+            )}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

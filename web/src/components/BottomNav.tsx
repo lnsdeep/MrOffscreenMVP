@@ -1,4 +1,4 @@
-import { BarChart3, Package, Shield, Swords, Users } from "lucide-react";
+import { BarChart3, Package, Shield, SlidersHorizontal, Swords, Users } from "lucide-react";
 import { resolveAppBasePath } from "../data/loader";
 import type { AppRoute } from "../data/types";
 import { routeToRelativePath } from "../state/router";
@@ -18,6 +18,7 @@ const ITEMS: ReadonlyArray<{
   { id: "tier-list", label: "Meta", Icon: BarChart3 },
   { id: "draft", label: "Draft", Icon: Swords },
   { id: "heroes", label: "Heroes", Icon: Users },
+  { id: "build", label: "Build", Icon: SlidersHorizontal },
   { id: "armory", label: "Armory", Icon: Package },
   { id: "status", label: "Trust", Icon: Shield },
 ];
@@ -34,9 +35,9 @@ export function BottomNav({
       aria-label="Primary"
       className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#2A3650] bg-[#1B2438]/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="grid h-[60px] grid-cols-5">
+      <div className="grid h-[60px] grid-cols-6">
         {ITEMS.map(({ id, label, Icon }) => {
-          const active = route === id || (id === "armory" && route === "build");
+          const active = route === id;
           return (
             <a
               key={id}
@@ -49,7 +50,7 @@ export function BottomNav({
                 e.preventDefault();
                 onNavigate(id);
               }}
-              className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors ${
+              className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-medium transition-colors ${
                 active
                   ? "text-[#FBBF24]"
                   : "text-[#94A3B8] hover:text-[#F8FAFC]"

@@ -628,6 +628,43 @@ def test_hero_builds_export_is_lazy_and_excluded_from_boot_budget(tmp_path: Path
         ]
     ).to_parquet(paths.processed_dir / "hero_builds.parquet", index=False)
 
+    pd.DataFrame(
+        [
+            {
+                "equip_id": 1010,
+                "name": "Power Potion",
+                "category_name": "Attack",
+                "tier": "completed",
+                "gold_cost": 1500,
+                "is_special": True,
+                "full_build_count": 0,
+                "flex_count": 0,
+                "core_hero_count": 0,
+                "core_pick_sum": 0.0,
+                "hero_count": 0,
+                "popular_score": 0.0,
+                "popular_rank": None,
+                "data_source": "mlbbhub+mlbbcore",
+            },
+            {
+                "equip_id": 3005,
+                "name": "Windtalker",
+                "category_name": "Attack",
+                "tier": "completed",
+                "gold_cost": 1880,
+                "is_special": False,
+                "full_build_count": 12,
+                "flex_count": 4,
+                "core_hero_count": 8,
+                "core_pick_sum": 1.25,
+                "hero_count": 10,
+                "popular_score": 14.25,
+                "popular_rank": 1,
+                "data_source": "mlbbhub+mlbbcore",
+            },
+        ]
+    ).to_parquet(paths.processed_dir / "popular.parquet", index=False)
+
     report = export_web_bundle(paths)
     builds_path = paths.web_dir / "hero_builds.min.json"
     assert builds_path.exists()
@@ -645,6 +682,10 @@ def test_hero_builds_export_is_lazy_and_excluded_from_boot_budget(tmp_path: Path
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     assert len(catalog["items"]) == 1
     assert catalog["items"][0]["name"] == "Windtalker"
+    assert catalog["items"][0]["popular_rank"] == 1
+    assert catalog["items"][0]["popular_score"] == 14.25
+    assert catalog["items"][0]["hero_count"] == 10
+    assert catalog["items"][0]["is_special"] is False
     assert len(catalog["emblems"]) == 1
     assert len(catalog["talents"]) == 1
     assert len(catalog["spells"]) == 1

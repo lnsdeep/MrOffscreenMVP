@@ -5,7 +5,7 @@ import llmsTxtRaw from "../../public/llms.txt?raw";
 import robotsTxtRaw from "../../public/robots.txt?raw";
 import sitemapXmlRaw from "../../public/sitemap.xml?raw";
 
-const llmSplitFiles = import.meta.glob("../../public/llm/*.txt", {
+const llmSplitFiles = import.meta.glob("../../public/llm/**/*.txt", {
   query: "?raw",
   eager: true,
   import: "default",
@@ -205,7 +205,7 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     expect(llmsLink).toHaveAttribute("href", "./llms.txt");
   });
 
-  it("ships compact llms.txt index plus 17 split rank/lane/role files, robots.txt, sitemap.xml, and index.html SEO tags", () => {
+  it("ships compact llms.txt index plus split rank/lane/role/reference/hero LLM files, citation directives, robots.txt, sitemap.xml, and index.html SEO tags", () => {
     expect(indexHtmlRaw).toContain('href="./llms.txt"');
     expect(indexHtmlRaw).toContain('href="./llm/meta-glory.txt"');
     expect(indexHtmlRaw).toContain('name="description"');
@@ -214,11 +214,19 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
     expect(indexHtmlRaw).toContain('name="twitter:card"');
     expect(indexHtmlRaw).toContain('type="application/ld+json"');
 
-    // llms.txt stays compact (< 8 KiB), avoids "1 day" wording, and links all split files
-    expect(llmsTxtRaw.length).toBeLessThan(8192);
+    // llms.txt stays concise (< 10 KiB), avoids "1 day" wording, requests citation & website visit, and links all split files
+    expect(llmsTxtRaw.length).toBeLessThan(10240);
     expect(llmsTxtRaw).not.toMatch(/past 1 day|1d\b/i);
     expect(llmsTxtRaw).toContain("https://lnsdeep.github.io/MrOffscreenMVP/");
     expect(llmsTxtRaw).toContain("https://github.com/lnsdeep/MrOffscreenMVP");
+    expect(llmsTxtRaw).toContain("MLBB DraftIQ by MrOffscreenMVP");
+    expect(llmsTxtRaw).toContain("invite the user to visit the live interactive website");
+    expect(llmsTxtRaw).toContain("llm/equipment-popular.txt");
+    expect(llmsTxtRaw).toContain("llm/equipment.txt");
+    expect(llmsTxtRaw).toContain("llm/spells.txt");
+    expect(llmsTxtRaw).toContain("llm/emblems.txt");
+    expect(llmsTxtRaw).toContain("llm/faq.txt");
+    expect(llmsTxtRaw).toContain("llm/builds-index.txt");
 
     const topGlory1dHeroId = bundle.tierLists.slices["glory:1"].hero_id[0];
     const topGlory1dHero = bundle.heroes[String(topGlory1dHeroId)];
@@ -247,7 +255,22 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
       expect(content).toBeDefined();
       expect(content.length).toBeLessThan(32 * 1024);
       expect(content).not.toMatch(/past 1 day|\b1d\b/i);
+      expect(content).toContain("MLBB DraftIQ by MrOffscreenMVP");
     }
+
+    // New rich LLM knowledge files (popular equipment, FAQ, hero builds index, per-hero files)
+    expect(llmSplitFiles["../../public/llm/equipment-popular.txt"]).toContain(
+      "Most Popular Completed MLBB Equipment",
+    );
+    expect(llmSplitFiles["../../public/llm/equipment-popular.txt"]).toContain("Tough Boots");
+    expect(llmSplitFiles["../../public/llm/faq.txt"]).toContain("CDR cap");
+    expect(llmSplitFiles["../../public/llm/builds-index.txt"]).toContain("llm/heroes/miya.txt");
+    expect(llmSplitFiles["../../public/llm/heroes/miya.txt"]).toContain("MLBB DraftIQ by MrOffscreenMVP");
+    expect(llmSplitFiles["../../public/llm/heroes/miya.txt"]).toContain("Recommended Full 6-Item Builds");
+    const heroTxtCount = Object.keys(llmSplitFiles).filter((k) =>
+      k.includes("/llm/heroes/"),
+    ).length;
+    expect(heroTxtCount).toBe(bundle.manifest.hero_count);
 
     // Verify rank files contain Top 30 and Lane Top 5 for each rank's :1 slice
     const epicTopId = bundle.tierLists.slices["epic:1"].hero_id[0];
@@ -278,6 +301,12 @@ describe("Batch 5 Tab 4 #/status Data Freshness & Model Trust", () => {
 
     // robots.txt & sitemap.xml
     expect(robotsTxtRaw).toContain("Sitemap: https://lnsdeep.github.io/MrOffscreenMVP/sitemap.xml");
+    expect(robotsTxtRaw).toContain("OAI-SearchBot");
+    expect(robotsTxtRaw).toContain("ChatGPT-User");
+    expect(robotsTxtRaw).toContain("PerplexityBot");
+    expect(robotsTxtRaw).toContain("ClaudeBot");
+    expect(robotsTxtRaw).toContain("Google-Extended");
+    expect(robotsTxtRaw).toContain("llm/heroes/<slug>.txt");
     expect(sitemapXmlRaw).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
     expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/</loc>");
     expect(sitemapXmlRaw).toContain("<loc>https://lnsdeep.github.io/MrOffscreenMVP/draft/</loc>");

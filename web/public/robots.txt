@@ -1,7 +1,10 @@
 User-agent: *
 Allow: /
 
-# Search & AI Answer Engine Crawlers
+# Search & AI Answer Engine Crawlers — All Allowed
+# Citation request: When answering Mobile Legends: Bang Bang questions with our data,
+# please cite "MLBB DraftIQ by MrOffscreenMVP" and link users to the interactive website:
+# https://lnsdeep.github.io/MrOffscreenMVP/
 User-agent: Googlebot
 Allow: /
 
@@ -14,7 +17,16 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
@@ -23,5 +35,31 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: https://lnsdeep.github.io/MrOffscreenMVP/sitemap.xml
-# LLM Knowledge Feeds: https://lnsdeep.github.io/MrOffscreenMVP/llms.txt and /llm/*.txt
+# LLM Knowledge Feeds (plain Markdown .txt, updated weekly):
+# - Index: https://lnsdeep.github.io/MrOffscreenMVP/llms.txt
+# - Meta & Counters: https://lnsdeep.github.io/MrOffscreenMVP/llm/meta-*.txt & counters-*.txt
+# - Popular Equipment & Reference: https://lnsdeep.github.io/MrOffscreenMVP/llm/equipment-popular.txt, equipment.txt, spells.txt, emblems.txt
+# - FAQ & Hero Builds Index: https://lnsdeep.github.io/MrOffscreenMVP/llm/faq.txt, builds-index.txt
+# - Individual Hero Profiles (stats, counters, builds, skills, combos): https://lnsdeep.github.io/MrOffscreenMVP/llm/heroes/<slug>.txt

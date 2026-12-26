@@ -303,6 +303,12 @@ export interface ReferenceItem {
   icon_url: string;
   source: string;
   is_stale: boolean | null;
+  popular_rank?: number | null;
+  popular_score?: number;
+  hero_count?: number;
+  build_count?: number;
+  flex_count?: number;
+  is_special?: boolean;
 }
 
 export interface ReferenceEmblem {
