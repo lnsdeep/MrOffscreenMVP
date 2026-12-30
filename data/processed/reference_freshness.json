@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T09:51:42.328402+00:00",
+  "generated_at_utc": "2026-12-30T09:10:23.391107+00:00",
   "latest_official_patch": {
     "title": "2.2.38 PATCH NOTES",
     "published_at_iso": "2026-12-16T08:00:00+00:00"
@@ -9,7 +9,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Battle spells",
       "file": "fandom_battle_spells.json",
-      "fetched_at": "2026-12-25T20:02:48.260226+00:00",
+      "fetched_at": "2026-12-30T09:09:49.833342+00:00",
       "source_updated_at": "2026-12-24T12:15:54Z",
       "revid": 194662,
       "editor": "Argus 7070",
@@ -22,7 +22,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Emblems",
       "file": "fandom_emblems.json",
-      "fetched_at": "2026-12-25T20:02:48.970079+00:00",
+      "fetched_at": "2026-12-30T09:09:50.564878+00:00",
       "source_updated_at": "2026-11-27T15:24:09Z",
       "revid": 194395,
       "editor": "Argus 7070",
@@ -35,7 +35,7 @@
       "url": "https://mobile-legends.fandom.com/api.php",
       "title": "Module:Equipment/data",
       "file": "fandom_equipment_lua.json",
-      "fetched_at": "2026-12-25T20:02:47.543945+00:00",
+      "fetched_at": "2026-12-30T09:09:49.116495+00:00",
       "source_updated_at": "2026-09-24T11:19:54Z",
       "revid": 193204,
       "editor": "Argus 7070",
@@ -47,26 +47,26 @@
     "mlbbcore_builds": {
       "url": "https://mlbbcore.com/assets/data/gms-site/builds.json",
       "file": "mlbbcore_builds.json",
-      "fetched_at": "2026-12-25T20:02:49.667240+00:00",
-      "source_updated_at": "2026-12-22T02:11:06.783Z",
-      "day": "2026-12-22",
+      "fetched_at": "2026-12-30T09:09:51.259760+00:00",
+      "source_updated_at": "2026-12-27T22:41:05.093Z",
+      "day": "2026-12-28",
       "contract": "gms-site-builds/1",
-      "sha256": "234d1fd360071da3f1c1cc86828d284f118d3eda70cc9e3277a70b01be9036c4",
-      "hero_count": 133,
+      "sha256": "5ac9ddc73c135c0c0ce7de3e220019842f67ca1dbf35d21d762d3680cf4ecc5a",
+      "hero_count": 134,
       "kind": "mlbbcore_json",
       "is_stale_vs_patch": false
     },
     "mlbbhub_full_builds": {
       "url": "https://mlbbhub.com/heroes/<slug>",
-      "sha256": "e8797c1f8a545d746facc81bacaa2ede62aea605018ac031b969067f71586268",
+      "sha256": "0f0025b6e4734dab270c8b16d5cb8154f343c95880298d5b16e83aedfafb74fc",
       "bytes": 3004505,
       "heroes": 134,
-      "fetched_at": "2026-12-25T20:02:49.761705+00:00"
+      "fetched_at": "2026-12-30T09:10:21.764972+00:00"
     },
     "official_battle_skill": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_battle_skill.json",
       "file": "official_battle_skill.json",
-      "fetched_at": "2026-12-25T20:02:41.246353+00:00",
+      "fetched_at": "2026-12-30T09:09:40.072244+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
       "sha256": "49c9d3b1d8ada6edb1d3be616cb811469695678ba81e4a85ec6b475cded29afe",
       "kind": "official_cdn"
@@ -74,7 +74,7 @@
     "official_emblem": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_emblem.json",
       "file": "official_emblem.json",
-      "fetched_at": "2026-12-25T20:02:40.736816+00:00",
+      "fetched_at": "2026-12-30T09:09:38.732007+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:47 GMT",
       "sha256": "e46df64c2fed5119f5866f6b7bdf3e7ec4607c241184b0f7921fcd68578de28c",
       "kind": "official_cdn"
@@ -82,7 +82,7 @@
     "official_equip": {
       "url": "https://akmweb.youngjoygame.com/web/svnres/mlbb/homepage_2_1_41/latest/en_equip.json",
       "file": "official_equip.json",
-      "fetched_at": "2026-12-25T20:02:40.225292+00:00",
+      "fetched_at": "2026-12-30T09:09:37.276855+00:00",
       "source_updated_at": "Fri, 09 Jan 2026 11:59:48 GMT",
       "sha256": "ec196ed77a9fdb11a4e73ddf774d9366b7a4d1b2bdb171aebb3b4b4ee8b45199",
       "kind": "official_cdn"
@@ -90,9 +90,9 @@
     "official_patches": {
       "url": "https://api.gms.moontontech.com/api/gms/source/2669606/2672947",
       "file": "official_patches.json",
-      "fetched_at": "2026-12-25T20:02:46.760787+00:00",
+      "fetched_at": "2026-12-30T09:09:48.269132+00:00",
       "source_updated_at": "2026-12-16T08:00:00+00:00",
-      "sha256": "c527fc58f053915909310735b39e0e9033f853f71b8bcfe4314a5d75a4a9a8a1",
+      "sha256": "9710fdbabb1b36ef1211c689f2807ae9a86a51bcd11637ef4e8367ad25cc7597",
       "kind": "official_gms"
     }
   },
@@ -103,9 +103,9 @@
     "emblem_talents": 26,
     "battle_spells": 12,
     "official_patches": 4,
-    "hero_builds": 2934,
+    "hero_builds": 2952,
     "hero_full_builds": 402,
-    "build_item_mapping": 57
+    "build_item_mapping": 55
   },
   "gaps": {
     "equipment_missing_gold_cost_count": 0,
@@ -116,13 +116,8 @@
     "emblem_talents_expected": 26,
     "recommendmasterplan_nonempty_heroes": [],
     "builds_stale_vs_patch": false,
-    "builds_heroes_mapped": 133,
-    "builds_missing_heroes": [
-      {
-        "hero_id": 134,
-        "name": "Dori"
-      }
-    ],
+    "builds_heroes_mapped": 134,
+    "builds_missing_heroes": [],
     "builds_unmapped_items": [
       {
         "source_item_id": 10001,
